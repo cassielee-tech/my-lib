@@ -10,6 +10,7 @@
 
 - [VS Code + Remote SSH + Jupyter：远程做大模型实验](vscode-remote-ssh-jupyter.md)：远程环境、Kernel、GPU/NPU、SSH 隧道与故障排查
 - [Linux 服务器常用命令速查](Linux服务器常用命令速查.md)：系统体检、进程与服务、网络排查、文本处理与"现象 → 命令链"场景小抄
+- [CANN 常用命令速查](CANN常用命令.md)：CANN 环境、版本、NPU 状态、PyTorch、日志、Profiling 与分布式排障
 - [Git 实用速查](Git实用速查.md)：每日循环、撤销与找回、分支合并变基、远程协作与急救清单
 - [opencode 使用教程](opencode使用教程.md)：会话管理、Plan/Build 工作流、AGENTS.md 项目规则与自定义命令
 

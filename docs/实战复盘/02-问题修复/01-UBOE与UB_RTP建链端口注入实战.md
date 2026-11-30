@@ -1,6 +1,6 @@
 # 实践总结｜UBOE/UB_RTP 建链端口注入：从 Issue 到合入的完整实战
 
-> 所属课程：[HCCL 与 HCOMM 源码学习](/通信与昇腾/源码课程/index.md) · 实践篇（第一个真实需求复盘）
+> 所属课程：[HCCL 与 HCOMM 源码学习](/HCCL-HCOMM/源码学习/index.md) · 实践篇（第一个真实需求复盘）
 
 ::: info 本篇目标
 复盘一个真实需求的完整生命周期：[Issue #966](https://gitcode.com/cann/hcomm/issues/966)（UBOE/UB_RTP 通道建链监听端口写死 60001，多 endpoint 冲突）→ 根因定位 → 方案三轮演进（两轮检视意见）→ 分层验证（UT + 上板对照实验）→ [PR #5614](https://gitcode.com/cann/hcomm/pull/5614) 合入（含三次上游冲突 rebase）。读完你能带走 **channel 建链的完整知识链路** 和一套 **可复用的需求处理方法论**。
@@ -280,8 +280,8 @@ Issue 查重/创建 → feature 分支（基于最新 upstream/master，squash �
 - [Issue #966｜UBOE/UB_RTP 通道 BuildSocket 监听端口硬编码 60001](https://gitcode.com/cann/hcomm/issues/966)
 - [PR #5614｜UBOE/UB_RTP 建链监听端口支持从 channelDesc_.port 传入](https://gitcode.com/cann/hcomm/pull/5614)
 - 涉及源码：`src/base_comm/resources/endpoint_pairs/channels/aicpu/aicpu_ts_uboe_ub_rtp_channel_helper.{h,cc}`、`aicpu_ts_urma_channel.cc`、`sockets/socket_mgr.cc`、`endpoints/server_socket_context/`、legacy `socket_config.h`
-- 课程关联：[单元 1 架构分层](/通信与昇腾/源码课程/01-软件架构与六族API.md) · [单元 2 控制面与 HCCM](/通信与昇腾/源码课程/02-控制面-通信域的一生.md) · [单元 3 数据面名词](/通信与昇腾/源码课程/03-数据面-原语与资源.md) · [单元 11 实战起步](/通信与昇腾/源码课程/11-实战与第一个算子.md)
+- 课程关联：[单元 1 架构分层](/HCCL-HCOMM/源码学习/01-软件架构与六族API.md) · [单元 2 控制面与 HCCM](/HCCL-HCOMM/源码学习/02-控制面-通信域的一生.md) · [单元 3 数据面名词](/HCCL-HCOMM/源码学习/03-数据面-原语与资源.md) · [单元 11 实战起步](/HCCL-HCOMM/源码学习/11-实战与第一个算子.md)
 
 ---
 
-[返回课程导学 →](/通信与昇腾/源码课程/index.md) · [返回课程总结 →](/通信与昇腾/源码课程/总结-源码阅读地图.md) · [返回实战复盘 →](/实战复盘/) · [返回专栏目录 →](/通信与昇腾/)
+[返回课程导学 →](/HCCL-HCOMM/源码学习/index.md) · [返回课程总结 →](/HCCL-HCOMM/源码学习/总结-源码阅读地图.md) · [返回实战复盘 →](/实战复盘/) · [返回 HCCL & HCOMM →](/HCCL-HCOMM/)

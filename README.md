@@ -1,7 +1,7 @@
 # CassieLee 的知识库
 
 一个基于 VitePress 搭建的个人知识博客。
-核心内容是 **HCCL 开发主线**——面向 CANN 集合通信算子开发岗位的六站课程，以及日常需求中的交付产物。
+核心内容是 **HCCL 开发主线**——面向 CANN 集合通信算子开发岗位的四分类课程，以及日常需求中的交付产物。
 
 **在线阅读**：[cassielee-tech.github.io/my-lib](https://cassielee-tech.github.io/my-lib/)
 
@@ -11,10 +11,16 @@
 my-lib/
 ├── docs/
 │   ├── index.md / now.md            # 首页导览 / Now 页（当前在做什么）
-│   ├── 模型与系统/                  # 课程①：模型与系统
-│   ├── 执行与并行/                  # 课程②：执行与并行
-│   ├── 通信与昇腾/                  # 课程③：通信与昇腾
-│   │   ├── 源码课程/                #   ├ HCCL/HCOMM 双仓源码课程
+│   ├── AI基础/                      # AI 基础：4 个模块
+│   │   ├── 模型全景/                #   ├ 模型全景
+│   │   ├── 训练与推理系统/          #   ├ 训练与推理系统
+│   │   ├── 单卡执行系统/            #   ├ 单卡执行系统
+│   │   └── 并行策略/                #   └ 并行策略
+│   ├── 集合通信/                    # 集合通信（岗位核心）
+│   ├── 昇腾生态/                    # 昇腾生态
+│   │   └── 昇腾平台/                #   └ 昇腾平台
+│   ├── HCCL-HCOMM/                  # HCCL & HCOMM
+│   │   ├── 源码学习/                #   ├ 双仓源码课程
 │   │   └── 参考手册/                #   └ HCCL 参考手册
 │   ├── 实战复盘/                    # 实战复盘（四个子专栏）
 │   │   ├── 00-模板与方法论/         #   ├ 模板与方法论
@@ -36,27 +42,31 @@ my-lib/
 
 | 内容类型 | 回答的问题 | 入口 |
 | --- | --- | --- |
-| **课程** | 从零建立心智模型 | [模型与系统](docs/模型与系统/index.md) · [执行与并行](docs/执行与并行/index.md) · [通信与昇腾](docs/通信与昇腾/index.md) |
-| **参考手册** | 这个算子/错误码/组网怎么查 | [HCCL 参考手册](docs/通信与昇腾/参考手册/index.md) |
+| **课程** | 从零建立心智模型 | [AI基础](docs/AI基础/index.md) · [集合通信](docs/集合通信/index.md) · [昇腾生态](docs/昇腾生态/index.md) · [HCCL & HCOMM](docs/HCCL-HCOMM/index.md) |
+| **参考手册** | 这个算子/错误码/组网怎么查 | [HCCL 参考手册](docs/HCCL-HCOMM/参考手册/index.md) |
 | **实战复盘** | 真实需求怎么从 Issue 走到合入 | [实战复盘](docs/实战复盘/index.md)（含需求交付物与研讨） |
 | **杂项** | 后端、工具速查、个人思考 | [后端知识](docs/后端知识/index.md) · [工具与效率](docs/工具与效率/index.md) · [个人杂谈](docs/个人杂谈/index.md) |
 
 ---
 
-## 课程｜三大专栏
+## 课程｜四个分类
 
-| 标题 | 链接 |
-| --- | --- |
-| 模型与系统｜模型在算什么？训练怎样运转？（上篇·模型全景 ＋ 下篇·训练与推理 ） | [进入专栏](docs/模型与系统/index.md) |
-| 执行与并行｜单卡怎样跑得快？并行为什么产生通信？（上篇·单卡执行 ＋ 专题 ＋ 下篇·并行策略 ） | [进入专栏](docs/执行与并行/index.md) |
-| 通信与昇腾｜通信算法与代价模型；昇腾平台与源码落地（上篇·集合通信 ＋ 下篇·昇腾与 HCCL） | [进入专栏](docs/通信与昇腾/index.md) |
-| HCCL 与 HCOMM 源码课程｜双仓源码精读 ＋ 总结地图 | [课程导学](docs/通信与昇腾/源码课程/index.md) |
+| 分类 | 模块 | 链接 |
+| --- | --- | --- |
+| AI基础 | 模型全景 | [进入模块](docs/AI基础/模型全景/index.md) |
+| AI基础 | 训练与推理系统 | [进入模块](docs/AI基础/训练与推理系统/index.md) |
+| AI基础 | 单卡执行系统 | [进入模块](docs/AI基础/单卡执行系统/index.md) |
+| AI基础 | 并行策略 | [进入模块](docs/AI基础/并行策略/index.md) |
+| 集合通信 | 集合通信（岗位核心） | [进入专栏](docs/集合通信/index.md) |
+| 昇腾生态 | 昇腾平台 | [进入模块](docs/昇腾生态/昇腾平台/index.md) |
+| HCCL & HCOMM | HCCL 与 HCOMM 源码学习 | [课程导学](docs/HCCL-HCOMM/源码学习/index.md) |
+| HCCL & HCOMM | HCCL 参考手册 | [手册导读](docs/HCCL-HCOMM/参考手册/index.md) |
 
 ## 参考手册｜HCCL 知识库（80 篇）
 
-[总导读](docs/通信与昇腾/参考手册/index.md)，12 大类按需检索：
+[总导读](docs/HCCL-HCOMM/参考手册/index.md)，12 大类按需检索：
 
-[总览](docs/通信与昇腾/参考手册/总览/HCCL概述.md) · [算子参考](docs/通信与昇腾/参考手册/算子参考/index.md) · [算法参考](docs/通信与昇腾/参考手册/算法参考/index.md) · [组网形态](docs/通信与昇腾/参考手册/组网形态/index.md) · [协议与传输](docs/通信与昇腾/参考手册/协议与传输/index.md) · [通信域](docs/通信与昇腾/参考手册/通信域/index.md) · [通信引擎](docs/通信与昇腾/参考手册/通信引擎/index.md) · [执行模式](docs/通信与昇腾/参考手册/执行模式/index.md) · [排障手册](docs/通信与昇腾/参考手册/排障手册/index.md) · [性能分析](docs/通信与昇腾/参考手册/性能分析/index.md) · [运行与约束](docs/通信与昇腾/参考手册/运行与约束/index.md) · [扩展机制](docs/通信与昇腾/参考手册/扩展机制/index.md)
+[总览](docs/HCCL-HCOMM/参考手册/总览/HCCL概述.md) · [算子参考](docs/HCCL-HCOMM/参考手册/算子参考/index.md) · [算法参考](docs/HCCL-HCOMM/参考手册/算法参考/index.md) · [组网形态](docs/HCCL-HCOMM/参考手册/组网形态/index.md) · [协议与传输](docs/HCCL-HCOMM/参考手册/协议与传输/index.md) · [通信域](docs/HCCL-HCOMM/参考手册/通信域/index.md) · [通信引擎](docs/HCCL-HCOMM/参考手册/通信引擎/index.md) · [执行模式](docs/HCCL-HCOMM/参考手册/执行模式/index.md) · [排障手册](docs/HCCL-HCOMM/参考手册/排障手册/index.md) · [性能分析](docs/HCCL-HCOMM/参考手册/性能分析/index.md) · [运行与约束](docs/HCCL-HCOMM/参考手册/运行与约束/index.md) · [扩展机制](docs/HCCL-HCOMM/参考手册/扩展机制/index.md)
 
 ## 实战复盘｜四个子专栏
 

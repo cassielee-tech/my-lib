@@ -21,7 +21,7 @@
 ```mermaid
 flowchart LR
     A["集合通信理论<br/>Reduce 语义 · RS+AG 拆解<br/>分级编排 · 通信量账本"] --> E["本需求"]
-    B["软件架构<br/>selector/executor/复盘写作模板.md<br/>注册机制 · attrs 过滤链"] --> E
+    B["软件架构<br/>selector/executor/template<br/>注册机制 · attrs 过滤链"] --> E
     C["选路与 cost 模型<br/>A/B/C/D 系数 · reduceCopies<br/>软门禁 · 部分报价单"] --> E
     D["类型驱动的执行路径<br/>引擎 · 在线归约 vs 标量规约<br/>断批同步 · scratch 分轮"] --> E
     E --> F["沉淀两则实战案例<br/>L0 死锁排查 · cost 三轮迭代<br/>+ 验证体系三条教训"]
@@ -282,9 +282,9 @@ UT 首版 7/7 里 UT-5 段错误（SIOF）：`REGISTER_ALG_ATTRS` 的全局 ctor
 
 **延伸阅读**：
 
-- 本站课程（理论体系）：[集合通信专栏](/通信与昇腾/index.md)（语义/代价模型/Ring/树/拓扑分级）、[HCCL 与 HCOMM 源码学习](/通信与昇腾/源码课程/index.md)（12 个单元 + 总结的源码精读）；
+- 本站课程（理论体系）：[集合通信专栏](/集合通信/)（语义/代价模型/Ring/树/拓扑分级）、[HCCL 与 HCOMM 源码学习](/HCCL-HCOMM/源码学习/index.md)（12 个单元 + 总结的源码精读）；
 - hccl 仓官方文档：`docs/zh/architecture/architecture-brief.md`（分层与架构约束）、`docs/zh/user_guide/coll_algo_intro/`（算法原理：algo_intro/NHR/hierarchical_comm_principle）、`docs/zh/user_guide/hccl_env/HCCL_ALGO.md`（算法指定方法）。
 
 ---
 
-[返回实践总结 →](index.md) · [返回专栏目录 →](/通信与昇腾/)
+[返回实践总结 →](index.md) · [返回实战复盘 →](/实战复盘/)

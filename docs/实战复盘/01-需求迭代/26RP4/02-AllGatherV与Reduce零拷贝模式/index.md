@@ -561,4 +561,4 @@ const bool recvFromRoot = (GetRankFromMap(stepInfo.fromRank) == tempAlgParams_.r
 - 本需求全量材料：见本页头部「配套交付物」——《01-预调研》《02-前置知识》《03-SE设计》《04-SRS_SD》《05-STC.xlsx》《09-经验总结》与 `scripts/run_agv_reduce_npu_test.sh`，均与本篇同目录；
 - hccl 仓（[gitcode.com/cann/hccl](https://gitcode.com/cann/hccl)）官方文档：`docs/zh/architecture/architecture-brief.md`（分层与架构约束）、`docs/zh/api_ref/comm_op_interface/HcclAllGatherV.md` / `HcclReduce.md`（对称内存约束与注册契约）、`docs/zh/user_guide/comm_ops_support_list/comm_ops_support_a3.md`（A3 单算子零拷贝支持表）、`docs/zh/user_guide/coll_algo_intro/{README.md,NHR.md,hierarchical_comm_principle.md}`（算法与分级原理）；
 - hcomm 仓（[gitcode.com/cann/hcomm](https://gitcode.com/cann/hcomm)）API 文档：`docs/zh/api_ref/comm_mgr_c/HcclCommSymWinRegister.md`（注册契约与 A3/950 差异）、`HcclSymWinGetRemoteAddr.md` / `HcclSymWinGetPeerPointer.md`（远端地址换算与协议限制）。
-- 博客深度参考：[对称内存与零拷贝](/通信与昇腾/参考手册/协议与传输/对称内存.md)（窗口/offset/注册契约的完整参考）与 [AllGatherV 算子参考](/通信与昇腾/参考手册/算子参考/all_gather_v.md)。
+- 博客深度参考：[对称内存与零拷贝](/HCCL-HCOMM/参考手册/协议与传输/对称内存.md)（窗口/offset/注册契约的完整参考）与 [AllGatherV 算子参考](/HCCL-HCOMM/参考手册/算子参考/all_gather_v.md)。

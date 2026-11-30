@@ -38,297 +38,311 @@ export default withMermaid(defineConfig({
     nav: [
       { text: '首页', link: '/' },
       {
-        text: '模型与系统',
+        text: 'AI基础',
         items: [
-          { text: '专栏目录', link: '/模型与系统/' },
-          { text: '模型全景', link: '/模型与系统/01-从模型到集合通信' },
-          { text: '训练与推理系统', link: '/模型与系统/01-训练循环' }
+          { text: '专栏目录', link: '/AI基础/' },
+          { text: '模型全景', link: '/AI基础/模型全景/' },
+          { text: '训练与推理系统', link: '/AI基础/训练与推理系统/' },
+          { text: '单卡执行系统', link: '/AI基础/单卡执行系统/' },
+          { text: '并行策略', link: '/AI基础/并行策略/' }
+        ]
+      },
+      { text: '集合通信', link: '/集合通信/' },
+      {
+        text: '昇腾生态',
+        items: [
+          { text: '专栏目录', link: '/昇腾生态/' },
+          { text: '昇腾平台', link: '/昇腾生态/昇腾平台/' }
         ]
       },
       {
-        text: '执行与并行',
+        text: 'HCCL & HCOMM',
         items: [
-          { text: '专栏目录', link: '/执行与并行/' },
-          { text: '单卡执行系统', link: '/执行与并行/01-全景与性能分析' },
-          { text: '并行策略', link: '/执行与并行/01-moe-expert-parallel' }
-        ]
-      },
-      {
-        text: '通信与昇腾',
-        items: [
-          { text: '专栏目录', link: '/通信与昇腾/' },
-          { text: '集合通信', link: '/通信与昇腾/01-Collective语义与代价模型' },
-          { text: '昇腾与 HCCL', link: '/通信与昇腾/00-认识昇腾与CANN' },
-          { text: '源码课程', link: '/通信与昇腾/源码课程/' }
+          { text: '专栏目录', link: '/HCCL-HCOMM/' },
+          { text: '源码学习', link: '/HCCL-HCOMM/源码学习/' },
+          { text: '参考手册', link: '/HCCL-HCOMM/参考手册/' }
         ]
       },
       { text: '实战复盘', link: '/实战复盘/' },
-      { text: '参考手册', link: '/通信与昇腾/参考手册/' },
       { text: '后端知识', link: '/后端知识/' },
       { text: '工具与效率', link: '/工具与效率/' },
       { text: '个人杂谈', link: '/个人杂谈/' }
     ],
 
     sidebar: {
-      '/模型与系统/': [
+      '/AI基础/': [
         {
-          text: '模型与系统',
+          text: 'AI基础',
           items: [
-            { text: '专栏目录', link: '/模型与系统/' },
-            { text: '⚡ 速通版｜上篇·模型全景', link: '/模型与系统/00-速通-上篇' },
-            { text: '⚡ 速通版｜下篇·训练与推理', link: '/模型与系统/00-速通-下篇' },
+            { text: '专栏目录', link: '/AI基础/' },
             {
-              text: '上篇｜模型全景（第 1-6 章）', collapsed: false,
+              text: '模型全景（第 1-6 章）', collapsed: false,
               items: [
-                { text: '第 1 章｜从模型到集合通信', link: '/模型与系统/01-从模型到集合通信' },
-                { text: '第 2 章｜张量、计算图与反向传播', link: '/模型与系统/02-张量、计算图与反向传播' },
-                { text: '第 3 章｜模型输入', link: '/模型与系统/03-模型输入' },
-                { text: '第 4 章｜Self-Attention', link: '/模型与系统/04-self-attention' },
-                { text: '第 5 章｜完整 Decoder Block', link: '/模型与系统/05-完整Decoder-Block' },
-                { text: '第 6 章｜RoPE 与长上下文（选修）', link: '/模型与系统/06-RoPE与长上下文' }
+                { text: '导读', link: '/AI基础/模型全景/' },
+                { text: '⚡ 速通版｜模型全景', link: '/AI基础/模型全景/00-速通-上篇' },
+                { text: '第 1 章｜从模型到集合通信', link: '/AI基础/模型全景/01-从模型到集合通信' },
+                { text: '第 2 章｜张量、计算图与反向传播', link: '/AI基础/模型全景/02-张量、计算图与反向传播' },
+                { text: '第 3 章｜模型输入', link: '/AI基础/模型全景/03-模型输入' },
+                { text: '第 4 章｜Self-Attention', link: '/AI基础/模型全景/04-self-attention' },
+                { text: '第 5 章｜完整 Decoder Block', link: '/AI基础/模型全景/05-完整Decoder-Block' },
+                { text: '第 6 章｜RoPE 与长上下文（选修）', link: '/AI基础/模型全景/06-RoPE与长上下文' }
               ]
             },
             {
-              text: '下篇｜训练与推理系统（第 1-6 章）', collapsed: false,
+              text: '训练与推理系统（第 1-6 章）', collapsed: false,
               items: [
-                { text: '第 1 章｜训练循环', link: '/模型与系统/01-训练循环' },
-                { text: '第 2 章｜训练显存与计算优化', link: '/模型与系统/02-训练显存与计算优化' },
-                { text: '第 3 章｜推理与 KV Cache（选修）', link: '/模型与系统/03-推理与KV-Cache' },
-                { text: '第 4 章｜后训练与对齐（选修）', link: '/模型与系统/04-后训练与对齐' },
-                { text: '第 5 章｜推理引擎与 KV Cache（选修）', link: '/模型与系统/05-推理引擎与KV-Cache' },
-                { text: '第 6 章｜PD 调度与推理指标（选修）', link: '/模型与系统/06-PD调度与推理指标' }
+                { text: '导读', link: '/AI基础/训练与推理系统/' },
+                { text: '⚡ 速通版｜训练与推理', link: '/AI基础/训练与推理系统/00-速通-下篇' },
+                { text: '第 1 章｜训练循环', link: '/AI基础/训练与推理系统/01-训练循环' },
+                { text: '第 2 章｜训练显存与计算优化', link: '/AI基础/训练与推理系统/02-训练显存与计算优化' },
+                { text: '第 3 章｜推理与 KV Cache（选修）', link: '/AI基础/训练与推理系统/03-推理与KV-Cache' },
+                { text: '第 4 章｜后训练与对齐（选修）', link: '/AI基础/训练与推理系统/04-后训练与对齐' },
+                { text: '第 5 章｜推理引擎与 KV Cache（选修）', link: '/AI基础/训练与推理系统/05-推理引擎与KV-Cache' },
+                { text: '第 6 章｜PD 调度与推理指标（选修）', link: '/AI基础/训练与推理系统/06-PD调度与推理指标' }
               ]
             },
+            {
+              text: '单卡执行系统（第 1-8 章 + 专题）', collapsed: false,
+              items: [
+                { text: '导读', link: '/AI基础/单卡执行系统/' },
+                { text: '⚡ 速通版｜单卡执行', link: '/AI基础/单卡执行系统/00-速通-上篇' },
+                { text: '第 1 章｜全景与性能分析', link: '/AI基础/单卡执行系统/01-全景与性能分析' },
+                { text: '第 2 章｜GPU/NPU 执行模型', link: '/AI基础/单卡执行系统/02-GPU与NPU执行模型' },
+                { text: '第 3 章｜存储层次与数据搬运', link: '/AI基础/单卡执行系统/03-存储层次与数据搬运' },
+                { text: '第 4 章｜Kernel、Tiling 与流水线', link: '/AI基础/单卡执行系统/04-Kernel、Tiling与流水线' },
+                { text: '第 5 章｜FLOPs、带宽与 Roofline', link: '/AI基础/单卡执行系统/05-FLOPs、带宽与Roofline' },
+                { text: '第 6 章｜Eager、计算图与图编译', link: '/AI基础/单卡执行系统/06-Eager、计算图与图编译' },
+                { text: '第 7 章｜Stream、Event 与异步执行', link: '/AI基础/单卡执行系统/07-Stream、Event与异步执行' },
+                { text: '第 8 章｜数据类型、布局与融合', link: '/AI基础/单卡执行系统/08-数据类型、布局与融合' },
+                { text: '专题｜2026 主流 AI 加速卡全景', link: '/AI基础/单卡执行系统/主流AI加速卡全景' }
+              ]
+            },
+            {
+              text: '并行策略（第 1-9 章）', collapsed: false,
+              items: [
+                { text: '导读', link: '/AI基础/并行策略/' },
+                { text: '⚡ 速通版｜并行策略', link: '/AI基础/并行策略/00-速通-下篇' },
+                { text: '第 1 章｜MoE 与 Expert Parallel', link: '/AI基础/并行策略/01-moe-expert-parallel' },
+                { text: '第 2 章｜效率设计（选修）', link: '/AI基础/并行策略/02-效率设计' },
+                { text: '第 3 章｜系统分析', link: '/AI基础/并行策略/03-大模型系统拆解' },
+                { text: '第 4 章｜分布式基础', link: '/AI基础/并行策略/04-分布式基础' },
+                { text: '第 5 章｜数据并行与 DDP', link: '/AI基础/并行策略/05-数据并行与DDP' },
+                { text: '第 6 章｜Tensor Parallel', link: '/AI基础/并行策略/06-tensor-parallel' },
+                { text: '第 7 章｜Pipeline Parallel', link: '/AI基础/并行策略/07-pipeline-parallel' },
+                { text: '第 8 章｜Sequence/Context Parallel', link: '/AI基础/并行策略/08-context-parallel' },
+                { text: '第 9 章｜ZeRO、FSDP 与混合并行', link: '/AI基础/并行策略/09-ZeRO、FSDP与混合并行' }
+              ]
+            }
           ]
         }
       ],
-      '/执行与并行/': [
+      '/集合通信/': [
         {
-          text: '执行与并行',
+          text: '集合通信',
           items: [
-            { text: '专栏目录', link: '/执行与并行/' },
-            { text: '⚡ 速通版｜上篇·单卡执行', link: '/执行与并行/00-速通-上篇' },
-            { text: '⚡ 速通版｜下篇·并行策略', link: '/执行与并行/00-速通-下篇' },
-            {
-              text: '上篇｜单卡执行系统（第 1-8 章）', collapsed: false,
-              items: [
-                { text: '第 1 章｜全景与性能分析', link: '/执行与并行/01-全景与性能分析' },
-                { text: '第 2 章｜GPU/NPU 执行模型', link: '/执行与并行/02-GPU与NPU执行模型' },
-                { text: '第 3 章｜存储层次与数据搬运', link: '/执行与并行/03-存储层次与数据搬运' },
-                { text: '第 4 章｜Kernel、Tiling 与流水线', link: '/执行与并行/04-Kernel、Tiling与流水线' },
-                { text: '第 5 章｜FLOPs、带宽与 Roofline', link: '/执行与并行/05-FLOPs、带宽与Roofline' },
-                { text: '第 6 章｜Eager、计算图与图编译', link: '/执行与并行/06-Eager、计算图与图编译' },
-                { text: '第 7 章｜Stream、Event 与异步执行', link: '/执行与并行/07-Stream、Event与异步执行' },
-                { text: '第 8 章｜数据类型、布局与融合', link: '/执行与并行/08-数据类型、布局与融合' },
-                { text: '专题｜主流 AI 加速卡全景', link: '/执行与并行/主流AI加速卡全景' }
-              ]
-            },
-            {
-              text: '下篇｜并行策略（第 1-9 章）', collapsed: false,
-              items: [
-                { text: '第 1 章｜MoE 与 Expert Parallel', link: '/执行与并行/01-moe-expert-parallel' },
-                { text: '第 2 章｜效率设计（选修）', link: '/执行与并行/02-效率设计' },
-                { text: '第 3 章｜系统分析', link: '/执行与并行/03-大模型系统拆解' },
-                { text: '第 4 章｜分布式基础', link: '/执行与并行/04-分布式基础' },
-                { text: '第 5 章｜数据并行与 DDP', link: '/执行与并行/05-数据并行与DDP' },
-                { text: '第 6 章｜Tensor Parallel', link: '/执行与并行/06-tensor-parallel' },
-                { text: '第 7 章｜Pipeline Parallel', link: '/执行与并行/07-pipeline-parallel' },
-                { text: '第 8 章｜Context Parallel', link: '/执行与并行/08-context-parallel' },
-                { text: '第 9 章｜ZeRO、FSDP 与混合并行', link: '/执行与并行/09-ZeRO、FSDP与混合并行' }
-              ]
-            },
+            { text: '专栏目录', link: '/集合通信/' },
+            { text: '⚡ 速通版｜集合通信', link: '/集合通信/00-速通' },
+            { text: '第 1 章｜Collective 语义与代价模型', link: '/集合通信/01-Collective语义与代价模型' },
+            { text: '第 2 章｜Ring AllReduce 推导', link: '/集合通信/02-Ring-AllReduce推导' },
+            { text: '第 3 章｜Tree、RD 与算法选择', link: '/集合通信/03-Tree、RD与算法选择' },
+            { text: '第 4 章｜AG、RS 与 AlltoAll', link: '/集合通信/04-gather-scatter-alltoall' },
+            { text: '第 5 章｜拓扑、分层与重叠', link: '/集合通信/05-拓扑、分层与重叠' },
+            { text: '下一步｜昇腾平台 →', link: '/昇腾生态/昇腾平台/' },
+            { text: 'HCCL & HCOMM →', link: '/HCCL-HCOMM/' }
           ]
         }
       ],
-      '/通信与昇腾/': [
+      '/昇腾生态/': [
         {
-          text: '通信与昇腾',
+          text: '昇腾生态',
           items: [
-            { text: '专栏目录', link: '/通信与昇腾/' },
-            { text: '⚡ 速通版｜集合通信', link: '/通信与昇腾/00-速通' },
+            { text: '专栏目录', link: '/昇腾生态/' },
             {
-              text: '上篇｜集合通信（岗位核心）', collapsed: false,
+              text: '昇腾平台', collapsed: false,
               items: [
-                { text: '第 1 章｜Collective 语义与代价模型', link: '/通信与昇腾/01-Collective语义与代价模型' },
-                { text: '第 2 章｜Ring AllReduce 推导', link: '/通信与昇腾/02-Ring-AllReduce推导' },
-                { text: '第 3 章｜Tree、RD 与算法选择', link: '/通信与昇腾/03-Tree、RD与算法选择' },
-                { text: '第 4 章｜AG、RS 与 AlltoAll', link: '/通信与昇腾/04-gather-scatter-alltoall' },
-                { text: '第 5 章｜拓扑、分层与重叠', link: '/通信与昇腾/05-拓扑、分层与重叠' }
+                { text: '导读', link: '/昇腾生态/昇腾平台/' },
+                { text: '第 0 章｜认识昇腾与 CANN', link: '/昇腾生态/昇腾平台/00-认识昇腾与CANN' },
+                { text: '第 1 章｜Runtime 与任务执行', link: '/昇腾生态/昇腾平台/01-Runtime与任务执行' },
+                { text: '第 2 章｜从 PyTorch 走向 HCCL', link: '/昇腾生态/昇腾平台/02-从PyTorch走向HCCL' },
+                { text: '笔记｜CANN Learning Hub', link: '/昇腾生态/昇腾平台/cann-learning-hub' }
               ]
             },
-            {
-              text: '下篇｜昇腾平台', collapsed: false,
-              items: [
-                { text: '第 0 章｜认识昇腾与 CANN', link: '/通信与昇腾/00-认识昇腾与CANN' },
-                { text: '第 1 章｜Runtime 与任务执行', link: '/通信与昇腾/01-Runtime与任务执行' },
-                { text: '第 2 章｜从 PyTorch 走向 HCCL', link: '/通信与昇腾/02-从PyTorch走向HCCL' },
-                { text: '速查｜CANN 常用命令', link: '/通信与昇腾/CANN常用命令' },
-                { text: '笔记｜CANN Learning Hub', link: '/通信与昇腾/cann-learning-hub' }
-              ]
-            },
-            {
-              text: '源码课程｜HCCL 与 HCOMM', collapsed: false,
-              items: [
-                { text: '课程导学｜HCCL 与 HCOMM 源码学习', link: '/通信与昇腾/源码课程/' },
-                { text: '0｜双仓全景与调用链旅程', link: '/通信与昇腾/源码课程/00-双仓全景与调用链旅程' },
-                { text: '1｜软件架构与六族 API', link: '/通信与昇腾/源码课程/01-软件架构与六族API' },
-                { text: '2｜控制面：通信域的一生', link: '/通信与昇腾/源码课程/02-控制面-通信域的一生' },
-                { text: '3｜数据面：原语与资源', link: '/通信与昇腾/源码课程/03-数据面-原语与资源' },
-                { text: '4｜通信引擎与三引擎编排', link: '/通信与昇腾/源码课程/04-通信引擎与三引擎编排' },
-                { text: '5｜算法与 selector', link: '/通信与昇腾/源码课程/05-算法与selector' },
-                { text: '6｜AllReduce 调用链走读', link: '/通信与昇腾/源码课程/06-AllReduce调用链走读' },
-                { text: '7｜executor 与 template', link: '/通信与昇腾/源码课程/07-executor-template' },
-                { text: '8｜资源地基与 dlsym', link: '/通信与昇腾/源码课程/08-资源地基与dlsym' },
-                { text: '9｜自定义算子七步流程', link: '/通信与昇腾/源码课程/09-自定义算子七步流程' },
-                { text: '10｜MC2 框架与官方样例', link: '/通信与昇腾/源码课程/10-MC2框架与官方样例' },
-                { text: '11｜实战与第一个算子', link: '/通信与昇腾/源码课程/11-实战与第一个算子' },
-                { text: '课程总结｜源码阅读地图', link: '/通信与昇腾/源码课程/总结-源码阅读地图' }
-              ]
-            },
-            { text: 'HCCL 参考手册 →', link: '/通信与昇腾/参考手册/' }
+            { text: 'HCCL & HCOMM →', link: '/HCCL-HCOMM/' }
           ]
         }
       ],
-      '/通信与昇腾/参考手册/': [
+      '/HCCL-HCOMM/': [
+        {
+          text: 'HCCL & HCOMM',
+          items: [
+            { text: '专栏目录', link: '/HCCL-HCOMM/' },
+            { text: 'HCCL 与 HCOMM 源码学习', link: '/HCCL-HCOMM/源码学习/' },
+            { text: 'HCCL 参考手册', link: '/HCCL-HCOMM/参考手册/' }
+          ]
+        }
+      ],
+      '/HCCL-HCOMM/源码学习/': [
+        {
+          text: 'HCCL 与 HCOMM 源码学习',
+          items: [
+            { text: '课程导学', link: '/HCCL-HCOMM/源码学习/' },
+            { text: '0｜双仓全景与调用链旅程', link: '/HCCL-HCOMM/源码学习/00-双仓全景与调用链旅程' },
+            { text: '1｜软件架构与六族 API', link: '/HCCL-HCOMM/源码学习/01-软件架构与六族API' },
+            { text: '2｜控制面：通信域的一生', link: '/HCCL-HCOMM/源码学习/02-控制面-通信域的一生' },
+            { text: '3｜数据面：原语与资源', link: '/HCCL-HCOMM/源码学习/03-数据面-原语与资源' },
+            { text: '4｜通信引擎与三引擎编排', link: '/HCCL-HCOMM/源码学习/04-通信引擎与三引擎编排' },
+            { text: '5｜算法与 selector', link: '/HCCL-HCOMM/源码学习/05-算法与selector' },
+            { text: '6｜AllReduce 调用链走读', link: '/HCCL-HCOMM/源码学习/06-AllReduce调用链走读' },
+            { text: '7｜executor 与 template', link: '/HCCL-HCOMM/源码学习/07-executor-template' },
+            { text: '8｜资源地基与 dlsym', link: '/HCCL-HCOMM/源码学习/08-资源地基与dlsym' },
+            { text: '9｜自定义算子七步流程', link: '/HCCL-HCOMM/源码学习/09-自定义算子七步流程' },
+            { text: '10｜MC2 框架与官方样例', link: '/HCCL-HCOMM/源码学习/10-MC2框架与官方样例' },
+            { text: '11｜实战与第一个算子', link: '/HCCL-HCOMM/源码学习/11-实战与第一个算子' },
+            { text: '课程总结｜源码阅读地图', link: '/HCCL-HCOMM/源码学习/总结-源码阅读地图' },
+            { text: 'HCCL 参考手册 →', link: '/HCCL-HCOMM/参考手册/' }
+          ]
+        }
+      ],
+      '/HCCL-HCOMM/参考手册/': [
         {
           text: 'HCCL 参考手册',
               items: [
-                { text: '导读', link: '/通信与昇腾/参考手册/' },
+                { text: '导读', link: '/HCCL-HCOMM/参考手册/' },
                 {
                   text: '总览', collapsed: true,
                   items: [
-                    { text: 'HCCL 概述', link: '/通信与昇腾/参考手册/总览/HCCL概述' },
-                    { text: '算子与算法总览', link: '/通信与昇腾/参考手册/总览/算子与算法总览' },
-                    { text: 'L0/L1/L2 分级原理', link: '/通信与昇腾/参考手册/总览/L0-L1-L2分级原理' },
-                    { text: '集群组网总览', link: '/通信与昇腾/参考手册/总览/集群组网总览' }
+                    { text: 'HCCL 概述', link: '/HCCL-HCOMM/参考手册/总览/HCCL概述' },
+                    { text: '算子与算法总览', link: '/HCCL-HCOMM/参考手册/总览/算子与算法总览' },
+                    { text: 'L0/L1/L2 分级原理', link: '/HCCL-HCOMM/参考手册/总览/L0-L1-L2分级原理' },
+                    { text: '集群组网总览', link: '/HCCL-HCOMM/参考手册/总览/集群组网总览' }
                   ]
                 },
                 {
                   text: '算子参考', collapsed: true,
                   items: [
-                    { text: '目录', link: '/通信与昇腾/参考手册/算子参考/' },
-                    { text: 'AllReduce', link: '/通信与昇腾/参考手册/算子参考/all_reduce' },
-                    { text: 'AllGather', link: '/通信与昇腾/参考手册/算子参考/all_gather' },
-                    { text: 'AllGatherV', link: '/通信与昇腾/参考手册/算子参考/all_gather_v' },
-                    { text: 'Reduce', link: '/通信与昇腾/参考手册/算子参考/reduce' },
-                    { text: 'ReduceScatter', link: '/通信与昇腾/参考手册/算子参考/reduce_scatter' },
-                    { text: 'ReduceScatterV', link: '/通信与昇腾/参考手册/算子参考/reduce_scatter_v' },
-                    { text: 'Broadcast', link: '/通信与昇腾/参考手册/算子参考/broadcast' },
-                    { text: 'Scatter', link: '/通信与昇腾/参考手册/算子参考/scatter' },
-                    { text: 'AlltoAll/V/VC', link: '/通信与昇腾/参考手册/算子参考/all_to_all_v' },
-                    { text: 'Send / Recv', link: '/通信与昇腾/参考手册/算子参考/send' },
-                    { text: 'BatchSendRecv', link: '/通信与昇腾/参考手册/算子参考/batch_send_recv' },
-                    { text: 'Barrier', link: '/通信与昇腾/参考手册/算子参考/barrier' }
+                    { text: '目录', link: '/HCCL-HCOMM/参考手册/算子参考/' },
+                    { text: 'AllReduce', link: '/HCCL-HCOMM/参考手册/算子参考/all_reduce' },
+                    { text: 'AllGather', link: '/HCCL-HCOMM/参考手册/算子参考/all_gather' },
+                    { text: 'AllGatherV', link: '/HCCL-HCOMM/参考手册/算子参考/all_gather_v' },
+                    { text: 'Reduce', link: '/HCCL-HCOMM/参考手册/算子参考/reduce' },
+                    { text: 'ReduceScatter', link: '/HCCL-HCOMM/参考手册/算子参考/reduce_scatter' },
+                    { text: 'ReduceScatterV', link: '/HCCL-HCOMM/参考手册/算子参考/reduce_scatter_v' },
+                    { text: 'Broadcast', link: '/HCCL-HCOMM/参考手册/算子参考/broadcast' },
+                    { text: 'Scatter', link: '/HCCL-HCOMM/参考手册/算子参考/scatter' },
+                    { text: 'AlltoAll/V/VC', link: '/HCCL-HCOMM/参考手册/算子参考/all_to_all_v' },
+                    { text: 'Send / Recv', link: '/HCCL-HCOMM/参考手册/算子参考/send' },
+                    { text: 'BatchSendRecv', link: '/HCCL-HCOMM/参考手册/算子参考/batch_send_recv' },
+                    { text: 'Barrier', link: '/HCCL-HCOMM/参考手册/算子参考/barrier' }
                   ]
                 },
                 {
                   text: '算法参考', collapsed: true,
                   items: [
-                    { text: '目录', link: '/通信与昇腾/参考手册/算法参考/' },
-                    { text: 'Ring', link: '/通信与昇腾/参考手册/算法参考/ring' },
-                    { text: 'Mesh/FullMesh', link: '/通信与昇腾/参考手册/算法参考/fullmesh' },
-                    { text: 'RHD（递归倍增）', link: '/通信与昇腾/参考手册/算法参考/RHD递归倍增' },
-                    { text: 'Star', link: '/通信与昇腾/参考手册/算法参考/star' },
-                    { text: 'NHR', link: '/通信与昇腾/参考手册/算法参考/nhr' },
-                    { text: 'NB', link: '/通信与昇腾/参考手册/算法参考/nb' },
-                    { text: 'AHC', link: '/通信与昇腾/参考手册/算法参考/ahc' },
-                    { text: 'Pipeline', link: '/通信与昇腾/参考手册/算法参考/pipeline' },
-                    { text: 'Pairwise', link: '/通信与昇腾/参考手册/算法参考/pairwise' },
-                    { text: '机制｜selector', link: '/通信与昇腾/参考手册/算法参考/algo_selector' },
-                    { text: '机制｜分层矩阵', link: '/通信与昇腾/参考手册/算法参考/分层矩阵' },
-                    { text: '机制｜组合', link: '/通信与昇腾/参考手册/算法参考/算法组合' }
+                    { text: '目录', link: '/HCCL-HCOMM/参考手册/算法参考/' },
+                    { text: 'Ring', link: '/HCCL-HCOMM/参考手册/算法参考/ring' },
+                    { text: 'Mesh/FullMesh', link: '/HCCL-HCOMM/参考手册/算法参考/fullmesh' },
+                    { text: 'RHD（递归倍增）', link: '/HCCL-HCOMM/参考手册/算法参考/RHD递归倍增' },
+                    { text: 'Star', link: '/HCCL-HCOMM/参考手册/算法参考/star' },
+                    { text: 'NHR', link: '/HCCL-HCOMM/参考手册/算法参考/nhr' },
+                    { text: 'NB', link: '/HCCL-HCOMM/参考手册/算法参考/nb' },
+                    { text: 'AHC', link: '/HCCL-HCOMM/参考手册/算法参考/ahc' },
+                    { text: 'Pipeline', link: '/HCCL-HCOMM/参考手册/算法参考/pipeline' },
+                    { text: 'Pairwise', link: '/HCCL-HCOMM/参考手册/算法参考/pairwise' },
+                    { text: '机制｜selector', link: '/HCCL-HCOMM/参考手册/算法参考/algo_selector' },
+                    { text: '机制｜分层矩阵', link: '/HCCL-HCOMM/参考手册/算法参考/分层矩阵' },
+                    { text: '机制｜组合', link: '/HCCL-HCOMM/参考手册/算法参考/算法组合' }
                   ]
                 },
                 {
                   text: '组网形态', collapsed: true,
                   items: [
-                    { text: '目录', link: '/通信与昇腾/参考手册/组网形态/' },
-                    { text: 'RoCE 集群', link: '/通信与昇腾/参考手册/组网形态/RoCE集群' },
-                    { text: 'UB 超节点', link: '/通信与昇腾/参考手册/组网形态/UB超节点' },
-                    { text: '多平面网络', link: '/通信与昇腾/参考手册/组网形态/多平面网络' },
-                    { text: '层次化混合组网', link: '/通信与昇腾/参考手册/组网形态/层次化混合组网' },
-                    { text: '单机内部', link: '/通信与昇腾/参考手册/组网形态/单机内部' },
-                    { text: '整机形态', link: '/通信与昇腾/参考手册/组网形态/整机形态' }
+                    { text: '目录', link: '/HCCL-HCOMM/参考手册/组网形态/' },
+                    { text: 'RoCE 集群', link: '/HCCL-HCOMM/参考手册/组网形态/RoCE集群' },
+                    { text: 'UB 超节点', link: '/HCCL-HCOMM/参考手册/组网形态/UB超节点' },
+                    { text: '多平面网络', link: '/HCCL-HCOMM/参考手册/组网形态/多平面网络' },
+                    { text: '层次化混合组网', link: '/HCCL-HCOMM/参考手册/组网形态/层次化混合组网' },
+                    { text: '单机内部', link: '/HCCL-HCOMM/参考手册/组网形态/单机内部' },
+                    { text: '整机形态', link: '/HCCL-HCOMM/参考手册/组网形态/整机形态' }
                   ]
                 },
                 {
                   text: '协议与传输', collapsed: true,
                   items: [
-                    { text: '目录', link: '/通信与昇腾/参考手册/协议与传输/' },
-                    { text: 'HCCS/PCIe/SIO', link: '/通信与昇腾/参考手册/协议与传输/hccs_pcie' },
-                    { text: 'RoCE/RDMA', link: '/通信与昇腾/参考手册/协议与传输/roce_rdma' },
-                    { text: '对称内存', link: '/通信与昇腾/参考手册/协议与传输/对称内存' },
-                    { text: 'UB_MEM', link: '/通信与昇腾/参考手册/协议与传输/ub_mem' },
-                    { text: 'UB 网络（CTP/RTP/UBoE）', link: '/通信与昇腾/参考手册/协议与传输/UB网络' },
-                    { text: 'URMA', link: '/通信与昇腾/参考手册/协议与传输/urma' }
+                    { text: '目录', link: '/HCCL-HCOMM/参考手册/协议与传输/' },
+                    { text: 'HCCS/PCIe/SIO', link: '/HCCL-HCOMM/参考手册/协议与传输/hccs_pcie' },
+                    { text: 'RoCE/RDMA', link: '/HCCL-HCOMM/参考手册/协议与传输/roce_rdma' },
+                    { text: '对称内存', link: '/HCCL-HCOMM/参考手册/协议与传输/对称内存' },
+                    { text: 'UB_MEM', link: '/HCCL-HCOMM/参考手册/协议与传输/ub_mem' },
+                    { text: 'UB 网络（CTP/RTP/UBoE）', link: '/HCCL-HCOMM/参考手册/协议与传输/UB网络' },
+                    { text: 'URMA', link: '/HCCL-HCOMM/参考手册/协议与传输/urma' }
                   ]
                 },
                 {
                   text: '通信域', collapsed: true,
                   items: [
-                    { text: '目录', link: '/通信与昇腾/参考手册/通信域/' },
-                    { text: '创建方式', link: '/通信与昇腾/参考手册/通信域/创建方式' },
-                    { text: '配置', link: '/通信与昇腾/参考手册/通信域/配置' }
+                    { text: '目录', link: '/HCCL-HCOMM/参考手册/通信域/' },
+                    { text: '创建方式', link: '/HCCL-HCOMM/参考手册/通信域/创建方式' },
+                    { text: '配置', link: '/HCCL-HCOMM/参考手册/通信域/配置' }
                   ]
                 },
                 {
                   text: '通信引擎', collapsed: true,
                   items: [
-                    { text: '目录', link: '/通信与昇腾/参考手册/通信引擎/' },
-                    { text: 'AICPU_TS', link: '/通信与昇腾/参考手册/通信引擎/aicpu_ts' },
-                    { text: 'AIV', link: '/通信与昇腾/参考手册/通信引擎/aiv' },
-                    { text: 'CCU', link: '/通信与昇腾/参考手册/通信引擎/ccu' },
-                    { text: 'Host CPU_TS', link: '/通信与昇腾/参考手册/通信引擎/host_cpu_ts' }
+                    { text: '目录', link: '/HCCL-HCOMM/参考手册/通信引擎/' },
+                    { text: 'AICPU_TS', link: '/HCCL-HCOMM/参考手册/通信引擎/aicpu_ts' },
+                    { text: 'AIV', link: '/HCCL-HCOMM/参考手册/通信引擎/aiv' },
+                    { text: 'CCU', link: '/HCCL-HCOMM/参考手册/通信引擎/ccu' },
+                    { text: 'Host CPU_TS', link: '/HCCL-HCOMM/参考手册/通信引擎/host_cpu_ts' }
                   ]
                 },
                 {
                   text: '执行模式', collapsed: true,
                   items: [
-                    { text: '目录', link: '/通信与昇腾/参考手册/执行模式/' },
-                    { text: 'ACL Graph 图捕获', link: '/通信与昇腾/参考手册/执行模式/ACL-Graph图捕获' },
-                    { text: '框架集成', link: '/通信与昇腾/参考手册/执行模式/框架集成' }
+                    { text: '目录', link: '/HCCL-HCOMM/参考手册/执行模式/' },
+                    { text: 'ACL Graph 图捕获', link: '/HCCL-HCOMM/参考手册/执行模式/ACL-Graph图捕获' },
+                    { text: '框架集成', link: '/HCCL-HCOMM/参考手册/执行模式/框架集成' }
                   ]
                 },
                 {
                   text: '排障手册', collapsed: true,
                   items: [
-                    { text: '总入口', link: '/通信与昇腾/参考手册/排障手册/' },
-                    { text: '定位流程', link: '/通信与昇腾/参考手册/排障手册/定位流程' },
-                    { text: 'EI 错误码全表', link: '/通信与昇腾/参考手册/排障手册/EI错误码全表' },
-                    { text: '案例｜精度', link: '/通信与昇腾/参考手册/排障手册/案例/精度/' },
-                    { text: '案例｜建链', link: '/通信与昇腾/参考手册/排障手册/案例/建链/' },
-                    { text: '案例｜整网', link: '/通信与昇腾/参考手册/排障手册/案例/整网/' },
-                    { text: '案例｜coredump', link: '/通信与昇腾/参考手册/排障手册/案例/coredump/' },
-                    { text: '案例｜资料配置', link: '/通信与昇腾/参考手册/排障手册/案例/资料配置/' },
-                    { text: '案例｜拦截', link: '/通信与昇腾/参考手册/排障手册/案例/拦截/' },
-                    { text: '案例｜AIC', link: '/通信与昇腾/参考手册/排障手册/案例/aic/' },
-                    { text: '案例｜AIV', link: '/通信与昇腾/参考手册/排障手册/案例/aiv/' }
+                    { text: '总入口', link: '/HCCL-HCOMM/参考手册/排障手册/' },
+                    { text: '定位流程', link: '/HCCL-HCOMM/参考手册/排障手册/定位流程' },
+                    { text: 'EI 错误码全表', link: '/HCCL-HCOMM/参考手册/排障手册/EI错误码全表' },
+                    { text: '案例｜精度', link: '/HCCL-HCOMM/参考手册/排障手册/案例/精度/' },
+                    { text: '案例｜建链', link: '/HCCL-HCOMM/参考手册/排障手册/案例/建链/' },
+                    { text: '案例｜整网', link: '/HCCL-HCOMM/参考手册/排障手册/案例/整网/' },
+                    { text: '案例｜coredump', link: '/HCCL-HCOMM/参考手册/排障手册/案例/coredump/' },
+                    { text: '案例｜资料配置', link: '/HCCL-HCOMM/参考手册/排障手册/案例/资料配置/' },
+                    { text: '案例｜拦截', link: '/HCCL-HCOMM/参考手册/排障手册/案例/拦截/' },
+                    { text: '案例｜AIC', link: '/HCCL-HCOMM/参考手册/排障手册/案例/aic/' },
+                    { text: '案例｜AIV', link: '/HCCL-HCOMM/参考手册/排障手册/案例/aiv/' }
                   ]
                 },
                 {
                   text: '性能分析', collapsed: true,
                   items: [
-                    { text: '目录', link: '/通信与昇腾/参考手册/性能分析/' },
-                    { text: '采集与分析', link: '/通信与昇腾/参考手册/性能分析/采集与分析' },
-                    { text: '慢快与拥塞', link: '/通信与昇腾/参考手册/性能分析/慢快与拥塞' }
+                    { text: '目录', link: '/HCCL-HCOMM/参考手册/性能分析/' },
+                    { text: '采集与分析', link: '/HCCL-HCOMM/参考手册/性能分析/采集与分析' },
+                    { text: '慢快与拥塞', link: '/HCCL-HCOMM/参考手册/性能分析/慢快与拥塞' }
                   ]
                 },
                 {
                   text: '运行与约束', collapsed: true,
                   items: [
-                    { text: '目录', link: '/通信与昇腾/参考手册/运行与约束/' },
-                    { text: '约束', link: '/通信与昇腾/参考手册/运行与约束/约束' },
-                    { text: '环境变量', link: '/通信与昇腾/参考手册/运行与约束/环境变量' },
-                    { text: '可靠性与安全', link: '/通信与昇腾/参考手册/运行与约束/可靠性与安全' },
-                    { text: '支持与构建', link: '/通信与昇腾/参考手册/运行与约束/支持与构建' }
+                    { text: '目录', link: '/HCCL-HCOMM/参考手册/运行与约束/' },
+                    { text: '约束', link: '/HCCL-HCOMM/参考手册/运行与约束/约束' },
+                    { text: '环境变量', link: '/HCCL-HCOMM/参考手册/运行与约束/环境变量' },
+                    { text: '可靠性与安全', link: '/HCCL-HCOMM/参考手册/运行与约束/可靠性与安全' },
+                    { text: '支持与构建', link: '/HCCL-HCOMM/参考手册/运行与约束/支持与构建' }
                   ]
                 },
                 {
                   text: '扩展机制', collapsed: true,
                   items: [
-                    { text: '目录', link: '/通信与昇腾/参考手册/扩展机制/' },
-                    { text: '算法插件', link: '/通信与昇腾/参考手册/扩展机制/算法插件' },
-                    { text: 'MC2 与 RFC', link: '/通信与昇腾/参考手册/扩展机制/mc2_and_rfc' }
+                    { text: '目录', link: '/HCCL-HCOMM/参考手册/扩展机制/' },
+                    { text: '算法插件', link: '/HCCL-HCOMM/参考手册/扩展机制/算法插件' },
+                    { text: 'MC2 与 RFC', link: '/HCCL-HCOMM/参考手册/扩展机制/mc2_and_rfc' }
                   ]
                 }
               ]
@@ -409,6 +423,7 @@ export default withMermaid(defineConfig({
             { text: '目录', link: '/工具与效率/' },
             { text: 'VS Code + SSH + Jupyter', link: '/工具与效率/vscode-remote-ssh-jupyter' },
             { text: 'Linux 服务器常用命令速查', link: '/工具与效率/Linux服务器常用命令速查' },
+            { text: 'CANN 常用命令速查', link: '/工具与效率/CANN常用命令' },
             { text: 'Git 实用速查', link: '/工具与效率/Git实用速查' },
             { text: 'VS Code 快捷键速查', link: '/工具与效率/VSCode快捷键速查' },
             { text: 'opencode 使用教程', link: '/工具与效率/opencode使用教程' },
