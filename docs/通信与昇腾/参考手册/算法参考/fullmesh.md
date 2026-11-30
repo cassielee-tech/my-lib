@@ -104,11 +104,11 @@ enum class Level0MeshType { NOT_MESH = 0, SINGLE_DIE = 1, TWO_DIE_REGULAR = 2, T
 | `temp_all_gather/all_gather_mesh.cc`、`_mesh_direct.cc`、`_mesh_atomic.cc`、`_mesh_mix.cc`、`_hccs_sio.cc` | AllGather Mesh 族 |
 | `temp_scatter/scatter_mesh.cc`、`temp_gather/gather_mesh.cc` | Scatter / Gather Mesh |
 | `temp_alltoallv/alltoallv_direct_fullmesh.cc`、`alltoallv_staged_mesh.cc` | AlltoAllV 直连全互联 / 分级 Mesh |
-| **950/A5 路径**（`hccl/src/ops/*/algorithm/复盘写作模板.md/`） | |
+| **950/A5 路径**（`hccl/src/ops/*/algorithm/template/`） | |
 | `*/aicpu/ins_temp_*_mesh_1D*.cc`（含 `_Z_axis_detour`、`_meshchunk`、`_dpu`、`_intra`、`_one_shot`、`_two_shot`） | AICPU 引擎 Mesh1D 模板 |
 | `*/aiv/aiv_temp_*_mesh_1D*.cc` + `*/aiv/kernel/aiv_*_mesh_1d*.h`（含 `_superkernel.h`、`_hif8.h`） | AIV 引擎 Mesh1D 模板与 Vector Core kernel |
 | `*/ccu/ccu_temp_*_mesh_1D*.cc`（含 `_mem2mem`、`_2die`、`_multi_jetty`）+ `*/ccu/kernel/ccu_kernel_*_mesh1d*.cc` | CCU 引擎 Mesh1D 模板与 CCU kernel |
-| `hccl/src/ops/scatter/algorithm/复盘写作模板.md/scatter_mesh.cc`、`nhr_base.cc` | 950 Scatter Mesh / NHR 基类 |
+| `hccl/src/ops/scatter/algorithm/template/scatter_mesh.cc`、`nhr_base.cc` | 950 Scatter Mesh / NHR 基类 |
 | `hccl/src/ops/op_common/algorithm/topo_match/topo_match_1d.cc`、`topo_match_ubx_1d.cc` | 1D Mesh 拓扑匹配 |
 
 > 实测：`hccl/src/ops` 下含 `mesh_1D` 的文件 **120 个**、`mem2mem` **114 个**、`2die` **36 个**、`multi_jetty` **20 个**——Mesh 是 950 路径的绝对主力。

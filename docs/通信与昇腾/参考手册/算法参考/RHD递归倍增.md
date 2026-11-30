@@ -123,9 +123,9 @@ L2 默认（HCCL_ALGO.md 口径）：超节点个数 <8 且非 2 幂 → Ring，
 | `.../temp_reduce/reduce_recursive_hd.cc` | Reduce 递归 HD |
 | `hccl/src/common/alg_type.h:47,55,69` | `ALG_LEVEL0_NP_HD` / `ALG_LEVEL1_HD` / `ALG_LEVEL2_HD`；名称映射 `{ALG_LEVEL1_HD, "H-D"}`（:159,167） |
 | `hccl/src/ops/scatter/scatter.cc` | `GetDefaultAlgoLevel1V1` 中 H-D_R 默认判定与 910_93 → NHR 替换 |
-| `hccl/src/ops/op_common/algorithm/复盘写作模板.md/alg_template_base.h` | HDR 相关模板基类引用 |
+| `hccl/src/ops/op_common/algorithm/template/alg_template_base.h` | HDR 相关模板基类引用 |
 
-> **注意**：`hccl/src/ops/*/algorithm/复盘写作模板.md/` 下**没有** HDR 专属模板文件——HDR 只在层级枚举与环境变量解析层出现（`alg_type.h`、`alg_env_config.cc`、`scatter.cc`），实际执行模板在 `hcomm/src/legacy/ascend910/`。这是 950 路径以 Mesh1D + NHR 为主、经典算法保留在 910 路径的直接体现。
+> **注意**：`hccl/src/ops/*/algorithm/template/` 下**没有** HDR 专属模板文件——HDR 只在层级枚举与环境变量解析层出现（`alg_type.h`、`alg_env_config.cc`、`scatter.cc`），实际执行模板在 `hcomm/src/legacy/ascend910/`。这是 950 路径以 Mesh1D + NHR 为主、经典算法保留在 910 路径的直接体现。
 
 ## 7. 配置
 

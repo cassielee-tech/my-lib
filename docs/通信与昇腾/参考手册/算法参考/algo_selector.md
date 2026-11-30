@@ -132,7 +132,7 @@ CcuSched AllReduce Parallel Mesh NHR
 | `alltoallv_for_310p.cc` | AlltoAllV | Atlas 300I Duo 专用 |
 | `send_receive.cc` | Send/Recv | 点对点 |
 
-### 5.2 950/A5 路径（`hccl/src/ops/*/algorithm/复盘写作模板.md/`）
+### 5.2 950/A5 路径（`hccl/src/ops/*/algorithm/template/`）
 
 | 算法/形态 | 文件数（实测） | 说明 |
 | --- | --- | --- |
@@ -176,7 +176,7 @@ CcuSched AllReduce Parallel Mesh NHR
 | `hccl_algo_dims.h` | 算法维度定义 |
 | `inc/hccl_tuner_plugin.h` | **Tuner 插件接口**（RFC 0002 算法插件机制） |
 
-配套：`hccl/src/common/alg_parse.cc`（`HCCL_ALGO` 字符串解析，7 种 ExecutorType）、`alg_env_config.cc`（环境变量）、`hccl/src/ops/op_common/algorithm/executor/registry/coll_alg_v2_exec_registry.cc`（执行器注册）、`algorithm/复盘写作模板.md/registry/alg_v2_template_register.cc`（模板注册）。
+配套：`hccl/src/common/alg_parse.cc`（`HCCL_ALGO` 字符串解析，7 种 ExecutorType）、`alg_env_config.cc`（环境变量）、`hccl/src/ops/op_common/algorithm/executor/registry/coll_alg_v2_exec_registry.cc`（执行器注册）、`algorithm/template/registry/alg_v2_template_register.cc`（模板注册）。
 
 ## 7. 代码位置
 

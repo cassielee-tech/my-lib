@@ -94,7 +94,7 @@ L1 默认选择规则（`GetDefaultAlgoLevel1V1`）：Server 数**非 2 的整�
 | `.../temp_broadcast/broadcast_ring.cc` | Broadcast Ring |
 | `.../temp_scatter/scatter_ring.cc`、`scatter_ring_direct.cc`、`scatter_ring_concurrent_direct.cc`、`scatter_double_ring_direct.cc`、`multi_root_scatter_ring.cc` | Scatter Ring 族（含多 root） |
 | `.../temp_reduce/reduce_ring.cc`、`.../temp_gather/gather_ring.cc` | Reduce / Gather Ring |
-| `hccl/src/ops/scatter/algorithm/复盘写作模板.md/scatter_ring.cc`、`scatter_ring_direct.cc` | 950/A5 路径 Scatter Ring 模板 |
+| `hccl/src/ops/scatter/algorithm/template/scatter_ring.cc`、`scatter_ring_direct.cc` | 950/A5 路径 Scatter Ring 模板 |
 | `hccl/src/common/alg_type.h:38-73` | `ALG_LEVEL0/1/2_*_RING` 枚举与名称映射（`HCCL_ALGO_LEVEL0_NAME_MAP` 中映射为 `"ring"`） |
 | `hccl/src/ops/scatter/scatter.cc` | `GetDefaultAlgoLevel0Module` / `GetDefaultAlgoLevel1V1` 默认选择逻辑 |
 

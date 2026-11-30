@@ -1,6 +1,7 @@
 # CassieLee 的知识库
 
-一个基于 VitePress 搭建的个人知识博客。核心内容是 **HCCL 开发主线**——面向 CANN 集合通信算子开发岗位的六站课程，以及日常需求中的交付产物。
+一个基于 VitePress 搭建的个人知识博客。
+核心内容是 **HCCL 开发主线**——面向 CANN 集合通信算子开发岗位的六站课程，以及日常需求中的交付产物。
 
 **在线阅读**：[cassielee-tech.github.io/my-lib](https://cassielee-tech.github.io/my-lib/)
 
@@ -36,7 +37,7 @@ my-lib/
 | 内容类型 | 回答的问题 | 入口 |
 | --- | --- | --- |
 | **课程** | 从零建立心智模型 | [模型与系统](docs/模型与系统/index.md) · [执行与并行](docs/执行与并行/index.md) · [通信与昇腾](docs/通信与昇腾/index.md) |
-| **参考手册** | 这个算子/错误码/组网怎么查 | [HCCL 参考手册](docs/通信与昇腾/参考手册/index.md)（80 篇） |
+| **参考手册** | 这个算子/错误码/组网怎么查 | [HCCL 参考手册](docs/通信与昇腾/参考手册/index.md) |
 | **实战复盘** | 真实需求怎么从 Issue 走到合入 | [实战复盘](docs/实战复盘/index.md)（含需求交付物与研讨） |
 | **杂项** | 后端、工具速查、个人思考 | [后端知识](docs/后端知识/index.md) · [工具与效率](docs/工具与效率/index.md) · [个人杂谈](docs/个人杂谈/index.md) |
 
@@ -46,10 +47,10 @@ my-lib/
 
 | 标题 | 链接 |
 | --- | --- |
-| 模型与系统｜模型在算什么？训练怎样运转？（上篇·模型全景 6 章 ＋ 下篇·训练与推理 6 章） | [进入专栏](docs/模型与系统/index.md) |
-| 执行与并行｜单卡怎样跑得快？并行为什么产生通信？（上篇·单卡执行 8 章＋专题 ＋ 下篇·并行策略 9 章） | [进入专栏](docs/执行与并行/index.md) |
-| 通信与昇腾｜通信算法与代价模型；昇腾平台与源码落地（上篇·集合通信 5 章 ＋ 下篇·昇腾与 HCCL） | [进入专栏](docs/通信与昇腾/index.md) |
-| HCCL 与 HCOMM 源码课程｜双仓源码 13 单元精读 ＋ 总结地图 | [课程导学](docs/通信与昇腾/源码课程/index.md) |
+| 模型与系统｜模型在算什么？训练怎样运转？（上篇·模型全景 ＋ 下篇·训练与推理 ） | [进入专栏](docs/模型与系统/index.md) |
+| 执行与并行｜单卡怎样跑得快？并行为什么产生通信？（上篇·单卡执行 ＋ 专题 ＋ 下篇·并行策略 ） | [进入专栏](docs/执行与并行/index.md) |
+| 通信与昇腾｜通信算法与代价模型；昇腾平台与源码落地（上篇·集合通信 ＋ 下篇·昇腾与 HCCL） | [进入专栏](docs/通信与昇腾/index.md) |
+| HCCL 与 HCOMM 源码课程｜双仓源码精读 ＋ 总结地图 | [课程导学](docs/通信与昇腾/源码课程/index.md) |
 
 ## 参考手册｜HCCL 知识库（80 篇）
 
@@ -95,8 +96,8 @@ my-lib/
 ## 杂项
 
 - **[工具与效率](docs/工具与效率/index.md)**：[VS Code + SSH + Jupyter](docs/工具与效率/vscode-remote-ssh-jupyter.md) · [Linux 服务器常用命令速查](docs/工具与效率/Linux服务器常用命令速查.md) · [Git 实用速查](docs/工具与效率/Git实用速查.md) · [VS Code 快捷键速查](docs/工具与效率/VSCode快捷键速查.md) · [opencode 使用教程](docs/工具与效率/opencode使用教程.md) · [Ghostty 快捷键速查](docs/工具与效率/Ghostty快捷键速查.md) · [macOS 快捷键速查](docs/工具与效率/macOS快捷键速查.md) · [Vim 常用按键与技巧](docs/工具与效率/Vim常用按键与技巧.md)
-- **[个人杂谈](docs/个人杂谈/index.md)**：读书笔记（[《金刚经》研读笔记](docs/个人杂谈/《金刚经》研读笔记.md) · [《金字塔原理》读书笔记](docs/个人杂谈/《金字塔原理》读书笔记.md) · [《认知觉醒》读书笔记](docs/个人杂谈/《认知觉醒》读书笔记.md) · [《当下的力量》读书笔记](docs/个人杂谈/《当下的力量》读书笔记.md)）｜AI 观察（[2026 热门 AI Agent 产品地图](docs/个人杂谈/01-2026热门AIAgent产品地图.md) · [AI Agent 工程化知识树](docs/个人杂谈/AIAgent工程化知识树.md) · [AI Coding：从代码补全到智能体协作](docs/个人杂谈/AICoding-从代码补全到智能体协作.md) · [实用提示词收集](docs/个人杂谈/实用提示词收集.md)）｜生活健康（[《健身解剖完全手册》学习笔记](docs/个人杂谈/《健身解剖完全手册》学习笔记.md) · [ADHD 日常管理指南](docs/个人杂谈/ADHD日常管理指南.md)）
-- **[后端知识](docs/后端知识/index.md)**：目录
+- **[个人杂谈](docs/个人杂谈/index.md)**
+- **[后端知识](docs/后端知识/index.md)**
 
 ## 交付物命名约定
 
@@ -105,8 +106,7 @@ my-lib/
 - **问题修复**：`NN-主题`，按修复顺序编号。
 - **模板**：`NN-模板名` 只表示模板清单顺序，与需求文档的类型号无关。
 
-> 历史：六专栏（model / systems / device / parallel / collective / ascend）已合并为三大专栏，旧路径由主题脚本自动重定向。
-> 2026-11：原 GitCode my-cann 仓（design/note）已融合入 `docs/实战复盘`；其 study 学习底稿即本站三大课程，以本站为准，不再单独维护。本仓同时推送 [GitHub](https://github.com/cassielee-tech/my-lib) 与 [GitCode](https://gitcode.com/cassielee-tech/my-lib)。
+> 本仓同时推送 [GitHub](https://github.com/cassielee-tech/my-lib) 与 [GitCode](https://gitcode.com/cassielee-tech/my-lib)。
 
 ## 本地运行
 

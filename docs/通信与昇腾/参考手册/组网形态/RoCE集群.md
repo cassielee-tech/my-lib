@@ -168,8 +168,8 @@ flowchart TB
 | 机制 | 说明 | 代码位置 |
 | --- | --- | --- |
 | **多端口并发** | `CLOS_PORT_NUM = 4`（四端口）——Concur 编排的多链路副本基础 | `hccl/src/ops/*/algorithm/executor/ins_v2_*_concurrent_executor.cc` |
-| **多 Jetty** | `*MultiJetty` 算法名（如 `CcuSchedAllReduceParallelMeshNHRMultiJetty`、`AicpuAllToAllSoleMeshMultiJetty`）——CLOS 多路径并发 | `hccl/src/ops/*/algorithm/复盘写作模板.md/ccu/ccu_temp_*_multi_jetty*.cc`（20 个文件） |
-| **Z 轴绕路** | CLOS 的 Z 轴（Spine 层）拥塞时绕路 | `hcomm/.../rank_graph_builder/detour_rules.cc`、`detour_service.cc`；`hccl/src/ops/*/algorithm/复盘写作模板.md/aicpu/*_Z_axis_detour.cc`（6 个文件）；`topo_match_squeeze_2d.cc` |
+| **多 Jetty** | `*MultiJetty` 算法名（如 `CcuSchedAllReduceParallelMeshNHRMultiJetty`、`AicpuAllToAllSoleMeshMultiJetty`）——CLOS 多路径并发 | `hccl/src/ops/*/algorithm/template/ccu/ccu_temp_*_multi_jetty*.cc`（20 个文件） |
+| **Z 轴绕路** | CLOS 的 Z 轴（Spine 层）拥塞时绕路 | `hcomm/.../rank_graph_builder/detour_rules.cc`、`detour_service.cc`；`hccl/src/ops/*/algorithm/template/aicpu/*_Z_axis_detour.cc`（6 个文件）；`topo_match_squeeze_2d.cc` |
 | **多 QP** | `HCCL_RDMA_QPS_PER_CONNECTION`、`HCCL_MULTI_QP_THRESHOLD` | 单 Channel 关联多个 QP 实例 |
 | **拓扑匹配** | `topo_match_two_level.cc`（L0+L1）、`topo_match_three_level.cc` / `topo_match_3_level.cc`（L0+L1+L2） | `hccl/src/ops/op_common/algorithm/topo_match/` |
 

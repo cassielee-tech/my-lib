@@ -72,7 +72,7 @@ $$\alpha + \beta n$$
 
 > **实现现状（代码实测）**：
 > - `hccl/src/ops/*/selector/` 输出的算法名中**没有 Star 组合**（950/A5 路径以 Mesh1D + NHR 为主）
-> - `hccl/src/ops/*/algorithm/复盘写作模板.md/` 下**没有 Star 模板文件**
+> - `hccl/src/ops/*/algorithm/template/` 下**没有 Star 模板文件**
 > - **Star 的实际实现在 `hcomm/src/legacy/ascend910/`**，且**仅覆盖 Broadcast 与 Gather 两个算子**（含专用 `comm_star` 通信器）
 >
 > 因此准确表述是：**Star 是官方 4 种基础拓扑算法之一，在 910/A2/A3 路径中为 Broadcast/Gather 提供实现；在 950/A5 路径中层级枚举保留但 selector 未选用。**

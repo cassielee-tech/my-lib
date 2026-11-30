@@ -123,7 +123,7 @@ flowchart LR
 | `hccl/src/common/alg_env_config.cc` / `.h` | `HCCL_ALGO` 中 AHC / AHC_BROKE 解析与 L2 联动逻辑 |
 | `hccl/src/ops/scatter/scatter.cc` | `SetAlgoLevel1` 中按 `HCCL_ALGO_TYPE_AHC(AHC_BROKE)` 映射（Scatter 本身不支持 AHC，会重定向为 Ring） |
 
-> **注意**：`hccl/src/ops/*/algorithm/复盘写作模板.md/` 下**没有 AHC 模板文件**——AHC 仅在层级枚举与环境变量解析层出现，实际实现全部在 `hcomm/src/legacy/ascend910/`。这与其"仅 Atlas A3 支持"的产品约束一致。
+> **注意**：`hccl/src/ops/*/algorithm/template/` 下**没有 AHC 模板文件**——AHC 仅在层级枚举与环境变量解析层出现，实际实现全部在 `hcomm/src/legacy/ascend910/`。这与其"仅 Atlas A3 支持"的产品约束一致。
 
 ## 9. 配置
 

@@ -261,7 +261,7 @@ DDP 的选择是后者：反向 hook 触发时把桶的 AllReduce 发到通信�
 
 1. **旅程六站**：DDP hook 触发 → `dist.all_reduce` → ProcessGroupHCCL（检查+取流）→ `HcclAllReduce` 入口 → HCCL 内部（选算法→编排→传输）→ 任务挂流异步返回。
 2. **每层只做自己的事**：框架管时机与对象、门面管检查与取流、HCCL 管执行——追踪调用链的过程就是反复问"这一步是谁的职责"。
-3. **本章止步于入口**：入口之后的 selector/executor/复盘写作模板.md/Transport 下潜，全部属于 [HCCL 与 HCOMM 源码学习](源码课程/index.md)（单元 5/6）。
+3. **本章止步于入口**：入口之后的 selector/executor/template/Transport 下潜，全部属于 [HCCL 与 HCOMM 源码学习](源码课程/index.md)（单元 5/6）。
 
 ### 1. 总装：六站时序
 

@@ -97,7 +97,7 @@ flowchart LR
 | `.../temp_all_gather/all_gather_nb.cc` / `.h` / `_pub.h` | AllGather NB |
 | `.../temp_broadcast/broadcast_nb.cc`、`broadcast_nb_binary.cc` | Broadcast NB（含二叉变体） |
 | `.../temp_scatter/scatter_nb.cc` | Scatter NB |
-| `hccl/src/ops/scatter/algorithm/复盘写作模板.md/scatter_nb.cc` / `.h` | **950/A5 路径 Scatter NB 模板**（NB 在 hccl 仓的唯一模板落点） |
+| `hccl/src/ops/scatter/algorithm/template/scatter_nb.cc` / `.h` | **950/A5 路径 Scatter NB 模板**（NB 在 hccl 仓的唯一模板落点） |
 | `hccl/src/common/alg_type.h:62,72` | `ALG_LEVEL1_NB`、`ALG_LEVEL2_NB`；名称映射 `{ALG_LEVEL1_NB, "NB"}`（:162,168） |
 | `hccl/src/common/alg_env_config.cc` | `HCCL_ALGO` 中 NB 的解析 |
 | `hccl/src/ops/scatter/scatter.cc` | Scatter Server 间 Ring/NHR/NB 白名单 |

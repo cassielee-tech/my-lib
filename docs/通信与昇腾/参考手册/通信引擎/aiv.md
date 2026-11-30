@@ -165,7 +165,7 @@ AIV 模式支持**控核**——业务根据计算算子与通信算子的并发
 | **AIV 数据通路（950）** | `hcomm/src/legacy/ascend950/unified_platform/aiv/`：`ub_memory_transport.{h,cc}`、`urma_direct_transport.{h,cc}` |
 | **引擎选择** | `hccl/src/ops/*/selector/*_auto_selector.cc`、`selector_engine.cc`（`Aiv*` 前缀） |
 | **加速模式枚举** | `hccl/src/ops/op_common/inc/alg_param.h:133-153`（`AIV=3`、`AIV_ONLY=4`） |
-| **AIV kernel 模板** | `hccl/src/ops/*/algorithm/复盘写作模板.md/aiv/`（各算子 AIV 模板，如 ReduceScatter 的 hifloat8 kernel） |
+| **AIV kernel 模板** | `hccl/src/ops/*/algorithm/template/aiv/`（各算子 AIV 模板，如 ReduceScatter 的 hifloat8 kernel） |
 
 ---
 

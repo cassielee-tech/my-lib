@@ -153,9 +153,9 @@ RFC 0003 将 OmniPipe 的执行策略归为 **OMNIPIPE（流水交叉）**。切
 | `op_common/omnipipe_data_slice_calc.cc` / `.h` | **流水切片统一计算**（`OmniPipeSliceParam`/`OmniPipeScratchParam`） |
 | `op_common/omnipipe_gather_data_slice_calc.cc`、`omnipipe_scatter_data_slice_calc.cc` | Gather / Scatter 专属切片计算 |
 | `op_common/algorithm/executor/omnipipe_executor_utils.h` | OmniPipe 执行器工具 |
-| `op_common/algorithm/复盘写作模板.md/omnipipe_template_utils.cc` / `.h` | OmniPipe 模板工具 |
-| `*/algorithm/复盘写作模板.md/aicpu/ins_temp_*_omnipipe_*.cc` | AICPU 引擎流水模板（mesh_1D / nhr / nhr_dpu） |
-| `*/algorithm/复盘写作模板.md/ccu/ccu_temp_*_omnipipe_*.cc` + `*/ccu/kernel/ccu_kernel_*_omnipipe_*.cc` | CCU 引擎流水模板与 kernel |
+| `op_common/algorithm/template/omnipipe_template_utils.cc` / `.h` | OmniPipe 模板工具 |
+| `*/algorithm/template/aicpu/ins_temp_*_omnipipe_*.cc` | AICPU 引擎流水模板（mesh_1D / nhr / nhr_dpu） |
+| `*/algorithm/template/ccu/ccu_temp_*_omnipipe_*.cc` + `*/ccu/kernel/ccu_kernel_*_omnipipe_*.cc` | CCU 引擎流水模板与 kernel |
 
 > 实测：`hccl/src/ops` 下含 `omnipipe` 的文件 **87 个**——流水编排是 950 路径的核心能力之一。
 
