@@ -938,9 +938,9 @@ if (IsTwoLevelNetLayer(topoInfo, opParam) && topoInfo->userRankSize == 2 && data
 
 ## 13. 10 分钟分享稿
 
-> 9 页幻灯片 + 1 页附录，幻灯片见附录 B，合并 PDF 见
+> 10 页幻灯片 + 1 页附录（PDF 共 11 页），幻灯片见附录 B，合并 PDF 见
 > [`AllGather选算法_10分钟分享.pdf`](/files/allgather-selector/AllGather选算法_10分钟分享.pdf)。
-> **必讲** S1、S2、S3、S4、S6、S7、S8、S9；**可略** 附录、S10。
+> **必讲** S1、S2、S3、S3b、S4、S6、S7、S8、S9；**可略** 附录、S10。
 
 ### 13.1 时间分配
 
@@ -949,10 +949,11 @@ if (IsTwoLevelNetLayer(topoInfo, opParam) && topoInfo->userRankSize == 2 && data
 | 0:00–0:50 | S1 封面 | 2 条路径、5+3 管线、1 字节翻转 |
 | 0:50–2:00 | S2 全景 | 一条入口、两条路径、三层抽象；老路径按引擎回落 |
 | 2:00–2:30 | 附录 算法全景矩阵（可略） | 35 个算法名 = 引擎 × 编排；老路径只覆盖 29 个 |
-| 2:30–4:00 | S3 管线 | 建参数表 → 乘数据量算 cost → tuner → 分层取 min（含例子） |
-| 4:00–5:20 | S4 代价函数 | 三层读法；327.8 拆成传输/拷贝/固定三块 |
-| 5:20–6:20 | S6 util 阶梯 | 查表、AG 钳制、NHR ×rs/2 |
-| 6:20–7:30 | S7 方法 | 为什么只需查断点；四步走一遍 |
+| 2:30–3:50 | S3 管线 | 建参数表 → 乘数据量算 cost → tuner → 分层取 min（含例子） |
+| 3:50–4:30 | S3b tuner | 机制、JSON 三步流水线、适用场景 |
+| 4:30–5:40 | S4 代价函数 | 三层读法；327.8 拆成传输/拷贝/固定三块 |
+| 5:40–6:30 | S6 util 阶梯 | 查表、AG 钳制、NHR ×rs/2 |
+| 6:30–7:30 | S7 方法 | 为什么只需查断点；四步走一遍 |
 | 7:30–8:35 | S8 corner case | 64P/P=1/64KB：73.8μs 跳变、胜负翻转 |
 | 8:35–9:25 | S9 不是孤例 | 7 组翻转 + 3 处模型/工程债 |
 | 9:25–9:45 | S10 跳变带（可略） | 同一参数下多次穿越 0 |
@@ -1000,7 +1001,7 @@ if (IsTwoLevelNetLayer(topoInfo, opParam) && topoInfo->userRankSize == 2 && data
 >
 > 一句话：35 不是"35 种算法思想"，是**引擎 × 编排 × 链路**的合法组合；而两条路径的差别，本质是**覆盖了其中多少组合**。
 
-**S3｜管线（约 90 秒）**
+**S3｜管线（约 80 秒）**
 
 > 这一页回答一个问题：**一个 AllGather 请求进来，怎么一步步变成最后那个算法名。**
 >
@@ -1036,7 +1037,22 @@ if (IsTwoLevelNetLayer(topoInfo, opParam) && topoInfo->userRankSize == 2 && data
 > **30 秒压缩版**：costModel 建参数表（跟数据量无关、按通信域缓存）→ costTable 乘本次数据量算 cost（每次重建）
 > → tuner 可选改写 → 按引擎分层取 min。
 
-**S4｜代价函数（约 80 秒）**
+**S3b｜tuner（约 40 秒）**
+
+> 这页讲三件事。
+>
+> **第一，基本机制**：tuner 在 cost table 生成之后、取最小之前，把已过滤表里某条候选的 cost 改掉；
+> 只能改价，不能加人。cost 四种写法：小于 0 禁用、等于 0 偏好、大于 0 覆盖、不改沿用模型值；
+> `0` 只在当前引擎层内有效，跨层要把高层置负。
+>
+> **第二，JSON 从哪来**：probe 点名 → perf_test 实测 → optimize_config 按 size 选冠军、合并区间。
+> 每条规则 = match + engine/executor/template + cost；match 命中即终局，cost 是排名不是价格。
+>
+> **第三，什么时候用**：环境特化、模型盲区、临时规避。和 `HCCL_ALGO` 的区别——`HCCL_ALGO` 收敛候选集、
+> 能跨层、不按数据量分段；tuner 只改排序、`0` 不跨层、可按 size/buffsize 分段。
+> 固定算法用 `HCCL_ALGO`；老路径和 NDA/DPU 路由分支不生效。
+
+**S4｜代价函数（约 70 秒）**
 
 > 这个公式别横着念，**从外往里读三层**。
 >
@@ -1059,7 +1075,7 @@ if (IsTwoLevelNetLayer(topoInfo, opParam) && topoInfo->userRankSize == 2 && data
 >
 > 最后一句：四项里只有 util 会随数据量跳变，所以边界的形状由它决定。
 
-**S6｜util 阶梯（约 60 秒）**
+**S6｜util 阶梯（约 50 秒）**
 
 > 右边就是这张表，直接看数。每一行管一段区间：512K 以下是 0.1039；1M 那行管 512K 到 1M，给 0.1855；
 > 2M 那行管 1M 到 2M，给 0.3；4M 那行管 2M 到 4M，给 0.4288。
@@ -1071,7 +1087,7 @@ if (IsTwoLevelNetLayer(topoInfo, opParam) && topoInfo->userRankSize == 2 && data
 > 两个特殊处理：一是 AllGather + CLOS 小于 1MB 会被抬到 1MB，抬完正好落在 1M~2M，所以拿到 0.3；
 > 二是 NHR 查表前要把 `ds × rankSize/2`，阶梯整体被缩放到 per-rank 的数据量。
 
-**S7｜方法（约 70 秒）**
+**S7｜方法（约 60 秒）**
 
 > 前面说了边界在 util 断点上，但数据量是连续的，不可能一个一个试。这页讲怎么用**有限次计算**把它找出来。
 >
@@ -1301,20 +1317,19 @@ if (IsTwoLevelNetLayer(topoInfo, opParam) && topoInfo->userRankSize == 2 && data
 
 ---
 
-## 附录 B：分享版幻灯片（10 页）
+## 附录 B：分享版幻灯片（10 页 + S5）
 
-> PDF 共 10 页：下面 9 页（S1–S4、S6–S10）加第 3 页的附录 `15_算法全景矩阵`。
+> PDF 共 11 页：下面 10 页（S1–S4、S3b、S6–S10）加第 3 页的附录 `15_算法全景矩阵`。
 > S5（Parallel 四段与 α）已从分享版移除，内容保留在本文第 7 节。
 
 | | |
 |---|---|
 | ![S1 封面](/images/cann/hccl/allgather-selector/slides/S1_封面.png) | ![S2 全景](/images/cann/hccl/allgather-selector/slides/S2_全景.png) |
-| ![S3 管线](/images/cann/hccl/allgather-selector/slides/S3_管线.png) | ![S4 代价函数](/images/cann/hccl/allgather-selector/slides/S4_代价函数.png) |
-| ![S6 util 阶梯](/images/cann/hccl/allgather-selector/slides/S6_util阶梯.png) | ![S7 方法](/images/cann/hccl/allgather-selector/slides/S7_方法.png) |
-| ![S8 corner case](/images/cann/hccl/allgather-selector/slides/S8_corner_case.png) | ![S9 不是孤例](/images/cann/hccl/allgather-selector/slides/S9_不是孤例.png) |
-| ![S10 跳变带](/images/cann/hccl/allgather-selector/slides/S10_跳变带.png) | ![S5 未纳入分享版](/images/cann/hccl/allgather-selector/slides/S5_parallel四段.png) |
-
-*S5 未纳入分享版，仅作为过程产物保留。*
+| ![S3 管线](/images/cann/hccl/allgather-selector/slides/S3_管线.png) | ![S3b tuner](/images/cann/hccl/allgather-selector/slides/S3b_tuner.png) |
+| ![S4 代价函数](/images/cann/hccl/allgather-selector/slides/S4_代价函数.png) | ![S6 util 阶梯](/images/cann/hccl/allgather-selector/slides/S6_util阶梯.png) |
+| ![S7 方法](/images/cann/hccl/allgather-selector/slides/S7_方法.png) | ![S8 corner case](/images/cann/hccl/allgather-selector/slides/S8_corner_case.png) |
+| ![S9 不是孤例](/images/cann/hccl/allgather-selector/slides/S9_不是孤例.png) | ![S10 跳变带](/images/cann/hccl/allgather-selector/slides/S10_跳变带.png) |
+| ![S5 未纳入分享版](/images/cann/hccl/allgather-selector/slides/S5_parallel四段.png) | *S5 未纳入分享版，仅作为过程产物保留。* |
 
 ---
 
