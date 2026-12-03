@@ -33,7 +33,7 @@ flowchart LR
 
 ## 2. 快速定位定界思路
 
-![定位思路](/images/cann/hccl/wiki/debug/debug_thinking.png)
+![定位思路](../../../public/images/cann/hccl/wiki/debug/debug_thinking.png)
 
 > 图源：`hccl/docs/zh/user_guide/fault_diagnosis/figures/debug_thinking.png`
 

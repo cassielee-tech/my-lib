@@ -29,7 +29,7 @@
 
 ## 2. 任务执行流程
 
-![AIV 通信](/images/cann/hccl/wiki/architecture/aiv_communication.png)
+![AIV 通信](../../../public/images/cann/hccl/wiki/architecture/aiv_communication.png)
 
 > 图源：`hcomm/docs/zh/comm_op_dev_guide/prog_models_concepts/figures/aiv_communication.png`
 
@@ -148,11 +148,11 @@ AIV 模式支持**控核**——业务根据计算算子与通信算子的并发
 
 ## 9. 算法选择（AIV 侧）
 
-![AIV 算法选择](/images/cann/hccl/wiki/engine/aiv_algo_select.png)
+![AIV 算法选择](../../../public/images/cann/hccl/wiki/engine/aiv_algo_select.png)
 
 > 图源：`hcomm/docs/zh/comm_op_dev_guide/aiv_comm_op_dev/figures/aiv_algo_select.png`
 
-![AIV 开发流程](/images/cann/hccl/wiki/engine/aiv_dev_flow.png)
+![AIV 开发流程](../../../public/images/cann/hccl/wiki/engine/aiv_dev_flow.png)
 
 > 图源：`hcomm/docs/zh/comm_op_dev_guide/aiv_comm_op_dev/figures/aiv_dev_flow.png`。AIV 开发流程：定义算子接口 → 查询拓扑 → 算法选择 → 创建资源 → **任务编排** → 算子下发（与 CCU 的"算子下发→算法执行"顺序不同，AIV 先编排后下发）。
 

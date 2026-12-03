@@ -48,7 +48,7 @@ UB 建链不走内核 TCP 栈，而是走 hccp 的 RA（RDMA Adapter）抽象。
 | `accept()` 收任意来源连接 | `GetOneSocket(SERVER)`：等待**白名单匹配**的连接 | 不接受任意来源——`AddWhiteList(remoteIp, tag, connLimit)` 逐条登记准入 |
 | `connect(ip:port)` | `ConnectAsync(remoteIp, port, tag)` | 连接请求携带 tag，RA 层按（来源 IP, tag）匹配白名单后才建立 fd |
 
-![RA socket 建链模型：白名单与 hccpTag 匹配](/images/cann/hccl/uboe-socket-tag-matching.svg)
+![RA socket 建链模型：白名单与 hccpTag 匹配](../../public/images/cann/hccl/uboe-socket-tag-matching.svg)
 
 由这张模型图可以读出两个贯穿全篇的机制：
 
@@ -73,7 +73,7 @@ socket 阶段（本篇主题）
 
 ### 1.3 建链调用链：三条路径，谁会走到出问题的代码
 
-![建链全景：谁会走到 BuildSocket 的写死端口](/images/cann/hccl/uboe-buildsocket-paths.svg)
+![建链全景：谁会走到 BuildSocket 的写死端口](../../public/images/cann/hccl/uboe-buildsocket-paths.svg)
 
 这是本需求最重要的知识——`BuildSocket()` 不是所有建链都会走到：
 
@@ -114,7 +114,7 @@ hccpTag 同时出现在**本端白名单**（`SocketMgr::AddWhiteList`）与**�
 
 `HcommChannelDesc` 的 `role`（RESERVED=-1/CLIENT=0/SERVER=1）与 `port`（uint16_t）组合出三种模式：
 
-![三种模式的建链行为](/images/cann/hccl/uboe-role-port-modes.svg)
+![三种模式的建链行为](../../public/images/cann/hccl/uboe-role-port-modes.svg)
 
 | 模式 | 配置 | 行为 |
 | --- | --- | --- |

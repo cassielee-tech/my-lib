@@ -100,7 +100,7 @@ flowchart LR
 
 ## 4. 多 stream 拓扑（核心）
 
-![多 stream 拓扑全景](/images/cann/hccl/wiki/execution/multi_streams_in_aclgraph.png)
+![多 stream 拓扑全景](../../../public/images/cann/hccl/wiki/execution/multi_streams_in_aclgraph.png)
 
 > 图源：`hcomm/docs/zh/ACL-Graph图捕获.md/figures/multi_streams_in_aclgraph.png`
 

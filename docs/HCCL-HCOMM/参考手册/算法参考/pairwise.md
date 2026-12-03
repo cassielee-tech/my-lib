@@ -24,7 +24,7 @@
 | 第 k 步 | 节点 i−k | 节点 i+k |
 | … | 以此类推 | 以此类推 |
 
-![Pairwise 算法](/images/cann/hccl/wiki/algorithms/pairwise.png)
+![Pairwise 算法](../../../public/images/cann/hccl/wiki/algorithms/pairwise.png)
 
 > 图源：`hccl/docs/zh/user_guide/coll_algo_intro/figures/pairwise.png`
 

@@ -12,7 +12,7 @@
 
 > 每个节点都接收按照 rank id 重新排序后的数据集合，即**每个节点的 AllGatherV 输出都是一样的**。
 
-![AllGatherV 示意](/images/cann/hccl/wiki/operators/allgatherv.png)
+![AllGatherV 示意](../../../public/images/cann/hccl/wiki/operators/allgatherv.png)
 
 > 图源：`hccl/docs/zh/api_ref/comm_op_interface/figures/allgatherv.png`
 

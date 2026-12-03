@@ -22,7 +22,7 @@
 
 考虑到级联传播，HCCL 在业务建链失败后**立即启动故障探测链路**：
 
-![建链失败根节点定位](/images/cann/hccl/wiki/debug/link_fail_root_debug.png)
+![建链失败根节点定位](../../../../../public/images/cann/hccl/wiki/debug/link_fail_root_debug.png)
 
 > 图源：`hccl/docs/zh/user_guide/fault_diagnosis/figures/link_fail_root_debug.png`
 

@@ -42,7 +42,7 @@ x = x + SwiGLU(RMSNorm(x))
 围绕 **RMSNorm、残差与 Block 结构** 建立一条可以复述的因果链。读完后，尝试不看正文用一句话解释它。
 :::
 
-![Pre-Norm Decoder Block 数据流](/images/llm/decoder-block-flow.svg)
+![Pre-Norm Decoder Block 数据流](../../public/images/llm/decoder-block-flow.svg)
 
 用公式表示：
 
@@ -83,7 +83,7 @@ $$
 
 其中 `γ [H]` 是可训练缩放参数。
 
-![RMSNorm 的处理过程](/images/llm/rmsnorm-process.svg)
+![RMSNorm 的处理过程](../../public/images/llm/rmsnorm-process.svg)
 
 输入 `[B,S,H]` 时，RMSNorm 对每个 `B、S` 位置独立沿最后一个 H 维计算，不会把不同 Token 混在一起。
 
@@ -169,7 +169,7 @@ $$
 SiLU(z)=z\cdot sigmoid(z)
 $$
 
-![SwiGLU 的双分支门控](/images/llm/swiglu-flow.svg)
+![SwiGLU 的双分支门控](../../public/images/llm/swiglu-flow.svg)
 
 Shape：
 
@@ -188,7 +188,7 @@ xW_gate, xW_up:       [B,S,I]
 围绕 **参数量、FLOPs 与显存对象** 建立一条可以复述的因果链。读完后，尝试不看正文用一句话解释它。
 :::
 
-![Decoder Block 参数构成](/images/llm/block-cost-flow.svg)
+![Decoder Block 参数构成](../../public/images/llm/block-cost-flow.svg)
 
 #### 标准 MHA Attention
 

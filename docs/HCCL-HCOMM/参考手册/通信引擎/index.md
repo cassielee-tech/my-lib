@@ -15,7 +15,7 @@
 
 通信引擎 = **Thread（执行上下文）+ 线程执行调度器（调度执行）**。一个引擎可含多个 Thread 并发执行，不同 Thread 通过 ThreadNotify/ChannelNotify 协调顺序。
 
-![通信引擎模型](/images/cann/hccl/wiki/architecture/comm_engine_model.excalidraw.svg)
+![通信引擎模型](../../../public/images/cann/hccl/wiki/architecture/comm_engine_model.excalidraw.svg)
 
 > 图源：`hccl/docs/zh/architecture/diagrams/comm_engine_model.excalidraw.svg`
 
@@ -75,7 +75,7 @@ flowchart TB
 
 ## 4. 并发模型：Thread 在不同引擎下的实体
 
-![并发模型](/images/cann/hccl/wiki/architecture/concurrency_model.png)
+![并发模型](../../../public/images/cann/hccl/wiki/architecture/concurrency_model.png)
 
 > 图源：`hcomm/docs/zh/comm_op_dev_guide/prog_models_concepts/figures/concurrency_model.png`
 

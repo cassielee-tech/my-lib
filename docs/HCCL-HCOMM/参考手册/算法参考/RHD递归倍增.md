@@ -17,7 +17,7 @@
 
 **RHD 通过递归加倍及递归折半方式完成 NPU 间的数据交换**——相对 Mesh 资源消耗较小，相对 Ring 效率更高。
 
-![RHD 算法流程](/images/cann/hccl/wiki/algorithms/rhd.png)
+![RHD 算法流程](../../../public/images/cann/hccl/wiki/algorithms/rhd.png)
 
 > 图源：`hccl/docs/zh/user_guide/coll_algo_intro/figures/rhd.png`
 

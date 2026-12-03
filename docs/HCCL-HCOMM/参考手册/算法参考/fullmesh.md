@@ -9,13 +9,13 @@
 
 Mesh 是 **FullMesh 互联拓扑内的基础算法**，是 NPU 之间的**全连接**——任意两个 NPU 之间可以直接进行数据收发。
 
-![Mesh 拓扑](/images/cann/hccl/wiki/algorithms/mesh.png)
+![Mesh 拓扑](../../../public/images/cann/hccl/wiki/algorithms/mesh.png)
 
 > 图源：`hccl/docs/zh/user_guide/coll_algo_intro/figures/mesh.png`
 
 以 AllReduce 为例：**每个 NPU 并发地使用多路 HCCS 链路从对端读取或者写入数据，使双工互联链路的双向带宽同时得到利用。**
 
-![Mesh 算法实现 AllReduce 流程](/images/cann/hccl/wiki/algorithms/mesh_algo_principle.png)
+![Mesh 算法实现 AllReduce 流程](../../../public/images/cann/hccl/wiki/algorithms/mesh_algo_principle.png)
 
 > 图源：`hccl/docs/zh/user_guide/coll_algo_intro/figures/mesh_algo_principle.png`
 

@@ -32,7 +32,7 @@
 
 由 Host CPU 向 Device 侧的 TS 提交通信操作相关任务：
 
-![Host CPU+TS 调度](/images/cann/hccl/wiki/architecture/hostcpu_ts_schedule.png)
+![Host CPU+TS 调度](../../../public/images/cann/hccl/wiki/architecture/hostcpu_ts_schedule.png)
 
 > 图源：`hcomm/docs/zh/comm_op_dev_guide/prog_models_concepts/figures/hostcpu_ts_schedule.png`
 

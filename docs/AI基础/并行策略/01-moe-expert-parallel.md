@@ -46,7 +46,7 @@ Sparse MoE：每个 Token → Router → Top-k Experts
 
 这样可以增加**总参数量**，同时让每个 Token 的**激活参数量和计算量**只与 Top-k Expert 有关。
 
-![Dense FFN 与 Sparse MoE 的计算路径差异](/images/llm/dense-vs-moe.svg)
+![Dense FFN 与 Sparse MoE 的计算路径差异](../../public/images/llm/dense-vs-moe.svg)
 
 ::: warning 总参数不等于激活参数
 MoE 的所有 Expert 权重仍需要存储在设备集群中，只是单个 Token 不会经过全部 Expert。因此“计算稀疏”不等于“权重不用占显存”。
@@ -105,7 +105,7 @@ $$
 
 $\tilde p_i$ 通常是对 Top-k 概率重新归一化后的权重，具体实现可能不同。
 
-![Router 为每个 Token 产生不同的 Top-k 路径](/images/llm/moe-router-topk.svg)
+![Router 为每个 Token 产生不同的 Top-k 路径](../../public/images/llm/moe-router-topk.svg)
 
 需要注意：
 
@@ -165,7 +165,7 @@ $$
 - 跨设备流量集中到少数 Rank；
 - 每个 Expert 的 GEMM Shape 差异大，执行效率下降。
 
-![相同 Token 数下，路由失衡如何同时浪费计算与通信资源](/images/llm/moe-load-imbalance.svg)
+![相同 Token 数下，路由失衡如何同时浪费计算与通信资源](../../public/images/llm/moe-load-imbalance.svg)
 
 ### 6. Capacity 与 Token Dropping
 
@@ -230,7 +230,7 @@ Rank 1：Expert 2、Expert 3
 
 这正符合 Alltoall：每个 Rank 给不同目标 Rank 发送不同内容，同时从所有 Rank 接收属于本地 Expert 的 Token。
 
-![Expert Parallel 中 Dispatch Alltoall 与 Combine Alltoall 的完整往返](/images/llm/expert-parallel-alltoall.svg)
+![Expert Parallel 中 Dispatch Alltoall 与 Combine Alltoall 的完整往返](../../public/images/llm/expert-parallel-alltoall.svg)
 
 前向传播的完整路径是：
 

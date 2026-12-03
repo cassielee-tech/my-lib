@@ -16,13 +16,13 @@
 
 ### 1.1 rank size 是 2 的幂（以 4 rank 为例）
 
-![rank size 为 4 时 NB 算法通信过程](/images/cann/hccl/wiki/algorithms/nb_algo_4rank_flow.png)
+![rank size 为 4 时 NB 算法通信过程](../../../public/images/cann/hccl/wiki/algorithms/nb_algo_4rank_flow.png)
 
 > 图源：`hccl/docs/zh/user_guide/coll_algo_intro/figures/nb_algo_4rank_flow.png`
 
 ### 1.2 rank size 不是 2 的幂（以 5 rank 为例）
 
-![rank size 为 5 时 NB 算法通信过程](/images/cann/hccl/wiki/algorithms/nb_algo_5rank_flow.png)
+![rank size 为 5 时 NB 算法通信过程](../../../public/images/cann/hccl/wiki/algorithms/nb_algo_5rank_flow.png)
 
 > 图源：`hccl/docs/zh/user_guide/coll_algo_intro/figures/nb_algo_5rank_flow.png`
 

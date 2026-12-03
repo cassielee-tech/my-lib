@@ -38,7 +38,7 @@ flowchart TB
 
 允许用户**在不修改 HCCL 核心代码的前提下**，针对已有算子通过动态库形式添加自定义算法，无缝接入现有算法选择与执行流程（RFC 0002）。
 
-![算法插件总体架构](/images/cann/hccl/wiki/extension/algo_plugin_arch.png)
+![算法插件总体架构](../../../public/images/cann/hccl/wiki/extension/algo_plugin_arch.png)
 
 > 图源：`hccl/docs/zh/rfcs/总体架构图.png`。三部分：Plugin 管理器（`HcclAlgoPluginMgr`，内嵌 HCCL）+ PluginBroker 动态库（桥梁）+ 自定义算法实现动态库。
 

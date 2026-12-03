@@ -14,7 +14,7 @@
 | **AlltoAllV** | 向所有 rank 发送数据（**数据量可以定制**），并从所有 rank 接收数据 | 变长 | `sendCounts`/`sdispls` + `recvCounts`/`rdispls` 数组 |
 | **AlltoAllVC** | 同 AlltoAllV，但**通过输入参数 `sendCountMatrix` 传入所有 rank 的收发参数** | 变长 | `sendCountMatrix` **矩阵**（全 rank 收发关系一次性给出） |
 
-![AlltoAll 示意](/images/cann/hccl/wiki/operators/alltoall.png) ![AlltoAllV 示意](/images/cann/hccl/wiki/operators/alltoallv.png) ![AlltoAllVC 示意](/images/cann/hccl/wiki/operators/alltoallvc.png)
+![AlltoAll 示意](../../../public/images/cann/hccl/wiki/operators/alltoall.png) ![AlltoAllV 示意](../../../public/images/cann/hccl/wiki/operators/alltoallv.png) ![AlltoAllVC 示意](../../../public/images/cann/hccl/wiki/operators/alltoallvc.png)
 
 > 图源：`hccl/docs/zh/api_ref/comm_op_interface/figures/alltoall.png`、`alltoallv.png`、`alltoallvc.png`
 

@@ -11,7 +11,7 @@
 
 ## 1. HCCL 在系统中的位置
 
-![HCCL 在系统中位置](/images/cann/hccl/wiki/execution/hccl_location.png)
+![HCCL 在系统中位置](../../../public/images/cann/hccl/wiki/execution/hccl_location.png)
 
 > 图源：`hccl/docs/zh/user_guide/figures/hccl_location.png`。HCCL 介于 AI 框架与硬件驱动之间，承上启下。
 

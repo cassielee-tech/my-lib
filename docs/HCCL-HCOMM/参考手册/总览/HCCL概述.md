@@ -16,7 +16,7 @@
 
 ## 2. HCCL 在 CANN 架构中的位置
 
-![HCCL 在 CANN 架构中的位置](/images/cann/hccl/wiki/architecture/cann-hccl-architecture.png)
+![HCCL 在 CANN 架构中的位置](../../../public/images/cann/hccl/wiki/architecture/cann-hccl-architecture.png)
 
 > 图源：`hccl/docs/zh/architecture/figures/cann-hccl-architecture.png`
 
@@ -57,7 +57,7 @@ flowchart LR
 | **Rank** | 集合通信域中的成员，拥有唯一 Rank ID（从 0 开始） | 一个 NPU（**A3 例外：一个 Die**） |
 | **RankGraph** | Rank 间的通信关系图，描述"谁和谁怎么连" | 网络拓扑 |
 
-![集合通信模型](/images/cann/hccl/wiki/architecture/coll_comm_model.excalidraw.svg)
+![集合通信模型](../../../public/images/cann/hccl/wiki/architecture/coll_comm_model.excalidraw.svg)
 
 > 图源：`hccl/docs/zh/architecture/diagrams/coll_comm_model.excalidraw.svg`。RankGraph 的 Node/Endpoint/Edge/Link/netLayer/Fabric/TopoInstance 详解见 [04_昇腾集群组网总览.md](/HCCL-HCOMM/参考手册/总览/集群组网总览.md)。
 
@@ -74,9 +74,9 @@ flowchart LR
 
 > **组合关系**：**Channel = 两端通信设备 + 通信协议 + N 个 Notify**
 
-![基础通信模型](/images/cann/hccl/wiki/architecture/base_comm_model.excalidraw.svg)
+![基础通信模型](../../../public/images/cann/hccl/wiki/architecture/base_comm_model.excalidraw.svg)
 
-![HCCL 通信模型](/images/cann/hccl/wiki/architecture/hccl_communication_model.png)
+![HCCL 通信模型](../../../public/images/cann/hccl/wiki/architecture/hccl_communication_model.png)
 
 > 图源：`hccl/docs/zh/architecture/diagrams/base_comm_model.excalidraw.svg`、`hcomm/docs/zh/comm_op_dev_guide/prog_models_concepts/figures/hccl_communication_model.png`
 
@@ -89,7 +89,7 @@ flowchart LR
 | **通信模型** | 单边操作、双边操作（需两端配合） | 单边操作（只需一端发起） |
 | **适用协议** | RoCE、UB | UB_MEM、HCCS |
 
-![网络语义模型](/images/cann/hccl/wiki/architecture/semantic_communication.png) ![内存语义模型](/images/cann/hccl/wiki/architecture/memory_semantic_model.png)
+![网络语义模型](../../../public/images/cann/hccl/wiki/architecture/semantic_communication.png) ![内存语义模型](../../../public/images/cann/hccl/wiki/architecture/memory_semantic_model.png)
 
 > 选择哪种语义**取决于底层协议与场景需求**。
 
@@ -97,7 +97,7 @@ flowchart LR
 
 通信引擎是通信实体中**执行通信任务的核心模块**：向上接收**通信资源**（Endpoint/Channel/CommMem）与**通信任务编排**下发的任务，向下通过**线程执行调度器**驱动**通信硬件**完成数据搬移。
 
-![通信引擎模型](/images/cann/hccl/wiki/architecture/comm_engine_model.excalidraw.svg)
+![通信引擎模型](../../../public/images/cann/hccl/wiki/architecture/comm_engine_model.excalidraw.svg)
 
 | 通信引擎 | Thread 抽象 | 介绍 | 特点 | 适用场景 |
 | --- | --- | --- | --- | --- |
@@ -119,7 +119,7 @@ flowchart LR
 | **ThreadNotify** | 同一通信实体内 | Thread 向同通信实体内另一个 Thread 发送/等待同步信号 | `ThreadNotifyRecord` / `ThreadNotifyWait` |
 | **ChannelNotify** | 不同通信实体间 | Thread 通过 Channel 上的 notify 及 Channel 数据通道向远端通信实体的 Thread 发送/等待同步信号 | `ChannelNotifyRecord` / `ChannelNotifyWait` |
 
-![同步机制示意图](/images/cann/hccl/wiki/architecture/sync_mechanism.excalidraw.svg)
+![同步机制示意图](../../../public/images/cann/hccl/wiki/architecture/sync_mechanism.excalidraw.svg)
 
 > **层级对应**：L0（Server 内）主要用 ThreadNotify，L1/L2（跨 Server/超节点）用 ChannelNotify——见 [03 §3.2](/HCCL-HCOMM/参考手册/总览/L0-L1-L2分级原理.md)。
 
@@ -133,13 +133,13 @@ flowchart LR
 | **HCOMM 集合通信域管理**（HCCM，L2） | 通信域 + 拓扑管理 + 资源管理 | `hcomm` / `coll_communicator_mgr` |
 | **HCOMM 基础通信**（L3） | 资源管理 + 通信原语执行 | `hcomm` / `base_comm` |
 
-![HCCL & HCOMM 软件分层架构图](/images/cann/hccl/wiki/architecture/hccl-hcomm-logical-view.excalidraw.svg)
+![HCCL & HCOMM 软件分层架构图](../../../public/images/cann/hccl/wiki/architecture/hccl-hcomm-logical-view.excalidraw.svg)
 
 **依赖方向自上而下**：`coll_comm_ops`（HCCL）→ `coll_communicator_mgr` → `base_comm`（后两者在 HCOMM 仓）。
 
 ### 9.2 对外 API 分层关系
 
-![HCCL & HCOMM 对外接口图](/images/cann/hccl/wiki/architecture/hccl_hcomm_api.excalidraw.svg)
+![HCCL & HCOMM 对外接口图](../../../public/images/cann/hccl/wiki/architecture/hccl_hcomm_api.excalidraw.svg)
 
 | 层次 | 接口 | 面向 | 职责概述 |
 | --- | --- | --- | --- |
@@ -295,7 +295,7 @@ flowchart TB
 
 ### 12.2 通信域创建的四种方式
 
-![集合通信操作流程](/images/cann/hccl/wiki/architecture/hccl_operation_flow.png)
+![集合通信操作流程](../../../public/images/cann/hccl/wiki/architecture/hccl_operation_flow.png)
 
 > 图源：`hccl/docs/zh/user_guide/figures/hccl_operation_flow.png`
 

@@ -28,13 +28,13 @@
 
 ## 2. 网络语义通信模型
 
-![网络语义模型](/images/cann/hccl/wiki/architecture/semantic_communication.png)
+![网络语义模型](../../../public/images/cann/hccl/wiki/architecture/semantic_communication.png)
 
 > 图源：`hcomm/docs/zh/comm_op_dev_guide/prog_models_concepts/figures/semantic_communication.png`
 
 网络语义下，用户使用 **Channel** 读写远端通信对象内存或与远端同步。Channel 内部结构（RoCE 场景）：
 
-![RoCE Channel 模型](/images/cann/hccl/wiki/architecture/roce_channel_model.png)
+![RoCE Channel 模型](../../../public/images/cann/hccl/wiki/architecture/roce_channel_model.png)
 
 > 图源：`hcomm/docs/zh/comm_op_dev_guide/prog_models_concepts/figures/roce_channel_model.png`
 
@@ -148,13 +148,13 @@ flowchart LR
 
 L1 数据面在 Profiling 中表现为 **RDMASend + notify 组合**（`typical_op_behavior.md`，详见 [../03_L0L1L2分级通信实现原理.md §5](/HCCL-HCOMM/参考手册/总览/L0-L1-L2分级原理.md)）：
 
-![节点间 AllReduce](/images/cann/hccl/wiki/hierarchical/inter_allreduce.png)
+![节点间 AllReduce](../../../public/images/cann/hccl/wiki/hierarchical/inter_allreduce.png)
 
 > 图源：`hccl/docs/zh/user_guide/perf_analysis/figures/inter_allreduce.png`。机间前/尾同步 = `RDMASend(notify record)` + `notify wait`；机间数据通信 = `RDMASend(数据)` + `RDMASend(notify)` + `notify wait`。
 
 `RDMASend(数据通信)` 任务详情可获取**本端、对端、数据量及带宽**：
 
-![rdma_send](/images/cann/hccl/wiki/hierarchical/rdma_send.png)
+![rdma_send](../../../public/images/cann/hccl/wiki/hierarchical/rdma_send.png)
 
 > 图源：`hccl/docs/zh/user_guide/perf_analysis/figures/rdma_send.png`
 

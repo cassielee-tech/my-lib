@@ -45,13 +45,13 @@ CCU 作为专用处理器解决这三个问题：
 
 ### 3.1 在 Ascend 950 中的位置
 
-![CCU 在 950 中的位置](/images/cann/hccl/wiki/architecture/ccu_in_950.png)
+![CCU 在 950 中的位置](../../../public/images/cann/hccl/wiki/architecture/ccu_in_950.png)
 
 > 图源：`hcomm/docs/zh/comm_op_dev_guide/prog_models_concepts/figures/ccu_in_950.png`。CCU 位于 **IO Die** 上。一个设备可能含多个 IO Die，不同 IO Die 包含不同网络设备——**一个 CCU 不能跨 Die 使用另一个 IO Die 的网络设备通信**。
 
 ### 3.2 内部组件
 
-![CCU 架构](/images/cann/hccl/wiki/architecture/ccu_arch.png)
+![CCU 架构](../../../public/images/cann/hccl/wiki/architecture/ccu_arch.png)
 
 > 图源：`hcomm/docs/zh/comm_op_dev_guide/prog_models_concepts/figures/ccu_arch.png`
 
@@ -69,7 +69,7 @@ CCU 作为专用处理器解决这三个问题：
 
 ## 4. 任务执行流程
 
-![CCU 加速](/images/cann/hccl/wiki/architecture/ccu_communication.png)
+![CCU 加速](../../../public/images/cann/hccl/wiki/architecture/ccu_communication.png)
 
 > 图源：`hcomm/docs/zh/comm_op_dev_guide/prog_models_concepts/figures/ccu_communication.png`
 
@@ -122,7 +122,7 @@ ccu::Array<ccu::Event> events(5);
 
 ## 6. 数据搬运能力
 
-![CCU 数据搬运](/images/cann/hccl/wiki/engine/ccu_datacopy.png)
+![CCU 数据搬运](../../../public/images/cann/hccl/wiki/engine/ccu_datacopy.png)
 
 > 图源：`hcomm/docs/zh/comm_op_dev_guide/prog_models_concepts/figures/ccu_datacopy.png`
 
@@ -137,7 +137,7 @@ ccu::Array<ccu::Event> events(5);
 
 ### 6.1 CcuBuffer 片上归约
 
-![CcuBuffer 升精度归约](/images/cann/hccl/wiki/engine/ccubuffer.png)
+![CcuBuffer 升精度归约](../../../public/images/cann/hccl/wiki/engine/ccubuffer.png)
 
 > 图源：`hcomm/docs/zh/comm_op_dev_guide/prog_models_concepts/figures/ccubuffer.png`
 
@@ -148,7 +148,7 @@ ccu::Array<ccu::Event> events(5);
 
 ### 6.2 典型用法：片上缓存中转降访存
 
-![CCU 典型用法](/images/cann/hccl/wiki/engine/ccu_typical_usage.png)
+![CCU 典型用法](../../../public/images/cann/hccl/wiki/engine/ccu_typical_usage.png)
 
 > 图源：`hcomm/docs/zh/comm_op_dev_guide/prog_models_concepts/figures/ccu_typical_usage.png`
 
@@ -161,7 +161,7 @@ ccu::Array<ccu::Event> events(5);
 
 ## 7. 并发模型：Loop / LoopGroup
 
-![CCU Loop](/images/cann/hccl/wiki/engine/ccu_loop.png)
+![CCU Loop](../../../public/images/cann/hccl/wiki/engine/ccu_loop.png)
 
 > 图源：`hcomm/docs/zh/comm_op_dev_guide/prog_models_concepts/figures/ccu_loop.png`
 
@@ -170,7 +170,7 @@ ccu::Array<ccu::Event> events(5);
 | **Loop** | CCU 任务中的基础并发单元。Loop 内操作**串行**执行，不同 Loop **并行**执行；可循环执行内部操作，配合 CcuBuffer 循环搬运数据；参数为循环次数、每次循环的内存地址增量偏移 |
 | **LoopGroup** | 将一组 Loop 复制多份增加并发 Loop 个数。Loop 不能单独执行，须放在 LoopGroup 中；可指定从哪个 Loop 开始复制、复制次数、复制后每组 Loop 的资源 id 偏移 |
 
-![CCU LoopGroup](/images/cann/hccl/wiki/engine/ccu_loopgroup.png)
+![CCU LoopGroup](../../../public/images/cann/hccl/wiki/engine/ccu_loopgroup.png)
 
 > 图源：`hcomm/docs/zh/comm_op_dev_guide/prog_models_concepts/figures/ccu_loopgroup.png`。CcuBuffer 大小有限、单次搬运量有限，利用**多 Loop 并发**撑满链路带宽。
 
@@ -203,11 +203,11 @@ ccu::NotifyWait(channelHandle, 0, 0x12);    // 等待远端通知
 
 ### 8.1 CCU 通信模型与 Channel
 
-![CCU 通信模型](/images/cann/hccl/wiki/architecture/CCU_communication_model.png)
+![CCU 通信模型](../../../public/images/cann/hccl/wiki/architecture/CCU_communication_model.png)
 
 > 图源：`hcomm/docs/zh/comm_op_dev_guide/prog_models_concepts/figures/CCU_communication_model.png`。CCU 通信模型与网络语义模型类似，**区别是支持将本地 CcuBuffer 数据写到对端内存，或读对端内存到本地 CcuBuffer**。
 
-![CCU Channel 模型](/images/cann/hccl/wiki/architecture/ccu_channel.png)
+![CCU Channel 模型](../../../public/images/cann/hccl/wiki/architecture/ccu_channel.png)
 
 > 图源：`hcomm/docs/zh/comm_op_dev_guide/prog_models_concepts/figures/ccu_channel.png`。CCU 的 Channel 可含多个 **Notify** 实例（对应 CCU 同步寄存器，向对端发/等同步信号）与多个 **Variable** 实例（对应 CCU 通用寄存器，与对端同步 Variable 数据）——**Variable 是 CCU 相对 RoCE Channel 的额外能力**。
 
@@ -258,7 +258,7 @@ flowchart TB
 
 ## 11. CCU 算子开发流程
 
-![CCU 开发流程](/images/cann/hccl/wiki/engine/ccu_dev_flow.png)
+![CCU 开发流程](../../../public/images/cann/hccl/wiki/engine/ccu_dev_flow.png)
 
 > 图源：`hcomm/docs/zh/comm_op_dev_guide/ccu_comm_op_dev/figures/ccu_dev_flow.png`
 
@@ -296,7 +296,7 @@ flowchart LR
 
 ### 11.3 算法选择（CCU 侧）
 
-![CCU 算法选择](/images/cann/hccl/wiki/engine/ccu_algo_select.png)
+![CCU 算法选择](../../../public/images/cann/hccl/wiki/engine/ccu_algo_select.png)
 
 > 图源：`hcomm/docs/zh/comm_op_dev_guide/ccu_comm_op_dev/figures/ccu_algo_select.png`
 

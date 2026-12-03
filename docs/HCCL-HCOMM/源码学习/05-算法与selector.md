@@ -32,11 +32,11 @@
 
 ### 2. Ring：环形接力
 
-![Ring 拓扑：每张卡与左手卡、右手卡相连（图源：HCCL 官方文档）](/images/cann/hccl/official/ring-topology.png)
+![Ring 拓扑：每张卡与左手卡、右手卡相连（图源：HCCL 官方文档）](../../public/images/cann/hccl/official/ring-topology.png)
 
 所有 NPU 连成环，每张卡有左手卡与右手卡，一个负责接收、一个负责发送：
 
-![Ring 算法 AllReduce 流程：ReduceScatter 转一圈 + AllGather 再转一圈（图源：HCCL 官方文档）](/images/cann/hccl/official/ring-principle.png)
+![Ring 算法 AllReduce 流程：ReduceScatter 转一圈 + AllGather 再转一圈（图源：HCCL 官方文档）](../../public/images/cann/hccl/official/ring-principle.png)
 
 - AllReduce 被拆成 **ReduceScatter（转一圈）+ AllGather（再转一圈）**；
 - p 个节点需 **p−1 步**，每步交换 **1/p** 的数据；
@@ -50,7 +50,7 @@ AllReduce 耗时：$2(p-1)\alpha + 2\frac{p-1}{p}n\beta + \frac{p-1}{p}n\gamma$
 
 当规模增大（如 4K rank），Ring 的问题暴露：环太长、转太多次。RHD（Recursive Halving-Doubling）通过**递归折半及倍增**交换数据，以 5 个 rank（2²+1）为例的官方流程图：
 
-![RHD 算法流程：先合并到 2 的整数次幂，再两两对半交换求和、两两拼接，最后还原（图源：HCCL 官方文档）](/images/cann/hccl/official/rhd.png)
+![RHD 算法流程：先合并到 2 的整数次幂，再两两对半交换求和、两两拼接，最后还原（图源：HCCL 官方文档）](../../public/images/cann/hccl/official/rhd.png)
 
 - 通信对象每步翻倍/折半，步数 **⌈log₂N⌉**；
 - 非 2 的整数次幂时先"合并"到最近 2 幂（例如 5 rank：先把 rank1 的数据并入 rank0 变成 4 rank，最后再还原回去），因此会引入额外通信步数；
@@ -71,9 +71,9 @@ RHD 的两个残余问题：非 2 幂规模时额外开销（出现"N−1 规模
 
 rank size 为 4（2 的整数次幂）与 5（非 2 幂）时的通信过程对比：
 
-![NHR 算法：rank size 为 4 时的通信过程，每步收发数据份数均为 1（图源：HCCL 官方文档）](/images/cann/hccl/official/nhr-4rank-flow.png)
+![NHR 算法：rank size 为 4 时的通信过程，每步收发数据份数均为 1（图源：HCCL 官方文档）](../../public/images/cann/hccl/official/nhr-4rank-flow.png)
 
-![NHR 算法：rank size 为 5 时大部分数据切片可连续收发，仅少部分离散（图源：HCCL 官方文档）](/images/cann/hccl/official/nhr-5rank-flow.png)
+![NHR 算法：rank size 为 5 时大部分数据切片可连续收发，仅少部分离散（图源：HCCL 官方文档）](../../public/images/cann/hccl/official/nhr-5rank-flow.png)
 
 **一句话记忆**：Ring 吃满带宽、RHD 压缩步数、NHR 兼顾步数与链路稳定性，且对非 2 幂友好。
 
@@ -90,9 +90,9 @@ rank size 为 4（2 的整数次幂）与 5（非 2 幂）时的通信过程对�
 
 其中 Mesh 与 Pairwise 的拓扑最直观：
 
-![Mesh 算法：所有 NPU 全互联，可一步完成数据交换（图源：HCCL 官方文档）](/images/cann/hccl/official/mesh.png)
+![Mesh 算法：所有 NPU 全互联，可一步完成数据交换（图源：HCCL 官方文档）](../../public/images/cann/hccl/official/mesh.png)
 
-![Pairwise 算法：两两成对交换，每张卡一进一出（图源：HCCL 官方文档）](/images/cann/hccl/official/pairwise.png)
+![Pairwise 算法：两两成对交换，每张卡一进一出（图源：HCCL 官方文档）](../../public/images/cann/hccl/official/pairwise.png)
 
 不需要一次记住全部——读 selector 代码或排查性能时再回来查表。
 
@@ -100,7 +100,7 @@ rank size 为 4（2 的整数次幂）与 5（非 2 幂）时的通信过程对�
 
 单元 2 说"通信质量随层级递减"，算法层面的直接产物就是**分级通信**（hierarchical communication）。以 8 机 × 8 卡集群的 AllReduce 为例：
 
-![AllReduce 分级通信流程：机内 ReduceScatter → 机间 AllReduce → 机内 AllGather（图源：HCCL 官方文档）](/images/cann/hccl/official/allreduce-hierarchical.png)
+![AllReduce 分级通信流程：机内 ReduceScatter → 机间 AllReduce → 机内 AllGather（图源：HCCL 官方文档）](../../public/images/cann/hccl/official/allreduce-hierarchical.png)
 
 1. **Server 内执行 ReduceScatter**：先在 HCCS 高带宽域内归约切分；
 2. **Server 间执行 AllReduce**：跨机只剩"每机一份"的小数据量，昂贵的 Layer1 链路被压到最少；
@@ -116,9 +116,9 @@ rank size 为 4（2 的整数次幂）与 5（非 2 幂）时的通信过程对�
 
 ReduceScatter 与 AllGather 的分级流程图（注意两者顺序恰好相反）：
 
-![ReduceScatter 分级通信流程：先 Server 间、后 Server 内（图源：HCCL 官方文档）](/images/cann/hccl/official/reduce-scatter-hierarchical.png)
+![ReduceScatter 分级通信流程：先 Server 间、后 Server 内（图源：HCCL 官方文档）](../../public/images/cann/hccl/official/reduce-scatter-hierarchical.png)
 
-![AllGather 分级通信流程：先 Server 内、后 Server 间（图源：HCCL 官方文档）](/images/cann/hccl/official/allgather-hierarchical.png)
+![AllGather 分级通信流程：先 Server 内、后 Server 间（图源：HCCL 官方文档）](../../public/images/cann/hccl/official/allgather-hierarchical.png)
 
 ### 7. 算法选择的三层入口
 

@@ -44,7 +44,7 @@
 1. 找出上下文中哪些位置与当前任务更相关；
 2. 按相关程度汇总这些位置携带的信息。
 
-![QKV 如何完成上下文检索](/images/llm/qkv-retrieval.svg)
+![QKV 如何完成上下文检索](../../public/images/llm/qkv-retrieval.svg)
 
 #### Q、K、V 的直观职责
 
@@ -111,7 +111,7 @@ $$
 
 其中 `M` 是 Mask。把公式拆开看：
 
-![Scaled Dot-Product Attention 的 Shape 变化](/images/llm/attention-shapes.svg)
+![Scaled Dot-Product Attention 的 Shape 变化](../../public/images/llm/attention-shapes.svg)
 
 #### 第一步：QKᵀ 生成位置关系矩阵
 
@@ -147,7 +147,7 @@ O = A×V: [B,S,Dv]
 
 Decoder-only 模型训练时，完整序列已经放进张量。如果不遮罩，位置“我”可能直接读取未来的“喜欢”，下一个 Token 预测就等于偷看答案。
 
-![因果遮罩如何改变注意力矩阵](/images/llm/causal-attention-matrix.svg)
+![因果遮罩如何改变注意力矩阵](../../public/images/llm/causal-attention-matrix.svg)
 
 Mask 在 Softmax 之前把未来位置的分数变成 `-∞` 或一个足够小的数：
 
@@ -169,7 +169,7 @@ $$
 
 单头 Attention 只在一组投影空间中计算关系。多头注意力把隐藏维度切成多个 Head，让每个 Head 使用独立投影参数计算注意力，然后拼接结果。
 
-![多头注意力的切分与合并](/images/llm/multi-head-attention.svg)
+![多头注意力的切分与合并](../../public/images/llm/multi-head-attention.svg)
 
 设隐藏维 `H=512`、头数 `N=4`，通常每头维度：
 

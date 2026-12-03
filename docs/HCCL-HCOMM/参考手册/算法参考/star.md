@@ -12,7 +12,7 @@ Star 算法适用于**有根节点的通信操作**（如 Broadcast、Reduce、G
 
 以 Broadcast 算子为例，根节点 Root 利用星型拓扑从其他各节点收集数据：
 
-![Star 算法实现 Broadcast](/images/cann/hccl/wiki/algorithms/star_algo_principle.png)
+![Star 算法实现 Broadcast](../../../public/images/cann/hccl/wiki/algorithms/star_algo_principle.png)
 
 > 图源：`hccl/docs/zh/user_guide/coll_algo_intro/figures/star_algo_principle.png`
 

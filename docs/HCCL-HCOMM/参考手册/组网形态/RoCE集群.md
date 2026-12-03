@@ -53,7 +53,7 @@ flowchart TB
 
 ## 3. RoCE Channel 模型（网络语义的核心）
 
-![RoCE 场景的 Channel 模型](/images/cann/hccl/wiki/architecture/roce_channel_model.png)
+![RoCE 场景的 Channel 模型](../../../public/images/cann/hccl/wiki/architecture/roce_channel_model.png)
 
 > 图源：`hcomm/docs/zh/comm_op_dev_guide/prog_models_concepts/figures/roce_channel_model.png`
 
@@ -81,11 +81,11 @@ flowchart TB
 | `RDMASend(notify record)` + `notify wait` | **机间前同步 / 尾同步**任务 |
 | `RDMASend(数据通信)` + `RDMASend(notify record)` + `notify wait` | **机间的数据通信** |
 
-![节点间 AllReduce](/images/cann/hccl/wiki/hierarchical/inter_allreduce.png)
+![节点间 AllReduce](../../../public/images/cann/hccl/wiki/hierarchical/inter_allreduce.png)
 
 > 图源：`hccl/docs/zh/user_guide/perf_analysis/figures/inter_allreduce.png`
 
-![RDMASend 任务详情](/images/cann/hccl/wiki/hierarchical/rdma_send.png)
+![RDMASend 任务详情](../../../public/images/cann/hccl/wiki/hierarchical/rdma_send.png)
 
 > 图源：`hccl/docs/zh/user_guide/perf_analysis/figures/rdma_send.png`。在 `RDMASend(数据通信)` 任务的详细信息中可获取该任务的**本端、对端、数据量及带宽信息**——这是 L1 带宽分析的第一手数据。
 

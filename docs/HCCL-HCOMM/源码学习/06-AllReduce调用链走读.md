@@ -21,11 +21,11 @@
 
 官方给出使用通信库 API 的主流程：**配置集群信息 → 创建通信域 → 执行通信操作（点对点 / 集合）→ 销毁通信域**：
 
-![集合通信操作流程：建域 → 通信操作 → 销毁（图源：HCCL 官方文档）](/images/cann/hccl/official/operation-flow.png)
+![集合通信操作流程：建域 → 通信操作 → 销毁（图源：HCCL 官方文档）](../../public/images/cann/hccl/official/operation-flow.png)
 
 AllReduce 的算子语义：将通信域内所有 rank 的输入归约（sum/prod/max/min）后，把结果发送到所有 rank 的输出 buffer，且**每个 rank 只能有一个输入**：
 
-![AllReduce 算子图示（图源：HCCL 官方文档）](/images/cann/hccl/official/allreduce-op.png)
+![AllReduce 算子图示（图源：HCCL 官方文档）](../../public/images/cann/hccl/official/allreduce-op.png)
 
 官方快速入门的 8 卡 AllReduce 样例，浓缩成剧本（细节见 `user_guide/quick_start.md` 与 hcomm 仓 examples）：
 

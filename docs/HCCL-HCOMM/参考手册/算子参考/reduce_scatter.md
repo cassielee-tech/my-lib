@@ -10,7 +10,7 @@
 
 **功能**：将通信域内所有 rank 的输入数据**均分成 rank size 份**，然后分别取每个 rank 的 rank size 之一份数据进行归约操作（如 sum、prod、max、min），最后将结果**按照编号分散到各个 rank 的输出 buffer**。
 
-![ReduceScatter 示意](/images/cann/hccl/wiki/operators/reducescatter.png)
+![ReduceScatter 示意](../../../public/images/cann/hccl/wiki/operators/reducescatter.png)
 
 > 图源：`hccl/docs/zh/api_ref/comm_op_interface/figures/reducescatter.png`
 
@@ -57,7 +57,7 @@ HcclResult HcclReduceScatter(void *sendBuf, void *recvBuf, uint64_t recvCount, H
 | 阶段一 | **L1** | Server 间 ReduceScatter | **先层间后层内**——保证 Server 间通信数据块的**连续性** |
 | 阶段二 | **L0** | Server 内 ReduceScatter | 再在 Server 内完成剩余归约 |
 
-![ReduceScatter 分级通信流程](/images/cann/hccl/wiki/algorithms/reduce_scatter_hierarchical_flow.png)
+![ReduceScatter 分级通信流程](../../../public/images/cann/hccl/wiki/algorithms/reduce_scatter_hierarchical_flow.png)
 
 > 图源：`hccl/docs/zh/user_guide/coll_algo_intro/figures/reduce_scatter_hierarchical_flow.png`
 > 官方说明：ReduceScatter 算子要求**第 i 个 rank 最终得到第 i 份归约结果**，为了保证 Server 间通信数据块的连续性，首先在 Server 间执行 ReduceScatter，再在 Server 内执行。

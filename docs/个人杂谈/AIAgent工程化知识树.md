@@ -29,7 +29,7 @@ description: 从模型接入、记忆与 RAG、工作流编排、工具执行到
 
 可以把 Agent 系统拆成五个层次：
 
-![AI Agent 工程化五层知识树](/images/agent/agent-engineering-tree.svg)
+![AI Agent 工程化五层知识树](../public/images/agent/agent-engineering-tree.svg)
 
 | 层次 | 核心问题 | 典型组件 |
 | --- | --- | --- |
@@ -43,7 +43,7 @@ description: 从模型接入、记忆与 RAG、工作流编排、工具执行到
 
 ## 2. 一次 Agent 请求怎样流动
 
-![生产级 Agent 的请求执行闭环](/images/agent/agent-production-loop.svg)
+![生产级 Agent 的请求执行闭环](../public/images/agent/agent-production-loop.svg)
 
 ```text
 用户请求

@@ -9,7 +9,7 @@
 
 所有的 NPU 以**环形相连**，每张卡都有**左手卡与右手卡**——一个负责数据接收，一个负责数据发送，循环完成梯度累加，再循环做参数同步。
 
-![Ring 拓扑](/images/cann/hccl/wiki/algorithms/ring.png)
+![Ring 拓扑](../../../public/images/cann/hccl/wiki/algorithms/ring.png)
 
 > 图源：`hccl/docs/zh/user_guide/coll_algo_intro/figures/ring.png`
 
@@ -17,7 +17,7 @@ Ring 算法适用于**"星型"或"胖树"拓扑互联**，其特点是通过 Rin
 
 以 AllReduce 为例：每一步依次给下游发送对应的数据块，沿着环转一圈之后完成 **ReduceScatter** 阶段，再沿环转一圈完成 **AllGather** 阶段。
 
-![Ring 算法实现 AllReduce 流程](/images/cann/hccl/wiki/algorithms/ring_algo_principle.png)
+![Ring 算法实现 AllReduce 流程](../../../public/images/cann/hccl/wiki/algorithms/ring_algo_principle.png)
 
 > 图源：`hccl/docs/zh/user_guide/coll_algo_intro/figures/ring_algo_principle.png`
 

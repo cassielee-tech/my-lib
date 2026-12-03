@@ -39,7 +39,7 @@
 
 每个新 Token 都依赖完整的已有上下文，因此这叫 **Autoregressive Generation，自回归生成**。
 
-![Prompt 经过 Prefill 后进入逐 Token Decode 循环](/images/llm/autoregressive-inference-loop.svg)
+![Prompt 经过 Prefill 后进入逐 Token Decode 循环](../../public/images/llm/autoregressive-inference-loop.svg)
 
 完整过程可以分成：
 
@@ -76,7 +76,7 @@ Decode 的特点：
 - 单步并行度比 Prefill 小；
 - 影响 **TPOT（Time Per Output Token）** 或 **ITL（Inter-Token Latency）**。
 
-![Prefill 与 Decode 的输入规模和硬件行为不同](/images/llm/prefill-vs-decode.svg)
+![Prefill 与 Decode 的输入规模和硬件行为不同](../../public/images/llm/prefill-vs-decode.svg)
 
 在许多常见部署条件下，Prefill 更容易体现计算密集特征；小 Batch Decode 更容易受模型权重和 KV Cache 的内存带宽限制。这不是绝对结论，具体瓶颈仍取决于 Batch、序列长度、模型结构、精度和硬件。
 
@@ -97,7 +97,7 @@ KV Cache 的做法是：
 - 当前 $Q_D$ 直接读取缓存的 $K_{A:D}$、$V_{A:D}$；
 - 下一轮只计算 E 的新状态。
 
-![无 Cache 会反复重算历史 K/V，使用 Cache 后每轮只追加一格](/images/llm/kv-cache-recompute.svg)
+![无 Cache 会反复重算历史 K/V，使用 Cache 后每轮只追加一格](../../public/images/llm/kv-cache-recompute.svg)
 
 为什么缓存 K 和 V，却不缓存 Q？因为历史 Token 的 Q 只在它作为“当前查询”时使用一次；未来 Token 会产生自己的新 Q，去查询历史 K/V。历史 Q 不会再次参与后续 Attention。
 
@@ -118,7 +118,7 @@ $$
 
 不同框架的物理维度顺序可能不同，但元素数量一致。Decode 每生成一个 Token，通常会沿序列维追加一组 K/V。
 
-![KV Cache 在每一层分别保存，并随序列逐 Token 增长](/images/llm/kv-cache-layer-layout.svg)
+![KV Cache 在每一层分别保存，并随序列逐 Token 增长](../../public/images/llm/kv-cache-layer-layout.svg)
 
 上一课讲过 RoPE。常见实现会先根据位置旋转 K，再把旋转后的 K 写入 Cache；Decode 时只需旋转当前 Q/K。一定要以具体模型实现为准。
 
@@ -224,7 +224,7 @@ $$
 
 按概率从高到低选择最小候选集合，使累计概率达到阈值 $p$。模型很确定时集合较小，不确定时集合会扩大。
 
-![Temperature、Top-k 和 Top-p 依次改变候选分布](/images/llm/sampling-pipeline.svg)
+![Temperature、Top-k 和 Top-p 依次改变候选分布](../../public/images/llm/sampling-pipeline.svg)
 
 Temperature、Top-k、Top-p 可以组合使用。参数不是“越大越好”，应结合任务评测：事实问答通常更保守，创意写作可以增加多样性。
 
@@ -275,7 +275,7 @@ with torch.inference_mode():
 围绕 **推理指标、服务与通信** 建立一条可以复述的因果链。读完后，尝试不看正文用一句话解释它。
 :::
 
-![TTFT、TPOT 与端到端延迟位于生成时间线的不同区间](/images/llm/inference-latency-metrics.svg)
+![TTFT、TPOT 与端到端延迟位于生成时间线的不同区间](../../public/images/llm/inference-latency-metrics.svg)
 
 | 指标 | 含义 | 主要受什么影响 |
 | --- | --- | --- |

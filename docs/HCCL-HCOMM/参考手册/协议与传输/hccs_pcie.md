@@ -24,7 +24,7 @@
 
 ## 2. 内存语义与 SDMA 搬运
 
-![内存语义模型](/images/cann/hccl/wiki/architecture/memory_semantic_model.png)
+![内存语义模型](../../../public/images/cann/hccl/wiki/architecture/memory_semantic_model.png)
 
 > 图源：`hcomm/docs/zh/comm_op_dev_guide/prog_models_concepts/figures/memory_semantic_model.png`
 
@@ -138,7 +138,7 @@ DCMI_TOPO_TYPE_UB,         // 灵衢总线（网卡与 NPU 亲和）
 
 Atlas A3 的 HCCS 场景支持对称内存（`HcclCommSymWinRegister.md`）：用户经 `aclrtReserveMemAddress`（预留虚拟内存）+ `aclrtMallocPhysical`（申请物理内存）+ `aclrtMapMem`（建立映射）后，将虚拟内存注册为对称内存——**通过提前预留相同大小、相同布局的虚拟地址实现对称**。
 
-![对称内存实现模型](/images/cann/hccl/wiki/comm/symmetric_memory.png)
+![对称内存实现模型](../../../public/images/cann/hccl/wiki/comm/symmetric_memory.png)
 
 > 图源：`hcomm/docs/zh/api_ref/comm_mgr_c/figures/symmetric_memory.png`。仅支持超节点内 AI Server 间 **HCCS 链路 SDMA 通信**，不支持 RoCE RDMA（即不支持 `HCCL_INTER_HCCS_DISABLE=TRUE`）；仅支持 AllGather/ReduceScatter/AllReduce/AlltoAll。详见 [symmetric_mem.md](/HCCL-HCOMM/参考手册/协议与传输/对称内存.md)。
 

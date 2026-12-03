@@ -43,7 +43,7 @@ flowchart TB
 
 ## 2. 六种组网形态
 
-![典型通信组网](/images/cann/hccl/wiki/networking/typical_network.png)
+![典型通信组网](../../../public/images/cann/hccl/wiki/networking/typical_network.png)
 
 > 图源：`hccl/docs/zh/user_guide/figures/typical_network.png`
 
@@ -95,7 +95,7 @@ flowchart TB
 | **CLOS Z 轴绕路** | L1 | [roce_cluster.md](/HCCL-HCOMM/参考手册/组网形态/RoCE集群.md) |
 | **Server 内链路切换** | L0 | [server_internal.md](/HCCL-HCOMM/参考手册/组网形态/单机内部.md) |
 
-![A5 通信连接示例](/images/cann/hccl/wiki/networking/comm_connect_a5_example.png)
+![A5 通信连接示例](../../../public/images/cann/hccl/wiki/networking/comm_connect_a5_example.png)
 
 > 图源：`hccl/docs/zh/user_guide/cluster_info_config/figures/comm_connect_a5_example.png`
 

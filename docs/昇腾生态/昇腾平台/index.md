@@ -14,6 +14,7 @@
 
 工具与参考：
 
+- [昇腾产品全景](../昇腾产品全景.md)：处理器、加速卡、服务器、超节点与开发套件的官方规格总表；
 - [CANN Learning Hub 笔记](cann-learning-hub.md)：CANN 组件与 CUDA 生态对照表；
 - [CANN 常用命令速查](/工具与效率/CANN常用命令.md)：环境、版本、NPU 状态、日志、Profiling 与分布式排障。
 

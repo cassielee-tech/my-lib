@@ -10,7 +10,7 @@
 
 **功能**：与 ReduceScatter 操作类似，不同点是**支持为通信域内不同的节点配置不同大小的数据量**（同一 rank 不同编号的数据大小可设置，但**不同 rank 间相同编号的数据大小需保持一致**），取每个 rank 对应编号的数据进行归约操作后（支持 sum、prod、max、min），再把结果按照编号分散到各个 rank 的输出 buffer。
 
-![ReduceScatterV 示意](/images/cann/hccl/wiki/operators/reducescatterv.png)
+![ReduceScatterV 示意](../../../public/images/cann/hccl/wiki/operators/reducescatterv.png)
 
 > 图源：`hccl/docs/zh/api_ref/comm_op_interface/figures/reducescatterv.png`
 

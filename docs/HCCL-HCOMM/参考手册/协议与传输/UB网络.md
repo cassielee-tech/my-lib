@@ -32,7 +32,7 @@ MAKE_ENUM(TpProtocol, CTP, TP, UBOE, UB_RTP)
 
 UB 网络语义与 [RoCE](/HCCL-HCOMM/参考手册/协议与传输/roce_rdma.md) 同属网络语义（Channel + Write/Read/Notify），但**通道实体是 Jetty 而非 QP**：
 
-![网络语义模型](/images/cann/hccl/wiki/architecture/semantic_communication.png)
+![网络语义模型](../../../public/images/cann/hccl/wiki/architecture/semantic_communication.png)
 
 > 图源：`hcomm/docs/zh/comm_op_dev_guide/prog_models_concepts/figures/semantic_communication.png`
 

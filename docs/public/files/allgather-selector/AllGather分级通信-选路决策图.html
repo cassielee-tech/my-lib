@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AllGather 选路决策图（hccl + hcomm）</title>
+<style>
+  :root {
+    --bg: #f6f7fb;
+    --card: #ffffff;
+    --ink: #1f2937;
+    --muted: #6b7280;
+    --line: #d7dce5;
+    --blue: #2563eb;
+    --blue-bg: #eff6ff;
+    --purple: #7c3aed;
+    --purple-bg: #f5f3ff;
+    --green: #059669;
+    --green-bg: #ecfdf5;
+    --amber: #b45309;
+    --amber-bg: #fffbeb;
+    --red: #b91c1c;
+    --red-bg: #fef2f2;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+      "Noto Sans CJK SC", system-ui, -apple-system, sans-serif;
+    font-size: 14px;
+    line-height: 1.65;
+  }
+  .page { max-width: 1280px; margin: 0 auto; padding: 32px 28px 64px; }
+  h1 { font-size: 26px; margin: 0 0 6px; letter-spacing: .2px; }
+  .subtitle { color: var(--muted); margin: 0 0 20px; }
+  .note {
+    background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--blue);
+    border-radius: 8px; padding: 12px 16px; margin: 16px 0 24px;
+  }
+  .note b { color: var(--blue); }
+  .legend {
+    display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center;
+    background: #fff; border: 1px solid var(--line); border-radius: 8px;
+    padding: 12px 16px; margin-bottom: 28px;
+  }
+  .legend-item { display: flex; align-items: center; gap: 8px; color: var(--muted); }
+  .swatch { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+  .sw-blue { background: var(--blue); }
+  .sw-purple { background: var(--purple); }
+  .sw-green { background: var(--green); }
+  .sw-gray { background: #9ca3af; }
+
+  section { margin: 0 0 36px; }
+  h2 {
+    font-size: 19px; margin: 0 0 14px; padding-bottom: 8px;
+    border-bottom: 2px solid var(--line); display: flex; align-items: center; gap: 10px;
+  }
+  h2 .tag {
+    font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px;
+    color: #fff; background: var(--muted);
+  }
+  .tag.blue { background: var(--blue); }
+  .tag.purple { background: var(--purple); }
+  .tag.green { background: var(--green); }
+
+  .flow {
+    background: #fff; border: 1px solid var(--line); border-radius: 10px;
+    padding: 22px; display: grid; gap: 10px;
+  }
+  .flow-root {
+    justify-self: center; padding: 10px 22px; border-radius: 8px;
+    background: #111827; color: #fff; font-weight: 600; letter-spacing: .3px;
+  }
+  .flow-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .flow-branch { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; }
+  .flow-branch.wide { grid-template-columns: 220px 40px 1fr; }
+  .edge {
+    font-size: 12px; color: var(--muted); text-align: right;
+    border-top: 1px dashed var(--line); padding-top: 4px;
+  }
+  .flow-arrow { color: #9ca3af; font-size: 18px; text-align: center; }
+  .node {
+    border: 1px solid var(--line); background: #fbfcfe; border-radius: 8px;
+    padding: 9px 14px; font-weight: 600; text-align: center;
+  }
+  .node.blue { background: var(--blue-bg); border-color: #bfdbfe; color: #1e40af; }
+  .node.purple { background: var(--purple-bg); border-color: #ddd6fe; color: #5b21b6; }
+  .node.green { background: var(--green-bg); border-color: #a7f3d0; color: #065f46; }
+  .caveat { font-size: 12px; color: var(--muted); margin-top: 6px; }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 980px) { .grid2, .flow-row, .flow-branch { grid-template-columns: 1fr; } .edge { text-align: left; } }
+
+  .panel {
+    background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 18px;
+  }
+  .panel h3 { margin: 0 0 12px; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+  .panel h3 .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+  .dot.blue { background: var(--blue); }
+  .dot.purple { background: var(--purple); }
+  .dot.green { background: var(--green); }
+  .panel .hint { color: var(--muted); font-size: 12px; margin: -4px 0 12px; }
+
+  .tree { position: relative; margin-left: 12px; padding-left: 22px; border-left: 2px solid var(--line); }
+  .row {
+    position: relative; display: grid; grid-template-columns: minmax(250px, 1fr) 30px minmax(300px, 1.25fr);
+    gap: 10px; align-items: center; padding: 7px 0;
+  }
+  .row::before {
+    content: ""; position: absolute; left: -22px; top: 50%; width: 18px; height: 2px; background: var(--line);
+  }
+  .row .num {
+    position: absolute; left: -34px; top: 50%; transform: translateY(-50%);
+    width: 16px; height: 16px; border-radius: 50%; background: #fff;
+    border: 1.5px solid var(--line); font-size: 10px; color: var(--muted);
+    display: flex; align-items: center; justify-content: center; font-weight: 700;
+  }
+  .cond { font-size: 13px; color: #374151; }
+  .cond code { background: #f3f4f6; border-radius: 4px; padding: 1px 4px; font-size: 12px; }
+  .arrow { color: #9ca3af; text-align: center; }
+  .algos { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pill {
+    display: inline-flex; align-items: baseline; gap: 6px;
+    border: 1px solid var(--line); background: #fff; border-radius: 6px;
+    padding: 3px 8px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px; line-height: 1.5;
+  }
+  .pill .eng { font-family: inherit; font-size: 9px; font-weight: 700; letter-spacing: .4px; color: #6b7280; }
+  .pill.aicpu { border-color: #bae6fd; background: #f0f9ff; }
+  .pill.ccu { border-color: #ddd6fe; background: #faf5ff; }
+  .pill.aiv { border-color: #99f6e4; background: #f0fdfa; }
+  .pill.dpu { border-color: #fed7aa; background: #fff7ed; }
+  .pill.dead { border-color: #e5e7eb; background: #f9fafb; color: #9ca3af; text-decoration: line-through; }
+  .pill.v2 { border-color: #ddd6fe; background: #faf5ff; }
+  .pill.new { border-color: #bfdbfe; background: #f0f9ff; }
+
+  .badge {
+    display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 7px;
+    border-radius: 999px; background: var(--amber-bg); color: var(--amber); border: 1px solid #fde68a;
+  }
+  .callout {
+    margin-top: 14px; padding: 12px 14px; border-radius: 8px;
+    background: var(--amber-bg); border: 1px solid #fde68a; color: #78350f; font-size: 13px;
+  }
+  .callout b { color: #92400e; }
+  .footnotes { font-size: 12px; color: var(--muted); }
+  .footnotes li { margin: 4px 0; }
+  .kbd { background: #f3f4f6; border: 1px solid #e5e7eb; border-radius: 4px; padding: 0 4px; font-size: 11px; }
+  @media print {
+    body { background: #fff; }
+    .page { max-width: none; padding: 0; }
+    section { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <h1>AllGather 选路决策图</h1>
+  <p class="subtitle">
+    双仓口径：<code>cann/hccl</code>（HEAD 66b4970b）+ <code>cann/hcomm</code>（HEAD 7e1e47baf）· 2026-12-03
+  </p>
+
+  <div class="note">
+    <b>怎么读：</b>
+    老流程 V1（A2 / A3 / 910 / 310P）是<strong>自上而下 if-else，先命中先返回</strong>，行号就是优先级；
+    新流程（950 / 960 / UBX / PCIE-SW）是<strong>先过滤候选、再取 cost 最小</strong>，写的是“进入候选的算法”，不是固定答案。
+  </div>
+
+  <div class="legend">
+    <span class="legend-item"><span class="swatch sw-blue"></span>hccl 新 ops_v2</span>
+    <span class="legend-item"><span class="swatch sw-purple"></span>hcomm V2（A5 旧流程）</span>
+    <span class="legend-item"><span class="swatch sw-green"></span>hcomm V1（A2/A3/910/310P）</span>
+    <span class="legend-item"><span class="swatch sw-gray"></span>注册但不可达 / 默认禁用</span>
+    <span class="legend-item"><span class="pill aicpu"><span class="eng">AICPU</span>示例</span></span>
+    <span class="legend-item"><span class="pill ccu"><span class="eng">CCU</span>示例</span></span>
+    <span class="legend-item"><span class="pill aiv"><span class="eng">AIV</span>示例</span></span>
+    <span class="legend-item"><span class="pill dpu"><span class="eng">DPU</span>示例</span></span>
+  </div>
+
+  <!-- ============ 入口 ============ -->
+  <section>
+    <h2>0. 入口分流 <span class="tag">先确认走哪条路</span></h2>
+    <div class="flow">
+      <div class="flow-root">HcclAllGather</div>
+
+      <div class="flow-row">
+        <div class="flow-branch wide">
+          <span class="edge">HCOMM &lt; 9.0</span>
+          <span class="flow-arrow">→</span>
+          <div class="node">HcclAllGatherInner</div>
+        </div>
+        <div class="flow-branch wide">
+          <span class="edge">SOC = 950 / 960</span>
+          <span class="flow-arrow">→</span>
+          <div class="node blue">hccl 新 ops_v2</div>
+        </div>
+      </div>
+
+      <div class="flow-row">
+        <div class="flow-branch wide">
+          <span class="edge">HCOMM ≥ 9.0 且其他机型</span>
+          <span class="flow-arrow">→</span>
+          <div class="node">HcclAllGatherInner</div>
+        </div>
+        <div class="flow-branch wide">
+          <span class="edge">注：HCOMM&lt;9.0 的旧包行为待确认</span>
+          <span class="flow-arrow">·</span>
+          <div class="node" style="font-weight:400;color:#6b7280;">可能无 V2 分流</div>
+        </div>
+      </div>
+
+      <div style="height:8px"></div>
+      <div class="flow-root" style="background:#374151;">HcclAllGatherInner</div>
+
+      <div class="flow-row">
+        <div class="flow-branch wide">
+          <span class="edge">SOC 含 Ascend950 / Ascend350_355e / Ascend960</span>
+          <span class="flow-arrow">→</span>
+          <div class="node purple">hcomm V2</div>
+        </div>
+        <div class="flow-branch wide">
+          <span class="edge">其他（910 / 910B / 910_93 / 310P）</span>
+          <span class="flow-arrow">→</span>
+          <div class="node green">hcomm V1</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 新流程 ============ -->
+  <section>
+    <h2>1. hccl 新 ops_v2（950 / 960 / UBX / PCIE-SW） <span class="tag blue">候选集 + cost 最小</span></h2>
+
+    <div class="grid2">
+      <div class="panel">
+        <h3><span class="dot blue"></span>成本模型路径</h3>
+        <p class="hint">触发：<code>level0Topo == MESH_1D</code>，或设备为 960（960 恒走成本模型）</p>
+
+        <div class="tree">
+          <div class="row">
+            <span class="num">1</span>
+            <div class="cond">单层 <code>MESH_1D</code></div>
+            <div class="arrow">→</div>
+            <div class="algos">
+              <span class="pill aicpu"><span class="eng">AICPU</span>SoleMesh</span>
+              <span class="pill aicpu"><span class="eng">AICPU</span>SoleMeshConcur</span>
+              <span class="pill ccu"><span class="eng">CCU</span>CcuMSAllGatherSoleMesh</span>
+              <span class="pill ccu"><span class="eng">CCU</span>CcuSchedAllGatherSoleMesh</span>
+              <span class="pill aiv"><span class="eng">AIV</span>AivAllGatherSoleMesh</span>
+            </div>
+          </div>
+
+          <div class="row">
+            <span class="num">2</span>
+            <div class="cond">两层 <code>MESH_1D</code>，常规数据</div>
+            <div class="arrow">→</div>
+            <div class="algos">
+              <span class="pill aicpu"><span class="eng">AICPU</span>ParallelMeshNHR</span>
+              <span class="pill ccu"><span class="eng">CCU</span>CcuSchedAllGatherParallelMeshNHR</span>
+              <span class="pill aicpu"><span class="eng">AICPU</span>SoleNHR</span>
+            </div>
+          </div>
+
+          <div class="row">
+            <span class="num">3</span>
+            <div class="cond">两层 <code>MESH_1D</code>，总数据量 &gt; 4GB</div>
+            <div class="arrow">→</div>
+            <div class="algos">
+              <span class="pill aicpu"><span class="eng">AICPU</span>SequenceMeshConcurNHR</span>
+            </div>
+          </div>
+
+          <div class="row">
+            <span class="num">4</span>
+            <div class="cond">三层 <code>MESH_1D</code>、对称</div>
+            <div class="arrow">→</div>
+            <div class="algos">
+              <span class="pill aicpu"><span class="eng">AICPU</span>SequenceMeshConcurNHRNHR</span>
+              <span class="pill aicpu"><span class="eng">AICPU</span>ParallelNHRNHR</span>
+            </div>
+          </div>
+
+          <div class="row">
+            <span class="num">5</span>
+            <div class="cond">3~4 级 + <code>rail</code> 轨层</div>
+            <div class="arrow">→</div>
+            <div class="algos">
+              <span class="pill aicpu"><span class="eng">AICPU</span>SequenceMeshNHR</span>
+            </div>
+          </div>
+        </div>
+        <div class="caveat">同一场景可能有多个候选，最终由 cost 决定；表中不是固定答案。</div>
+      </div>
+
+      <div class="panel">
+        <h3><span class="dot blue"></span>显式选择器路径</h3>
+        <p class="hint">触发：<code>level0Topo</code> 不是 MESH_1D（CLOS / MESH_1D_CLOS / hostDPU / NDA）</p>
+
+        <div class="tree">
+          <div class="row">
+            <span class="num">1</span>
+            <div class="cond">对称 8 卡/module + <code>topLevelUboe</code></div>
+            <div class="arrow">→</div>
+            <div class="algos">
+              <span class="pill aicpu"><span class="eng">AICPU</span>PipeLineMeshNHR <small>（2 级）</small></span>
+              <span class="pill aicpu"><span class="eng">AICPU</span>PipeLineMeshNHRNHR <small>（3 级）</small></span>
+            </div>
+          </div>
+
+          <div class="row">
+            <span class="num">2</span>
+            <div class="cond">3 级对称、非 8 卡/module + UBoE</div>
+            <div class="arrow">→</div>
+            <div class="algos">
+              <span class="pill aicpu"><span class="eng">AICPU</span>ParallelNHRNHR <small>（物理 3、执行 2）</small></span>
+            </div>
+          </div>
+
+          <div class="row">
+            <span class="num">3</span>
+            <div class="cond">多层纯 <code>CLOS</code></div>
+            <div class="arrow">→</div>
+            <div class="algos">
+              <span class="pill aicpu"><span class="eng">AICPU</span>SoleNHRMultiLink</span>
+            </div>
+          </div>
+
+          <div class="row">
+            <span class="num">4</span>
+            <div class="cond">UBX：<code>MESH_1D_CLOS</code> 且非 PcieMix</div>
+            <div class="arrow">→</div>
+            <div class="algos">
+              <span class="pill aicpu"><span class="eng">AICPU</span>ConcurMeshNHR <small>（≤4P）</small></span>
+              <span class="pill aicpu"><span class="eng">AICPU</span>ParallelMeshNHRMultiJetty</span>
+              <span class="pill aicpu"><span class="eng">AICPU</span>PipeLineMeshNHR</span>
+              <span class="pill aicpu"><span class="eng">AICPU</span>SoleMesh / SoleNHR</span>
+              <span class="pill ccu"><span class="eng">CCU</span>ConcurMeshNHRMultiLink</span>
+              <span class="pill ccu"><span class="eng">CCU</span>ParallelMeshNHRMultiLink</span>
+            </div>
+          </div>
+
+          <div class="row">
+            <span class="num">5</span>
+            <div class="cond">PCIE-SW：<code>level0PcieMix</code></div>
+            <div class="arrow">→</div>
+            <div class="algos">
+              <span class="pill aicpu"><span class="eng">AICPU</span>SoleMesh</span>
+              <span class="pill aicpu"><span class="eng">AICPU</span>ParallelMeshNHR</span>
+              <span class="pill aicpu"><span class="eng">AICPU</span>PipeLineMeshNHR</span>
+            </div>
+          </div>
+
+          <div class="row">
+            <span class="num">6</span>
+            <div class="cond">2Die：<code>TWO_DIE_REGULAR</code></div>
+            <div class="arrow">→</div>
+            <div class="algos">
+              <span class="pill ccu"><span class="eng">CCU_MS</span>SoleMesh2Die</span>
+              <span class="pill ccu"><span class="eng">CCU_SCHED</span>SoleMesh2Die</span>
+            </div>
+          </div>
+
+          <div class="row">
+            <span class="num">7</span>
+            <div class="cond">host-DPU：<code>isHostDpuOnly</code></div>
+            <div class="arrow">→</div>
+            <div class="algos">
+              <span class="pill dpu"><span class="eng">DPU</span>SequenceMeshNHR</span>
+              <span class="pill dpu"><span class="eng">DPU</span>SequenceNHRNHRNDA</span>
+              <span class="pill dpu"><span class="eng">DPU</span>PipeLineMeshNHRNHR</span>
+              <span class="pill dpu"><span class="eng">DPU</span>PipeLineMeshNHRNHRNDA</span>
+            </div>
+          </div>
+
+          <div class="row">
+            <span class="num">8</span>
+            <div class="cond">950 专属：AIV_URMA + CANN≥9.2</div>
+            <div class="arrow">→</div>
+            <div class="algos">
+              <span class="pill aiv"><span class="eng">AIV_URMA</span>SequenceMeshConcurMesh</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <b>960 专属：</b>960 恒走成本模型；<code>CcuSchedAllGatherSoleMeshConcur</code> 是唯一显式限定 960 的算法，要求
+      <code>netLayerNum &gt; 1</code>，并受数据量（&gt;16MB）与两级组网条件影响。
+    </div>
+  </section>
+
+  <!-- ============ V1 ============ -->
+  <section>
+    <h2>2. hcomm V1（A2 / A3 / 910 / 310P） <span class="tag green">自上而下，先命中先返回</span></h2>
+
+    <div class="grid2">
+      <!-- A2 -->
+      <div class="panel">
+        <h3><span class="dot green"></span>A2 / 910B</h3>
+        <p class="hint">两级：L0 Server 内 Mesh/多流；L1 Server 间 Ring/NHR/NHR_V1/NB/HD</p>
+        <div class="tree">
+          <div class="row"><span class="num">1</span><div class="cond"><code>rankSize == 1</code></div><div class="arrow">→</div><div class="algos"><span class="pill v1" style="border-color:#a7f3d0;background:#ecfdf5;">AllGatherSingleExecutor</span></div></div>
+          <div class="row"><span class="num">2</span><div class="cond">AIV + 单 Mesh + 单算子 + 数据≤小阈值</div><div class="arrow">→</div><div class="algos"><span class="pill aiv"><span class="eng">AIV</span>MeshAivSmallCountExecutor</span></div></div>
+          <div class="row"><span class="num">3</span><div class="cond">AIV + 单 Mesh + 其余</div><div class="arrow">→</div><div class="algos"><span class="pill aiv"><span class="eng">AIV</span>MeshAivExecutor</span></div></div>
+          <div class="row"><span class="num">4</span><div class="cond">AIV + RDMA 条件（Mesh + CCL≥16MB + 数据约束）</div><div class="arrow">→</div><div class="algos"><span class="pill aiv"><span class="eng">AIV</span>AivRdmaExecutor</span></div></div>
+          <div class="row"><span class="num">5</span><div class="cond">Mesh + 单算子 + 单 Mesh Aggregation</div><div class="arrow">→</div><div class="algos"><span class="pill v1" style="border-color:#a7f3d0;background:#ecfdf5;">AllGatherMeshOpbaseExecutor</span></div></div>
+          <div class="row"><span class="num">6</span><div class="cond">Mesh + 单算子 + level1=Pipeline</div><div class="arrow">→</div><div class="algos"><span class="pill v1" style="border-color:#a7f3d0;background:#ecfdf5;">AllGatherMeshOpbasePipelineExecutor</span></div></div>
+          <div class="row"><span class="num">7</span><div class="cond">Mesh + 图模式 + 多 module +（数据&gt;1MB 或 module≤4 或 Pipeline）</div><div class="arrow">→</div><div class="algos"><span class="pill v1" style="border-color:#a7f3d0;background:#ecfdf5;">AllGatherMeshGraphPipelineExecutor</span></div></div>
+          <div class="row"><span class="num">8</span><div class="cond">Mesh +（单算子 或 数据&gt;1MB）</div><div class="arrow">→</div><div class="algos"><span class="pill v1" style="border-color:#a7f3d0;background:#ecfdf5;">AllGatherMeshExecutor</span></div></div>
+          <div class="row"><span class="num">9</span><div class="cond">Mesh + 图模式 + 数据≤1MB</div><div class="arrow">→</div><div class="algos"><span class="pill v1" style="border-color:#a7f3d0;background:#ecfdf5;">AllGatherMeshGraphExecutor</span></div></div>
+          <div class="row"><span class="num">10</span><div class="cond">Ring 拓扑</div><div class="arrow">→</div><div class="algos"><span class="pill v1" style="border-color:#a7f3d0;background:#ecfdf5;">AllGatherRingExecutor</span></div></div>
+          <div class="row"><span class="num">11</span><div class="cond">其余</div><div class="arrow">→</div><div class="algos"><span class="pill v1" style="border-color:#a7f3d0;background:#ecfdf5;">AllGatherComm</span></div></div>
+        </div>
+      </div>
+
+      <!-- A3 -->
+      <div class="panel">
+        <h3><span class="dot green"></span>A3 / 910_93</h3>
+        <p class="hint">多超节点：L2→L1→L0；单超节点 L2 跳过 → 2 级；单 Server → 1 级</p>
+        <div class="tree">
+          <div class="row"><span class="num">1</span><div class="cond"><code>rankSize == 1</code></div><div class="arrow">→</div><div class="algos"><span class="pill v1" style="border-color:#a7f3d0;background:#ecfdf5;">AllGatherSingleExecutor</span></div></div>
+          <div class="row"><span class="num">2</span><div class="cond">AIV + 跨节点</div><div class="arrow">→</div><div class="algos"><span class="pill aiv"><span class="eng">AIV</span>MeshAivFor91093Executor</span></div></div>
+          <div class="row"><span class="num">3</span><div class="cond">AIV + 单节点 + 小数据</div><div class="arrow">→</div><div class="algos"><span class="pill aiv"><span class="eng">AIV</span>MeshAivSmallCountExecutor</span></div></div>
+          <div class="row"><span class="num">4</span><div class="cond">AIV + 其余</div><div class="arrow">→</div><div class="algos"><span class="pill aiv"><span class="eng">AIV</span>MeshAivExecutor</span></div></div>
+          <div class="row"><span class="num">5</span><div class="cond">2P HCCS+SIO</div><div class="arrow">→</div><div class="algos"><span class="pill dead"><span class="eng">DEAD</span>AllGatherHccsSioExecutor</span></div></div>
+          <div class="row"><span class="num">6</span><div class="cond">多 module 异构 + 多超节点异构</div><div class="arrow">→</div><div class="algos"><span class="pill v1" style="border-color:#a7f3d0;background:#ecfdf5;">AllGatherComm</span></div></div>
+          <div class="row"><span class="num">7</span><div class="cond">多 module 异构 + 单超节点（ARS）</div><div class="arrow">→</div><div class="algos"><span class="pill v1" style="border-color:#a7f3d0;background:#ecfdf5;">AllGatherARSFor91093Executor</span></div></div>
+          <div class="row"><span class="num">8</span><div class="cond">多超节点 + 小数据（≤16KB）</div><div class="arrow">→</div><div class="algos"><span class="pill v1" style="border-color:#a7f3d0;background:#ecfdf5;">AllGatherComm（HD）</span></div></div>
+          <div class="row"><span class="num">9</span><div class="cond">单 Pod + 小数据</div><div class="arrow">→</div><div class="algos"><span class="pill v1" style="border-color:#a7f3d0;background:#ecfdf5;">AllGatherSmallCount</span></div></div>
+          <div class="row"><span class="num">10</span><div class="cond">多超节点 + 中等数据（≤256KB）</div><div class="arrow">→</div><div class="algos"><span class="pill v1" style="border-color:#a7f3d0;background:#ecfdf5;">AllGatherMidCountFor91093Executor</span></div></div>
+          <div class="row"><span class="num">11</span><div class="cond">零拷贝/对称内存 + 多超节点 + Pipeline</div><div class="arrow">→</div><div class="algos"><span class="pill v1" style="border-color:#a7f3d0;background:#ecfdf5;">RingZerocopyPipelineExecutor</span></div></div>
+          <div class="row"><span class="num">12</span><div class="cond">零拷贝/对称内存 + Server&lt;4 或 AHC</div><div class="arrow">→</div><div class="algos"><span class="pill v1" style="border-color:#a7f3d0;background:#ecfdf5;">RingZerocopyExecutor</span></div></div>
+          <div class="row"><span class="num">13</span><div class="cond">零拷贝/对称内存 + 其余</div><div class="arrow">→</div><div class="algos"><span class="pill v1" style="border-color:#a7f3d0;background:#ecfdf5;">RingZerocopyExchangeExecutor</span></div></div>
+          <div class="row"><span class="num">14</span><div class="cond">多超节点 + 大数据 + 环拓扑 + 单算子</div><div class="arrow">→</div><div class="algos"><span class="pill v1" style="border-color:#a7f3d0;background:#ecfdf5;">PipelineFor91093Executor</span></div></div>
+          <div class="row"><span class="num">15</span><div class="cond">其余：Unified March / 双环 / 单环 / 其他</div><div class="arrow">→</div><div class="algos">
+            <span class="pill v1" style="border-color:#a7f3d0;background:#ecfdf5;">SemiRingExecutor</span>
+            <span class="pill v1" style="border-color:#a7f3d0;background:#ecfdf5;">AlignedDoubleRingFor91093</span>
+            <span class="pill v1" style="border-color:#a7f3d0;background:#ecfdf5;">RingFor91093Executor</span>
+            <span class="pill v1" style="border-color:#a7f3d0;background:#ecfdf5;">AllGatherComm</span>
+          </div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid2" style="margin-top:20px;">
+      <div class="panel">
+        <h3><span class="dot green"></span>910（旧 Atlas 训练）</h3>
+        <div class="tree">
+          <div class="row"><span class="num">1</span><div class="cond"><code>rankSize == 1</code></div><div class="arrow">→</div><div class="algos"><span class="pill v1" style="border-color:#a7f3d0;background:#ecfdf5;">AllGatherSingleExecutor</span></div></div>
+          <div class="row"><span class="num">2</span><div class="cond">4P / 2P Mesh</div><div class="arrow">→</div><div class="algos"><span class="pill v1" style="border-color:#a7f3d0;background:#ecfdf5;">AllGatherMeshExecutor</span></div></div>
+          <div class="row"><span class="num">3</span><div class="cond">单环 / 8P 环</div><div class="arrow">→</div><div class="algos"><span class="pill v1" style="border-color:#a7f3d0;background:#ecfdf5;">AllGatherRingExecutor</span></div></div>
+          <div class="row"><span class="num">4</span><div class="cond">其余</div><div class="arrow">→</div><div class="algos"><span class="pill v1" style="border-color:#a7f3d0;background:#ecfdf5;">AllGatherComm</span></div></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3><span class="dot green"></span>310P（Atlas 300I Duo）</h3>
+        <div class="tree">
+          <div class="row"><span class="num">1</span><div class="cond"><code>rankSize == 1</code></div><div class="arrow">→</div><div class="algos"><span class="pill v1" style="border-color:#a7f3d0;background:#ecfdf5;">AllGatherSingleExecutor</span></div></div>
+          <div class="row"><span class="num">2</span><div class="cond">1KB &lt; count ≤ 320KB 且 rankSize ≤ 8</div><div class="arrow">→</div><div class="algos"><span class="pill v1" style="border-color:#a7f3d0;background:#ecfdf5;">AllGatherSlimRingFor310PExecutor</span></div></div>
+          <div class="row"><span class="num">3</span><div class="cond">其余</div><div class="arrow">→</div><div class="algos"><span class="pill v1" style="border-color:#a7f3d0;background:#ecfdf5;">AllGatherFor310PExecutor</span></div></div>
+        </div>
+        <div class="caveat">310P 仅节点内，不跨节点分级。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 脚注 ============ -->
+  <section>
+    <h2>3. 三个容易误读的点</h2>
+    <ol class="footnotes" style="font-size:13px;color:#374151;line-height:1.9;">
+      <li><b>A3 不是恒定三级：</b>L2 由 <code>level2RankSize &gt; 1</code> 门控；单超节点 A3 是 2 级，单 Server 只有 L0。</li>
+      <li><b>成本模型行不是固定答案：</b>950 的 MESH_1D / 960 走候选集 + cost；只有“显式选择器”行是分支直接返回。</li>
+      <li><b>RHD 系列默认不可选：</b><code>*SequenceMeshRHD</code>、<code>*RHDRHD</code>、两个 DPU RHD 变体的 <code>topoCustomCheck</code> 恒 false，只有 <code>HCCL_ALGO</code> 显式指定或 tuner 接管才启用。</li>
+    </ol>
+    <p class="caveat" style="margin-top:10px;">
+      证据与逐条条件见同目录 <code>AllGather分级通信-机型与算法适配.md</code>。
+    </p>
+  </section>
+
+</div>
+</body>
+</html>

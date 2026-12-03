@@ -25,7 +25,7 @@ HCCL 的通信模型分为**网络语义**与**内存语义**两类（`comm_mode
 | **典型层级** | L1 / L2（Server 间 / 超节点间） | L0（Server 内） |
 | **详见** | [roce_rdma.md](/HCCL-HCOMM/参考手册/协议与传输/roce_rdma.md)、[ub_network.md](/HCCL-HCOMM/参考手册/协议与传输/UB网络.md) | [ub_mem.md](/HCCL-HCOMM/参考手册/协议与传输/ub_mem.md)、[hccs_pcie.md](/HCCL-HCOMM/参考手册/协议与传输/hccs_pcie.md) |
 
-![网络语义模型](/images/cann/hccl/wiki/architecture/semantic_communication.png) ![内存语义模型](/images/cann/hccl/wiki/architecture/memory_semantic_model.png)
+![网络语义模型](../../../public/images/cann/hccl/wiki/architecture/semantic_communication.png) ![内存语义模型](../../../public/images/cann/hccl/wiki/architecture/memory_semantic_model.png)
 
 > 图源：`hcomm/docs/zh/comm_op_dev_guide/prog_models_concepts/figures/semantic_communication.png`、`memory_semantic_model.png`。选择哪种语义**取决于底层协议与场景需求**。
 
@@ -114,11 +114,11 @@ flowchart TB
 
 > **组合关系**：Channel = 两端通信设备 + 通信协议 + N 个 Notify。
 
-![HCCL 通信模型](/images/cann/hccl/wiki/architecture/hccl_communication_model.png)
+![HCCL 通信模型](../../../public/images/cann/hccl/wiki/architecture/hccl_communication_model.png)
 
 > 图源：`hcomm/docs/zh/comm_op_dev_guide/prog_models_concepts/figures/hccl_communication_model.png`
 
-![基础通信模型](/images/cann/hccl/wiki/architecture/base_comm_model.excalidraw.svg)
+![基础通信模型](../../../public/images/cann/hccl/wiki/architecture/base_comm_model.excalidraw.svg)
 
 > 图源：`hccl/docs/zh/architecture/diagrams/base_comm_model.excalidraw.svg`
 
@@ -126,8 +126,8 @@ flowchart TB
 
 | 协议 | Channel 内部 | 图 |
 | --- | --- | --- |
-| **RoCE** | 1~N 个 **QP**（Queue Pair）+ N 个 **Notify** | ![RoCE Channel](/images/cann/hccl/wiki/architecture/roce_channel_model.png) |
-| **CCU（UB）** | N 个 **Notify**（同步寄存器）+ N 个 **Variable**（通用寄存器） | ![CCU Channel](/images/cann/hccl/wiki/architecture/ccu_channel.png) |
+| **RoCE** | 1~N 个 **QP**（Queue Pair）+ N 个 **Notify** | ![RoCE Channel](../../../public/images/cann/hccl/wiki/architecture/roce_channel_model.png) |
+| **CCU（UB）** | N 个 **Notify**（同步寄存器）+ N 个 **Variable**（通用寄存器） | ![CCU Channel](../../../public/images/cann/hccl/wiki/architecture/ccu_channel.png) |
 
 > RoCE Channel 建链时对应 QP 建链；CCU Channel 额外支持 Variable（与对端同步寄存器数据），是 CCU 相对 RoCE 的增强。详见 [roce_rdma.md](/HCCL-HCOMM/参考手册/协议与传输/roce_rdma.md)、[ccu.md](/HCCL-HCOMM/参考手册/通信引擎/ccu.md)。
 

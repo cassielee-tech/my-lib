@@ -37,11 +37,11 @@ flowchart LR
 | **下发** | CANN 层，`AscendCL@OpType::ALLGATHER` | host 侧编排下发，一次对应一个算子下发 |
 | **执行** | Communication(HCCL) 层 | device 侧异步执行 |
 
-![通信算子下发](/images/cann/hccl/wiki/hierarchical/comm_op_dispatch.png)
+![通信算子下发](../../../public/images/cann/hccl/wiki/hierarchical/comm_op_dispatch.png)
 
 > 图源：`hccl/docs/zh/user_guide/perf_analysis/figures/comm_op_dispatch.png`
 
-![通信算子执行](/images/cann/hccl/wiki/hierarchical/comm_op_execution.png)
+![通信算子执行](../../../public/images/cann/hccl/wiki/hierarchical/comm_op_execution.png)
 
 > 图源：`hccl/docs/zh/user_guide/perf_analysis/figures/comm_op_execution.png`
 
@@ -63,7 +63,7 @@ Communication(HCCL) 层的结构：
 
 ### 3.1 同步任务
 
-![同步任务](/images/cann/hccl/wiki/profiling/syn_task.png)
+![同步任务](../../../public/images/cann/hccl/wiki/profiling/syn_task.png)
 
 > 图源：`hccl/docs/zh/user_guide/perf_analysis/figures/syn_task.png`
 
@@ -77,7 +77,7 @@ Communication(HCCL) 层的结构：
 
 ### 3.2 数据通信任务
 
-![数据通信任务](/images/cann/hccl/wiki/profiling/data_comm_task.png)
+![数据通信任务](../../../public/images/cann/hccl/wiki/profiling/data_comm_task.png)
 
 > 图源：`hccl/docs/zh/user_guide/perf_analysis/figures/data_comm_task.png`
 

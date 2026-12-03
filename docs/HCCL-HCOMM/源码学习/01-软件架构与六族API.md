@@ -29,11 +29,11 @@
 
 ### 2. 三层结构总览
 
-![HCCL 在 CANN 架构中的位置（图源：HCCL 官方文档）](/images/cann/hccl/official/architecture.png)
+![HCCL 在 CANN 架构中的位置（图源：HCCL 官方文档）](../../public/images/cann/hccl/official/architecture.png)
 
 先用一张图看三层结构在源码仓中的落点：HCCL 算子层在 hccl 仓，域管理与基础通信在 hcomm 仓的两大模块：
 
-![HCCL & HCOMM 软件分层逻辑视图（图源：HCCL 官方文档）](/images/cann/hccl/official/hccl-hcomm-logical-view.svg)
+![HCCL & HCOMM 软件分层逻辑视图（图源：HCCL 官方文档）](../../public/images/cann/hccl/official/hccl-hcomm-logical-view.svg)
 
 | 软件层次 | 职责 | 代码位置 |
 | --- | --- | --- |
@@ -51,7 +51,7 @@ hcomm 仓两大模块的内部目录（`communicator/`、`rank_graph/`、`primit
 
 分层不是内部洁癖，而是直接决定了对外暴露的接口层次：
 
-![HCCL & HCOMM 对外接口分层：L1 算子 / L2 通信域与拓扑资源 / L3 原语与资源（图源：HCCL 官方文档）](/images/cann/hccl/official/hccl-hcomm-api.svg)
+![HCCL & HCOMM 对外接口分层：L1 算子 / L2 通信域与拓扑资源 / L3 原语与资源（图源：HCCL 官方文档）](../../public/images/cann/hccl/official/hccl-hcomm-api.svg)
 
 | 层次 | 接口（头文件族） | 仓 | 面向 | 职责 |
 | --- | --- | --- | --- | --- |

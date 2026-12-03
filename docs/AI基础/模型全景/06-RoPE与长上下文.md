@@ -30,7 +30,7 @@
 
 如果把输入 Token 的顺序整体打乱，且不加入任何位置线索，自注意力也会以相同方式打乱输出。换句话说，它能看到“有哪些 Token”，却无法仅凭注意力公式区分“我爱于金凤”和“于金凤爱我”。自然语言的顺序会改变含义，因此必须把位置注入模型。
 
-![没有位置时，注意力只能随输入一起置换](/images/llm/attention-without-position.svg)
+![没有位置时，注意力只能随输入一起置换](../../public/images/llm/attention-without-position.svg)
 
 常见方法包括：
 
@@ -69,7 +69,7 @@ $$
 
 旋转只改变方向，不改变向量长度。RoPE 将每个注意力头的维度两两配对，例如 $D=8$ 时形成 `(0,1)`、`(2,3)`、`(4,5)`、`(6,7)` 四个二维平面；位置越靠后，旋转角度越大。
 
-![RoPE 在二维平面旋转向量，相对角度只由位置差决定](/images/llm/rope-relative-rotation.svg)
+![RoPE 在二维平面旋转向量，相对角度只由位置差决定](../../public/images/llm/rope-relative-rotation.svg)
 
 ### 3. RoPE 怎样进入 Attention
 
@@ -84,7 +84,7 @@ $$
 Attention(Q,K,V)=\operatorname{softmax}\left(\frac{Q'K'^T}{\sqrt{D}}+Mask\right)V
 $$
 
-![RoPE 在注意力计算链路中的准确位置](/images/llm/rope-attention-flow.svg)
+![RoPE 在注意力计算链路中的准确位置](../../public/images/llm/rope-attention-flow.svg)
 
 这一区分很重要：
 
@@ -130,7 +130,7 @@ $$
 
 高频维度对旋转得快，擅长区分邻近位置；低频维度对旋转得慢，可以表达更长距离。模型把多个尺度组合起来判断两个 Token 的位置关系。
 
-![不同频率共同编码近距离和远距离](/images/llm/rope-multi-frequency.svg)
+![不同频率共同编码近距离和远距离](../../public/images/llm/rope-multi-frequency.svg)
 
 具体实现中的维度排列、频率公式和 `base` 可能不同，阅读源码时要以对应模型配置为准。
 

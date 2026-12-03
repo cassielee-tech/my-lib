@@ -16,7 +16,7 @@
 
 **AHC 的核心思想**：基于拓扑将通信域内 NPU 及各 NPU 上的数据**重新分组**——组内充分利用高速网络带宽，组间实现基于**"逻辑同号卡"**的非对称拼接。
 
-![AHC 基于逻辑同号卡实现 AllReduce 过程（5 个 rank，2+3 两个分组）](/images/cann/hccl/wiki/algorithms/ahc_allreduce_5rank_flow.png)
+![AHC 基于逻辑同号卡实现 AllReduce 过程（5 个 rank，2+3 两个分组）](../../../public/images/cann/hccl/wiki/algorithms/ahc_allreduce_5rank_flow.png)
 
 > 图源：`hccl/docs/zh/user_guide/coll_algo_intro/figures/ahc_allreduce_5rank_flow.png`
 

@@ -44,7 +44,7 @@ AI 编程的发展可以粗略分成五个阶段：
 - 失败后的反馈与修正；
 - 权限控制和人工确认。
 
-![AI Coding 从局部补全走向项目级智能体协作](/images/essays/ai-coding-evolution.svg)
+![AI Coding 从局部补全走向项目级智能体协作](../public/images/essays/ai-coding-evolution.svg)
 
 ## 二、一个 Coding Agent 是怎样组成的
 
@@ -106,7 +106,7 @@ AI 编程的发展可以粗略分成五个阶段：
 - 改动是否超出任务范围；
 - Git Diff 是否符合预期。
 
-![现代 Coding Agent 的六层协作结构](/images/essays/coding-agent-stack.svg)
+![现代 Coding Agent 的六层协作结构](../public/images/essays/coding-agent-stack.svg)
 
 ## 三、主流工具的四种形态
 
@@ -174,7 +174,7 @@ AI 完成修改后至少要经历：
 
 让一次提交只表达一个目的。出现问题时能够定位是哪一步引入的，也可以在不破坏其他成果的情况下回退。
 
-![人机协作不是一次生成，而是可验证的小步闭环](/images/essays/human-ai-development-loop.svg)
+![人机协作不是一次生成，而是可验证的小步闭环](../public/images/essays/human-ai-development-loop.svg)
 
 ## 五、AI Coding 的能力边界
 

@@ -24,7 +24,7 @@
 
 > 内存语义 vs 网络语义的核心差异：内存语义下 **Channel 的建立表示两个通信对象之间的内存映射功能被启用，不用于通信对象间的通信**；数据面通信使用的网络口由内存映射机制决定（`comm_model.md`）。
 
-![内存语义模型](/images/cann/hccl/wiki/architecture/memory_semantic_model.png)
+![内存语义模型](../../../public/images/cann/hccl/wiki/architecture/memory_semantic_model.png)
 
 > 图源：`hcomm/docs/zh/comm_op_dev_guide/prog_models_concepts/figures/memory_semantic_model.png`
 

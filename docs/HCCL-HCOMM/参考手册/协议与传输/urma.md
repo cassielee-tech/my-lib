@@ -147,13 +147,13 @@ flowchart LR
 
 CCU 引擎的数据搬运全部经 URMA（`comm_engine.md` CCU 执行流程第 3 步："CCU 执行对应的指令流，并利用 URMA 完成数据搬运"）：
 
-![CCU 加速](/images/cann/hccl/wiki/architecture/ccu_communication.png)
+![CCU 加速](../../../public/images/cann/hccl/wiki/architecture/ccu_communication.png)
 
 > 图源：`hcomm/docs/zh/comm_op_dev_guide/prog_models_concepts/figures/ccu_communication.png`
 
 CCU 的数据搬运能力（本地内存↔CcuBuffer↔远端内存）底层即 URMA WQE：
 
-![CCU 数据搬运](/images/cann/hccl/wiki/engine/ccu_datacopy.png)
+![CCU 数据搬运](../../../public/images/cann/hccl/wiki/engine/ccu_datacopy.png)
 
 > 图源：`hcomm/docs/zh/comm_op_dev_guide/prog_models_concepts/figures/ccu_datacopy.png`。CCU 的 Jetty 模式为 `HrtJettyMode::CCU_CCUM_CACHE`，JFC 模式为 `HrtUbJfcMode::CCU_POLL`（`ccu_jetty.cpp:32-34`），详见 [../engine/ccu.md §13](/HCCL-HCOMM/参考手册/通信引擎/ccu.md)。
 

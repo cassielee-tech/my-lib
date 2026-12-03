@@ -26,7 +26,7 @@ HCCL 采用**细粒度的分级流水（pipeline）算法**，通过**挖掘通�
 
 以 AllGather 为例，Server 间通信选择 **Ring** 算法，Server 内通信选择 **FullMesh** 算法：
 
-![AllGather 算子 Pipeline 算法示意图](/images/cann/hccl/wiki/algorithms/pipeline.png)
+![AllGather 算子 Pipeline 算法示意图](../../../public/images/cann/hccl/wiki/algorithms/pipeline.png)
 
 > 图源：`hccl/docs/zh/user_guide/coll_algo_intro/figures/pipeline.png`
 
@@ -48,7 +48,7 @@ flowchart TB
 
 ### 1.4 Rank0 视角的全部传输任务编排
 
-![AllGather 算子 Pipeline 算法时序示意图](/images/cann/hccl/wiki/algorithms/allgather_pipeline.png)
+![AllGather 算子 Pipeline 算法时序示意图](../../../public/images/cann/hccl/wiki/algorithms/allgather_pipeline.png)
 
 > 图源：`hccl/docs/zh/user_guide/coll_algo_intro/figures/allgather_pipeline.png`
 

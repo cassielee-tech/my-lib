@@ -10,7 +10,7 @@
 
 **功能**：点对点通信 Send 操作接口，将**当前节点指定位置的数据发送至目的节点**。
 
-![Send/Recv 示意](/images/cann/hccl/wiki/operators/send_recv.png)
+![Send/Recv 示意](../../../public/images/cann/hccl/wiki/operators/send_recv.png)
 
 > 图源：`hccl/docs/zh/api_ref/comm_op_interface/figures/send_recv.png`
 

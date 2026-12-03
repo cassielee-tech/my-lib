@@ -11,7 +11,7 @@
 
 > 每个节点都接收按照 rank id 重新排序后的数据集合，即**每个节点的 AllGather 输出都是一样的**。
 
-![AllGather 示意](/images/cann/hccl/wiki/operators/allgather.png)
+![AllGather 示意](../../../public/images/cann/hccl/wiki/operators/allgather.png)
 
 > 图源：`hccl/docs/zh/api_ref/comm_op_interface/figures/allgather.png`
 
@@ -50,7 +50,7 @@ HcclResult HcclAllGather(void *sendBuf, void *recvBuf, uint64_t sendCount, HcclD
 | 阶段一 | **L0** | Server 内 AllGather | **先层内后层间**——保证 Server 间通信数据块的**连续性** |
 | 阶段二 | **L1** | Server 间 AllGather | 每个 Server 已持有本 Server 全量数据，跨机只需交换 Server 粒度分片 |
 
-![AllGather 分级通信流程](/images/cann/hccl/wiki/algorithms/allgather_hierarchical_flow.png)
+![AllGather 分级通信流程](../../../public/images/cann/hccl/wiki/algorithms/allgather_hierarchical_flow.png)
 
 > 图源：`hccl/docs/zh/user_guide/coll_algo_intro/figures/allgather_hierarchical_flow.png`
 > 官方说明：AllGather 算子要求**第 i 个 rank 的输入数据出现在结果的第 i 个位置上**，为了保证 Server 间通信数据块的连续性，首先在 Server 内执行 AllGather，再在 Server 间执行。

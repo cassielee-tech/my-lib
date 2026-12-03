@@ -10,7 +10,7 @@
 
 **功能**：将通信域内所有节点的输入数据进行相加（或其他归约操作）后，再把结果发送到所有节点的输出 buffer，其中归约操作类型由 `op` 参数指定。
 
-![AllReduce 示意](/images/cann/hccl/wiki/operators/allreduce.png)
+![AllReduce 示意](../../../public/images/cann/hccl/wiki/operators/allreduce.png)
 
 > 图源：`hccl/docs/zh/api_ref/comm_op_interface/figures/allreduce.png`
 
@@ -60,7 +60,7 @@ AllReduce 的输出是**完整归约结果**，因此拆解为 RS + AG 两阶段
 | 阶段二 | **L1** | Server 间 AllReduce | 只在 Server 间交换已归约分片，最贵链路跑最少数据 |
 | 阶段三 | **L0** | Server 内 AllGather | 用高带宽链路把结果在 Server 内广播回去 |
 
-![AllReduce 分级通信流程](/images/cann/hccl/wiki/algorithms/allreduce_hierarchical_flow.png)
+![AllReduce 分级通信流程](../../../public/images/cann/hccl/wiki/algorithms/allreduce_hierarchical_flow.png)
 
 > 图源：`hccl/docs/zh/user_guide/coll_algo_intro/figures/allreduce_hierarchical_flow.png`
 

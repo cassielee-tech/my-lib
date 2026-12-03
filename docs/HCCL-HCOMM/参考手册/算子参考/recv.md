@@ -10,7 +10,7 @@
 
 **功能**：点对点通信 Receive 操作接口，**从源节点接收数据到当前节点的指定位置上**。
 
-![Send/Recv 示意](/images/cann/hccl/wiki/operators/send_recv.png)
+![Send/Recv 示意](../../../public/images/cann/hccl/wiki/operators/send_recv.png)
 
 > 图源：`hccl/docs/zh/api_ref/comm_op_interface/figures/send_recv.png`
 

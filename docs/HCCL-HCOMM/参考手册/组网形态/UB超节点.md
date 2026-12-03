@@ -74,7 +74,7 @@ CCU（Collective Communication Unit，集合通信加速单元）是**位于 IO 
 2. CCU Kernel 被调度器调度后发送至 CCU 执行
 3. CCU 执行对应指令流，并利用 **URMA（Unified Remote Memory Access，统一远端内存访问）**完成数据搬运
 
-![CCU 加速](/images/cann/hccl/wiki/architecture/ccu_communication.png)
+![CCU 加速](../../../public/images/cann/hccl/wiki/architecture/ccu_communication.png)
 
 > **要点**：CCU 执行预置的 CCU 指令流（经 URMA 搬运数据）；**高带宽、低时延**且少占计算核与访存带宽，但**受片上资源限制、支持的通信域数量有限**（Ascend 950PR&950DT 系列产品）。
 

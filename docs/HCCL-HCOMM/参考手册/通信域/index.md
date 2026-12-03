@@ -13,7 +13,7 @@
 
 ## 1. 通信域与 rank
 
-![集合通信模型](/images/cann/hccl/wiki/architecture/coll_comm_model.excalidraw.svg)
+![集合通信模型](../../../public/images/cann/hccl/wiki/architecture/coll_comm_model.excalidraw.svg)
 
 > 图源：`hccl/docs/zh/architecture/diagrams/coll_comm_model.excalidraw.svg`
 
@@ -41,7 +41,7 @@ flowchart LR
     F --> G["释放内存/Stream/Device 资源"]
 ```
 
-![集合通信操作流程](/images/cann/hccl/wiki/architecture/hccl_operation_flow.png)
+![集合通信操作流程](../../../public/images/cann/hccl/wiki/architecture/hccl_operation_flow.png)
 
 > 图源：`hccl/docs/zh/user_guide/figures/hccl_operation_flow.png`
 

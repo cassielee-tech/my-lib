@@ -1,5 +1,41 @@
+import { posix } from 'node:path'
 import { defineConfig } from 'vitepress'
 import { withMermaid } from 'vitepress-plugin-mermaid'
+
+/**
+ * 正文图片和文件链接使用相对路径（如 `../../public/images/foo.svg`），这样
+ * VS Code / Obsidian / Typora 的本地 Markdown 预览能直接渲染。VitePress 构建
+ * 时再把指向 `public/` 的相对路径还原为站点根路径（`/images/foo.svg`），避免
+ * Vite 报 “Assets in public directory cannot be imported from JavaScript”。
+ */
+function rewritePublicAssets(md: any) {
+  const toPublicPath = (url: string, env: any) => {
+    if (!url.startsWith('.') || !env?.relativePath) return url
+    const [, pathname, suffix = ''] = /^([^?#]*)([?#].*)?$/.exec(url) ?? []
+    const resolved = posix.normalize(posix.join(posix.dirname(env.relativePath), pathname))
+    return resolved.startsWith('public/')
+      ? `/${resolved.slice('public/'.length)}${suffix}`
+      : url
+  }
+
+  const renderImage = md.renderer.rules.image
+  md.renderer.rules.image = (tokens: any[], idx: number, options: any, env: any, self: any) => {
+    const token = tokens[idx]
+    const src = token.attrGet('src')
+    if (src) token.attrSet('src', toPublicPath(src, env))
+    return renderImage(tokens, idx, options, env, self)
+  }
+
+  const renderLink = md.renderer.rules.link_open
+  if (renderLink) {
+    md.renderer.rules.link_open = (tokens: any[], idx: number, options: any, env: any, self: any) => {
+      const token = tokens[idx]
+      const href = token.attrGet('href')
+      if (href) token.attrSet('href', toPublicPath(href, env))
+      return renderLink(tokens, idx, options, env, self)
+    }
+  }
+}
 
 export default withMermaid(defineConfig({
   lang: 'zh-CN',
@@ -12,7 +48,8 @@ export default withMermaid(defineConfig({
     hostname: 'https://cassielee-tech.github.io/my-lib/'
   },
   markdown: {
-    math: true
+    math: true,
+    config: rewritePublicAssets
   },
   mermaid: {
     flowchart: { wrappingWidth: 360 }
@@ -52,6 +89,7 @@ export default withMermaid(defineConfig({
         text: '昇腾生态',
         items: [
           { text: '专栏目录', link: '/昇腾生态/' },
+          { text: '产品全景', link: '/昇腾生态/昇腾产品全景' },
           { text: '昇腾平台', link: '/昇腾生态/昇腾平台/' }
         ]
       },
@@ -157,6 +195,7 @@ export default withMermaid(defineConfig({
           text: '昇腾生态',
           items: [
             { text: '专栏目录', link: '/昇腾生态/' },
+            { text: '产品全景', link: '/昇腾生态/昇腾产品全景' },
             {
               text: '昇腾平台', collapsed: false,
               items: [

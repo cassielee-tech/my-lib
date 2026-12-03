@@ -83,7 +83,7 @@
 
 ## 2. 入口：一条入口，两条路径
 
-![入口分流与新老两条路径](/images/cann/hccl/allgather-selector/01_选路总览.png)
+![入口分流与新老两条路径](../../../public/images/cann/hccl/allgather-selector/01_选路总览.png)
 
 > AllGather 同时存在 `SelectorEngine`（cost model）与 `ExecuteSelector`（手写 if/else）两套选路。
 
@@ -177,7 +177,7 @@ NHR 模板是两笔不同的账——这就是为什么 AllGather 能注册出 3
 
 ### 2.5 35 个算法名：引擎 × 编排 × 链路
 
-![35 个唯一算法名 = 引擎 × 编排 × 链路的合法组合](/images/cann/hccl/allgather-selector/14_35个算法名.png)
+![35 个唯一算法名 = 引擎 × 编排 × 链路的合法组合](../../../public/images/cann/hccl/allgather-selector/14_35个算法名.png)
 
 两种拆法，数出来都是 35：
 
@@ -192,7 +192,7 @@ NHR 模板是两笔不同的账——这就是为什么 AllGather 能注册出 3
 | | | Concurrent | 2 |
 | | | OmniPipe2D | 1 |
 
-![算法全景矩阵：35 个注册算法 = 老路径 29 + 新路径独占 6](/images/cann/hccl/allgather-selector/15_算法全景矩阵.png)
+![算法全景矩阵：35 个注册算法 = 老路径 29 + 新路径独占 6](../../../public/images/cann/hccl/allgather-selector/15_算法全景矩阵.png)
 
 > 每个格子列出该「引擎 × 编排」下的算法；带 ○ 的 6 个只有新路径能选到（`RHD`、`URMA` 这些较新的变体：
 > `AicpuAllGatherSequenceMeshConcurRHD`、`...RHDRHD`、`AivUrmaAllGatherSequenceMeshConcurMesh`、
@@ -207,7 +207,7 @@ AIV_URMA 是 0/5，纯新路径产物。
 
 ## 3. 老路径：阈值树
 
-![老路径分支矩阵：引擎 × 拓扑](/images/cann/hccl/allgather-selector/02_老路径分支矩阵.png)
+![老路径分支矩阵：引擎 × 拓扑](../../../public/images/cann/hccl/allgather-selector/02_老路径分支矩阵.png)
 
 > 只有 `MESH_1D`/960 走新路径；CLOS / UBX / PCIE 混合仍由阈值树主导。
 
@@ -328,7 +328,7 @@ AIV_URMA 是 0/5，纯新路径产物。
 
 ### 3.6 阈值常量与比较符审计
 
-![阈值常量与比较符审计](/images/cann/hccl/allgather-selector/11_阈值标尺.png)
+![阈值常量与比较符审计](../../../public/images/cann/hccl/allgather-selector/11_阈值标尺.png)
 
 | 常量 | 值 | 使用点 | 备注 |
 |---|---|---|---|
@@ -372,7 +372,7 @@ AIV_URMA 是 0/5，纯新路径产物。
 
 ## 4. 新路径：五步 + 三阶段
 
-![cost model 五步 → costTable → tuner → min-cost](/images/cann/hccl/allgather-selector/03_新路径管线.png)
+![cost model 五步 → costTable → tuner → min-cost](../../../public/images/cann/hccl/allgather-selector/03_新路径管线.png)
 
 `SelectorEngine::Run`（`selector_engine.cc:413`）是四段流水；代码里标成 step 0–4，其中 step 0 是初始化，真正干活的四段是 step 1–4：
 
@@ -409,7 +409,7 @@ step 4  GetEnginePriority + SelectMinCost
 
 ### 4.3 引擎优先级与 min-cost
 
-![GetEnginePriority 候选分层](/images/cann/hccl/allgather-selector/04_引擎优先级.png)
+![GetEnginePriority 候选分层](../../../public/images/cann/hccl/allgather-selector/04_引擎优先级.png)
 
 最终算法 = **候选中实际出现的最高优先级层内 cost 最低者**（`selector_engine.cc:597 SelectMinCost`）。
 
@@ -468,7 +468,7 @@ tuner 入口在 `selector_engine.cc:438` 起；未加载时全程 no-op，`Selec
 
 ## 5. 代价函数：四项与两把尺子
 
-![公式与代码的对应关系](/images/cann/hccl/allgather-selector/13_代价公式映射.png)
+![公式与代码的对应关系](../../../public/images/cann/hccl/allgather-selector/13_代价公式映射.png)
 
 ### 5.1 公式
 
@@ -523,7 +523,7 @@ cost        = max( Σ groupCost, Σ D )
 ParallelMeshNHR 恒为 276.0µs，就是因为它 **D-bound**——四个 D 项相加，与数据量无关；
 数据量再大，A/util 项开始主导（256KB 时 332.8µs，4MB 时 1843.6µs），曲线就不再水平。
 
-![A/util、B、C、D 分量：小数据由 D 主导，大数据由 A/util 主导](/images/cann/hccl/allgather-selector/08_代价构成分解.png)
+![A/util、B、C、D 分量：小数据由 D 主导，大数据由 A/util 主导](../../../public/images/cann/hccl/allgather-selector/08_代价构成分解.png)
 
 拿 65,535B（64KB 断点前 1 字节）时 SoleNHR 的 327.8µs 拆开：传输 **245.8**、本地拷贝 **0.05**、
 固定开销 **82.0**——加起来正好；到 65,536B 时它会降到 254.0µs（见第 9 节）。
@@ -532,7 +532,7 @@ ParallelMeshNHR 恒为 276.0µs，就是因为它 **D-bound**——四个 D 项�
 
 ## 6. util 阶梯：分段常数与两个特判
 
-![util 分段阶跃 + AllGather-CLOS 1MB 钳制](/images/cann/hccl/allgather-selector/05_util阶梯与AG钳制.png)
+![util 分段阶跃 + AllGather-CLOS 1MB 钳制](../../../public/images/cann/hccl/allgather-selector/05_util阶梯与AG钳制.png)
 
 ### 6.1 四张表，不是两张
 
@@ -618,7 +618,7 @@ perTransferSize = dataSize * dr;
 
 ## 7. 多段算法：Parallel 的 4 段与 α
 
-![L0×L1 拓扑 + Parallel 4 段 dataRatio](/images/cann/hccl/allgather-selector/12_两级拓扑与4段数据比.png)
+![L0×L1 拓扑 + Parallel 4 段 dataRatio](../../../public/images/cann/hccl/allgather-selector/12_两级拓扑与4段数据比.png)
 
 ### 7.1 段与比例
 
@@ -711,7 +711,7 @@ AG-CLOS 钳制把 `perTransfer < 2MB` 全段压成 0.3，那些断点**在 AllGa
 
 ## 9. Corner case：64P、P=1、64KB
 
-![核心 corner case：64P、P=1、64KB](/images/cann/hccl/allgather-selector/07_64P_64KB翻转.png)
+![核心 corner case：64P、P=1、64KB](../../../public/images/cann/hccl/allgather-selector/07_64P_64KB翻转.png)
 
 场景：64P 两级拓扑（`L0=8`，`L1=8`），CLOS 端口 `P=1`，候选为
 `AicpuAllGatherSoleNHR` 与 `AicpuAllGatherParallelMeshNHR`。
@@ -769,7 +769,7 @@ SoleNHR 在 1 字节内掉 **70.3µs**，但 Parallel 只有 130.2µs，差距�
 
 ## 10. 不是孤例：7 组翻转与三处债
 
-![16P 代价曲线（P=1）：per-rank 约 90KB 以下 SoleNHR 更便宜，之后 Parallel 领先](/images/cann/hccl/allgather-selector/06_16P代价曲线.png)
+![16P 代价曲线（P=1）：per-rank 约 90KB 以下 SoleNHR 更便宜，之后 Parallel 领先](../../../public/images/cann/hccl/allgather-selector/06_16P代价曲线.png)
 
 > 这张图是"曲线形状"的例子：P=1 的 16P 在约 90KB 处交叉，之后 Parallel 领先；
 > 16P/P=1 本身不在 7 组 util 断点翻转里（7 组里的是 16P/P=4/512KB）。
@@ -788,7 +788,7 @@ SoleNHR 在 1 字节内掉 **70.3µs**，但 Parallel 只有 130.2µs，差距�
 | 256P | 1 | 64KB | 8MB → 16MB | 37.4 µs |
 | 512P | 1 | 64KB | 16MB → 32MB | 139.7 µs |
 
-![rankSize × per-rank dataSize 胜负区域热力图（P=1）](/images/cann/hccl/allgather-selector/09_决策区域热力图.png)
+![rankSize × per-rank dataSize 胜负区域热力图（P=1）](../../../public/images/cann/hccl/allgather-selector/09_决策区域热力图.png)
 
 > 横轴是 per-rank dataSize；16P 的排除带是 per-rank 2~4MB（换算成总数据量是 32~64MB）。
 
@@ -874,7 +874,7 @@ if (IsTwoLevelNetLayer(topoInfo, opParam) && topoInfo->userRankSize == 2 && data
 
 ## 11. 边界不是阈值，是"跳变带"
 
-![Δcost 在 util 断点附近的多次穿越](/images/cann/hccl/allgather-selector/10_flipflop扫描.png)
+![Δcost 在 util 断点附近的多次穿越](../../../public/images/cann/hccl/allgather-selector/10_flipflop扫描.png)
 
 定义：`Δcost = cost(SoleNHR) − cost(ParallelMeshNHR)`；`Δcost < 0` → SoleNHR 赢，`> 0` → Parallel 赢。
 
@@ -904,9 +904,9 @@ if (IsTwoLevelNetLayer(topoInfo, opParam) && topoInfo->userRankSize == 2 && data
 
 ## 12. 交互式计算器
 
-![交互式计算器：选 rankSize / L0 / 端口 P / 数据量，实时算 cost](/images/cann/hccl/allgather-selector/16_计算器界面.png)
+![交互式计算器：选 rankSize / L0 / 端口 P / 数据量，实时算 cost](../../../public/images/cann/hccl/allgather-selector/16_计算器界面.png)
 
-打开：[/tools/allgather-cost-calculator.html](/tools/allgather-cost-calculator.html)（本地文件位于
+打开：[/tools/allgather-cost-calculator.html](../../../public/tools/allgather-cost-calculator.html)（本地文件位于
 `docs/public/tools/allgather-cost-calculator.html`）。
 
 | 输入 | 取值 |
@@ -939,7 +939,7 @@ if (IsTwoLevelNetLayer(topoInfo, opParam) && topoInfo->userRankSize == 2 && data
 ## 13. 10 分钟分享稿
 
 > 10 页幻灯片 + 1 页附录（PDF 共 11 页），幻灯片见附录 B，合并 PDF 见
-> [`AllGather选算法_10分钟分享.pdf`](/files/allgather-selector/AllGather选算法_10分钟分享.pdf)。
+> [`AllGather选算法_10分钟分享.pdf`](../../../public/files/allgather-selector/AllGather选算法_10分钟分享.pdf)。
 > **必讲** S1、S2、S3、S3b、S4、S6、S7、S8、S9；**可略** 附录、S10。
 
 ### 13.1 时间分配
@@ -1324,12 +1324,12 @@ if (IsTwoLevelNetLayer(topoInfo, opParam) && topoInfo->userRankSize == 2 && data
 
 | | |
 |---|---|
-| ![S1 封面](/images/cann/hccl/allgather-selector/slides/S1_封面.png) | ![S2 全景](/images/cann/hccl/allgather-selector/slides/S2_全景.png) |
-| ![S3 管线](/images/cann/hccl/allgather-selector/slides/S3_管线.png) | ![S3b tuner](/images/cann/hccl/allgather-selector/slides/S3b_tuner.png) |
-| ![S4 代价函数](/images/cann/hccl/allgather-selector/slides/S4_代价函数.png) | ![S6 util 阶梯](/images/cann/hccl/allgather-selector/slides/S6_util阶梯.png) |
-| ![S7 方法](/images/cann/hccl/allgather-selector/slides/S7_方法.png) | ![S8 corner case](/images/cann/hccl/allgather-selector/slides/S8_corner_case.png) |
-| ![S9 不是孤例](/images/cann/hccl/allgather-selector/slides/S9_不是孤例.png) | ![S10 跳变带](/images/cann/hccl/allgather-selector/slides/S10_跳变带.png) |
-| ![S5 未纳入分享版](/images/cann/hccl/allgather-selector/slides/S5_parallel四段.png) | *S5 未纳入分享版，仅作为过程产物保留。* |
+| ![S1 封面](../../../public/images/cann/hccl/allgather-selector/slides/S1_封面.png) | ![S2 全景](../../../public/images/cann/hccl/allgather-selector/slides/S2_全景.png) |
+| ![S3 管线](../../../public/images/cann/hccl/allgather-selector/slides/S3_管线.png) | ![S3b tuner](../../../public/images/cann/hccl/allgather-selector/slides/S3b_tuner.png) |
+| ![S4 代价函数](../../../public/images/cann/hccl/allgather-selector/slides/S4_代价函数.png) | ![S6 util 阶梯](../../../public/images/cann/hccl/allgather-selector/slides/S6_util阶梯.png) |
+| ![S7 方法](../../../public/images/cann/hccl/allgather-selector/slides/S7_方法.png) | ![S8 corner case](../../../public/images/cann/hccl/allgather-selector/slides/S8_corner_case.png) |
+| ![S9 不是孤例](../../../public/images/cann/hccl/allgather-selector/slides/S9_不是孤例.png) | ![S10 跳变带](../../../public/images/cann/hccl/allgather-selector/slides/S10_跳变带.png) |
+| ![S5 未纳入分享版](../../../public/images/cann/hccl/allgather-selector/slides/S5_parallel四段.png) | *S5 未纳入分享版，仅作为过程产物保留。* |
 
 ---
 

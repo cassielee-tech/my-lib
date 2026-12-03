@@ -10,7 +10,7 @@
 
 **功能**：**异步批量点对点通信**操作接口，调用一次接口可以完成本 rank 上的**多个收发任务**，本 rank 发送和接收之间是**异步**的，发送和接收任务之间**不会相互阻塞**。
 
-![Send/Recv 示意](/images/cann/hccl/wiki/operators/send_recv.png)
+![Send/Recv 示意](../../../public/images/cann/hccl/wiki/operators/send_recv.png)
 
 > 图源：`hccl/docs/zh/api_ref/comm_op_interface/figures/send_recv.png`
 

@@ -10,7 +10,7 @@
 
 **功能**：将 **root 节点**的数据**均分并散布**至其他 rank。
 
-![Scatter 示意](/images/cann/hccl/wiki/operators/scatter.png)
+![Scatter 示意](../../../public/images/cann/hccl/wiki/operators/scatter.png)
 
 > 图源：`hccl/docs/zh/user_guide/figures/scatter.png`
 

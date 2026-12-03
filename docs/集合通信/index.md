@@ -6,7 +6,7 @@
 
 **时间紧？** 先看 [⚡ 集合通信速通](00-速通.md)：5 章各压成约 5 分钟的主干。
 
-![模型计算与分布式通信在 CANN 中的概念路径](/images/cann/cann-learning-map.svg)
+![模型计算与分布式通信在 CANN 中的概念路径](../public/images/cann/cann-learning-map.svg)
 
 ## 章节（第 1-5 章，岗位核心）
 

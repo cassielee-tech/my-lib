@@ -10,7 +10,7 @@
 
 **功能**：将所有 rank 的数据相加（或其他归约操作）后，再把结果发送到 **root 节点**的指定位置上。
 
-![Reduce 示意](/images/cann/hccl/wiki/operators/reduce.png)
+![Reduce 示意](../../../public/images/cann/hccl/wiki/operators/reduce.png)
 
 > 图源：`hccl/docs/zh/api_ref/comm_op_interface/figures/reduce.png`
 

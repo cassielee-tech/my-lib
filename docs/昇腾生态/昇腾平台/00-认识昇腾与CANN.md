@@ -75,7 +75,7 @@ NPU 不是简单堆叠很多缩小版 CPU。它的计算单元、存储层次、
 
 ### 3. 打开 AI Core：计算、存储与搬运怎样配合
 
-![AI Core 中 Vector 与 Cube 两条典型数据流，以及 Scalar 的控制作用](/images/cann/npu-ai-core-dataflow.svg)
+![AI Core 中 Vector 与 Cube 两条典型数据流，以及 Scalar 的控制作用](../../public/images/cann/npu-ai-core-dataflow.svg)
 
 这张图不是组件清单，而是两条**真实的数据依赖链**：
 
@@ -194,7 +194,7 @@ Scalar 发出搬运、Vector/Cube 计算和同步指令后，不同执行单元�
 
 从全栈视角看，昇腾平台从上到下分为：**应用层**（大模型、推荐、CV）→ **框架层**（PyTorch、MindSpore）→ **CANN** → **硬件层**（昇腾 AI 处理器）。CANN 是**承上启下的枢纽**——这正是《昇腾与 HCCL》首页那张全景图的出处：
 
-![模型计算与分布式通信在 CANN 中的概念路径](/images/cann/cann-learning-map.svg)
+![模型计算与分布式通信在 CANN 中的概念路径](../../public/images/cann/cann-learning-map.svg)
 
 ### 2. CANN 分层架构总览
 

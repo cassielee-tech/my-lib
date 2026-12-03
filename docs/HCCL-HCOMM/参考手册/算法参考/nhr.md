@@ -30,7 +30,7 @@
 
 过程中**每一步的收发数据份数均为 1**，因为地址连续的数据切片能够被连续发送。
 
-![rank size 为 4 时 NHR 算法通信过程](/images/cann/hccl/wiki/algorithms/nhr_algo_4rank_flow.png)
+![rank size 为 4 时 NHR 算法通信过程](../../../public/images/cann/hccl/wiki/algorithms/nhr_algo_4rank_flow.png)
 
 > 图源：`hccl/docs/zh/user_guide/coll_algo_intro/figures/nhr_algo_4rank_flow.png`
 
@@ -38,7 +38,7 @@
 
 **大部分的数据切片可以连续收发，只有少部分卡间的数据切片是离散的**——这正是"非均衡（Nonuniform）"的含义。
 
-![rank size 为 5 时 NHR 算法通信过程](/images/cann/hccl/wiki/algorithms/nhr_algo_5rank_flow.png)
+![rank size 为 5 时 NHR 算法通信过程](../../../public/images/cann/hccl/wiki/algorithms/nhr_algo_5rank_flow.png)
 
 > 图源：`hccl/docs/zh/user_guide/coll_algo_intro/figures/nhr_algo_5rank_flow.png`
 

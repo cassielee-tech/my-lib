@@ -10,7 +10,7 @@
 
 **功能**：将通信域内 **root 节点**的数据广播到其他 rank。
 
-![Broadcast 示意](/images/cann/hccl/wiki/operators/broadcast.png)
+![Broadcast 示意](../../../public/images/cann/hccl/wiki/operators/broadcast.png)
 
 > 图源：`hccl/docs/zh/api_ref/comm_op_interface/figures/broadcast.png`
 

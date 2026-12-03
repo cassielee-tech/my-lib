@@ -30,7 +30,7 @@
 
 由 AI CPU 向任务调度系统（TS）提交通信操作相关任务：
 
-![AICPU+TS 调度](/images/cann/hccl/wiki/architecture/aicpu_ts_schedule.png)
+![AICPU+TS 调度](../../../public/images/cann/hccl/wiki/architecture/aicpu_ts_schedule.png)
 
 > 图源：`hcomm/docs/zh/comm_op_dev_guide/prog_models_concepts/figures/aicpu_ts_schedule.png`
 
@@ -137,9 +137,9 @@ flowchart LR
 
 AICPU_TS 算子的 Profiling 分为**下发**与**执行**两段——静态开销体现在下发段：
 
-![通信算子下发](/images/cann/hccl/wiki/hierarchical/comm_op_dispatch.png)
+![通信算子下发](../../../public/images/cann/hccl/wiki/hierarchical/comm_op_dispatch.png)
 
-![通信算子执行](/images/cann/hccl/wiki/hierarchical/comm_op_execution.png)
+![通信算子执行](../../../public/images/cann/hccl/wiki/hierarchical/comm_op_execution.png)
 
 > 图源：`hccl/docs/zh/user_guide/perf_analysis/figures/comm_op_dispatch.png`、`comm_op_execution.png`。这正是 AICPU Task Cache 与 `AICPU_CacheDisable` 开关存在的原因。端到端 Profiling 任务对应见 [../03_L0L1L2分级通信实现原理.md §5](/HCCL-HCOMM/参考手册/总览/L0-L1-L2分级原理.md)。
 
@@ -147,7 +147,7 @@ AICPU_TS 算子的 Profiling 分为**下发**与**执行**两段——静态开�
 
 ## 7. 算法选择（AICPU 侧）
 
-![AICPU 算法选择](/images/cann/hccl/wiki/engine/algo_select_new.png)
+![AICPU 算法选择](../../../public/images/cann/hccl/wiki/engine/algo_select_new.png)
 
 > 图源：`hcomm/docs/zh/comm_op_dev_guide/aicpu_comm_op_dev/figures/algo_select_new.png`
 

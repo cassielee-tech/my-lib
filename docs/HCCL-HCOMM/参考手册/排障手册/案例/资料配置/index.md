@@ -42,7 +42,7 @@ flowchart TB
 
 ## 3. 定位流程
 
-![通信域初始化流程](/images/cann/hccl/wiki/debug/comm_domain_init_flow.png)
+![通信域初始化流程](../../../../../public/images/cann/hccl/wiki/debug/comm_domain_init_flow.png)
 
 > 图源：`hccl/docs/zh/user_guide/fault_diagnosis/figures/comm_domain_init_flow.png`
 
@@ -57,7 +57,7 @@ flowchart TB
 
 > 多级检索关键字详见 [../README.md §3](/HCCL-HCOMM/参考手册/排障手册/)。集群信息协商流程见下图：
 
-![集群信息协商流程](/images/cann/hccl/wiki/debug/cluster_info_nego_flow.png)
+![集群信息协商流程](../../../../../public/images/cann/hccl/wiki/debug/cluster_info_nego_flow.png)
 
 > 图源：`hccl/docs/zh/user_guide/fault_diagnosis/figures/cluster_info_nego_flow.png`
 
