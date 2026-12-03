@@ -18,6 +18,7 @@ my-lib/
 │   │   └── 并行策略/                #   └ 并行策略
 │   ├── 集合通信/                    # 集合通信（岗位核心）
 │   ├── 昇腾生态/                    # 昇腾生态
+│   │   ├── 昇腾产品全景.md          #   ├ 2026 产品全景（处理器/卡/服务器/超节点）
 │   │   └── 昇腾平台/                #   └ 昇腾平台
 │   ├── HCCL-HCOMM/                  # HCCL & HCOMM
 │   │   ├── 源码学习/                #   ├ 双仓源码课程
@@ -43,7 +44,7 @@ my-lib/
 | 内容类型 | 回答的问题 | 入口 |
 | --- | --- | --- |
 | **课程** | 从零建立心智模型 | [AI基础](docs/AI基础/index.md) · [集合通信](docs/集合通信/index.md) · [昇腾生态](docs/昇腾生态/index.md) · [HCCL & HCOMM](docs/HCCL-HCOMM/index.md) |
-| **参考手册** | 这个算子/错误码/组网怎么查 | [HCCL 参考手册](docs/HCCL-HCOMM/参考手册/index.md) |
+| **参考手册** | 这个算子/错误码/组网/产品怎么查 | [HCCL 参考手册](docs/HCCL-HCOMM/参考手册/index.md) · [昇腾产品全景](docs/昇腾生态/昇腾产品全景.md) |
 | **实战复盘** | 真实需求怎么从 Issue 走到合入 | [实战复盘](docs/实战复盘/index.md)（含需求交付物与研讨） |
 | **杂项** | 后端、工具速查、个人思考 | [后端知识](docs/后端知识/index.md) · [工具与效率](docs/工具与效率/index.md) · [个人杂谈](docs/个人杂谈/index.md) |
 
@@ -58,9 +59,22 @@ my-lib/
 | AI基础 | 单卡执行系统 | [进入模块](docs/AI基础/单卡执行系统/index.md) |
 | AI基础 | 并行策略 | [进入模块](docs/AI基础/并行策略/index.md) |
 | 集合通信 | 集合通信（岗位核心） | [进入专栏](docs/集合通信/index.md) |
+| 昇腾生态 | 产品全景（2026-12） | [进入页面](docs/昇腾生态/昇腾产品全景.md) |
 | 昇腾生态 | 昇腾平台 | [进入模块](docs/昇腾生态/昇腾平台/index.md) |
 | HCCL & HCOMM | HCCL 与 HCOMM 源码学习 | [课程导学](docs/HCCL-HCOMM/源码学习/index.md) |
 | HCCL & HCOMM | HCCL 参考手册 | [手册导读](docs/HCCL-HCOMM/参考手册/index.md) |
+
+## 产品全景｜昇腾当前产品（2026-12）
+
+[昇腾产品全景](docs/昇腾生态/昇腾产品全景.md) 汇总官网当前目录中的 **22 个硬件产品/套件**，给出官方算力、HBM 容量/带宽、互联、功耗与选型口径：
+
+| 层级 | 代表产品 |
+| --- | --- |
+| 处理器 | Ascend 950PR / 950DT |
+| 加速卡 / 模块 | Atlas 350 / 150、300I A2、300I Duo、300I Pro、300V / 300V Pro、200I A2 |
+| 服务器 | Atlas 650E、800I A3 Server、800T A2、800I A2、800I A2 2UP、800（3000）、500 Pro |
+| 超节点 | Atlas 950 SuperPoD、900 A3 SuperPoD、850E、800 A3 |
+| 开发套件 | Atlas 200I DK A2 |
 
 ## 参考手册｜HCCL 知识库（80 篇）
 
