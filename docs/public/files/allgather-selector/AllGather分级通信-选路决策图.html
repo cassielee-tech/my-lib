@@ -88,7 +88,43 @@
   .node.blue { background: var(--blue-bg); border-color: #bfdbfe; color: #1e40af; }
   .node.purple { background: var(--purple-bg); border-color: #ddd6fe; color: #5b21b6; }
   .node.green { background: var(--green-bg); border-color: #a7f3d0; color: #065f46; }
+  .node.sm { padding: 5px 12px; font-size: 13px; white-space: nowrap; }
   .caveat { font-size: 12px; color: var(--muted); margin-top: 6px; }
+
+  /* 入口 if-else 阶梯 */
+  .entry { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 22px; }
+  .entry-start {
+    display: inline-block; padding: 10px 22px; border-radius: 8px;
+    background: #111827; color: #fff; font-weight: 600; letter-spacing: .3px;
+  }
+  .entry-start.inner { background: #374151; }
+  .ladder { position: relative; margin: 16px 0 0 18px; padding-left: 26px; border-left: 2px solid var(--line); }
+  .step { position: relative; padding: 10px 0 16px; }
+  .step::before {
+    content: ""; position: absolute; left: -26px; top: 24px; width: 22px; height: 2px; background: var(--line);
+  }
+  .question { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+  .qn {
+    flex: 0 0 auto; width: 22px; height: 22px; border-radius: 50%;
+    background: #111827; color: #fff; font-size: 11px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .branch-yes { display: flex; align-items: center; gap: 10px; margin: 9px 0 0 8px; }
+  .branch-yes .lbl {
+    font-size: 11px; font-weight: 700; color: var(--green);
+    background: var(--green-bg); border: 1px solid #a7f3d0; border-radius: 999px; padding: 1px 8px;
+  }
+  .branch-yes .arr { color: #9ca3af; }
+  .branch-no { margin: 7px 0 0 8px; font-size: 12px; color: var(--muted); }
+  .branch-no .arr { color: #9ca3af; margin-right: 4px; }
+  .inline-node {
+    display: inline-block; padding: 3px 10px; border-radius: 6px;
+    border: 1px solid var(--line); background: #fbfcfe; font-weight: 600; font-size: 13px;
+  }
+  .inline-node.blue { background: var(--blue-bg); border-color: #bfdbfe; color: #1e40af; }
+  .inline-node.purple { background: var(--purple-bg); border-color: #ddd6fe; color: #5b21b6; }
+  .inline-node.green { background: var(--green-bg); border-color: #a7f3d0; color: #065f46; }
+  .entry-divider { margin: 18px 0 6px; border-top: 1px dashed var(--line); }
 
   .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
   @media (max-width: 980px) { .grid2, .flow-row, .flow-branch { grid-template-columns: 1fr; } .edge { text-align: left; } }
@@ -182,51 +218,54 @@
 
   <!-- ============ 入口 ============ -->
   <section>
-    <h2>0. 入口分流 <span class="tag">先确认走哪条路</span></h2>
-    <div class="flow">
-      <div class="flow-root">HcclAllGather</div>
+    <h2>0. 入口分流 <span class="tag">先回答 3 个问题</span></h2>
+    <div class="entry">
+      <div class="entry-start">HcclAllGather</div>
 
-      <div class="flow-row">
-        <div class="flow-branch wide">
-          <span class="edge">HCOMM &lt; 9.0</span>
-          <span class="flow-arrow">→</span>
-          <div class="node">HcclAllGatherInner</div>
+      <div class="ladder">
+        <div class="step">
+          <div class="question"><span class="qn">1</span>HCOMM 版本 &lt; 9.0 ?</div>
+          <div class="branch-yes">
+            <span class="lbl">是</span><span class="arr">→</span>
+            <div class="node sm">HcclAllGatherInner</div>
+          </div>
+          <div class="branch-no"><span class="arr">否 ↓</span>继续问第 2 题</div>
         </div>
-        <div class="flow-branch wide">
-          <span class="edge">SOC = 950 / 960</span>
-          <span class="flow-arrow">→</span>
-          <div class="node blue">hccl 新 ops_v2</div>
+
+        <div class="step">
+          <div class="question"><span class="qn">2</span>SOC 是 Ascend 950 / 960 ?</div>
+          <div class="branch-yes">
+            <span class="lbl">是</span><span class="arr">→</span>
+            <div class="node sm blue">hccl 新 ops_v2</div>
+          </div>
+          <div class="branch-no">
+            <span class="arr">否 →</span>
+            <span class="inline-node">HcclAllGatherInner</span>
+          </div>
         </div>
       </div>
 
-      <div class="flow-row">
-        <div class="flow-branch wide">
-          <span class="edge">HCOMM ≥ 9.0 且其他机型</span>
-          <span class="flow-arrow">→</span>
-          <div class="node">HcclAllGatherInner</div>
-        </div>
-        <div class="flow-branch wide">
-          <span class="edge">注：HCOMM&lt;9.0 的旧包行为待确认</span>
-          <span class="flow-arrow">·</span>
-          <div class="node" style="font-weight:400;color:#6b7280;">可能无 V2 分流</div>
+      <div class="entry-divider"></div>
+      <div class="entry-start inner">HcclAllGatherInner</div>
+
+      <div class="ladder">
+        <div class="step">
+          <div class="question"><span class="qn">3</span>SOC 含 Ascend950 / Ascend350_355e / Ascend960 ?</div>
+          <div class="branch-yes">
+            <span class="lbl">是</span><span class="arr">→</span>
+            <div class="node sm purple">hcomm V2（A5 旧流程）</div>
+          </div>
+          <div class="branch-no">
+            <span class="arr">否 →</span>
+            <span class="inline-node green">hcomm V1（A2 / A3 / 910 / 310P）</span>
+          </div>
         </div>
       </div>
 
-      <div style="height:8px"></div>
-      <div class="flow-root" style="background:#374151;">HcclAllGatherInner</div>
-
-      <div class="flow-row">
-        <div class="flow-branch wide">
-          <span class="edge">SOC 含 Ascend950 / Ascend350_355e / Ascend960</span>
-          <span class="flow-arrow">→</span>
-          <div class="node purple">hcomm V2</div>
-        </div>
-        <div class="flow-branch wide">
-          <span class="edge">其他（910 / 910B / 910_93 / 310P）</span>
-          <span class="flow-arrow">→</span>
-          <div class="node green">hcomm V1</div>
-        </div>
-      </div>
+      <p class="caveat">
+        注：HCOMM&lt;9.0 对应更旧的 hcomm 包，其 <code>HcclAllGatherInner</code> 是否包含 V2 分流无法从当前 HEAD（9.2.0）源码证实；
+        若没有，950/960 会落到 V1 并被 <code>HCCL_E_NOT_SUPPORT</code> 拒绝。
+      </p>
     </div>
   </section>
 
@@ -393,9 +432,61 @@
     </div>
   </section>
 
+  <!-- ============ hcomm V2 ============ -->
+  <section>
+    <h2>2. hcomm V2（A5/A6 旧流程：950 / 350L / 960） <span class="tag purple">纯拓扑驱动</span></h2>
+
+    <div class="note" style="margin:0 0 18px;border-left-color:var(--purple);">
+      <b style="color:var(--purple);">触发条件：</b>
+      SOC 含 <code>Ascend950</code> / <code>Ascend350_355e</code> / <code>Ascend960</code>，且入口走的是
+      <code>HcclAllGatherInner</code>（通常是 HCOMM&lt;9.0 或旧 hccl 库）。选择器<strong>不读 devType、不读 HCCL_ALGO、不看数据量</strong>，
+      只看 <code>levelNum</code>、<code>level0Shape</code>、<code>level0PcieMix</code>、<code>Is2DieFullMesh</code>、<code>HCCL_DETOUR_*</code>。
+    </div>
+
+    <div class="grid2">
+      <div class="panel">
+        <h3><span class="dot purple"></span>AICPU_TS</h3>
+        <p class="hint">覆盖单层与多层；最多 2 个 AlgHierarchy 层</p>
+        <div class="tree">
+          <div class="row"><span class="num">1</span><div class="cond">单层 <code>MESH_1D</code></div><div class="arrow">→</div><div class="algos"><span class="pill v2"><span class="eng">V2</span>InsAllGatherMesh</span></div></div>
+          <div class="row"><span class="num">2</span><div class="cond">单层 <code>MESH_2D</code></div><div class="arrow">→</div><div class="algos"><span class="pill v2"><span class="eng">V2</span>InsAllGatherMesh2D</span></div></div>
+          <div class="row"><span class="num">3</span><div class="cond">单层 <code>MESH_1D_CLOS</code> + 全 Mesh 连通</div><div class="arrow">→</div><div class="algos"><span class="pill v2"><span class="eng">V2</span>InsAllGatherMesh</span></div></div>
+          <div class="row"><span class="num">4</span><div class="cond">单层 <code>MESH_1D_CLOS</code> + 非全连 + <code>level0PcieMix</code></div><div class="arrow">→</div><div class="algos"><span class="pill v2"><span class="eng">V2</span>InsAllGatherParallelMesh1DNHRPcie</span></div></div>
+          <div class="row"><span class="num">5</span><div class="cond">单层 <code>MESH_1D_CLOS</code> + 非全连 + 非 PcieMix</div><div class="arrow">→</div><div class="algos"><span class="pill v2"><span class="eng">V2</span>InsAllGatherParallelMesh1DNHR</span></div></div>
+          <div class="row"><span class="num">6</span><div class="cond">单层 <code>CLOS</code></div><div class="arrow">→</div><div class="algos"><span class="pill v2"><span class="eng">V2</span>InsAllGatherNHR</span></div></div>
+          <div class="row"><span class="num">7</span><div class="cond">多层 <code>MESH_1D</code>（Level0 单实例层例外）</div><div class="arrow">→</div><div class="algos"><span class="pill v2"><span class="eng">V2</span>InsAllGatherParallelMesh1DNHR</span><span class="pill v2"><span class="eng">V2</span>InsAllGatherNHR</span></div></div>
+          <div class="row"><span class="num">8</span><div class="cond">多层 <code>MESH_2D</code></div><div class="arrow">→</div><div class="algos"><span class="pill v2"><span class="eng">V2</span>InsAllGatherParallelMesh2DNHR</span></div></div>
+          <div class="row"><span class="num">9</span><div class="cond">多层 <code>CLOS</code></div><div class="arrow">→</div><div class="algos"><span class="pill v2"><span class="eng">V2</span>InsAllGatherParallelNHRNHR</span></div></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3><span class="dot purple"></span>CCU_MS / CCU_SCHED / AIV</h3>
+        <p class="hint">CCU_MS 仅单层；CCU_SCHED 多级仅 MESH_1D；AIV 固定打平 Mesh</p>
+        <div class="tree">
+          <div class="row"><span class="num">1</span><div class="cond">CCU_MS：单层 <code>MESH_1D</code></div><div class="arrow">→</div><div class="algos"><span class="pill ccu"><span class="eng">CCU_MS</span>CcuAllGatherMesh1D</span><span class="pill ccu"><span class="eng">2Die</span>CcuAllGatherMesh1D2Die</span><span class="pill ccu"><span class="eng">Detour</span>CcuAllGatherMeshDetour1D</span></div></div>
+          <div class="row"><span class="num">2</span><div class="cond">CCU_MS：单层 <code>MESH_2D</code></div><div class="arrow">→</div><div class="algos"><span class="pill ccu"><span class="eng">CCU_MS</span>CcuAllGatherMesh2D</span></div></div>
+          <div class="row"><span class="num">3</span><div class="cond">CCU_MS：单层 <code>MESH_1D_CLOS</code> 全连</div><div class="arrow">→</div><div class="algos"><span class="pill ccu"><span class="eng">CCU_MS</span>CcuAllGatherMesh1D</span><span class="pill dead"><span class="eng">×</span>PcieMix / 非全连</span></div></div>
+          <div class="row"><span class="num">4</span><div class="cond">CCU_SCHED：多层 <code>MESH_1D</code></div><div class="arrow">→</div><div class="algos"><span class="pill ccu"><span class="eng">CCU_SCHED</span>CcuAllGatherNHR1D</span><span class="pill ccu"><span class="eng">CCU_SCHED</span>CcuAllGatherParallelMesh1DNHR</span></div></div>
+          <div class="row"><span class="num">5</span><div class="cond">CCU_SCHED：单层 <code>MESH_1D</code></div><div class="arrow">→</div><div class="algos"><span class="pill ccu"><span class="eng">CCU_SCHED</span>CcuAllGatherMeshMem2Mem1D</span></div></div>
+          <div class="row"><span class="num">6</span><div class="cond">CCU_SCHED：单层 <code>MESH_2D</code></div><div class="arrow">→</div><div class="algos"><span class="pill ccu"><span class="eng">CCU_SCHED</span>CcuAllGatherMeshMem2Mem2D</span></div></div>
+          <div class="row"><span class="num">7</span><div class="cond">CCU_SCHED：单层 <code>MESH_1D_CLOS</code></div><div class="arrow">→</div><div class="algos"><span class="pill ccu"><span class="eng">全连</span>CcuAllGatherMeshMem2Mem1D</span><span class="pill ccu"><span class="eng">非全连</span>CcuAllGatherParallelMesh1DNHR</span><span class="pill dead"><span class="eng">×</span>PcieMix 且非全连</span></div></div>
+          <div class="row"><span class="num">8</span><div class="cond">AIV</div><div class="arrow">→</div><div class="algos"><span class="pill aiv"><span class="eng">AIV</span>AivAllGatherMesh1D</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <b>hcomm V2 的边界：</b>
+      最多 2 个 AlgHierarchy 层（3 级及以上物理拓扑会收敛为“level0 Mesh + level1 NHR”）；
+      没有 UBX 专属算法、没有 hostDPU/NDA 的 AllGather；<code>Level0Nhr</code>/<code>Level1Nhr</code> 是只读字段，
+      对应的 NHR 兜底分支不可达；<code>InsAllGatherParallelNHRNHR</code> 名字是 NHR+NHR，但注册模板是 Mesh2D+NHR。
+    </div>
+  </section>
+
   <!-- ============ V1 ============ -->
   <section>
-    <h2>2. hcomm V1（A2 / A3 / 910 / 310P） <span class="tag green">自上而下，先命中先返回</span></h2>
+    <h2>3. hcomm V1（A2 / A3 / 910 / 310P） <span class="tag green">自上而下，先命中先返回</span></h2>
 
     <div class="grid2">
       <!-- A2 -->
@@ -471,7 +562,7 @@
 
   <!-- ============ 脚注 ============ -->
   <section>
-    <h2>3. 三个容易误读的点</h2>
+    <h2>4. 三个容易误读的点</h2>
     <ol class="footnotes" style="font-size:13px;color:#374151;line-height:1.9;">
       <li><b>A3 不是恒定三级：</b>L2 由 <code>level2RankSize &gt; 1</code> 门控；单超节点 A3 是 2 级，单 Server 只有 L0。</li>
       <li><b>成本模型行不是固定答案：</b>950 的 MESH_1D / 960 走候选集 + cost；只有“显式选择器”行是分支直接返回。</li>
