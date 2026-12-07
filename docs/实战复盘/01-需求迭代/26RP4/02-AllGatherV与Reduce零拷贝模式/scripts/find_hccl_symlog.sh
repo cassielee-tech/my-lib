@@ -57,13 +57,23 @@ show "2. GCD/打平/候选裁剪" \
 show "3. 选路结果" \
  'ReduceAutoSelector|Algo match|AicpuReduceSoleNHR|CostModelManager'
 
-show "4. 对称内存门禁与探测" \
- 'symmetric memory|supportSymmetricMemory|SymWin|symMem|LSA|fallback to non-symmetric|HcclCommSymWinGet|CheckAndSetSymmetricMemory|RefreshSymmetricMemory'
+show "4. 对称内存门禁与探测结果" \
+ 'symmetric memory|supportSymmetricMemory|does not support symmetric|SymWin|symMem|LSA|fallback to non-symmetric|HcclCommSymWinGet|HcclCommSymWinRegister|RegisterSymmetricMem|UnregisterSymmetricMem|CheckAndSetSymmetricMemory|RefreshSymmetricMemory'
 
-show "5. 引擎/模式/版本/机型" \
- 'GetHcommVersion|hcommVersion|CommEngine|engine\[|opMode|mainboard|isDayu|deviceType|960'
+show "5. 对称内存建链准备" \
+ 'PrepareChannelSymMemHandles|hasSymmetricMemHandles|mergedMemHandleGroups|PrepareUserChannels'
+
+show "6. 执行器 Orchestrate（是否真正消费对称内存）" \
+ 'ReduceSoleExecutor.*Orchestrate|ReduceParallelExecutor.*Orchestrate|OrchestrateLoop|symmetric memory enabled'
+
+show "7. 引擎/模式/版本/机型" \
+ 'GetHcommVersion|HcommVersion|hcommVersion|CommEngine|engine\[|opMode|mainboard|isUBX|isDayu|deviceType|DEV_TYPE_950|DEV_TYPE_960'
 
 echo "==================== 关键判定提示 ===================="
-echo "A) 出现 'Unknown topo for level 0 ... default topo:..CLOS' 或 level0Topo 非 MESH_1D/MESH_1D_CLOS -> 对称内存属设计性关闭，符合预期。"
-echo "B) 出现 'symmetric memory enabled' -> 对称内存已开启。"
-echo "C) 既非 A 也非 B，且出现 'does not support symmetric memory' / 'fallback to non-symmetric' -> 探测失败或 LSA 未覆盖，需看返回码与设备类型。"
+echo "注意: Level0Shape 枚举 CLOS=0, MESH_1D=1, MESH_1D_CLOS=2；日志里 level0Topo[1] 表示 MESH_1D。"
+echo "A) level0Topo=MESH_1D/MESH_1D_CLOS，且 第6类 出现 'symmetric memory enabled' -> 对称内存已开启。"
+echo "B) level0Topo=MESH_1D/MESH_1D_CLOS，但只有 'Orchestrate Start' 无 'symmetric memory enabled' -> 执行期 flag=false，属应开未开，查 第4类 的 ret / 版本门禁。"
+echo "C) 第7类看不到 hcomm 版本或低于 9.1.0 -> 会被 RefreshSymmetricMemory 静默关闭（无 enabled / 无 does not support）。"
+echo "D) level0Topo=CLOS(0) 且无 UBX/Dayu -> 对称内存属设计性关闭，符合预期。"
+echo "E) 出现 'does not support symmetric memory' / 'fallback to non-symmetric' -> 窗口探测失败或 LSA 未覆盖，优先看 ret 码。"
+echo "提示: hasSymmetricMemHandles[1] 只表示通信域存在已注册窗口，不代表算法消费了对称内存。"
