@@ -1,0 +1,240 @@
+== case: g1_root7_sym_c0 ==
+-- selected algo --
+      8 algName[AicpuReduceSoleNHR]
+      1 [INFO] HCCL(3653960,reduce_test):2026-12-07-15:04:34.967.716 [./src/ops/op_common/selector/selector_engine.cc:716] [3653960][SelectorEngine] SelectMinCost: selected algName=AicpuReduceSoleNHR, engine=AICPU_TS, cost=0.000950.
+      1 [INFO] HCCL(3653959,reduce_test):2026-12-07-15:04:34.966.681 [./src/ops/op_common/selector/selector_engine.cc:716] [3653959][SelectorEngine] SelectMinCost: selected algName=AicpuReduceSoleNHR, engine=AICPU_TS, cost=0.000950.
+      1 [INFO] HCCL(3653958,reduce_test):2026-12-07-15:04:34.967.960 [./src/ops/op_common/selector/selector_engine.cc:716] [3653958][SelectorEngine] SelectMinCost: selected algName=AicpuReduceSoleNHR, engine=AICPU_TS, cost=0.000950.
+      1 [INFO] HCCL(3653957,reduce_test):2026-12-07-15:04:34.970.682 [./src/ops/op_common/selector/selector_engine.cc:716] [3653957][SelectorEngine] SelectMinCost: selected algName=AicpuReduceSoleNHR, engine=AICPU_TS, cost=0.000950.
+      1 [INFO] HCCL(3653956,reduce_test):2026-12-07-15:04:34.975.367 [./src/ops/op_common/selector/selector_engine.cc:716] [3653956][SelectorEngine] SelectMinCost: selected algName=AicpuReduceSoleNHR, engine=AICPU_TS, cost=0.000950.
+      1 [INFO] HCCL(3653955,reduce_test):2026-12-07-15:04:34.970.811 [./src/ops/op_common/selector/selector_engine.cc:716] [3653955][SelectorEngine] SelectMinCost: selected algName=AicpuReduceSoleNHR, engine=AICPU_TS, cost=0.000950.
+      1 [INFO] HCCL(3653954,reduce_test):2026-12-07-15:04:34.970.843 [./src/ops/op_common/selector/selector_engine.cc:716] [3653954][SelectorEngine] SelectMinCost: selected algName=AicpuReduceSoleNHR, engine=AICPU_TS, cost=0.000950.
+      1 [INFO] HCCL(3653953,reduce_test):2026-12-07-15:04:34.969.259 [./src/ops/op_common/selector/selector_engine.cc:716] [3653953][SelectorEngine] SelectMinCost: selected algName=AicpuReduceSoleNHR, engine=AICPU_TS, cost=0.000950.
+-- symmetric memory enabled --
+0
+-- gate/probe failures --
+-- regression: probe ret histogram --
+-- FillChannelSymWinPeerAddrs --
+112
+-- sym handles --
+      8 hasSymmetricMemHandles[1]
+-- root occurrences in selector --
+      8 root[7]
+-- buffer vs window address --
+[INFO] HCCL(3653955,reduce_test):2026-12-07-15:04:35.242.764 [comm_mems.cc:113] [3653955][CommRegMem] ok. tag[__hccl_sym_win__172.16.0.181_60016_7_1796627072823879_addr_20066087206912_size_134217744] memHandle[0xaaaad76b6cf0] size[134217744]
+[INFO] HCCL(3653955,reduce_test):2026-12-07-15:04:35.261.971 [channel.cc:35] [3653955][AicpuTsUrmaChannel::MakeRmaBufferVecFromMemHandles] addr[0x124000000000], size[0x8000010], memType[0], memInfo[__hccl_sym_win__172.16.0.181_60016_7_1796627072823879_addr_20066087206912_size_134217744]
+[INFO] HCCL(3653955,reduce_test):2026-12-07-15:04:35.263.665 [base_mem_transport.cc:182][3653955]bufIndex=1, buf=LocalUbRmaBuffer[rdmaHandle=0xaaaad726e170, buf=Buffer[addr=0x124000000000, size=0x8000010, memInfo=__hccl_sym_win__172.16.0.181_60016_7_1796627072823879_addr_20066087206912_size_134217744], reqReg.handle=0xaaaad71919f0]
+[INFO] HCCL(3653955,reduce_test):2026-12-07-15:04:35.276.943 [channel.cc:35] [3653955][AicpuTsUrmaChannel::MakeRmaBufferVecFromMemHandles] addr[0x124000000000], size[0x8000010], memType[0], memInfo[__hccl_sym_win__172.16.0.181_60016_7_1796627072823879_addr_20066087206912_size_134217744]
+[INFO] HCCL(3653955,reduce_test):2026-12-07-15:04:35.278.405 [base_mem_transport.cc:182][3653955]bufIndex=1, buf=LocalUbRmaBuffer[rdmaHandle=0xaaaad726dde0, buf=Buffer[addr=0x124000000000, size=0x8000010, memInfo=__hccl_sym_win__172.16.0.181_60016_7_1796627072823879_addr_20066087206912_size_134217744], reqReg.handle=0xaaaad719f280]
+[INFO] HCCL(3653955,reduce_test):2026-12-07-15:04:35.278.554 [channel.cc:35] [3653955][AicpuTsUrmaChannel::MakeRmaBufferVecFromMemHandles] addr[0x124000000000], size[0x8000010], memType[0], memInfo[__hccl_sym_win__172.16.0.181_60016_7_1796627072823879_addr_20066087206912_size_134217744]
+[INFO] HCCL(3653955,reduce_test):2026-12-07-15:04:35.279.600 [base_mem_transport.cc:182][3653955]bufIndex=1, buf=LocalUbRmaBuffer[rdmaHandle=0xaaaad726e170, buf=Buffer[addr=0x124000000000, size=0x8000010, memInfo=__hccl_sym_win__172.16.0.181_60016_7_1796627072823879_addr_20066087206912_size_134217744], reqReg.handle=0xaaaad71919f0]
+[INFO] HCCL(3653955,reduce_test):2026-12-07-15:04:35.279.738 [channel.cc:35] [3653955][AicpuTsUrmaChannel::MakeRmaBufferVecFromMemHandles] addr[0x124000000000], size[0x8000010], memType[0], memInfo[__hccl_sym_win__172.16.0.181_60016_7_1796627072823879_addr_20066087206912_size_134217744]
+-- symZeroCopy per alg --
+      8 AicpuReduceParallelMeshNHR symZeroCopy=1
+      8 AicpuReduceSoleMesh symZeroCopy=1
+      8 AicpuReduceSoleNHRAicpuReduce symZeroCopy=1
+      8 AicpuReduceSoleNHR symZeroCopy=1
+-- runtime sym evidence (FillChannel>0 => enabled) --
+sym_enabled_evidence=YES FillChannel=112
+-- savedB / cost --
+[INFO] HCCL(3653955,reduce_test):2026-12-07-15:04:34.970.708 [./src/ops/op_common/selector/cost_table.cc:495] [3653955][CalcAlgCost]   seg[0] A=6.696429e-11 B=1.738095e-11 savedB=0.000000e+00 effB=1.738095e-11 Bre=0.000000e+00 A*ds=7.240048e-03 B*ds=1.166416e-03 C=4.000000e-05 D=7.500000e-05 util=0.620700 segCost=8.446464e-03.
+[INFO] HCCL(3653955,reduce_test):2026-12-07-15:04:34.970.719 [./src/ops/op_common/selector/cost_table.cc:478] [3653955][CalcAlgCost] algName=AicpuReduceSoleNHR segCount=1 dataSize=67108872 cost=0.000950 totalD=0.000128 symZeroCopy=1 groupCount=1 intraMode=0 interMode=0 groups=[1].
+[INFO] HCCL(3653955,reduce_test):2026-12-07-15:04:34.970.721 [./src/ops/op_common/selector/cost_table.cc:495] [3653955][CalcAlgCost]   seg[0] A=8.370536e-12 B=1.428571e-12 savedB=7.142857e-13 effB=7.142857e-13 Bre=0.000000e+00 A*ds=7.819282e-04 B*ds=4.793491e-05 C=1.200000e-04 D=1.280000e-04 util=0.718400 segCost=9.498631e-04.
+[INFO] HCCL(3653955,reduce_test):2026-12-07-15:04:34.970.730 [./src/ops/op_common/selector/cost_table.cc:478] [3653955][CalcAlgCost] algName=AicpuReduceSoleNHRAicpuReduce segCount=1 dataSize=67108872 cost=0.008738 totalD=0.000033 symZeroCopy=1 groupCount=1 intraMode=0 interMode=0 groups=[1].
+[INFO] HCCL(3653955,reduce_test):2026-12-07-15:04:34.970.733 [./src/ops/op_common/selector/cost_table.cc:495] [3653955][CalcAlgCost]   seg[0] A=6.696429e-11 B=1.428571e-12 savedB=0.000000e+00 effB=1.428571e-12 Bre=0.000000e+00 A*ds=8.475854e-03 B*ds=9.586982e-05 C=1.660000e-04 D=3.300000e-05 util=0.530200 segCost=8.737723e-03.
+[INFO] HCCL(3653955,reduce_test):2026-12-07-15:04:34.970.747 [./src/ops/op_common/selector/cost_table.cc:495] [3653955][CalcAlgCost]   seg[0] A=1.116071e-12 B=5.307539e-13 savedB=0.000000e+00 effB=5.307539e-13 Bre=0.000000e+00 A*ds=9.022804e-05 B*ds=3.561830e-05 C=3.600000e-05 D=1.600000e-05 util=0.830100 segCost=1.618463e-04.
+
+== case: g2_root7_sym_c1 ==
+-- selected algo --
+     16 algName[AicpuReduceSoleNHR]
+      1 [INFO] HCCL(3656317,reduce_test):2026-12-07-15:04:49.353.847 [./src/ops/op_common/selector/selector_engine.cc:716] [3656317][SelectorEngine] SelectMinCost: selected algName=AicpuReduceSoleNHR, engine=AICPU_TS, cost=0.000950.
+      1 [INFO] HCCL(3656317,reduce_test):2026-12-07-15:04:47.785.333 [./src/ops/op_common/selector/selector_engine.cc:716] [3656317][SelectorEngine] SelectMinCost: selected algName=AicpuReduceSoleNHR, engine=AICPU_TS, cost=0.000950.
+      1 [INFO] HCCL(3656316,reduce_test):2026-12-07-15:04:49.353.824 [./src/ops/op_common/selector/selector_engine.cc:716] [3656316][SelectorEngine] SelectMinCost: selected algName=AicpuReduceSoleNHR, engine=AICPU_TS, cost=0.000950.
+      1 [INFO] HCCL(3656316,reduce_test):2026-12-07-15:04:47.769.975 [./src/ops/op_common/selector/selector_engine.cc:716] [3656316][SelectorEngine] SelectMinCost: selected algName=AicpuReduceSoleNHR, engine=AICPU_TS, cost=0.000950.
+      1 [INFO] HCCL(3656315,reduce_test):2026-12-07-15:04:49.354.057 [./src/ops/op_common/selector/selector_engine.cc:716] [3656315][SelectorEngine] SelectMinCost: selected algName=AicpuReduceSoleNHR, engine=AICPU_TS, cost=0.000950.
+      1 [INFO] HCCL(3656315,reduce_test):2026-12-07-15:04:47.770.574 [./src/ops/op_common/selector/selector_engine.cc:716] [3656315][SelectorEngine] SelectMinCost: selected algName=AicpuReduceSoleNHR, engine=AICPU_TS, cost=0.000950.
+      1 [INFO] HCCL(3656314,reduce_test):2026-12-07-15:04:49.353.949 [./src/ops/op_common/selector/selector_engine.cc:716] [3656314][SelectorEngine] SelectMinCost: selected algName=AicpuReduceSoleNHR, engine=AICPU_TS, cost=0.000950.
+      1 [INFO] HCCL(3656314,reduce_test):2026-12-07-15:04:47.770.658 [./src/ops/op_common/selector/selector_engine.cc:716] [3656314][SelectorEngine] SelectMinCost: selected algName=AicpuReduceSoleNHR, engine=AICPU_TS, cost=0.000950.
+      1 [INFO] HCCL(3656313,reduce_test):2026-12-07-15:04:49.354.090 [./src/ops/op_common/selector/selector_engine.cc:716] [3656313][SelectorEngine] SelectMinCost: selected algName=AicpuReduceSoleNHR, engine=AICPU_TS, cost=0.000950.
+-- symmetric memory enabled --
+0
+-- gate/probe failures --
+-- regression: probe ret histogram --
+-- FillChannelSymWinPeerAddrs --
+224
+-- sym handles --
+      8 hasSymmetricMemHandles[1]
+-- root occurrences in selector --
+     16 root[7]
+-- buffer vs window address --
+[INFO] HCCL(3656314,reduce_test):2026-12-07-15:04:47.837.172 [comm_mems.cc:113] [3656314][CommRegMem] ok. tag[__hccl_sym_win__172.16.0.181_60016_7_1796627085728811_addr_20066087206912_size_134217744] memHandle[0xaaaaf9400a30] size[134217744]
+[INFO] HCCL(3656314,reduce_test):2026-12-07-15:04:47.856.336 [channel.cc:35] [3656314][AicpuTsUrmaChannel::MakeRmaBufferVecFromMemHandles] addr[0x124000000000], size[0x8000010], memType[0], memInfo[__hccl_sym_win__172.16.0.181_60016_7_1796627085728811_addr_20066087206912_size_134217744]
+[INFO] HCCL(3656314,reduce_test):2026-12-07-15:04:47.857.985 [base_mem_transport.cc:182][3656314]bufIndex=1, buf=LocalUbRmaBuffer[rdmaHandle=0xaaaaf8f9ddd0, buf=Buffer[addr=0x124000000000, size=0x8000010, memInfo=__hccl_sym_win__172.16.0.181_60016_7_1796627085728811_addr_20066087206912_size_134217744], reqReg.handle=0xaaaaf8ec92e0]
+[INFO] HCCL(3656314,reduce_test):2026-12-07-15:04:47.871.146 [channel.cc:35] [3656314][AicpuTsUrmaChannel::MakeRmaBufferVecFromMemHandles] addr[0x124000000000], size[0x8000010], memType[0], memInfo[__hccl_sym_win__172.16.0.181_60016_7_1796627085728811_addr_20066087206912_size_134217744]
+[INFO] HCCL(3656314,reduce_test):2026-12-07-15:04:47.872.660 [base_mem_transport.cc:182][3656314]bufIndex=1, buf=LocalUbRmaBuffer[rdmaHandle=0xaaaaf8f9e080, buf=Buffer[addr=0x124000000000, size=0x8000010, memInfo=__hccl_sym_win__172.16.0.181_60016_7_1796627085728811_addr_20066087206912_size_134217744], reqReg.handle=0xaaaaf8ecea60]
+[INFO] HCCL(3656314,reduce_test):2026-12-07-15:04:47.872.816 [channel.cc:35] [3656314][AicpuTsUrmaChannel::MakeRmaBufferVecFromMemHandles] addr[0x124000000000], size[0x8000010], memType[0], memInfo[__hccl_sym_win__172.16.0.181_60016_7_1796627085728811_addr_20066087206912_size_134217744]
+[INFO] HCCL(3656314,reduce_test):2026-12-07-15:04:47.873.851 [base_mem_transport.cc:182][3656314]bufIndex=1, buf=LocalUbRmaBuffer[rdmaHandle=0xaaaaf8f9ddd0, buf=Buffer[addr=0x124000000000, size=0x8000010, memInfo=__hccl_sym_win__172.16.0.181_60016_7_1796627085728811_addr_20066087206912_size_134217744], reqReg.handle=0xaaaaf8ec92e0]
+[INFO] HCCL(3656314,reduce_test):2026-12-07-15:04:47.873.993 [channel.cc:35] [3656314][AicpuTsUrmaChannel::MakeRmaBufferVecFromMemHandles] addr[0x124000000000], size[0x8000010], memType[0], memInfo[__hccl_sym_win__172.16.0.181_60016_7_1796627085728811_addr_20066087206912_size_134217744]
+-- symZeroCopy per alg --
+     16 AicpuReduceParallelMeshNHR symZeroCopy=1
+     16 AicpuReduceSoleMesh symZeroCopy=1
+     16 AicpuReduceSoleNHRAicpuReduce symZeroCopy=1
+     16 AicpuReduceSoleNHR symZeroCopy=1
+-- runtime sym evidence (FillChannel>0 => enabled) --
+sym_enabled_evidence=YES FillChannel=224
+-- savedB / cost --
+[INFO] HCCL(3656314,reduce_test):2026-12-07-15:04:47.770.554 [./src/ops/op_common/selector/cost_table.cc:495] [3656314][CalcAlgCost]   seg[0] A=6.696429e-11 B=1.738095e-11 savedB=0.000000e+00 effB=1.738095e-11 Bre=0.000000e+00 A*ds=7.240048e-03 B*ds=1.166416e-03 C=4.000000e-05 D=7.500000e-05 util=0.620700 segCost=8.446464e-03.
+[INFO] HCCL(3656314,reduce_test):2026-12-07-15:04:47.770.564 [./src/ops/op_common/selector/cost_table.cc:478] [3656314][CalcAlgCost] algName=AicpuReduceSoleNHR segCount=1 dataSize=67108872 cost=0.000950 totalD=0.000128 symZeroCopy=1 groupCount=1 intraMode=0 interMode=0 groups=[1].
+[INFO] HCCL(3656314,reduce_test):2026-12-07-15:04:47.770.567 [./src/ops/op_common/selector/cost_table.cc:495] [3656314][CalcAlgCost]   seg[0] A=8.370536e-12 B=1.428571e-12 savedB=7.142857e-13 effB=7.142857e-13 Bre=0.000000e+00 A*ds=7.819282e-04 B*ds=4.793491e-05 C=1.200000e-04 D=1.280000e-04 util=0.718400 segCost=9.498631e-04.
+[INFO] HCCL(3656314,reduce_test):2026-12-07-15:04:47.770.576 [./src/ops/op_common/selector/cost_table.cc:478] [3656314][CalcAlgCost] algName=AicpuReduceSoleNHRAicpuReduce segCount=1 dataSize=67108872 cost=0.008738 totalD=0.000033 symZeroCopy=1 groupCount=1 intraMode=0 interMode=0 groups=[1].
+[INFO] HCCL(3656314,reduce_test):2026-12-07-15:04:47.770.578 [./src/ops/op_common/selector/cost_table.cc:495] [3656314][CalcAlgCost]   seg[0] A=6.696429e-11 B=1.428571e-12 savedB=0.000000e+00 effB=1.428571e-12 Bre=0.000000e+00 A*ds=8.475854e-03 B*ds=9.586982e-05 C=1.660000e-04 D=3.300000e-05 util=0.530200 segCost=8.737723e-03.
+[INFO] HCCL(3656314,reduce_test):2026-12-07-15:04:47.770.592 [./src/ops/op_common/selector/cost_table.cc:495] [3656314][CalcAlgCost]   seg[0] A=1.116071e-12 B=5.307539e-13 savedB=0.000000e+00 effB=5.307539e-13 Bre=0.000000e+00 A*ds=9.022804e-05 B*ds=3.561830e-05 C=3.600000e-05 D=1.600000e-05 util=0.830100 segCost=1.618463e-04.
+
+== case: g3_root0_sym_c1 ==
+-- selected algo --
+     16 algName[AicpuReduceSoleNHR]
+      1 [INFO] HCCL(3657898,reduce_test):2026-12-07-15:05:02.403.671 [./src/ops/op_common/selector/selector_engine.cc:716] [3657898][SelectorEngine] SelectMinCost: selected algName=AicpuReduceSoleNHR, engine=AICPU_TS, cost=0.000950.
+      1 [INFO] HCCL(3657898,reduce_test):2026-12-07-15:05:00.832.576 [./src/ops/op_common/selector/selector_engine.cc:716] [3657898][SelectorEngine] SelectMinCost: selected algName=AicpuReduceSoleNHR, engine=AICPU_TS, cost=0.000950.
+      1 [INFO] HCCL(3657897,reduce_test):2026-12-07-15:05:02.403.664 [./src/ops/op_common/selector/selector_engine.cc:716] [3657897][SelectorEngine] SelectMinCost: selected algName=AicpuReduceSoleNHR, engine=AICPU_TS, cost=0.000950.
+      1 [INFO] HCCL(3657897,reduce_test):2026-12-07-15:05:00.838.481 [./src/ops/op_common/selector/selector_engine.cc:716] [3657897][SelectorEngine] SelectMinCost: selected algName=AicpuReduceSoleNHR, engine=AICPU_TS, cost=0.000950.
+      1 [INFO] HCCL(3657896,reduce_test):2026-12-07-15:05:02.403.759 [./src/ops/op_common/selector/selector_engine.cc:716] [3657896][SelectorEngine] SelectMinCost: selected algName=AicpuReduceSoleNHR, engine=AICPU_TS, cost=0.000950.
+      1 [INFO] HCCL(3657896,reduce_test):2026-12-07-15:05:00.841.931 [./src/ops/op_common/selector/selector_engine.cc:716] [3657896][SelectorEngine] SelectMinCost: selected algName=AicpuReduceSoleNHR, engine=AICPU_TS, cost=0.000950.
+      1 [INFO] HCCL(3657895,reduce_test):2026-12-07-15:05:02.401.978 [./src/ops/op_common/selector/selector_engine.cc:716] [3657895][SelectorEngine] SelectMinCost: selected algName=AicpuReduceSoleNHR, engine=AICPU_TS, cost=0.000950.
+      1 [INFO] HCCL(3657895,reduce_test):2026-12-07-15:05:00.848.634 [./src/ops/op_common/selector/selector_engine.cc:716] [3657895][SelectorEngine] SelectMinCost: selected algName=AicpuReduceSoleNHR, engine=AICPU_TS, cost=0.000950.
+      1 [INFO] HCCL(3657894,reduce_test):2026-12-07-15:05:02.403.644 [./src/ops/op_common/selector/selector_engine.cc:716] [3657894][SelectorEngine] SelectMinCost: selected algName=AicpuReduceSoleNHR, engine=AICPU_TS, cost=0.000950.
+-- symmetric memory enabled --
+0
+-- gate/probe failures --
+-- regression: probe ret histogram --
+-- FillChannelSymWinPeerAddrs --
+224
+-- sym handles --
+      8 hasSymmetricMemHandles[1]
+-- root occurrences in selector --
+     16 root[0]
+-- buffer vs window address --
+[INFO] HCCL(3657895,reduce_test):2026-12-07-15:05:00.916.363 [comm_mems.cc:113] [3657895][CommRegMem] ok. tag[__hccl_sym_win__172.16.0.181_60016_0_1796627098721356_addr_20066087206912_size_134217744] memHandle[0xaaab1018c080] size[134217744]
+[INFO] HCCL(3657895,reduce_test):2026-12-07-15:05:00.935.573 [channel.cc:35] [3657895][AicpuTsUrmaChannel::MakeRmaBufferVecFromMemHandles] addr[0x124000000000], size[0x8000010], memType[0], memInfo[__hccl_sym_win__172.16.0.181_60016_0_1796627098721356_addr_20066087206912_size_134217744]
+[INFO] HCCL(3657895,reduce_test):2026-12-07-15:05:00.937.316 [base_mem_transport.cc:182][3657895]bufIndex=1, buf=LocalUbRmaBuffer[rdmaHandle=0xaaab0fd28cb0, buf=Buffer[addr=0x124000000000, size=0x8000010, memInfo=__hccl_sym_win__172.16.0.181_60016_0_1796627098721356_addr_20066087206912_size_134217744], reqReg.handle=0xaaab0fc541c0]
+[INFO] HCCL(3657895,reduce_test):2026-12-07-15:05:00.951.187 [channel.cc:35] [3657895][AicpuTsUrmaChannel::MakeRmaBufferVecFromMemHandles] addr[0x124000000000], size[0x8000010], memType[0], memInfo[__hccl_sym_win__172.16.0.181_60016_0_1796627098721356_addr_20066087206912_size_134217744]
+[INFO] HCCL(3657895,reduce_test):2026-12-07-15:05:00.952.719 [base_mem_transport.cc:182][3657895]bufIndex=1, buf=LocalUbRmaBuffer[rdmaHandle=0xaaab0fd28f60, buf=Buffer[addr=0x124000000000, size=0x8000010, memInfo=__hccl_sym_win__172.16.0.181_60016_0_1796627098721356_addr_20066087206912_size_134217744], reqReg.handle=0xaaab0fc59940]
+[INFO] HCCL(3657895,reduce_test):2026-12-07-15:05:00.952.890 [channel.cc:35] [3657895][AicpuTsUrmaChannel::MakeRmaBufferVecFromMemHandles] addr[0x124000000000], size[0x8000010], memType[0], memInfo[__hccl_sym_win__172.16.0.181_60016_0_1796627098721356_addr_20066087206912_size_134217744]
+[INFO] HCCL(3657895,reduce_test):2026-12-07-15:05:00.953.895 [base_mem_transport.cc:182][3657895]bufIndex=1, buf=LocalUbRmaBuffer[rdmaHandle=0xaaab0fd28cb0, buf=Buffer[addr=0x124000000000, size=0x8000010, memInfo=__hccl_sym_win__172.16.0.181_60016_0_1796627098721356_addr_20066087206912_size_134217744], reqReg.handle=0xaaab0fc541c0]
+[INFO] HCCL(3657895,reduce_test):2026-12-07-15:05:00.954.034 [channel.cc:35] [3657895][AicpuTsUrmaChannel::MakeRmaBufferVecFromMemHandles] addr[0x124000000000], size[0x8000010], memType[0], memInfo[__hccl_sym_win__172.16.0.181_60016_0_1796627098721356_addr_20066087206912_size_134217744]
+-- symZeroCopy per alg --
+     16 AicpuReduceParallelMeshNHR symZeroCopy=1
+     16 AicpuReduceSoleMesh symZeroCopy=1
+     16 AicpuReduceSoleNHRAicpuReduce symZeroCopy=1
+     16 AicpuReduceSoleNHR symZeroCopy=1
+-- runtime sym evidence (FillChannel>0 => enabled) --
+sym_enabled_evidence=YES FillChannel=224
+-- savedB / cost --
+[INFO] HCCL(3657895,reduce_test):2026-12-07-15:05:00.848.518 [./src/ops/op_common/selector/cost_table.cc:495] [3657895][CalcAlgCost]   seg[0] A=6.696429e-11 B=1.738095e-11 savedB=0.000000e+00 effB=1.738095e-11 Bre=0.000000e+00 A*ds=7.240048e-03 B*ds=1.166416e-03 C=4.000000e-05 D=7.500000e-05 util=0.620700 segCost=8.446464e-03.
+[INFO] HCCL(3657895,reduce_test):2026-12-07-15:05:00.848.529 [./src/ops/op_common/selector/cost_table.cc:478] [3657895][CalcAlgCost] algName=AicpuReduceSoleNHR segCount=1 dataSize=67108872 cost=0.000950 totalD=0.000128 symZeroCopy=1 groupCount=1 intraMode=0 interMode=0 groups=[1].
+[INFO] HCCL(3657895,reduce_test):2026-12-07-15:05:00.848.531 [./src/ops/op_common/selector/cost_table.cc:495] [3657895][CalcAlgCost]   seg[0] A=8.370536e-12 B=1.428571e-12 savedB=7.142857e-13 effB=7.142857e-13 Bre=0.000000e+00 A*ds=7.819282e-04 B*ds=4.793491e-05 C=1.200000e-04 D=1.280000e-04 util=0.718400 segCost=9.498631e-04.
+[INFO] HCCL(3657895,reduce_test):2026-12-07-15:05:00.848.540 [./src/ops/op_common/selector/cost_table.cc:478] [3657895][CalcAlgCost] algName=AicpuReduceSoleNHRAicpuReduce segCount=1 dataSize=67108872 cost=0.008738 totalD=0.000033 symZeroCopy=1 groupCount=1 intraMode=0 interMode=0 groups=[1].
+[INFO] HCCL(3657895,reduce_test):2026-12-07-15:05:00.848.542 [./src/ops/op_common/selector/cost_table.cc:495] [3657895][CalcAlgCost]   seg[0] A=6.696429e-11 B=1.428571e-12 savedB=0.000000e+00 effB=1.428571e-12 Bre=0.000000e+00 A*ds=8.475854e-03 B*ds=9.586982e-05 C=1.660000e-04 D=3.300000e-05 util=0.530200 segCost=8.737723e-03.
+[INFO] HCCL(3657895,reduce_test):2026-12-07-15:05:00.848.557 [./src/ops/op_common/selector/cost_table.cc:495] [3657895][CalcAlgCost]   seg[0] A=1.116071e-12 B=5.307539e-13 savedB=0.000000e+00 effB=5.307539e-13 Bre=0.000000e+00 A*ds=9.022804e-05 B*ds=3.561830e-05 C=3.600000e-05 D=1.600000e-05 util=0.830100 segCost=1.618463e-04.
+
+== case: g4_root7_nosym_c1 ==
+-- selected algo --
+     16 algName[AicpuReduceSoleNHR]
+      1 [INFO] HCCL(3659400,reduce_test):2026-12-07-15:05:15.158.331 [./src/ops/op_common/selector/selector_engine.cc:716] [3659400][SelectorEngine] SelectMinCost: selected algName=AicpuReduceSoleNHR, engine=AICPU_TS, cost=0.000998.
+      1 [INFO] HCCL(3659400,reduce_test):2026-12-07-15:05:13.526.540 [./src/ops/op_common/selector/selector_engine.cc:716] [3659400][SelectorEngine] SelectMinCost: selected algName=AicpuReduceSoleNHR, engine=AICPU_TS, cost=0.000998.
+      1 [INFO] HCCL(3659399,reduce_test):2026-12-07-15:05:15.160.059 [./src/ops/op_common/selector/selector_engine.cc:716] [3659399][SelectorEngine] SelectMinCost: selected algName=AicpuReduceSoleNHR, engine=AICPU_TS, cost=0.000998.
+      1 [INFO] HCCL(3659399,reduce_test):2026-12-07-15:05:13.515.817 [./src/ops/op_common/selector/selector_engine.cc:716] [3659399][SelectorEngine] SelectMinCost: selected algName=AicpuReduceSoleNHR, engine=AICPU_TS, cost=0.000998.
+      1 [INFO] HCCL(3659398,reduce_test):2026-12-07-15:05:15.159.751 [./src/ops/op_common/selector/selector_engine.cc:716] [3659398][SelectorEngine] SelectMinCost: selected algName=AicpuReduceSoleNHR, engine=AICPU_TS, cost=0.000998.
+      1 [INFO] HCCL(3659398,reduce_test):2026-12-07-15:05:13.513.111 [./src/ops/op_common/selector/selector_engine.cc:716] [3659398][SelectorEngine] SelectMinCost: selected algName=AicpuReduceSoleNHR, engine=AICPU_TS, cost=0.000998.
+      1 [INFO] HCCL(3659397,reduce_test):2026-12-07-15:05:15.159.186 [./src/ops/op_common/selector/selector_engine.cc:716] [3659397][SelectorEngine] SelectMinCost: selected algName=AicpuReduceSoleNHR, engine=AICPU_TS, cost=0.000998.
+      1 [INFO] HCCL(3659397,reduce_test):2026-12-07-15:05:13.514.268 [./src/ops/op_common/selector/selector_engine.cc:716] [3659397][SelectorEngine] SelectMinCost: selected algName=AicpuReduceSoleNHR, engine=AICPU_TS, cost=0.000998.
+      1 [INFO] HCCL(3659396,reduce_test):2026-12-07-15:05:15.159.019 [./src/ops/op_common/selector/selector_engine.cc:716] [3659396][SelectorEngine] SelectMinCost: selected algName=AicpuReduceSoleNHR, engine=AICPU_TS, cost=0.000998.
+-- symmetric memory enabled --
+0
+-- gate/probe failures --
+      1 [INFO] HCCL(3659393,reduce_test):2026-12-07-15:05:13.521.724 [./src/ops/op_common/op_common.cc:5732] [3659393][CheckAndSetSymmetricMemory] output[0x120069a00000], size[67108872] does not support symmetric memory, ret[0]
+      1 [INFO] HCCL(3659393,reduce_test):2026-12-07-15:05:15.159.193 [./src/ops/op_common/op_common.cc:5732] [3659393][CheckAndSetSymmetricMemory] output[0x120069a00000], size[67108872] does not support symmetric memory, ret[0]
+      1 [INFO] HCCL(3659394,reduce_test):2026-12-07-15:05:13.512.682 [./src/ops/op_common/op_common.cc:5732] [3659394][CheckAndSetSymmetricMemory] output[0x120069a00000], size[67108872] does not support symmetric memory, ret[0]
+      1 [INFO] HCCL(3659394,reduce_test):2026-12-07-15:05:15.158.925 [./src/ops/op_common/op_common.cc:5732] [3659394][CheckAndSetSymmetricMemory] output[0x120069a00000], size[67108872] does not support symmetric memory, ret[0]
+      1 [INFO] HCCL(3659395,reduce_test):2026-12-07-15:05:13.516.987 [./src/ops/op_common/op_common.cc:5732] [3659395][CheckAndSetSymmetricMemory] output[0x120069a00000], size[67108872] does not support symmetric memory, ret[0]
+      1 [INFO] HCCL(3659395,reduce_test):2026-12-07-15:05:15.158.197 [./src/ops/op_common/op_common.cc:5732] [3659395][CheckAndSetSymmetricMemory] output[0x120069a00000], size[67108872] does not support symmetric memory, ret[0]
+      1 [INFO] HCCL(3659396,reduce_test):2026-12-07-15:05:13.508.728 [./src/ops/op_common/op_common.cc:5732] [3659396][CheckAndSetSymmetricMemory] output[0x120069a00000], size[67108872] does not support symmetric memory, ret[0]
+      1 [INFO] HCCL(3659396,reduce_test):2026-12-07-15:05:15.158.608 [./src/ops/op_common/op_common.cc:5732] [3659396][CheckAndSetSymmetricMemory] output[0x120069a00000], size[67108872] does not support symmetric memory, ret[0]
+      1 [INFO] HCCL(3659397,reduce_test):2026-12-07-15:05:13.509.842 [./src/ops/op_common/op_common.cc:5732] [3659397][CheckAndSetSymmetricMemory] output[0x120069a00000], size[67108872] does not support symmetric memory, ret[0]
+      1 [INFO] HCCL(3659397,reduce_test):2026-12-07-15:05:15.158.056 [./src/ops/op_common/op_common.cc:5732] [3659397][CheckAndSetSymmetricMemory] output[0x120069a00000], size[67108872] does not support symmetric memory, ret[0]
+-- regression: probe ret histogram --
+     16 ret[0]
+-- FillChannelSymWinPeerAddrs --
+0
+-- sym handles --
+      8 hasSymmetricMemHandles[0]
+-- root occurrences in selector --
+     16 root[7]
+-- buffer vs window address --
+[INFO] HCCL(3659398,reduce_test):2026-12-07-15:05:15.068.457 [./src/ops/op_common/op_common.cc:552] [3659398][ConstructHcclDfxOpInfo]HcclDfxOpInfo param: algTag[Reduce_172.16.0.181_60016_7_1796627111678185_AicpuReduceSoleNHR_device], opMode[1], opType[3], reduceOp[0], dataType[4], dataCount[16777218], root[7], engine[AICPU_TS], inputMemAddr[0x120065800000], inputMemSize[67108872], outputMemAddr[0x120069a00000], outputMemSize[67108872], cpuTsThread[0x187650475075328], cpuWaitAicpuNotifyIdx[0]
+[INFO] HCCL(3659398,reduce_test):2026-12-07-15:05:15.159.889 [./src/ops/op_common/op_common.cc:552] [3659398][ConstructHcclDfxOpInfo]HcclDfxOpInfo param: algTag[Reduce_172.16.0.181_60016_7_1796627111678185_AicpuReduceSoleNHR_device], opMode[1], opType[3], reduceOp[0], dataType[4], dataCount[16777218], root[7], engine[AICPU_TS], inputMemAddr[0x120065800000], inputMemSize[67108872], outputMemAddr[0x120069a00000], outputMemSize[67108872], cpuTsThread[0x187650475075328], cpuWaitAicpuNotifyIdx[0]
+[INFO] HCCL(3659399,reduce_test):2026-12-07-15:05:15.137.926 [./src/ops/op_common/op_common.cc:552] [3659399][ConstructHcclDfxOpInfo]HcclDfxOpInfo param: algTag[Reduce_172.16.0.181_60016_7_1796627111678185_AicpuReduceSoleNHR_device], opMode[1], opType[3], reduceOp[0], dataType[4], dataCount[16777218], root[7], engine[AICPU_TS], inputMemAddr[0x120065800000], inputMemSize[67108872], outputMemAddr[0x120069a00000], outputMemSize[67108872], cpuTsThread[0x187651214438832], cpuWaitAicpuNotifyIdx[0]
+[INFO] HCCL(3659399,reduce_test):2026-12-07-15:05:15.160.166 [./src/ops/op_common/op_common.cc:552] [3659399][ConstructHcclDfxOpInfo]HcclDfxOpInfo param: algTag[Reduce_172.16.0.181_60016_7_1796627111678185_AicpuReduceSoleNHR_device], opMode[1], opType[3], reduceOp[0], dataType[4], dataCount[16777218], root[7], engine[AICPU_TS], inputMemAddr[0x120065800000], inputMemSize[67108872], outputMemAddr[0x120069a00000], outputMemSize[67108872], cpuTsThread[0x187651214438832], cpuWaitAicpuNotifyIdx[0]
+[INFO] HCCL(3659394,reduce_test):2026-12-07-15:05:15.135.742 [./src/ops/op_common/op_common.cc:552] [3659394][ConstructHcclDfxOpInfo]HcclDfxOpInfo param: algTag[Reduce_172.16.0.181_60016_7_1796627111678185_AicpuReduceSoleNHR_device], opMode[1], opType[3], reduceOp[0], dataType[4], dataCount[16777218], root[7], engine[AICPU_TS], inputMemAddr[0x120065800000], inputMemSize[67108872], outputMemAddr[0x120069a00000], outputMemSize[67108872], cpuTsThread[0x187651790423264], cpuWaitAicpuNotifyIdx[0]
+[INFO] HCCL(3659394,reduce_test):2026-12-07-15:05:15.159.823 [./src/ops/op_common/op_common.cc:552] [3659394][ConstructHcclDfxOpInfo]HcclDfxOpInfo param: algTag[Reduce_172.16.0.181_60016_7_1796627111678185_AicpuReduceSoleNHR_device], opMode[1], opType[3], reduceOp[0], dataType[4], dataCount[16777218], root[7], engine[AICPU_TS], inputMemAddr[0x120065800000], inputMemSize[67108872], outputMemAddr[0x120069a00000], outputMemSize[67108872], cpuTsThread[0x187651790423264], cpuWaitAicpuNotifyIdx[0]
+[INFO] HCCL(3659396,reduce_test):2026-12-07-15:05:15.136.450 [./src/ops/op_common/op_common.cc:552] [3659396][ConstructHcclDfxOpInfo]HcclDfxOpInfo param: algTag[Reduce_172.16.0.181_60016_7_1796627111678185_AicpuReduceSoleNHR_device], opMode[1], opType[3], reduceOp[0], dataType[4], dataCount[16777218], root[7], engine[AICPU_TS], inputMemAddr[0x120065800000], inputMemSize[67108872], outputMemAddr[0x120069a00000], outputMemSize[67108872], cpuTsThread[0x187651417067616], cpuWaitAicpuNotifyIdx[0]
+[INFO] HCCL(3659396,reduce_test):2026-12-07-15:05:15.159.144 [./src/ops/op_common/op_common.cc:552] [3659396][ConstructHcclDfxOpInfo]HcclDfxOpInfo param: algTag[Reduce_172.16.0.181_60016_7_1796627111678185_AicpuReduceSoleNHR_device], opMode[1], opType[3], reduceOp[0], dataType[4], dataCount[16777218], root[7], engine[AICPU_TS], inputMemAddr[0x120065800000], inputMemSize[67108872], outputMemAddr[0x120069a00000], outputMemSize[67108872], cpuTsThread[0x187651417067616], cpuWaitAicpuNotifyIdx[0]
+-- symZeroCopy per alg --
+     16 AicpuReduceParallelMeshNHR symZeroCopy=0
+     16 AicpuReduceSoleMesh symZeroCopy=0
+     16 AicpuReduceSoleNHRAicpuReduce symZeroCopy=0
+     16 AicpuReduceSoleNHR symZeroCopy=0
+-- runtime sym evidence (FillChannel>0 => enabled) --
+sym_enabled_evidence=NO
+-- savedB / cost --
+[INFO] HCCL(3659398,reduce_test):2026-12-07-15:05:13.513.006 [./src/ops/op_common/selector/cost_table.cc:495] [3659398][CalcAlgCost]   seg[0] A=6.696429e-11 B=1.738095e-11 savedB=0.000000e+00 effB=1.738095e-11 Bre=0.000000e+00 A*ds=7.240048e-03 B*ds=1.166416e-03 C=4.000000e-05 D=7.500000e-05 util=0.620700 segCost=8.446464e-03.
+[INFO] HCCL(3659398,reduce_test):2026-12-07-15:05:13.513.017 [./src/ops/op_common/selector/cost_table.cc:478] [3659398][CalcAlgCost] algName=AicpuReduceSoleNHR segCount=1 dataSize=67108872 cost=0.000998 totalD=0.000128 symZeroCopy=0 groupCount=1 intraMode=0 interMode=0 groups=[1].
+[INFO] HCCL(3659398,reduce_test):2026-12-07-15:05:13.513.019 [./src/ops/op_common/selector/cost_table.cc:495] [3659398][CalcAlgCost]   seg[0] A=8.370536e-12 B=1.428571e-12 savedB=7.142857e-13 effB=1.428571e-12 Bre=0.000000e+00 A*ds=7.819282e-04 B*ds=9.586982e-05 C=1.200000e-04 D=1.280000e-04 util=0.718400 segCost=9.977981e-04.
+[INFO] HCCL(3659398,reduce_test):2026-12-07-15:05:13.513.029 [./src/ops/op_common/selector/cost_table.cc:478] [3659398][CalcAlgCost] algName=AicpuReduceSoleNHRAicpuReduce segCount=1 dataSize=67108872 cost=0.008738 totalD=0.000033 symZeroCopy=0 groupCount=1 intraMode=0 interMode=0 groups=[1].
+[INFO] HCCL(3659398,reduce_test):2026-12-07-15:05:13.513.031 [./src/ops/op_common/selector/cost_table.cc:495] [3659398][CalcAlgCost]   seg[0] A=6.696429e-11 B=1.428571e-12 savedB=0.000000e+00 effB=1.428571e-12 Bre=0.000000e+00 A*ds=8.475854e-03 B*ds=9.586982e-05 C=1.660000e-04 D=3.300000e-05 util=0.530200 segCost=8.737723e-03.
+[INFO] HCCL(3659398,reduce_test):2026-12-07-15:05:13.513.045 [./src/ops/op_common/selector/cost_table.cc:495] [3659398][CalcAlgCost]   seg[0] A=1.116071e-12 B=5.307539e-13 savedB=0.000000e+00 effB=5.307539e-13 Bre=0.000000e+00 A*ds=9.022804e-05 B*ds=3.561830e-05 C=3.600000e-05 D=1.600000e-05 util=0.830100 segCost=1.618463e-04.
+
+== case: g5_root7_sym_1m_c1 ==
+-- selected algo --
+     16 algName[AicpuReduceSoleNHR]
+      1 [INFO] HCCL(3661171,reduce_test):2026-12-07-15:05:28.385.984 [./src/ops/op_common/selector/selector_engine.cc:716] [3661171][SelectorEngine] SelectMinCost: selected algName=AicpuReduceSoleNHR, engine=AICPU_TS, cost=0.000168.
+      1 [INFO] HCCL(3661171,reduce_test):2026-12-07-15:05:26.679.805 [./src/ops/op_common/selector/selector_engine.cc:716] [3661171][SelectorEngine] SelectMinCost: selected algName=AicpuReduceSoleNHR, engine=AICPU_TS, cost=0.000168.
+      1 [INFO] HCCL(3661170,reduce_test):2026-12-07-15:05:28.385.972 [./src/ops/op_common/selector/selector_engine.cc:716] [3661170][SelectorEngine] SelectMinCost: selected algName=AicpuReduceSoleNHR, engine=AICPU_TS, cost=0.000168.
+      1 [INFO] HCCL(3661170,reduce_test):2026-12-07-15:05:26.679.806 [./src/ops/op_common/selector/selector_engine.cc:716] [3661170][SelectorEngine] SelectMinCost: selected algName=AicpuReduceSoleNHR, engine=AICPU_TS, cost=0.000168.
+      1 [INFO] HCCL(3661169,reduce_test):2026-12-07-15:05:28.386.005 [./src/ops/op_common/selector/selector_engine.cc:716] [3661169][SelectorEngine] SelectMinCost: selected algName=AicpuReduceSoleNHR, engine=AICPU_TS, cost=0.000168.
+      1 [INFO] HCCL(3661169,reduce_test):2026-12-07-15:05:26.680.503 [./src/ops/op_common/selector/selector_engine.cc:716] [3661169][SelectorEngine] SelectMinCost: selected algName=AicpuReduceSoleNHR, engine=AICPU_TS, cost=0.000168.
+      1 [INFO] HCCL(3661168,reduce_test):2026-12-07-15:05:28.385.992 [./src/ops/op_common/selector/selector_engine.cc:716] [3661168][SelectorEngine] SelectMinCost: selected algName=AicpuReduceSoleNHR, engine=AICPU_TS, cost=0.000168.
+      1 [INFO] HCCL(3661168,reduce_test):2026-12-07-15:05:26.680.713 [./src/ops/op_common/selector/selector_engine.cc:716] [3661168][SelectorEngine] SelectMinCost: selected algName=AicpuReduceSoleNHR, engine=AICPU_TS, cost=0.000168.
+      1 [INFO] HCCL(3661167,reduce_test):2026-12-07-15:05:28.386.009 [./src/ops/op_common/selector/selector_engine.cc:716] [3661167][SelectorEngine] SelectMinCost: selected algName=AicpuReduceSoleNHR, engine=AICPU_TS, cost=0.000168.
+-- symmetric memory enabled --
+0
+-- gate/probe failures --
+-- regression: probe ret histogram --
+-- FillChannelSymWinPeerAddrs --
+224
+-- sym handles --
+      8 hasSymmetricMemHandles[1]
+-- root occurrences in selector --
+     16 root[7]
+-- buffer vs window address --
+[INFO] HCCL(3661169,reduce_test):2026-12-07-15:05:26.746.185 [comm_mems.cc:113] [3661169][CommRegMem] ok. tag[__hccl_sym_win__172.16.0.181_60016_7_1796627124645672_addr_20066087206912_size_2097152] memHandle[0xaaaad0352a50] size[2097152]
+[INFO] HCCL(3661169,reduce_test):2026-12-07-15:05:26.765.220 [channel.cc:35] [3661169][AicpuTsUrmaChannel::MakeRmaBufferVecFromMemHandles] addr[0x124000000000], size[0x200000], memType[0], memInfo[__hccl_sym_win__172.16.0.181_60016_7_1796627124645672_addr_20066087206912_size_2097152]
+[INFO] HCCL(3661169,reduce_test):2026-12-07-15:05:26.766.794 [base_mem_transport.cc:182][3661169]bufIndex=1, buf=LocalUbRmaBuffer[rdmaHandle=0xaaaacfe70860, buf=Buffer[addr=0x124000000000, size=0x200000, memInfo=__hccl_sym_win__172.16.0.181_60016_7_1796627124645672_addr_20066087206912_size_2097152], reqReg.handle=0xaaaacfd9bfa0]
+[INFO] HCCL(3661169,reduce_test):2026-12-07-15:05:26.780.171 [channel.cc:35] [3661169][AicpuTsUrmaChannel::MakeRmaBufferVecFromMemHandles] addr[0x124000000000], size[0x200000], memType[0], memInfo[__hccl_sym_win__172.16.0.181_60016_7_1796627124645672_addr_20066087206912_size_2097152]
+[INFO] HCCL(3661169,reduce_test):2026-12-07-15:05:26.781.569 [base_mem_transport.cc:182][3661169]bufIndex=1, buf=LocalUbRmaBuffer[rdmaHandle=0xaaaacfe70b10, buf=Buffer[addr=0x124000000000, size=0x200000, memInfo=__hccl_sym_win__172.16.0.181_60016_7_1796627124645672_addr_20066087206912_size_2097152], reqReg.handle=0xaaaacfda1720]
+[INFO] HCCL(3661169,reduce_test):2026-12-07-15:05:26.781.719 [channel.cc:35] [3661169][AicpuTsUrmaChannel::MakeRmaBufferVecFromMemHandles] addr[0x124000000000], size[0x200000], memType[0], memInfo[__hccl_sym_win__172.16.0.181_60016_7_1796627124645672_addr_20066087206912_size_2097152]
+[INFO] HCCL(3661169,reduce_test):2026-12-07-15:05:26.782.647 [base_mem_transport.cc:182][3661169]bufIndex=1, buf=LocalUbRmaBuffer[rdmaHandle=0xaaaacfe70860, buf=Buffer[addr=0x124000000000, size=0x200000, memInfo=__hccl_sym_win__172.16.0.181_60016_7_1796627124645672_addr_20066087206912_size_2097152], reqReg.handle=0xaaaacfd9bfa0]
+[INFO] HCCL(3661169,reduce_test):2026-12-07-15:05:26.782.785 [channel.cc:35] [3661169][AicpuTsUrmaChannel::MakeRmaBufferVecFromMemHandles] addr[0x124000000000], size[0x200000], memType[0], memInfo[__hccl_sym_win__172.16.0.181_60016_7_1796627124645672_addr_20066087206912_size_2097152]
+-- symZeroCopy per alg --
+     16 AicpuReduceParallelMeshNHR symZeroCopy=1
+     16 AicpuReduceSoleMesh symZeroCopy=1
+     16 AicpuReduceSoleNHRAicpuReduce symZeroCopy=1
+     16 AicpuReduceSoleNHR symZeroCopy=1
+-- runtime sym evidence (FillChannel>0 => enabled) --
+sym_enabled_evidence=YES FillChannel=224
+-- savedB / cost --
+[INFO] HCCL(3661169,reduce_test):2026-12-07-15:05:26.680.398 [./src/ops/op_common/selector/cost_table.cc:495] [3661169][CalcAlgCost]   seg[0] A=6.696429e-11 B=1.738095e-11 savedB=0.000000e+00 effB=1.738095e-11 Bre=0.000000e+00 A*ds=3.235813e-04 B*ds=1.822525e-05 C=4.000000e-05 D=7.500000e-05 util=0.217000 segCost=3.818066e-04.
+[INFO] HCCL(3661169,reduce_test):2026-12-07-15:05:26.680.408 [./src/ops/op_common/selector/cost_table.cc:478] [3661169][CalcAlgCost] algName=AicpuReduceSoleNHR segCount=1 dataSize=1048576 cost=0.000168 totalD=0.000128 symZeroCopy=1 groupCount=1 intraMode=0 interMode=0 groups=[1].
+[INFO] HCCL(3661169,reduce_test):2026-12-07-15:05:26.680.411 [./src/ops/op_common/selector/cost_table.cc:495] [3661169][CalcAlgCost]   seg[0] A=8.370536e-12 B=1.428571e-12 savedB=7.142857e-13 effB=7.142857e-13 Bre=0.000000e+00 A*ds=4.731614e-05 B*ds=7.489829e-07 C=1.200000e-04 D=1.280000e-04 util=0.185500 segCost=1.680651e-04.
+[INFO] HCCL(3661169,reduce_test):2026-12-07-15:05:26.680.420 [./src/ops/op_common/selector/cost_table.cc:478] [3661169][CalcAlgCost] algName=AicpuReduceSoleNHRAicpuReduce segCount=1 dataSize=1048576 cost=0.000843 totalD=0.000033 symZeroCopy=1 groupCount=1 intraMode=0 interMode=0 groups=[1].
+[INFO] HCCL(3661169,reduce_test):2026-12-07-15:05:26.680.422 [./src/ops/op_common/selector/cost_table.cc:495] [3661169][CalcAlgCost]   seg[0] A=6.696429e-11 B=1.428571e-12 savedB=0.000000e+00 effB=1.428571e-12 Bre=0.000000e+00 A*ds=6.759448e-04 B*ds=1.497966e-06 C=1.660000e-04 D=3.300000e-05 util=0.103880 segCost=8.434427e-04.
+[INFO] HCCL(3661169,reduce_test):2026-12-07-15:05:26.680.437 [./src/ops/op_common/selector/cost_table.cc:495] [3661169][CalcAlgCost]   seg[0] A=1.116071e-12 B=5.307539e-13 savedB=0.000000e+00 effB=5.307539e-13 Bre=0.000000e+00 A*ds=1.640204e-06 B*ds=5.565358e-07 C=3.600000e-05 D=1.600000e-05 util=0.713500 segCost=3.819674e-05.
+

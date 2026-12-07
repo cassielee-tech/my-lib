@@ -1,0 +1,83 @@
+# Reduce 16P root=0/7 symmetric-memory evidence
+# job round1=6c243070fa8647fa (business PASS, qrun -15 artifact)
+# job round2=9e9448197fed4d8c (business PASS, peer exit0, qrun local -15 artifact)
+
+########## g1_root7_sym_c0 ##########
+-- selected algo (unique) --
+AicpuReduceSoleNHR
+-- op identity --
+root[7] inputMemAddr[0x124000000000] outputMemAddr[0x124004000008] 
+-- symmetric window --
+addr_20066087206912_size_134217744
+-- counts --
+symmetric_memory_enabled=0
+probe_fail=0
+fill_channel=112
+handles=      8 hasSymmetricMemHandles[1] 
+-- cost --
+algName=AicpuReduceSoleNHR symZeroCopy=1 
+-- probe ret --
+
+########## g2_root7_sym_c1 ##########
+-- selected algo (unique) --
+AicpuReduceSoleNHR
+-- op identity --
+root[7] inputMemAddr[0x124000000000] outputMemAddr[0x124004000008] 
+-- symmetric window --
+addr_20066087206912_size_134217744
+-- counts --
+symmetric_memory_enabled=0
+probe_fail=0
+fill_channel=224
+handles=      8 hasSymmetricMemHandles[1] 
+-- cost --
+algName=AicpuReduceSoleNHR symZeroCopy=1 
+-- probe ret --
+
+########## g3_root0_sym_c1 ##########
+-- selected algo (unique) --
+AicpuReduceSoleNHR
+-- op identity --
+root[0] inputMemAddr[0x124000000000] outputMemAddr[0x124004000008] 
+-- symmetric window --
+addr_20066087206912_size_134217744
+-- counts --
+symmetric_memory_enabled=0
+probe_fail=0
+fill_channel=224
+handles=      8 hasSymmetricMemHandles[1] 
+-- cost --
+algName=AicpuReduceSoleNHR symZeroCopy=1 
+-- probe ret --
+
+########## g4_root7_nosym_c1 ##########
+-- selected algo (unique) --
+AicpuReduceSoleNHR
+-- op identity --
+root[7] inputMemAddr[0x120065800000] outputMemAddr[0x120069a00000] 
+-- symmetric window --
+-- counts --
+symmetric_memory_enabled=0
+probe_fail=16
+fill_channel=0
+handles=      8 hasSymmetricMemHandles[0] 
+-- cost --
+algName=AicpuReduceSoleNHR symZeroCopy=0 
+-- probe ret --
+     16 ret[0]
+
+########## g5_root7_sym_1m_c1 ##########
+-- selected algo (unique) --
+AicpuReduceSoleNHR
+-- op identity --
+root[7] inputMemAddr[0x124000000000] outputMemAddr[0x124000100000] 
+-- symmetric window --
+addr_20066087206912_size_2097152
+-- counts --
+symmetric_memory_enabled=0
+probe_fail=0
+fill_channel=224
+handles=      8 hasSymmetricMemHandles[1] 
+-- cost --
+algName=AicpuReduceSoleNHR symZeroCopy=1 
+-- probe ret --
