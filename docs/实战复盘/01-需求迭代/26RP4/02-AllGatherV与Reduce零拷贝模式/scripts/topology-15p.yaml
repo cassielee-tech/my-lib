@@ -1,0 +1,17 @@
+topology:
+  master_ip: 172.16.0.181
+  rendezvous_port: 29521
+  cwd: /data/l00841484/hccl_validation
+  local:
+    host: 172.16.0.181
+    port: 22
+    user: l00841484
+    cards: 8
+    index: 0
+  remotes:
+    - host: 172.16.0.136
+      port: 22
+      user: l00841484
+      identity_file: /data/l00841484/.ssh/id_ed25519
+      cards: 8
+      index: 1
