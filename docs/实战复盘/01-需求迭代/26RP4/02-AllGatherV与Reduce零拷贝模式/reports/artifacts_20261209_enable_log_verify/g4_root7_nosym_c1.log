@@ -1,0 +1,11 @@
+[UDMA, ERR]Failed to open file(/var/log/hiudma3/udma_version).
+[UDMA, ERR]Failed to open file(/var/log/hiudma3/udma_version).
+[UDMA, ERR]Failed to open file(/var/log/hiudma3/udma_version).
+[UDMA, ERR]Failed to open file(/var/log/hiudma3/udma_version).
+[UDMA, ERR]Failed to open file(/var/log/hiudma3/udma_version).
+[UDMA, ERR]Failed to open file(/var/log/hiudma3/udma_version).
+[UDMA, ERR]Failed to open file(/var/log/hiudma3/udma_version).
+[UDMA, ERR]Failed to open file(/var/log/hiudma3/udma_version).
+the minbytes is 67108872, maxbytes is 67108872, iters is 1, warmup_iters is 0
+data_size(Bytes): | aveg_time(us): | alg_bandwidth(GB/s): | check_result:
+67108872          | 1683995.25     | 0.03985              | success

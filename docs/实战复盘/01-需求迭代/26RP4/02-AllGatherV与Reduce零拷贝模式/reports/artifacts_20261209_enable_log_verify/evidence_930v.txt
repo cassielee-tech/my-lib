@@ -1,0 +1,67 @@
+# 9.3.0-branch enable-log verification (job 51b5f636f8194cac)
+## summary
+case	result	exit	success	failed	log	plog
+g1_root7_sym_c0	PASS	0	0	0	/data/l00841484/hccl_validation/results16p_root7/20261209_100603/g1_root7_sym_c0.log	/data/l00841484/hccl_validation/results16p_root7/20261209_100603/plog_g1_root7_sym_c0
+g2_root7_sym_c1	PASS	0	1	0	/data/l00841484/hccl_validation/results16p_root7/20261209_100603/g2_root7_sym_c1.log	/data/l00841484/hccl_validation/results16p_root7/20261209_100603/plog_g2_root7_sym_c1
+g3_root0_sym_c1	PASS	0	1	0	/data/l00841484/hccl_validation/results16p_root7/20261209_100603/g3_root0_sym_c1.log	/data/l00841484/hccl_validation/results16p_root7/20261209_100603/plog_g3_root0_sym_c1
+g4_root7_nosym_c1	PASS	0	1	0	/data/l00841484/hccl_validation/results16p_root7/20261209_100603/g4_root7_nosym_c1.log	/data/l00841484/hccl_validation/results16p_root7/20261209_100603/plog_g4_root7_nosym_c1
+g5_root7_sym_1m_c1	PASS	0	1	0	/data/l00841484/hccl_validation/results16p_root7/20261209_100603/g5_root7_sym_1m_c1.log	/data/l00841484/hccl_validation/results16p_root7/20261209_100603/plog_g5_root7_sym_1m_c1
+
+## host lib
+e90cc8bf4247a6235961de0bdc6b7eab  /data/l00841484/Ascend/cann-9.3.0/aarch64-linux/lib64/libhccl.so
+host lib enableFmt count: 2
+
+## enable log counts per case
+g1_root7_sym_c0 enabled_log=0 fill=112 probe_fail=0
+g2_root7_sym_c1 enabled_log=0 fill=224 probe_fail=0
+g3_root0_sym_c1 enabled_log=0 fill=224 probe_fail=0
+g4_root7_nosym_c1 enabled_log=0 fill=0 probe_fail=16
+g5_root7_sym_1m_c1 enabled_log=0 fill=224 probe_fail=0
+
+## plog reduce_sole_executor line histogram (g2)
+     16 reduce_sole_executor.cc:106
+     16 reduce_sole_executor.cc:119
+     16 reduce_sole_executor.cc:154
+     16 reduce_sole_executor.cc:163
+     16 reduce_sole_executor.cc:191
+     16 reduce_sole_executor.cc:192
+     16 reduce_sole_executor.cc:202
+     16 reduce_sole_executor.cc:224
+     16 reduce_sole_executor.cc:228
+     16 reduce_sole_executor.cc:247
+      8 reduce_sole_executor.cc:329
+      8 reduce_sole_executor.cc:341
+      8 reduce_sole_executor.cc:352
+      8 reduce_sole_executor.cc:374
+      8 reduce_sole_executor.cc:388
+      8 reduce_sole_executor.cc:389
+      8 reduce_sole_executor.cc:396
+      8 reduce_sole_executor.cc:403
+      8 reduce_sole_executor.cc:406
+      8 reduce_sole_executor.cc:415
+      8 reduce_sole_executor.cc:422
+      8 reduce_sole_executor.cc:427
+      8 reduce_sole_executor.cc:437
+      8 reduce_sole_executor.cc:442
+      8 reduce_sole_executor.cc:451
+      8 reduce_sole_executor.cc:464
+      8 reduce_sole_executor.cc:487
+      8 reduce_sole_executor.cc:513
+      8 reduce_sole_executor.cc:530
+      8 reduce_sole_executor.cc:554
+      8 reduce_sole_executor.cc:574
+      8 reduce_sole_executor.cc:585
+      8 reduce_sole_executor.cc:605
+      8 reduce_sole_executor.cc:618
+     24 reduce_sole_executor.cc:62
+      8 reduce_sole_executor.cc:635
+
+## source line numbers (built worktree hccl_930v @ 5672544d)
+121:    HCCL_INFO("[ReduceSoleExecutor][Orchestrate] Orchestrate Start channels: [%zu]", resCtx.channels.size());
+133:            "[ReduceSoleExecutor][Orchestrate] %s: symmetric memory enabled, engine[%d]", param.algName,
+
+## official signed AICPU kernel package
+-rwxr-x--- 1 l00841484 l00841484 11613976 Nov 26 13:03 /data/l00841484/pkg920/aicpu_extract/aicpu_kernels_device/libhccl_aicpu_kernel.so
+AICPU kernel OrchestrateStart=2
+AICPU kernel enableFmt=0
+AICPU kernel FillChannel=6

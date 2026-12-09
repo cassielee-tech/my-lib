@@ -1,0 +1,41 @@
+[UDMA, ERR]Failed to open file(/var/log/hiudma3/udma_version).
+[UDMA, ERR]Failed to open file(/var/log/hiudma3/udma_version).
+[UDMA, ERR]Failed to open file(/var/log/hiudma3/udma_version).
+[UDMA, ERR]Failed to open file(/var/log/hiudma3/udma_version).
+[UDMA, ERR]Failed to open file(/var/log/hiudma3/udma_version).
+[UDMA, ERR]Failed to open file(/var/log/hiudma3/udma_version).
+[UDMA, ERR]Failed to open file(/var/log/hiudma3/udma_version).
+[UDMA, ERR]Failed to open file(/var/log/hiudma3/udma_version).
+the minbytes is 67108872, maxbytes is 67108872, iters is 1, warmup_iters is 0
+hccl interface return err ./opbase_test/hccl_reduce_rootinfo_test.cc:154, retcode: 6 
+hccl interface return err ./opbase_test/hccl_reduce_rootinfo_test.cc:154, retcode: 6 
+hccl interface return err ./opbase_test/hccl_reduce_rootinfo_test.cc:154, retcode: 6 
+hccl interface return err ./opbase_test/hccl_reduce_rootinfo_test.cc:154, retcode: 6 
+hccl interface return err ./opbase_test/hccl_reduce_rootinfo_test.cc:154, retcode: 6 
+hccl interface return err ./opbase_test/hccl_reduce_rootinfo_test.cc:154, retcode: 6 
+hccl interface return err ./opbase_test/hccl_reduce_rootinfo_test.cc:154, retcode: 6 
+hccl interface return err ./opbase_test/hccl_reduce_rootinfo_test.cc:154, retcode: 6 
+hccl interface return err ./opbase_test/hccl_reduce_rootinfo_test.cc:154, retcode: 6 
+hccl interface return err ./opbase_test/hccl_reduce_rootinfo_test.cc:154, retcode: 6 
+hccl interface return err ./opbase_test/hccl_reduce_rootinfo_test.cc:154, retcode: 6 
+hccl interface return err ./opbase_test/hccl_reduce_rootinfo_test.cc:154, retcode: 6 
+hccl interface return err ./opbase_test/hccl_reduce_rootinfo_test.cc:154, retcode: 6 
+hccl interface return err ./opbase_test/hccl_reduce_rootinfo_test.cc:154, retcode: 6 
+hccl interface return err ./opbase_test/hccl_reduce_rootinfo_test.cc:154, retcode: 6 
+hccl_op_base execute failed, Detailed logs are stored at the default path: /root/ascend/log/
+hccl_op_base execute failed, Detailed logs are stored at the default path: /root/ascend/log/
+hccl_op_base execute failed, Detailed logs are stored at the default path: /root/ascend/log/
+hccl interface return err ./opbase_test/hccl_reduce_rootinfo_test.cc:154, retcode: 6 
+hccl_op_base execute failed, Detailed logs are stored at the default path: /root/ascend/log/
+hccl_op_base execute failed, Detailed logs are stored at the default path: /root/ascend/log/
+hccl_op_base execute failed, Detailed logs are stored at the default path: /root/ascend/log/
+hccl_op_base execute failed, Detailed logs are stored at the default path: /root/ascend/log/
+hccl_op_base execute failed, Detailed logs are stored at the default path: /root/ascend/log/
+hccl_op_base execute failed, Detailed logs are stored at the default path: /root/ascend/log/
+hccl_op_base execute failed, Detailed logs are stored at the default path: /root/ascend/log/
+hccl_op_base execute failed, Detailed logs are stored at the default path: /root/ascend/log/
+hccl_op_base execute failed, Detailed logs are stored at the default path: /root/ascend/log/
+hccl_op_base execute failed, Detailed logs are stored at the default path: /root/ascend/log/
+hccl_op_base execute failed, Detailed logs are stored at the default path: /root/ascend/log/
+hccl_op_base execute failed, Detailed logs are stored at the default path: /root/ascend/log/
+hccl_op_base execute failed, Detailed logs are stored at the default path: /root/ascend/log/
