@@ -503,6 +503,7 @@ export default withMermaid(defineConfig({
               items: [
                 { text: '《健身解剖完全手册》学习笔记', link: '/个人杂谈/《健身解剖完全手册》学习笔记' },
                 { text: 'ADHD 日常管理指南', link: '/个人杂谈/ADHD日常管理指南' },
+                { text: '日常抗焦虑指南', link: '/个人杂谈/日常抗焦虑指南' },
                 { text: '柴犬日常养护笔记', link: '/个人杂谈/柴犬日常养护笔记' }
               ]
             }
