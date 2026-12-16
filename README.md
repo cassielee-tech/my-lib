@@ -22,7 +22,8 @@ my-lib/
 │   │   └── 昇腾平台/                #   └ 昇腾平台
 │   ├── HCCL-HCOMM/                  # HCCL & HCOMM
 │   │   ├── 源码学习/                #   ├ 双仓源码课程
-│   │   └── 参考手册/                #   └ HCCL 参考手册
+│   │   ├── 参考手册/                #   ├ HCCL 参考手册
+│   │   └── AIE/                     #   └ AI Engineering 专栏（AI 辅助 HCCL 开发）
 │   ├── 实战复盘/                    # 实战复盘（四个子专栏）
 │   │   ├── 00-模板与方法论/         #   ├ 模板与方法论
 │   │   ├── 01-需求迭代/26RP4/       #   ├ 需求迭代（需求交付物，按迭代组织）
@@ -63,6 +64,7 @@ my-lib/
 | 昇腾生态 | 昇腾平台 | [进入模块](docs/昇腾生态/昇腾平台/index.md) |
 | HCCL & HCOMM | HCCL 与 HCOMM 源码学习 | [课程导学](docs/HCCL-HCOMM/源码学习/index.md) |
 | HCCL & HCOMM | HCCL 参考手册 | [手册导读](docs/HCCL-HCOMM/参考手册/index.md) |
+| HCCL & HCOMM | AIE｜AI Engineering | [专栏导览](docs/HCCL-HCOMM/AIE/index.md) |
 
 ## 产品全景｜昇腾当前产品（2026-12）
 

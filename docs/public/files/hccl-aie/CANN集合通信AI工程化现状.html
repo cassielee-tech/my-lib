@@ -1,0 +1,868 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>HCCL 智能体现状</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700&family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+
+<style>
+/* ────────────────────────────────────────────────
+   设计计划
+   色彩：冷调纸面 + 氧化铜绿主色 + 赭石警示色，
+        中性色带绿灰偏色（对应"通信链路/仪表"语感）
+   字体：Noto Serif SC（标题，编辑部报告感）
+        Noto Sans SC（正文）
+        JetBrains Mono（数据、标签、路径）
+   版式：左侧固定章节导航 + 68ch 正文栏；
+        以"秩点阵 / 状态链 / 覆盖条"三类图元承载信息
+   ──────────────────────────────────────────────── */
+:root {
+  --paper:      #F4F5F1;
+  --surface:    #FBFBF8;
+  --ink:        #14201C;
+  --ink-soft:   #3D4A44;
+  --muted:      #64736B;
+  --line:       #D6DAD3;
+  --line-soft:  #E6E9E3;
+  --accent:     #1F6F5C;
+  --accent-ink: #14513F;
+  --accent-wash:#E4EFE9;
+  --warn:       #A9661A;
+  --warn-wash:  #F6EBDB;
+  --crit:       #9B2C2C;
+  --crit-wash:  #F7E4E1;
+  --shadow:     0 1px 0 rgba(20,32,28,.05), 0 8px 24px -16px rgba(20,32,28,.28);
+
+  --font-display: "Noto Serif SC", "Songti SC", Georgia, serif;
+  --font-body: "Noto Sans SC", -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --measure: 68ch;
+  --gutter: 28px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper:      #0F1613;
+    --surface:    #151E1A;
+    --ink:        #E7EBE5;
+    --ink-soft:   #B9C4BD;
+    --muted:      #8A9A91;
+    --line:       #2A352F;
+    --line-soft:  #202A25;
+    --accent:     #57B79C;
+    --accent-ink: #8FD6BF;
+    --accent-wash:#16281F;
+    --warn:       #DDA45E;
+    --warn-wash:  #2A2113;
+    --crit:       #E0837C;
+    --crit-wash:  #2C1917;
+    --shadow:     0 1px 0 rgba(0,0,0,.4), 0 10px 28px -18px rgba(0,0,0,.8);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper:      #0F1613;
+  --surface:    #151E1A;
+  --ink:        #E7EBE5;
+  --ink-soft:   #B9C4BD;
+  --muted:      #8A9A91;
+  --line:       #2A352F;
+  --line-soft:  #202A25;
+  --accent:     #57B79C;
+  --accent-ink: #8FD6BF;
+  --accent-wash:#16281F;
+  --warn:       #DDA45E;
+  --warn-wash:  #2A2113;
+  --crit:       #E0837C;
+  --crit-wash:  #2C1917;
+  --shadow:     0 1px 0 rgba(0,0,0,.4), 0 10px 28px -18px rgba(0,0,0,.8);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+.shell {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding-block: 40px 96px;
+  display: grid;
+  grid-template-columns: 196px minmax(0, 1fr);
+  gap: 56px;
+  align-items: start;
+}
+
+/* ── 章节导航 ── */
+.rail {
+  position: sticky;
+  top: calc(env(safe-area-inset-top, 0px) + 32px);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: .04em;
+  line-height: 1.5;
+  border-left: 1px solid var(--line);
+  padding-left: 16px;
+}
+.rail-title {
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  font-size: 10px;
+  margin: 0 0 14px;
+}
+.rail a {
+  display: block;
+  color: var(--muted);
+  text-decoration: none;
+  padding: 5px 0;
+  border-bottom: 1px solid transparent;
+}
+.rail a:hover, .rail a:focus-visible { color: var(--accent); }
+.rail a .n { color: var(--accent); margin-right: 8px; }
+
+/* ── 报头 ── */
+.masthead { margin-bottom: 44px; }
+.kicker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.1rem, 5vw, 3.1rem);
+  line-height: 1.16;
+  letter-spacing: -.01em;
+  margin: 0 0 18px;
+  text-wrap: balance;
+}
+.standfirst {
+  font-size: 1.06rem;
+  color: var(--ink-soft);
+  max-width: 56ch;
+  margin: 0 0 26px;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+.meta b { color: var(--ink-soft); font-weight: 500; }
+
+/* ── 版块 ── */
+section { margin-bottom: 56px; scroll-margin-top: 24px; }
+h2 {
+  font-family: var(--font-display);
+  font-size: 1.42rem;
+  font-weight: 600;
+  line-height: 1.35;
+  margin: 0 0 6px;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+h2 .idx {
+  font-family: var(--font-mono);
+  font-size: .68rem;
+  color: var(--accent);
+  letter-spacing: .1em;
+  font-weight: 400;
+}
+.sec-note {
+  font-size: .9rem;
+  color: var(--muted);
+  margin: 0 0 22px;
+  max-width: var(--measure);
+}
+h3 {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 34px 0 10px;
+  color: var(--ink);
+  letter-spacing: .01em;
+}
+p { max-width: var(--measure); margin: 0 0 14px; }
+.lede { max-width: var(--measure); }
+
+/* ── 结论卡片 ── */
+.findings { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 2px; overflow: hidden; }
+.finding {
+  background: var(--surface);
+  padding: 20px 22px;
+  display: grid;
+  grid-template-columns: 88px minmax(0,1fr);
+  gap: 18px;
+  align-items: baseline;
+}
+.finding .k {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.finding p { margin: 0; max-width: none; font-size: .95rem; }
+.finding strong { font-weight: 700; }
+
+/* ── 表格 ── */
+.table-wrap { overflow-x: auto; margin: 0 0 8px; border-top: 2px solid var(--ink); }
+table { border-collapse: collapse; width: 100%; font-size: .875rem; min-width: 560px; }
+th {
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 400;
+  padding: 10px 14px 10px 0;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+td { padding: 11px 14px 11px 0; border-bottom: 1px solid var(--line-soft); vertical-align: top; line-height: 1.6; }
+tr:last-child td { border-bottom: none; }
+td code, p code, li code {
+  font-family: var(--font-mono);
+  font-size: .82em;
+  background: var(--accent-wash);
+  color: var(--accent-ink);
+  padding: 1px 5px;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* ── 标签 ── */
+.chip {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 2px;
+  white-space: nowrap;
+  vertical-align: 1px;
+}
+.chip.ok   { background: var(--accent-wash); color: var(--accent-ink); }
+.chip.warn { background: var(--warn-wash); color: var(--warn); }
+.chip.crit { background: var(--crit-wash); color: var(--crit); }
+.chip.gray { background: var(--line-soft); color: var(--muted); }
+
+/* ── 状态链 ── */
+.chain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0;
+  margin: 22px 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  overflow-x: auto;
+  background: var(--surface);
+}
+.state {
+  flex: 1 1 0;
+  min-width: 104px;
+  padding: 13px 12px 14px;
+  border-right: 1px solid var(--line-soft);
+  position: relative;
+}
+.state:last-child { border-right: none; }
+.state .st {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: .04em;
+  color: var(--accent);
+  display: block;
+  margin-bottom: 3px;
+}
+.state .who {
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+.state.done .st { color: var(--accent); }
+.state.end { background: var(--accent-wash); }
+.chain-cap {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+  margin: 0 0 4px;
+}
+
+/* ── 技能条 ── */
+.skills { margin: 18px 0 6px; display: grid; gap: 2px; }
+.skill-row {
+  display: grid;
+  grid-template-columns: 200px minmax(0,1fr) 54px;
+  gap: 14px;
+  align-items: center;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--line-soft);
+  font-size: .83rem;
+}
+.skill-row:last-child { border-bottom: none; }
+.skill-row .name { font-family: var(--font-mono); font-size: .78rem; color: var(--ink-soft); overflow-wrap: anywhere; }
+.bar { height: 9px; background: var(--line-soft); border-radius: 1px; overflow: hidden; }
+.bar > i { display: block; height: 100%; background: var(--accent); border-radius: 1px; }
+.bar > i.thin { background: var(--warn); }
+.skill-row .len { font-family: var(--font-mono); font-size: .72rem; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+
+/* ── 秩点阵 ── */
+.rankfig {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0, 300px);
+  gap: 28px;
+  align-items: center;
+  margin: 20px 0 8px;
+  padding: 20px 22px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+}
+.dots { display: grid; grid-template-columns: repeat(16, 1fr); gap: 5px; max-width: 300px; }
+.dots i { aspect-ratio: 1; background: var(--accent); opacity: .82; border-radius: 1px; display: block; }
+.dots i.dim { opacity: .18; }
+.rankfig .cap { font-size: .85rem; color: var(--ink-soft); margin: 0; max-width: 34ch; }
+.rankfig .cap b { font-family: var(--font-mono); font-weight: 600; color: var(--ink); }
+
+/* ── 差距清单 ── */
+.gaps { display: grid; gap: 12px; margin-top: 18px; }
+.gap {
+  display: grid;
+  grid-template-columns: 46px minmax(0,1fr);
+  gap: 16px;
+  padding: 16px 18px 16px 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--line);
+  border-radius: 2px;
+}
+.gap.p0 { border-left-color: var(--crit); }
+.gap.p1 { border-left-color: var(--warn); }
+.gap.p2 { border-left-color: var(--muted); }
+.gap .id {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: .06em;
+  padding-top: 2px;
+}
+.gap h4 { margin: 0 0 5px; font-size: .95rem; font-weight: 700; line-height: 1.45; }
+.gap p { margin: 0 0 6px; font-size: .875rem; color: var(--ink-soft); max-width: none; }
+.gap p:last-child { margin-bottom: 0; }
+.gap .act { font-size: .82rem; color: var(--muted); }
+.gap .act b { color: var(--accent-ink); font-weight: 600; }
+
+/* ── 路线 ── */
+.roadmap { margin-top: 20px; border-left: 1px solid var(--line); padding-left: 0; }
+.stage {
+  display: grid;
+  grid-template-columns: 108px minmax(0,1fr);
+  gap: 18px;
+  padding: 0 0 26px 22px;
+  position: relative;
+}
+.stage::before {
+  content: "";
+  position: absolute;
+  left: -4.5px; top: 8px;
+  width: 8px; height: 8px;
+  background: var(--accent);
+  border-radius: 50%;
+}
+.stage:last-child { padding-bottom: 0; }
+.stage .when {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  padding-top: 3px;
+}
+.stage h4 { margin: 0 0 5px; font-size: .98rem; font-weight: 700; }
+.stage p { margin: 0 0 6px; font-size: .875rem; color: var(--ink-soft); max-width: 60ch; }
+.stage ul { margin: 6px 0 0; padding-left: 17px; font-size: .875rem; color: var(--ink-soft); }
+.stage li { margin-bottom: 3px; }
+
+/* ── 引用 / 备注 ── */
+.pull {
+  border-left: 2px solid var(--accent);
+  padding: 2px 0 2px 16px;
+  margin: 22px 0;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  color: var(--ink-soft);
+  max-width: 58ch;
+}
+.pull cite { display: block; font-family: var(--font-mono); font-style: normal; font-size: 11px; color: var(--muted); margin-top: 8px; letter-spacing: .04em; }
+
+.note {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: 16px 18px;
+  margin: 20px 0;
+  font-size: .875rem;
+  color: var(--ink-soft);
+}
+.note b { color: var(--ink); }
+.note p { margin: 0 0 8px; max-width: none; }
+.note p:last-child { margin: 0; }
+
+ul.plain { margin: 0 0 14px; padding-left: 20px; max-width: var(--measure); }
+ul.plain li { margin-bottom: 7px; }
+
+/* ── 来源 ── */
+.sources { font-size: .82rem; }
+.sources li { margin-bottom: 7px; color: var(--ink-soft); }
+.sources code { white-space: normal; }
+
+footer {
+  margin-top: 64px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+}
+
+@media (max-width: 860px) {
+  .shell { grid-template-columns: minmax(0,1fr); gap: 0; padding-block: 28px 64px; }
+  .rail { display: none; }
+  .rankfig { grid-template-columns: minmax(0,1fr); }
+  .dots { max-width: 100%; }
+  .skill-row { grid-template-columns: minmax(0,1fr) 44px; gap: 8px 12px; }
+  .skill-row .bar { grid-column: 1 / -1; order: 3; }
+  .stage { grid-template-columns: minmax(0,1fr); gap: 4px; }
+  .finding { grid-template-columns: minmax(0,1fr); gap: 6px; }
+  .gap { grid-template-columns: minmax(0,1fr); gap: 6px; }
+  .gap .id { padding-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <nav class="rail" aria-label="章节">
+    <p class="rail-title">Contents</p>
+    <a href="#tldr"><span class="n">00</span>结论先行</a>
+    <a href="#map"><span class="n">01</span>版图</a>
+    <a href="#repo"><span class="n">02</span>仓库侧</a>
+    <a href="#plugin"><span class="n">03</span>插件侧</a>
+    <a href="#skills"><span class="n">04</span>技能侧</a>
+    <a href="#verify"><span class="n">05</span>验证侧</a>
+    <a href="#gap"><span class="n">06</span>差距清单</a>
+    <a href="#plan"><span class="n">07</span>可行路线</a>
+    <a href="#src"><span class="n">08</span>来源</a>
+  </nav>
+
+  <main>
+    <header class="masthead">
+      <p class="kicker"><span>调研纪要</span><span>gitcode.com/cann</span><span>2026-12-16</span></p>
+      <h1>集合通信领域的 AI Engineering，已经走到哪一步</h1>
+      <p class="standfirst">CANN 的智能体体系里有六个仓，HCCL 在其中的位置、已经落地的能力、以及离"能稳定替人写通信算子"还差什么。逐项对着源码、技能仓和插件仓核过。</p>
+      <div class="meta">
+        <span><b>范围</b> CANNBot 仓群 + hccl/hcomm 源码仓</span>
+        <span><b>线上版本</b> hccl-op-generator 1.3.0</span>
+        <span><b>本地版本</b> 1.2.13（2026-11-06）</span>
+      </div>
+    </header>
+
+    <!-- ── 00 ── -->
+    <section id="tldr">
+      <h2><span class="idx">00</span>结论先行</h2>
+      <p class="sec-note">四句话概括这次调研。</p>
+
+      <div class="findings">
+        <div class="finding">
+          <span class="k">已经建成</span>
+          <p><strong>HCCL 不是空白领域。</strong>官方 11 个插件里，<code>hccl-op-generator</code> 是唯一面向集合通信算子的一个，已有 4 个 Agent、9 个 Skill、7 个状态的流转机和一套 HCCL-VM 无卡仿真验证链。</p>
+        </div>
+        <div class="finding">
+          <span class="k">最强项</span>
+          <p><strong>流程治理的严谨度在各领域里属第一梯队。</strong>源码身份失效、产物门禁、策略校验器、三轮修复上限、双轨测试——这套东西比多数领域插件都重，是 HCCL 现成的资产，不要推倒重来。</p>
+        </div>
+        <div class="finding">
+          <span class="k">最大缺口</span>
+          <p><strong>没有度量，就没有"提高表现"。</strong>cann-bench 的 60 道题里通信题是 0；cannbot-knowledge 没有 communication 类目；性能只有仿真估算，且明确不设收益阈值。现状无法回答"cannbot 在集合通信上到底多强"。</p>
+        </div>
+        <div class="finding">
+          <span class="k">切入点</span>
+          <p><strong>先建尺子，再修能力。</strong>把通信任务纳入评测、把技能仓的 references 沉淀成知识卡、把算子域那套五阶段性能闭环移植过来，这三件事的投入产出比明显高于继续加 Agent。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 01 ── -->
+    <section id="map">
+      <h2><span class="idx">01</span>版图：六个仓，一套分层</h2>
+      <p class="sec-note">CANNBot 不是单个工具，而是一个按职责切开的仓群。理解 HCCL 的位置，先要看这套分层。</p>
+
+      <p>官方对这个体系的定位是"CANN 社区的 Infra 智能体层"，用 Agent 完成 AscendC / PyPTO / TileLang / Triton 的算子开发、模型迁移与推理优化，并向图模式、Runtime 延伸。落到仓上，是六层各管一件事：</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>仓库</th><th>层</th><th>职责</th><th>与 HCCL 的关系</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>cannbot</code></td><td>应用</td><td>工作流编排与场景插件，用户入口，npm 分发</td><td>承载唯一的通信插件 <code>hccl-op-generator</code></td></tr>
+            <tr><td><code>cannbot-skills</code></td><td>能力</td><td>可复用 Agent Skills，遵循 agentskills.io 开放标准</td><td><code>communication/</code> 下 9 个 HCCL Skill</td></tr>
+            <tr><td><code>cannbot-knowledge</code></td><td>知识</td><td>OKF v0.2 知识卡、来源治理、检索</td><td><span class="chip crit">空白</span> 无 communication 类目</td></tr>
+            <tr><td><code>cann-bench</code></td><td>评测</td><td>AI 生成 CANN 代码能力的量化评测平台</td><td><span class="chip crit">空白</span> 60 题中 0 道通信题</td></tr>
+            <tr><td><code>cannbot-sentry</code></td><td>观测</td><td>insight / cpx / sift：观测、抓包、审计、评测</td><td><span class="chip warn">通用</span> 未见 HCCL 专用规则或视图</td></tr>
+            <tr><td><code>cannbot-dsl</code></td><td>示例</td><td>CANNBot-DSL 复杂算子示例集</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>再往外一层是"领域插件"：官方 <code>plugins-official/</code> 下现有 11 个，按领域分布得很不均匀——算子域占了 5 个（<code>ops-direct-invoke</code>、<code>ops-direct-invoke-flash</code>、<code>ops-registry-invoke</code>、<code>ops-perf-optimize</code>、<code>catlass-op-generator</code>），模型推理 1 个，图编译 1 个，DSL 2 个（Triton / PyPTO / TileLang 合计），通算融合与通信 1 个。社区插件里还有一个相邻的 <code>shmem-ops-generator</code>，做 Ascend SHMEM 通信与通算融合算子。</p>
+
+      <div class="note">
+        <p><b>一句话判断：</b>HCCL 在"编排层"不缺位置，缺的是支撑层。算子域之所以强，不是因为它的 Agent 更聪明，而是因为背后有 60 道题的评测、成体系的知识卡、和一套带防退化的性能闭环。HCCL 现在只有 Agent，没有这三样。</p>
+      </div>
+    </section>
+
+    <!-- ── 02 ── -->
+    <section id="repo">
+      <h2><span class="idx">02</span>仓库侧：hccl / hcomm 已经是"AI 原生仓"</h2>
+      <p class="sec-note">这一层往往被忽略，但它决定了 Agent 能不能安全地改代码。</p>
+
+      <p><code>hccl</code> 与 <code>hcomm</code> 两个仓根目录都放了 <code>AGENTS.md</code>，定位是"AI Agent 治理主入口，面向各类支持 AGENTS.md 标准的 AI 编程工具"。写法是渐进式披露：只给硬约束和入口，细节链到 <code>docs/zh/architecture/architecture-brief.md</code>。</p>
+
+      <p>核心是那张"架构约束（硬性，不可违反）"表，把四条规则翻译成了 Agent 的行为要求：</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>约束</th><th>翻译给 Agent 的动作</th></tr></thead>
+          <tbody>
+            <tr><td>分层依赖方向</td><td>HCCL 不得被 HCOMM 反向依赖；不得要求 HCOMM 反向 include HCCL 头</td></tr>
+            <tr><td>控制面 / 数据面分离</td><td>算子层不得引入对 HCOMM 控制面内部实现的耦合</td></tr>
+            <tr><td>HCCL 与 HCOMM 解耦</td><td>不得 include HCOMM 私有头；跨仓调用走 <code>hcomm_dlsym</code> 符号表 + <code>dlsym</code></td></tr>
+            <tr><td>新算子落标准结构</td><td>官方落 <code>src/ops/&lt;op&gt;/</code>，社区试验落 <code>experimental/ops/</code>，禁止散落</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>hcomm 侧还多一层：<code>legacy/</code> 仅历史兼容，明令"禁止在 <code>src/legacy/</code> 新增功能/算子/接口"，并给出了 L2-comm / L2-res / L3-prim / L3-res / CCU 五层对外 API 的头文件归属。这类规则对人是常识，对 Agent 是必须写死的护栏——写下与没写下，差别很大。</p>
+
+      <p>另外两件事值得记一笔：仓里带了贡献流程 Skill（<code>.agents/skills/hcomm-contribute/</code>、<code>hcomm-review/</code>），把"从拿代码到 PR 合入"的整条链路做成了技能；<code>AGENTS.local.md</code> 被 gitignore，个人临时偏好有地方放，不会污染公共规则。</p>
+    </section>
+
+    <!-- ── 03 ── -->
+    <section id="plugin">
+      <h2><span class="idx">03</span>插件侧：hccl-op-generator</h2>
+      <p class="sec-note">这是 CANN 在集合通信领域 AI 工程化的主体。线上 1.3.0，比你本地缓存的 1.2.13 多了一个引擎。</p>
+
+      <h3>版本与引擎覆盖</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>版本</th><th>引擎</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td class="num">1.2.13</td><td>AICPU</td><td>四 Agent 状态机；描述里写明"CCU/AIV/HostDPU 待完善"</td></tr>
+            <tr><td class="num">1.3.0</td><td>AICPU + <b>CCU</b></td><td>新增 <code>hccl-ccu-best-practice</code> 与 <code>ccu-multi-agent-workflow.md</code>；AIV / HostDPU 仍在路由阶段阻塞</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>引擎路由是硬判定，不是软提示：需求里出现 <code>CCU</code>、<code>CcuSched</code>、<code>CCU_MS</code>、<code>ccu_kernel</code>、<code>ccu::</code> 任一关键词才走 CCU 工作流；显式 AIV / HostDPU 需求必须阻塞并标明能力缺口，不能默认落到 AICPU；两个引擎关键词冲突时先问人。<code>workflow_policy.py route</code> 会二次复核，返回非零、<code>ASK_ENGINE</code> 或 <code>BLOCK</code> 时不得继续。</p>
+
+      <h3>四个角色，职责不重叠</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Agent</th><th>拥有的东西</th><th>明确不做的</th></tr></thead>
+          <tbody>
+            <tr><td><code>hccl-architect</code></td><td>需求、设计、Dataflow Spec、测试计划</td><td>不碰生产源码</td></tr>
+            <tr><td><code>hccl-developer</code></td><td>生产源码、CMake、开发日志</td><td>不拥有基线、安装、最终验收</td></tr>
+            <tr><td><code>hccl-reviewer</code></td><td>独立检视结论</td><td>不修改源码、不运行共享验证</td></tr>
+            <tr><td><code>hccl-verifier</code></td><td>基线、构建、安装、双轨测试、estimate 估算</td><td>不修改生产源码或测试期望</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>编排器 HCCLBot 自己也受约束："即使修复只有一行，也必须交给对应 Agent"，"不通过改写 Agent 报告制造 PASS"。这条对多 Agent 系统是关键——很多编排器最后退化成"一个 Agent 假装四个"。</p>
+
+      <h3>状态机：七态推进，靠门禁而不是靠自觉</h3>
+      <p class="chain-cap">AICPU 工作流 · 每个目标状态入场前都跑自动产物门禁</p>
+      <div class="chain">
+        <div class="state done"><span class="st">ENV_READY</span><span class="who">HCCLBot<br>环境记录 PASS</span></div>
+        <div class="state done"><span class="st">DESIGN_READY</span><span class="who">Architect<br>四份文档冻结</span></div>
+        <div class="state done"><span class="st">BASELINE_READY</span><span class="who">Verifier<br>旧包与基线绑定</span></div>
+        <div class="state done"><span class="st">IMPLEMENTED</span><span class="who">Developer<br>源码身份刷新</span></div>
+        <div class="state done"><span class="st">REVIEW_PASS</span><span class="who">Reviewer<br>同身份检视</span></div>
+        <div class="state done"><span class="st">TEST_PASS</span><span class="who">Verifier<br>双轨 + 估算</span></div>
+        <div class="state end"><span class="st">COMPLETE</span><span class="who">HCCLBot<br>同身份双 PASS</span></div>
+      </div>
+
+      <p>三个机制值得单独说，它们决定了这套流程是不是"看起来严格"：</p>
+      <ul class="plain">
+        <li><b>源码身份失效。</b>生产源码、CMake 或生成输入一变，之前的 <code>REVIEW_PASS</code> 和 <code>TEST_PASS</code> 立刻作废，Reviewer 复审、Verifier 按影响重建重验。文件在不在不算数，<code>source_identity</code> 对不对才算数。</li>
+        <li><b>修复链逐项消费。</b>进入 <code>REPAIR</code> / <code>REDESIGN</code> 后，只有 <code>pending_roles</code> 首项可被调用，链条清空才能恢复 <code>pending_action=NONE</code>。Review 与 Test 共用 <code>repair_round</code>，合计上限 3 轮，到顶必须 <code>BLOCKED</code>，且"相同条件没有新证据时不得循环重试到 PASS"。</li>
+        <li><b>估算入完成门禁。</b>1.3.0 起，候选测试必须执行 estimate，<code>TEST_PASS</code> 会校验估算状态、源码身份、算法命中、固定参数、有限正数耗时、真实退出码和证据文件哈希。缺估算的旧报告直接过不了门禁。</li>
+      </ul>
+
+      <p>工程化程度也不低：<code>workflows/</code> 下有 5 个 pytest（策略、产物校验、端到端、兼容性、技能边界），策略校验器 <code>workflow_policy.py</code> 把状态、角色、结果、失败分类、修复上限都做成了常量，<code>route</code> / <code>transition</code> / <code>recovery</code> 三个子命令各管一段。</p>
+    </section>
+
+    <!-- ── 04 ── -->
+    <section id="skills">
+      <h2><span class="idx">04</span>技能侧：九个 Skill，厚度很不均</h2>
+      <p class="sec-note">官方 <code>cannbot-skills/communication/</code>。Skill 正文只写"必须知道的"，细节放 references——这个设计方向是对的，但落到执行上，有几个 Skill 已经薄到只剩一句方法论。</p>
+
+      <div class="skills">
+        <div class="skill-row"><span class="name">hccl-aicpu-best-practice</span><span class="bar"><i style="width:100%"></i></span><span class="len">262</span></div>
+        <div class="skill-row"><span class="name">hccl-test-tool-hvm</span><span class="bar"><i style="width:52%"></i></span><span class="len">136</span></div>
+        <div class="skill-row"><span class="name">hccl-env-check</span><span class="bar"><i style="width:30%"></i></span><span class="len">79</span></div>
+        <div class="skill-row"><span class="name">hccl-env-setup</span><span class="bar"><i style="width:30%"></i></span><span class="len">79</span></div>
+        <div class="skill-row"><span class="name">hccl-ccu-best-practice</span><span class="bar"><i style="width:23%"></i></span><span class="len">59</span></div>
+        <div class="skill-row"><span class="name">hccl-aicpu-debug</span><span class="bar"><i class="thin" style="width:8%"></i></span><span class="len">20</span></div>
+        <div class="skill-row"><span class="name">hccl-aicpu-design</span><span class="bar"><i class="thin" style="width:7%"></i></span><span class="len">17</span></div>
+        <div class="skill-row"><span class="name">hccl-aicpu-perf-optimize</span><span class="bar"><i class="thin" style="width:7%"></i></span><span class="len">17</span></div>
+        <div class="skill-row"><span class="name">hccl-aicpu-whitebox-design</span><span class="bar"><i class="thin" style="width:6%"></i></span><span class="len">16</span></div>
+      </div>
+      <p class="chain-cap">SKILL.md 正文行数（不含 references / scripts / evals）</p>
+
+      <p>拆开看，两类 Skill 的成熟度完全不同。</p>
+
+      <h3>厚的那一侧：真的能干活</h3>
+      <p><code>hccl-aicpu-best-practice</code> 是整套东西的核心，讲清楚了一个容易被误解的概念——"HCCL 里的 template ≠ C++ 模板"，它是分层架构最底层的执行编排单元，负责"这一轮数据，谁往谁发、走哪条 channel、跑在哪个 thread、什么时候同步"。配套 13 份 references（架构、API、资源模型、线程同步模式、算子契约、历史案例、构建验证）加一个 <code>review/scripts/review_template.py</code> 静态筛查器。</p>
+      <p><code>hccl-test-tool-hvm</code> 同样扎实：4 个 Python 模块（plan / parameters / evidence / repair）+ 5 份 references，把 HCCL-VM 的环境就绪检查、覆盖计划校验、用例执行、证据固化、基线比较、定点补测和性能估算都串起来了。AICPU 侧 5 个 Skill 带 <code>evals/</code>，说明做过效果验证。</p>
+
+      <h3>薄的那一侧：只剩方法论</h3>
+      <p><code>hccl-aicpu-design</code>（17 行）、<code>hccl-aicpu-debug</code>（20 行）、<code>hccl-aicpu-perf-optimize</code>（17 行）、<code>hccl-aicpu-whitebox-design</code>（16 行）四个，正文只够说清"输入是什么、不许干什么、去看哪份 reference"。这本身不算错，但它们指向的 references 并不都在同一目录下，有些链到 <code>hccl-aicpu-best-practice/references/</code>，有些用绝对 gitcode 链接。Agent 在执行时需要多跳一次才拿到上下文，对弱模型不友好。</p>
+
+      <p>尤其 <code>hccl-aicpu-perf-optimize</code>：它明确"提供实验设计与证据判读，不预设性能测试工具、阈值或带宽目标"，"不把 HCCL-VM Checker 或未标定成本系数当作性能收益"。这个克制是诚实的，但代价是——它不能做优化，只能做测量规范。</p>
+    </section>
+
+    <!-- ── 05 ── -->
+    <section id="verify">
+      <h2><span class="idx">05</span>验证侧：HCCL-VM 是这套体系的地基</h2>
+      <p class="sec-note">没有卡也能跑，这是 HCCL AI 工程化能成立的前提。别的领域没有这么奢侈的东西。</p>
+
+      <p>HCCL-VM 在 <code>hcomm/test/hccl_vm</code>，定位是"无真实昇腾硬件条件下，实现 HCCL 集合通信算子的开发和功能验证"。三种运行模式：</p>
+      <ul class="plain">
+        <li><code>normal</code> —— 真实多卡通信，结果正确性无损；</li>
+        <li><code>check-only</code> —— 只做校验，大块内存复用共享池，压低内存占用；</li>
+        <li><code>estimate</code> —— 跳过真实通信阻塞，快速产出任务清单与耗时估算。</li>
+      </ul>
+      <p>另有 level 1（北向劫持）与 level 2（南向劫持，默认）两档模拟等级，规格约束 Ascend950，运行 AICPU 需要 QEMU 用户态模拟 aarch64，估算插件依赖 simpy。</p>
+
+      <div class="rankfig">
+        <div class="dots" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <p class="cap">性能估算的默认组网是 <b>mock-comm 112</b>——112 个 rank。用户指定组网时继承其需求，estimate 结果写进既有的 <code>TEST_REPORT.md</code>，原始证据另行归档。</p>
+      </div>
+
+      <p>但这里有一条必须先说清楚的边界：<b>估算成功只表示拿到可信的仿真结果，不设性能收益阈值。</b>也就是说，流程能告诉你"这个算法在这个组网下预计耗时 X"，不能告诉你"它比基线好，值得合入"。后者正是 <code>ops-perf-optimize</code> 在做的事，HCCL 这边还没有。</p>
+    </section>
+
+    <!-- ── 06 ── -->
+    <section id="gap">
+      <h2><span class="idx">06</span>差距清单</h2>
+      <p class="sec-note">按"对'提高表现'这个目标的直接影响"排序，不是按工作量排。</p>
+
+      <div class="gaps">
+        <div class="gap p0">
+          <span class="id">G1</span>
+          <div>
+            <h4>没有通信题，就没有"表现"可言 <span class="chip crit">P0</span></h4>
+            <p>cann-bench Season2 共 60 道题，分 5 个难度等级，从 Exp/SwiGLU 到 KimiDeltaAttention、TensorProgramVm，全部是 AscendC 算子。<b>通信类任务为 0</b>。现在无法回答"cannbot 在集合通信领域做到了什么水平"，也无法量化任何改进。</p>
+            <p class="act"><b>动作：</b>基于 cann-bench 的三层框架（数据层 / 评测层 / 应用层），先做 10–20 道 AICPU 通信任务的最小题集。</p>
+          </div>
+        </div>
+
+        <div class="gap p0">
+          <span class="id">G2</span>
+          <div>
+            <h4>知识库没有 communication 类目 <span class="chip crit">P0</span></h4>
+            <p>cannbot-knowledge 的 <code>knowledge/</code> 下只有 <code>common</code>、<code>contrib</code>、<code>graph</code>、<code>model</code>、<code>ops</code>、<code>runtime</code>、<code>tools</code> 七个类目。HCCL 仓的社区文档自己写得很直白：<b>"HCCL 知识卡片尚未上库，当前仅有通用术语表"</b>。</p>
+            <p class="act"><b>动作：</b>新建 <code>knowledge/communication/</code>，把 13 份 references 里可复用的结论反向沉淀成带来源的知识卡。</p>
+          </div>
+        </div>
+
+        <div class="gap p1">
+          <span class="id">G3</span>
+          <div>
+            <h4>性能只有估算，没有优化闭环 <span class="chip warn">P1</span></h4>
+            <p><code>hccl-aicpu-perf-optimize</code> 只做实验设计与证据判读，不提供工具、阈值或带宽目标；estimate 明确不设收益阈值。对比 <code>ops-perf-optimize</code> 的五阶段（基线评估 → 前处理 → 诊断分析 → 实施验证 → 后处理），带精度门禁、泛化调优和逐 case 防退化。这是能力代差，不是细节差异。</p>
+            <p class="act"><b>动作：</b>把五阶段骨架移植到 HCCL，性能源换成 HCCL-VM estimate + 真机 hccl_test 双轨。</p>
+          </div>
+        </div>
+
+        <div class="gap p1">
+          <span class="id">G4</span>
+          <div>
+            <h4>算子覆盖与 <code>src/ops</code> 实际目录对不上 <span class="chip warn">P1</span></h4>
+            <p>插件声明支持 8 类：AllReduce / AllGather / ReduceScatter / Broadcast / Reduce / AlltoAll / Scatter / Barrier。但仓里实际有 <code>all_gather_v</code>、<code>reduce_scatter_v</code>、<code>all_to_all_v</code>、<code>batch_send_recv</code>、<code>send</code>、<code>recv</code>。V 变体、点对点、批量收发都不在支持矩阵里，用户提出这类需求时会被静默地当作不支持。</p>
+            <p class="act"><b>动作：</b>先补支持矩阵与路由判定的显式拒绝，再逐个纳入；V 变体的语义差异正好是知识卡的好素材。</p>
+          </div>
+        </div>
+
+        <div class="gap p1">
+          <span class="id">G5</span>
+          <div>
+            <h4>引擎覆盖仍有 2/4 是空的 <span class="chip warn">P1</span></h4>
+            <p>AICPU 成熟、CCU 刚在 1.3.0 落地（<code>hccl-ccu-best-practice</code> 正文 59 行），AIV / AIVector 与 HostDPU / DPU 在路由阶段直接阻塞。而 <code>src/ops/op_common/algorithm/template/</code> 下 <code>aicpu</code>、<code>aiv</code>、<code>ccu</code>、<code>dpu</code>、<code>wrapper</code>、<code>registry</code> 六种引擎目录都在。</p>
+            <p class="act"><b>动作：</b>CCU 先补 evals 和实测案例；AIV 的阻塞理由要写进文档，避免用户反复撞墙。</p>
+          </div>
+        </div>
+
+        <div class="gap p2">
+          <span class="id">G6</span>
+          <div>
+            <h4>技能正文过薄，跨目录跳转多 <span class="chip gray">P2</span></h4>
+            <p>四个 Skill 正文 16–20 行，references 分散在多个 Skill 目录，部分用绝对 URL 引用。对强模型是渐进式披露，对弱模型是上下文断层。</p>
+            <p class="act"><b>动作：</b>统一 <code>references/</code> 的相对路径约定，给薄 Skill 补一份"最小执行清单"。</p>
+          </div>
+        </div>
+
+        <div class="gap p2">
+          <span class="id">G7</span>
+          <div>
+            <h4>跨任务没有回归基线库 <span class="chip gray">P2</span></h4>
+            <p>每次任务的证据归档到"本轮任务专属外部证据目录"，基线在任务内比较。没有跨任务的累积基线，就没有"这个改动让整体变好还是变坏"的判断依据。</p>
+            <p class="act"><b>动作：</b>把 <code>BASELINE_REPORT</code> 汇总成仓库级基线快照，纳入 CI。</p>
+          </div>
+        </div>
+
+        <div class="gap p2">
+          <span class="id">G8</span>
+          <div>
+            <h4>客户端与环境绑定偏窄 <span class="chip gray">P2</span></h4>
+            <p><code>init.sh</code> 以 OpenCode 为主、仅支持项目级安装；<code>plugin.json</code> 里有 claude / codex 的 manifest，但快速上手指南只写了 OpenCode 路径。运行还依赖 QEMU ≥10.2.4、MPI、可选 MariaDB。</p>
+            <p class="act"><b>动作：</b>补 Claude Code / Codex 的等价快速上手与验证记录，降低他人复现门槛。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 07 ── -->
+    <section id="plan">
+      <h2><span class="idx">07</span>如果接下来由你来做</h2>
+      <p class="sec-note">顺序有讲究：先能量化，再谈提升；先补知识，再谈能力。每一阶段都能独立交付、独立验收。</p>
+
+      <div class="roadmap">
+        <div class="stage">
+          <span class="when">第 1 步</span>
+          <div>
+            <h4>建尺子：hccl-bench 最小题集</h4>
+            <p>借 cann-bench 的三层框架和 5 级难度体系，先做 10–20 道 AICPU 通信任务，覆盖 AllReduce / AllGather / ReduceScatter 各一种拓扑变体，加 1 道 V 变体作对照。指标沿用它的编译正确性 / 功能精度 / 性能优化性三维加权。</p>
+            <ul>
+              <li>产出：可跑通的题集 + 一份 agent 基线成绩单</li>
+              <li>价值：从这里开始，"提高表现"才有数字</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="stage">
+          <span class="when">第 2 步</span>
+          <div>
+            <h4>补知识：communication 知识卡</h4>
+            <p>新建 <code>knowledge/communication/</code>，从 <code>hccl-aicpu-best-practice</code> 的 13 份 references 反推：template 语义、五参数、线程同步模式、资源模型、选路契约、常见故障。每张卡必须带来源（固定版本源码或官方文档），走 knowledge-lint。</p>
+            <ul>
+              <li>产出：20–30 张可检索知识卡</li>
+              <li>价值：把最强的那个 Skill 从"一份长文档"变成"可被任意 Agent 复用的知识底座"</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="stage">
+          <span class="when">第 3 步</span>
+          <div>
+            <h4>闭环性能：把五阶段移植过来</h4>
+            <p>照 <code>ops-perf-optimize</code> 的骨架（基线评估 / 前处理 / 诊断 / 实施验证 / 后处理）重写 <code>hccl-aicpu-perf-optimize</code>，测量源换成 HCCL-VM estimate 与真机 hccl_test 双轨，补上精度门禁与逐 case 防退化。这一步会让 estimate 从"完成门禁的一个字段"变成"优化循环的输入"。</p>
+            <ul>
+              <li>产出：带阈值的性能 PASS 判据</li>
+              <li>价值：从"能写对"走到"能写快"，这是通信算子最有说服力的产出</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="stage">
+          <span class="when">第 4 步</span>
+          <div>
+            <h4>扩覆盖：引擎、算子、客户端</h4>
+            <p>按收益排：V 变体与 send/recv 纳入支持矩阵 → CCU 补 evals 与案例 → AIV 拆掉阻塞 → HostDPU 立项评估。同时补 Claude Code / Codex 的等价上手路径。</p>
+            <ul>
+              <li>价值：覆盖率上去之后，评分才不会被"不支持"稀释</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="note">
+        <p><b>建议盯的四个数：</b>任务首次通过率（不经过 repair）、平均 repair 轮数、estimate 与真机实测的偏差率、单任务 token 与墙钟成本。前三个衡量能力，第四个衡量它值不值得推广。</p>
+        <p><b>不要做的事：</b>再加第五个 Agent、把状态机改得更复杂、或者用更强的模型掩盖流程漏洞。现有流程的严谨度已经足够，瓶颈在知识和度量，不在编排。</p>
+      </div>
+    </section>
+
+    <!-- ── 08 ── -->
+    <section id="src">
+      <h2><span class="idx">08</span>来源</h2>
+      <p class="sec-note">本次调研实际读过的材料。标"线上"的通过 GitCode API / raw 拉取，其余读本地工作副本。</p>
+      <ul class="plain sources">
+        <li>线上 · <code>cannbot</code> README 与 <code>plugins-official/</code> 目录清单，确认官方 11 个插件与 <code>hccl-op-generator</code> 的位置</li>
+        <li>线上 · <code>plugins-official/hccl-op-generator/.claude-plugin/plugin.json</code>（v1.3.0）、<code>AGENTS.md</code>、<code>workflows/aicpu-multi-agent-workflow.md</code>，确认引擎路由、七态状态机与完成判定</li>
+        <li>线上 · <code>cannbot-skills/communication/</code> 九个 Skill 的 <code>SKILL.md</code> 正文与行数，逐一读过 frontmatter</li>
+        <li>线上 · <code>cann-bench</code> README、<code>tasks/suite_manifest.json</code>、<code>tasks/level5/</code> 目录，确认 60 题与无通信题</li>
+        <li>线上 · <code>cannbot-knowledge</code> README 与 <code>knowledge/</code> 七个类目清单</li>
+        <li>线上 · <code>cannbot-sentry</code> README，确认 insight / cpx / sift 三项能力为通用观测</li>
+        <li>线上 · <code>gitcode.com/api/v5/orgs/cann/repos</code> 全量 101 个仓的清单与描述</li>
+        <li>本地 · <code>hccl/AGENTS.md</code>、<code>hcomm/AGENTS.md</code>（工作副本，HEAD 2026-12-15）</li>
+        <li>本地 · <code>hccl/docs/index/zh/community.md</code>，其中明确"HCCL 知识卡片尚未上库"</li>
+        <li>本地 · <code>hccl/src/ops/</code> 目录与 <code>op_common/algorithm/template/</code> 六种引擎子目录</li>
+        <li>本地 · <code>hcomm/test/hccl_vm/README.md</code>，三种运行模式、两档模拟等级、Ascend950 约束</li>
+        <li>本地 · <code>~/.claude/plugins/cache/cannbot/</code> 下 hccl-op-generator 1.2.13 与配套 skills 仓，含 5 个 pytest 与 <code>workflow_policy.py</code></li>
+      </ul>
+    </section>
+
+    <footer>
+      <span>调研日期 2026-12-16</span>
+      <span>版本基线：线上 1.3.0 / 本地 1.2.13</span>
+      <span>仓群：cannbot · cannbot-skills · cannbot-knowledge · cann-bench · cannbot-sentry</span>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

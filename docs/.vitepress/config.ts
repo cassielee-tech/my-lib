@@ -98,7 +98,8 @@ export default withMermaid(defineConfig({
         items: [
           { text: '专栏目录', link: '/HCCL-HCOMM/' },
           { text: '源码学习', link: '/HCCL-HCOMM/源码学习/' },
-          { text: '参考手册', link: '/HCCL-HCOMM/参考手册/' }
+          { text: '参考手册', link: '/HCCL-HCOMM/参考手册/' },
+          { text: 'AIE', link: '/HCCL-HCOMM/AIE/' }
         ]
       },
       { text: '实战复盘', link: '/实战复盘/' },
@@ -216,7 +217,18 @@ export default withMermaid(defineConfig({
           items: [
             { text: '专栏目录', link: '/HCCL-HCOMM/' },
             { text: 'HCCL 与 HCOMM 源码学习', link: '/HCCL-HCOMM/源码学习/' },
-            { text: 'HCCL 参考手册', link: '/HCCL-HCOMM/参考手册/' }
+            { text: 'HCCL 参考手册', link: '/HCCL-HCOMM/参考手册/' },
+            { text: 'AIE｜AI Engineering', link: '/HCCL-HCOMM/AIE/' }
+          ]
+        }
+      ],
+      '/HCCL-HCOMM/AIE/': [
+        {
+          text: 'AIE｜AI Engineering',
+          items: [
+            { text: '专栏导览', link: '/HCCL-HCOMM/AIE/' },
+            { text: '0｜现状调研：CANN 集合通信的 AI 工程化版图', link: '/HCCL-HCOMM/AIE/00-现状调研-CANN集合通信的AI工程化版图' },
+            { text: 'HCCL & HCOMM →', link: '/HCCL-HCOMM/' }
           ]
         }
       ],
@@ -504,6 +516,7 @@ export default withMermaid(defineConfig({
                 { text: '《健身解剖完全手册》学习笔记', link: '/个人杂谈/《健身解剖完全手册》学习笔记' },
                 { text: 'ADHD 日常管理指南', link: '/个人杂谈/ADHD日常管理指南' },
                 { text: '日常抗焦虑指南', link: '/个人杂谈/日常抗焦虑指南' },
+                { text: '生活化养生指南', link: '/个人杂谈/生活化养生指南' },
                 { text: '柴犬日常养护笔记', link: '/个人杂谈/柴犬日常养护笔记' }
               ]
             }
