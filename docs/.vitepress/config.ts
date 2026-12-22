@@ -197,6 +197,7 @@ export default withMermaid(defineConfig({
           items: [
             { text: '专栏目录', link: '/ascend-ecosystem/' },
             { text: '产品全景', link: '/ascend-ecosystem/ascend-product-overview' },
+            { text: '组网心智模型', link: '/ascend-ecosystem/ascend-network-mental-model' },
             {
               text: '昇腾平台', collapsed: false,
               items: [
@@ -228,6 +229,7 @@ export default withMermaid(defineConfig({
           items: [
             { text: '专栏导览', link: '/HCCL-HCOMM/AIE/' },
             { text: '0｜现状调研：CANN 集合通信的 AI 工程化版图', link: '/HCCL-HCOMM/AIE/00-cann-collective-comm-ai-engineering-landscape' },
+            { text: '1｜HCCL 技能包：一键安装与使用指南', link: '/HCCL-HCOMM/AIE/01-hccl-skills-quickstart' },
             { text: 'HCCL & HCOMM →', link: '/HCCL-HCOMM/' }
           ]
         }
@@ -281,7 +283,8 @@ export default withMermaid(defineConfig({
                     { text: 'Broadcast', link: '/HCCL-HCOMM/reference/operators/broadcast' },
                     { text: 'Scatter', link: '/HCCL-HCOMM/reference/operators/scatter' },
                     { text: 'AlltoAll/V/VC', link: '/HCCL-HCOMM/reference/operators/all_to_all_v' },
-                    { text: 'Send / Recv', link: '/HCCL-HCOMM/reference/operators/send' },
+                    { text: 'Send', link: '/HCCL-HCOMM/reference/operators/send' },
+                    { text: 'Recv', link: '/HCCL-HCOMM/reference/operators/recv' },
                     { text: 'BatchSendRecv', link: '/HCCL-HCOMM/reference/operators/batch_send_recv' },
                     { text: 'Barrier', link: '/HCCL-HCOMM/reference/operators/barrier' }
                   ]
@@ -360,6 +363,7 @@ export default withMermaid(defineConfig({
                     { text: '总入口', link: '/HCCL-HCOMM/reference/troubleshooting/' },
                     { text: '定位流程', link: '/HCCL-HCOMM/reference/troubleshooting/troubleshooting-workflow' },
                     { text: 'EI 错误码全表', link: '/HCCL-HCOMM/reference/troubleshooting/ei-error-codes' },
+                    { text: '案例目录', link: '/HCCL-HCOMM/reference/troubleshooting/cases/' },
                     { text: '案例｜精度', link: '/HCCL-HCOMM/reference/troubleshooting/cases/precision/' },
                     { text: '案例｜建链', link: '/HCCL-HCOMM/reference/troubleshooting/cases/connection/' },
                     { text: '案例｜整网', link: '/HCCL-HCOMM/reference/troubleshooting/cases/network/' },
@@ -410,7 +414,8 @@ export default withMermaid(defineConfig({
                 { text: '复盘写作模板｜复盘手记', link: '/reviews/00-templates/review-writing-template' },
                 { text: 'SRS/SD 文档模板', link: '/reviews/00-templates/01-srs-sd-template' },
                 { text: '需求实验方法论参考', link: '/reviews/00-templates/requirement-experiment-methodology' },
-                { text: '实验用例设计与脚本写法参考', link: '/reviews/00-templates/experiment-case-and-script-guide' }
+                { text: '实验用例设计与脚本写法参考', link: '/reviews/00-templates/experiment-case-and-script-guide' },
+                { text: 'qrun 真机实验方法论', link: '/reviews/00-templates/qrun-on-device-experiment-methodology' }
               ]
             },
             {
@@ -424,7 +429,8 @@ export default withMermaid(defineConfig({
                     { text: 'SE 设计', link: '/reviews/01-requirements/26RP4/01-reduce-64bit-grading/03-se-design' },
                     { text: 'SRS/SD', link: '/reviews/01-requirements/26RP4/01-reduce-64bit-grading/04-SRS_SD' },
                     { text: '问题对齐', link: '/reviews/01-requirements/26RP4/01-reduce-64bit-grading/08-issue-alignment-dpu-reduce-non-root-output-buffer' },
-                    { text: '经验总结', link: '/reviews/01-requirements/26RP4/01-reduce-64bit-grading/09-lessons-learned' }
+                    { text: '经验总结', link: '/reviews/01-requirements/26RP4/01-reduce-64bit-grading/09-lessons-learned' },
+                    { text: '脚本说明', link: '/reviews/01-requirements/26RP4/01-reduce-64bit-grading/scripts/README' }
                   ]
                 },
                 {
@@ -435,7 +441,16 @@ export default withMermaid(defineConfig({
                     { text: '前置知识', link: '/reviews/01-requirements/26RP4/02-allgatherv-reduce-zero-copy/02-prerequisites' },
                     { text: 'SE 设计', link: '/reviews/01-requirements/26RP4/02-allgatherv-reduce-zero-copy/03-se-design' },
                     { text: 'SRS/SD', link: '/reviews/01-requirements/26RP4/02-allgatherv-reduce-zero-copy/04-SRS_SD' },
-                    { text: '经验总结', link: '/reviews/01-requirements/26RP4/02-allgatherv-reduce-zero-copy/09-lessons-learned' }
+                    { text: '经验总结', link: '/reviews/01-requirements/26RP4/02-allgatherv-reduce-zero-copy/09-lessons-learned' },
+                    {
+                      text: '实验报告', collapsed: true,
+                      items: [
+                        { text: 'AGV + AIV 对称内存真机复现（12-07）', link: '/reviews/01-requirements/26RP4/02-allgatherv-reduce-zero-copy/reports/exp-report-agv-aiv-on-device-repro_20261207' },
+                        { text: 'Reduce 15P 对称内存真机复现（12-07）', link: '/reviews/01-requirements/26RP4/02-allgatherv-reduce-zero-copy/reports/exp-report-reduce-symmetric-memory-15p-on-device-repro_20261207' },
+                        { text: 'Reduce 16P root=7 对称内存复现（12-07）', link: '/reviews/01-requirements/26RP4/02-allgatherv-reduce-zero-copy/reports/exp-report-reduce16p-root7-symmetric-memory-repro_20261207' },
+                        { text: 'Reduce 16P root=7 enable 日志验证（12-09）', link: '/reviews/01-requirements/26RP4/02-allgatherv-reduce-zero-copy/reports/exp-report-reduce16p-root7-enable-log-verify_20261209' }
+                      ]
+                    }
                   ]
                 }
               ]
@@ -449,7 +464,17 @@ export default withMermaid(defineConfig({
                   items: [
                     { text: 'SE 设计', link: '/reviews/02-issue-fixes/02-hccl-aclgraph-zero-copy/03-se-design' }
                   ]
-                }
+                },
+                {
+                  text: '03｜AICPU 对称内存 costmodel 适配', collapsed: true,
+                  items: [
+                    { text: '适配方案', link: '/reviews/02-issue-fixes/03-aicpu-symmetric-memory-costmodel/aicpu-symmetric-memory-costmodel-analysis' },
+                    { text: '验证报告', link: '/reviews/02-issue-fixes/03-aicpu-symmetric-memory-costmodel/verification-report' },
+                    { text: 'Checker 复现结论（00031）', link: '/reviews/02-issue-fixes/03-aicpu-symmetric-memory-costmodel/00031-checker-repro-conclusion-20261210' },
+                    { text: '各算子对称内存开启条件', link: '/reviews/02-issue-fixes/03-aicpu-symmetric-memory-costmodel/per-operator-symmetric-memory-conditions' }
+                  ]
+                },
+                { text: '04｜Reduce 对称内存零拷贝收尾协议错配', link: '/reviews/02-issue-fixes/04-reduce-symmetric-memory-zero-copy-protocol-mismatch' }
               ]
             },
             {
@@ -458,7 +483,10 @@ export default withMermaid(defineConfig({
                 {
                   text: 'AllGather Selector 算法选择策略研究', collapsed: true,
                   items: [
-                    { text: '研究合集（决策树 · 代价模型 · Corner Case）', link: '/reviews/03-research-notes/allgather-selector-strategy/' }
+                    { text: '研究合集（决策树 · 代价模型 · Corner Case）', link: '/reviews/03-research-notes/allgather-selector-strategy/' },
+                    { text: 'A5（950/960）AllGather 算子流程', link: '/reviews/03-research-notes/allgather-selector-strategy/a5-operator-flow-ownership-and-call-path' },
+                    { text: 'AllGather 分级通信：机型与算法适配', link: '/reviews/03-research-notes/allgather-selector-strategy/allgather-hierarchical-comm-machine-and-algorithm-adaptation' },
+                    { text: 'tuner & costmodel', link: '/reviews/03-research-notes/allgather-selector-strategy/tuner&costmodel' }
                   ]
                 }
               ]
@@ -507,6 +535,13 @@ export default withMermaid(defineConfig({
                 { text: 'AI Agent 工程化知识树', link: '/personal/ai-agent-engineering-tree' },
                 { text: 'AI Coding：从代码补全到智能体协作', link: '/personal/ai-coding-agent-collaboration' },
                 { text: '实用提示词收集', link: '/personal/prompt-collection' }
+              ]
+            },
+            {
+              text: '行业与职业',
+              collapsed: true,
+              items: [
+                { text: '集合通信行业竞争力与 AI 时代的职业策略', link: '/personal/collective-comm-career-strategy' }
               ]
             },
             {

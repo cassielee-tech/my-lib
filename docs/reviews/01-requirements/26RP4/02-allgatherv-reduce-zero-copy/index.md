@@ -5,6 +5,7 @@
 > **事实基准**：hccl 仓 `feature/zero-copy-agv-reduce` 分支 `6e568841`（2026-11-12，父提交 `7442bf8e`；单 squash 提交，40 文件 +1390/-208）。文中 文件:行号 均按此基线核对，可直接跳转源码验证。
 > **主线案例**：需求 AR20261029516478（AllGatherV/Reduce 接入对称内存零拷贝）。同一设计文档中的 Scatter 由他人负责、RSV 明确不开启，均不在本支范围。
 > **配套交付物**（与本篇同目录）：《[01-预调研](01-preliminary-research.md)》（现状与待确认项）、《[02-前置知识](02-prerequisites.md)》（小白版向导）、《[03-SE设计](03-se-design.md)》（四算子方案全文）、《[04-SRS_SD](04-SRS_SD.md)》（需求与设计）、`05-STC.xlsx`（用例与执行台账）、`06-srs-sd-review.xlsx`、`07-code-review-pr3842.xlsx`、《[09-经验总结](09-lessons-learned.md)》、`scripts/run_agv_reduce_npu_test.sh`（真机一键脚本）。xlsx 台账与脚本从仓库对应目录下载。
+> **实验报告**：[AGV + AIV 真机复现](reports/exp-report-agv-aiv-on-device-repro_20261207.md) · [Reduce 15P 真机复现](reports/exp-report-reduce-symmetric-memory-15p-on-device-repro_20261207.md) · [Reduce 16P root=7 对称内存复现](reports/exp-report-reduce16p-root7-symmetric-memory-repro_20261207.md) · [Reduce 16P root=7 enable 日志验证](reports/exp-report-reduce16p-root7-enable-log-verify_20261209.md)
 
 ---
 
