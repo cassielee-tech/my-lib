@@ -7,29 +7,30 @@ hero:
   actions:
     - theme: brand
       text: 开始第一课
-      link: /AI基础/模型全景/01-从模型到集合通信.md
+      link: /ai-basics/model-overview/01-from-model-to-collective-comm.md
     - theme: alt
       text: 直达 HCCL & HCOMM
-      link: /HCCL-HCOMM/源码学习
+      link: /HCCL-HCOMM/source-study/
     - theme: alt
       text: Now · 近期动态
       link: /now
+
 
 features:
   - icon: 🧠
     title: AI基础
     details: 模型全景、训练与推理系统、单卡执行系统、并行策略——从"模型在算什么"到"并行为什么产生通信"。
-    link: /AI基础/
+    link: /ai-basics/
     linkText: 进入分类
   - icon: 📡
     title: 集合通信
     details: 六大原语、Ring/Tree 推导、α-β-γ 代价模型、拓扑分层与通信计算重叠，岗位核心理论。
-    link: /集合通信/
+    link: /collective-comm/
     linkText: 进入专栏
   - icon: ⚙️
     title: 昇腾生态
     details: NPU/达芬奇架构、CANN 软件栈、Runtime 执行模型，以及 PyTorch 到 HCCL 的调用链。
-    link: /昇腾生态/
+    link: /ascend-ecosystem/
     linkText: 进入分类
   - icon: 📚
     title: HCCL & HCOMM
@@ -39,22 +40,22 @@ features:
   - icon: 🧪
     title: 实战复盘
     details: 真实需求从 Issue 到合入的完整复盘——问题定位、方案演进、分层验证与检视闭环。
-    link: /实战复盘/
+    link: /reviews/
     linkText: 进入专栏
   - icon: 🧱
     title: 后端知识
     details: 编程语言、数据库、分布式系统与后端工程实践。
-    link: /后端知识/
+    link: /backend-notes/
     linkText: 查看目录
   - icon: 🛠️
     title: 工具与效率
     details: 开发工具、系统快捷键与日常效率工作流。
-    link: /工具与效率/
+    link: /tools/
     linkText: 查看目录
   - icon: ✍️
     title: 个人杂谈
     details: 学习复盘、生活观察、AI Agent 观察与实践，以及一些不设边界的思考。
-    link: /个人杂谈/
+    link: /personal/
     linkText: 查看目录
 ---
 
@@ -76,16 +77,16 @@ features:
 
 | 分类 | 模块 | 结构 | 直达第一课 |
 | --- | --- | --- | --- |
-| [AI基础](AI基础/index.md) | 模型全景 | 第 1-6 章 | [第 1 章｜从模型到集合通信](AI基础/模型全景/01-从模型到集合通信.md) |
-| AI基础 | 训练与推理系统 | 第 1-6 章 | [第 1 章｜训练循环](AI基础/训练与推理系统/01-训练循环.md) |
-| AI基础 | 单卡执行系统 | 第 1-8 章 + 专题 | [第 1 章｜全景与性能分析](AI基础/单卡执行系统/01-全景与性能分析.md) |
-| AI基础 | 并行策略 | 第 1-9 章 | [第 1 章｜MoE 与 Expert Parallel](AI基础/并行策略/01-moe-expert-parallel.md) |
-| [集合通信](集合通信/index.md) | 集合通信 | 第 1-5 章，岗位核心 | [第 1 章｜Collective 语义与代价模型](集合通信/01-Collective语义与代价模型.md) |
-| [昇腾生态](昇腾生态/index.md) | 昇腾平台 | 第 0-2 章 | [第 0 章｜认识昇腾与 CANN](昇腾生态/昇腾平台/00-认识昇腾与CANN.md) |
-| [HCCL & HCOMM](HCCL-HCOMM/index.md) | HCCL 与 HCOMM 源码学习 | 12 单元 + 总结 | [课程导学](HCCL-HCOMM/源码学习/index.md) |
-| HCCL & HCOMM | HCCL 参考手册 | 80 篇、12 个知识域 | [手册导读](HCCL-HCOMM/参考手册/index.md) |
+| [AI基础](ai-basics/index.md) | 模型全景 | 第 1-6 章 | [第 1 章｜从模型到集合通信](ai-basics/model-overview/01-from-model-to-collective-comm.md) |
+| AI基础 | 训练与推理系统 | 第 1-6 章 | [第 1 章｜训练循环](ai-basics/training-inference/01-training-loop.md) |
+| AI基础 | 单卡执行系统 | 第 1-8 章 + 专题 | [第 1 章｜全景与性能分析](ai-basics/single-card/01-overview-and-performance-analysis.md) |
+| AI基础 | 并行策略 | 第 1-9 章 | [第 1 章｜MoE 与 Expert Parallel](ai-basics/parallelism/01-moe-expert-parallel.md) |
+| [集合通信](collective-comm/index.md) | 集合通信 | 第 1-5 章，岗位核心 | [第 1 章｜Collective 语义与代价模型](collective-comm/01-collective-semantics-and-cost-model.md) |
+| [昇腾生态](ascend-ecosystem/index.md) | 昇腾平台 | 第 0-2 章 | [第 0 章｜认识昇腾与 CANN](ascend-ecosystem/platform/00-intro-to-ascend-and-cann.md) |
+| [HCCL & HCOMM](HCCL-HCOMM/index.md) | HCCL 与 HCOMM 源码学习 | 12 单元 + 总结 | [课程导学](HCCL-HCOMM/source-study/index.md) |
+| HCCL & HCOMM | HCCL 参考手册 | 80 篇、12 个知识域 | [手册导读](HCCL-HCOMM/reference/index.md) |
 | HCCL & HCOMM | AIE｜AI Engineering | 方法 + 流程 + 证据链 | [专栏导览](HCCL-HCOMM/AIE/index.md) |
-| [实战复盘](实战复盘/index.md) | 四子专栏 | 需求迭代 + 问题修复 + 研讨笔记 + 模板与方法论 | [UBOE/UB_RTP 建链端口注入](实战复盘/02-问题修复/01-UBOE与UB_RTP建链端口注入实战.md) |
+| [实战复盘](reviews/index.md) | 四子专栏 | 需求迭代 + 问题修复 + 研讨笔记 + 模板与方法论 | [UBOE/UB_RTP 建链端口注入](reviews/02-issue-fixes/01-uboe-ub-rtp-port-injection-in-practice.md) |
 
 ## 学习路线
 

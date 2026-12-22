@@ -11,27 +11,27 @@
 my-lib/
 ├── docs/
 │   ├── index.md / now.md            # 首页导览 / Now 页（当前在做什么）
-│   ├── AI基础/                      # AI 基础：4 个模块
-│   │   ├── 模型全景/                #   ├ 模型全景
-│   │   ├── 训练与推理系统/          #   ├ 训练与推理系统
-│   │   ├── 单卡执行系统/            #   ├ 单卡执行系统
-│   │   └── 并行策略/                #   └ 并行策略
-│   ├── 集合通信/                    # 集合通信（岗位核心）
-│   ├── 昇腾生态/                    # 昇腾生态
-│   │   ├── 昇腾产品全景.md          #   ├ 2026 产品全景（处理器/卡/服务器/超节点）
-│   │   └── 昇腾平台/                #   └ 昇腾平台
+│   ├── ai-basics/                   # AI 基础：4 个模块
+│   │   ├── model-overview/          #   ├ 模型全景
+│   │   ├── training-inference/      #   ├ 训练与推理系统
+│   │   ├── single-card/             #   ├ 单卡执行系统
+│   │   └── parallelism/             #   └ 并行策略
+│   ├── collective-comm/             # 集合通信（岗位核心）
+│   ├── ascend-ecosystem/            # 昇腾生态
+│   │   ├── ascend-product-overview.md # ├ 2026 产品全景（处理器/卡/服务器/超节点）
+│   │   └── platform/                #   └ 昇腾平台
 │   ├── HCCL-HCOMM/                  # HCCL & HCOMM
-│   │   ├── 源码学习/                #   ├ 双仓源码课程
-│   │   ├── 参考手册/                #   ├ HCCL 参考手册
+│   │   ├── source-study/            #   ├ 双仓源码课程
+│   │   ├── reference/               #   ├ HCCL 参考手册
 │   │   └── AIE/                     #   └ AI Engineering 专栏（AI 辅助 HCCL 开发）
-│   ├── 实战复盘/                    # 实战复盘（四个子专栏）
-│   │   ├── 00-模板与方法论/         #   ├ 模板与方法论
-│   │   ├── 01-需求迭代/26RP4/       #   ├ 需求迭代（需求交付物，按迭代组织）
-│   │   ├── 02-问题修复/             #   ├ 问题修复（Issue → 合入）
-│   │   └── 03-研讨笔记/             #   └ 研讨笔记（专题研究）
-│   ├── 后端知识/                    # 后端知识
-│   ├── 工具与效率/                  # 工具与效率
-│   ├── 个人杂谈/                    # 个人杂谈
+│   ├── reviews/                     # 实战复盘（四个子专栏）
+│   │   ├── 00-templates/            #   ├ 模板与方法论
+│   │   ├── 01-requirements/26RP4/   #   ├ 需求迭代（需求交付物，按迭代组织）
+│   │   ├── 02-issue-fixes/          #   ├ 问题修复（Issue → 合入）
+│   │   └── 03-research-notes/       #   └ 研讨笔记（专题研究）
+│   ├── backend-notes/               # 后端知识
+│   ├── tools/                       # 工具与效率
+│   ├── personal/                    # 个人杂谈
 │   └── public/                      # 站点静态资源（图片等）
 ├── .github/workflows/               # GitHub Pages 自动部署
 ├── docs/.vitepress/config.ts        # VitePress 配置（导航与侧栏）
@@ -44,10 +44,10 @@ my-lib/
 
 | 内容类型 | 回答的问题 | 入口 |
 | --- | --- | --- |
-| **课程** | 从零建立心智模型 | [AI基础](docs/AI基础/index.md) · [集合通信](docs/集合通信/index.md) · [昇腾生态](docs/昇腾生态/index.md) · [HCCL & HCOMM](docs/HCCL-HCOMM/index.md) |
-| **参考手册** | 这个算子/错误码/组网/产品怎么查 | [HCCL 参考手册](docs/HCCL-HCOMM/参考手册/index.md) · [昇腾产品全景](docs/昇腾生态/昇腾产品全景.md) |
-| **实战复盘** | 真实需求怎么从 Issue 走到合入 | [实战复盘](docs/实战复盘/index.md)（含需求交付物与研讨） |
-| **杂项** | 后端、工具速查、个人思考 | [后端知识](docs/后端知识/index.md) · [工具与效率](docs/工具与效率/index.md) · [个人杂谈](docs/个人杂谈/index.md) |
+| **课程** | 从零建立心智模型 | [AI基础](docs/ai-basics/index.md) · [集合通信](docs/collective-comm/index.md) · [昇腾生态](docs/ascend-ecosystem/index.md) · [HCCL & HCOMM](docs/HCCL-HCOMM/index.md) |
+| **参考手册** | 这个算子/错误码/组网/产品怎么查 | [HCCL 参考手册](docs/HCCL-HCOMM/reference/index.md) · [昇腾产品全景](docs/ascend-ecosystem/ascend-product-overview.md) |
+| **实战复盘** | 真实需求怎么从 Issue 走到合入 | [实战复盘](docs/reviews/index.md)（含需求交付物与研讨） |
+| **杂项** | 后端、工具速查、个人思考 | [后端知识](docs/backend-notes/index.md) · [工具与效率](docs/tools/index.md) · [个人杂谈](docs/personal/index.md) |
 
 ---
 
@@ -55,20 +55,20 @@ my-lib/
 
 | 分类 | 模块 | 链接 |
 | --- | --- | --- |
-| AI基础 | 模型全景 | [进入模块](docs/AI基础/模型全景/index.md) |
-| AI基础 | 训练与推理系统 | [进入模块](docs/AI基础/训练与推理系统/index.md) |
-| AI基础 | 单卡执行系统 | [进入模块](docs/AI基础/单卡执行系统/index.md) |
-| AI基础 | 并行策略 | [进入模块](docs/AI基础/并行策略/index.md) |
-| 集合通信 | 集合通信（岗位核心） | [进入专栏](docs/集合通信/index.md) |
-| 昇腾生态 | 产品全景（2026-12） | [进入页面](docs/昇腾生态/昇腾产品全景.md) |
-| 昇腾生态 | 昇腾平台 | [进入模块](docs/昇腾生态/昇腾平台/index.md) |
-| HCCL & HCOMM | HCCL 与 HCOMM 源码学习 | [课程导学](docs/HCCL-HCOMM/源码学习/index.md) |
-| HCCL & HCOMM | HCCL 参考手册 | [手册导读](docs/HCCL-HCOMM/参考手册/index.md) |
+| AI基础 | 模型全景 | [进入模块](docs/ai-basics/model-overview/index.md) |
+| AI基础 | 训练与推理系统 | [进入模块](docs/ai-basics/training-inference/index.md) |
+| AI基础 | 单卡执行系统 | [进入模块](docs/ai-basics/single-card/index.md) |
+| AI基础 | 并行策略 | [进入模块](docs/ai-basics/parallelism/index.md) |
+| 集合通信 | 集合通信（岗位核心） | [进入专栏](docs/collective-comm/index.md) |
+| 昇腾生态 | 产品全景（2026-12） | [进入页面](docs/ascend-ecosystem/ascend-product-overview.md) |
+| 昇腾生态 | 昇腾平台 | [进入模块](docs/ascend-ecosystem/platform/index.md) |
+| HCCL & HCOMM | HCCL 与 HCOMM 源码学习 | [课程导学](docs/HCCL-HCOMM/source-study/index.md) |
+| HCCL & HCOMM | HCCL 参考手册 | [手册导读](docs/HCCL-HCOMM/reference/index.md) |
 | HCCL & HCOMM | AIE｜AI Engineering | [专栏导览](docs/HCCL-HCOMM/AIE/index.md) |
 
 ## 产品全景｜昇腾当前产品（2026-12）
 
-[昇腾产品全景](docs/昇腾生态/昇腾产品全景.md) 汇总官网当前目录中的 **22 个硬件产品/套件**，给出官方算力、HBM 容量/带宽、互联、功耗与选型口径：
+[昇腾产品全景](docs/ascend-ecosystem/ascend-product-overview.md) 汇总官网当前目录中的 **22 个硬件产品/套件**，给出官方算力、HBM 容量/带宽、互联、功耗与选型口径：
 
 | 层级 | 代表产品 |
 | --- | --- |
@@ -80,54 +80,54 @@ my-lib/
 
 ## 参考手册｜HCCL 知识库（80 篇）
 
-[总导读](docs/HCCL-HCOMM/参考手册/index.md)，12 大类按需检索：
+[总导读](docs/HCCL-HCOMM/reference/index.md)，12 大类按需检索：
 
-[总览](docs/HCCL-HCOMM/参考手册/总览/HCCL概述.md) · [算子参考](docs/HCCL-HCOMM/参考手册/算子参考/index.md) · [算法参考](docs/HCCL-HCOMM/参考手册/算法参考/index.md) · [组网形态](docs/HCCL-HCOMM/参考手册/组网形态/index.md) · [协议与传输](docs/HCCL-HCOMM/参考手册/协议与传输/index.md) · [通信域](docs/HCCL-HCOMM/参考手册/通信域/index.md) · [通信引擎](docs/HCCL-HCOMM/参考手册/通信引擎/index.md) · [执行模式](docs/HCCL-HCOMM/参考手册/执行模式/index.md) · [排障手册](docs/HCCL-HCOMM/参考手册/排障手册/index.md) · [性能分析](docs/HCCL-HCOMM/参考手册/性能分析/index.md) · [运行与约束](docs/HCCL-HCOMM/参考手册/运行与约束/index.md) · [扩展机制](docs/HCCL-HCOMM/参考手册/扩展机制/index.md)
+[总览](docs/HCCL-HCOMM/reference/overview/hccl-overview.md) · [算子参考](docs/HCCL-HCOMM/reference/operators/index.md) · [算法参考](docs/HCCL-HCOMM/reference/algorithms/index.md) · [组网形态](docs/HCCL-HCOMM/reference/topology/index.md) · [协议与传输](docs/HCCL-HCOMM/reference/protocols/index.md) · [通信域](docs/HCCL-HCOMM/reference/comm-domain/index.md) · [通信引擎](docs/HCCL-HCOMM/reference/engines/index.md) · [执行模式](docs/HCCL-HCOMM/reference/execution-modes/index.md) · [排障手册](docs/HCCL-HCOMM/reference/troubleshooting/index.md) · [性能分析](docs/HCCL-HCOMM/reference/performance/index.md) · [运行与约束](docs/HCCL-HCOMM/reference/runtime-constraints/index.md) · [扩展机制](docs/HCCL-HCOMM/reference/extensions/index.md)
 
 ## 实战复盘｜四个子专栏
 
-[专栏目录](docs/实战复盘/index.md)——**模板与方法论**（怎么写、怎么做实验）、**需求迭代**（立项需求全链路交付物）、**问题修复**（Issue 驱动的修复实战）、**研讨笔记**（专题研讨过程记录）。
+[专栏目录](docs/reviews/index.md)——**模板与方法论**（怎么写、怎么做实验）、**需求迭代**（立项需求全链路交付物）、**问题修复**（Issue 驱动的修复实战）、**研讨笔记**（专题研讨过程记录）。
 
-### 模板与方法论（`docs/实战复盘/00-模板与方法论/`）
+### 模板与方法论（`docs/reviews/00-templates/`）
 
 | 材料 | 说明 |
 | --- | --- |
-| [复盘写作模板](docs/实战复盘/00-模板与方法论/复盘写作模板.md) | 复盘手记骨架与完稿自检清单 |
-| [SRS/SD 文档模板](docs/实战复盘/00-模板与方法论/01-SRS_SD文档模板.md) | 文档模板（评审 / STC / 代码评审 / 用例模板 xlsx 同目录） |
-| [需求实验方法论参考](docs/实战复盘/00-模板与方法论/需求实验方法论参考.md) | 远程仿真实验全链路经验（环境/工具/观测/实验设计/踩坑） |
-| [实验用例设计与脚本写法经验参考](docs/实战复盘/00-模板与方法论/实验用例设计与脚本写法经验参考.md) | UT / ST / 真机三层用例设计与脚本写法经验 |
-| [qrun 真机实验方法论](docs/实战复盘/00-模板与方法论/qrun真机实验方法论.md) | qrun 真机调度平台：环境勘察、单机 8P / 双机 16P、签名、脚本范式与踩坑 |
+| [复盘写作模板](docs/reviews/00-templates/review-writing-template.md) | 复盘手记骨架与完稿自检清单 |
+| [SRS/SD 文档模板](docs/reviews/00-templates/01-srs-sd-template.md) | 文档模板（评审 / STC / 代码评审 / 用例模板 xlsx 同目录） |
+| [需求实验方法论参考](docs/reviews/00-templates/requirement-experiment-methodology.md) | 远程仿真实验全链路经验（环境/工具/观测/实验设计/踩坑） |
+| [实验用例设计与脚本写法经验参考](docs/reviews/00-templates/experiment-case-and-script-guide.md) | UT / ST / 真机三层用例设计与脚本写法经验 |
+| [qrun 真机实验方法论](docs/reviews/00-templates/qrun-on-device-experiment-methodology.md) | qrun 真机调度平台：环境勘察、单机 8P / 双机 16P、签名、脚本范式与踩坑 |
 
-### 需求迭代（`docs/实战复盘/01-需求迭代/`）
+### 需求迭代（`docs/reviews/01-requirements/`）
 
 按迭代组织的需求全链路交付物——复盘文即目录首页，与前置知识、SE 设计、SRS/SD、STC 台账、评审记录、实验报告与脚本同居一个需求目录：
 
 | 需求 | 链接 |
 | --- | --- |
-| 26RP4/01｜Reduce-64bit 与特殊规约分级算法（AR20260930049502，PR #3755 已合入） | [需求目录](docs/实战复盘/01-需求迭代/26RP4/01-Reduce-64bit与特殊规约分级算法/) |
-| 26RP4/02｜AllGatherV 与 Reduce 零拷贝模式（AR20261029516478，含 15P/16P 对称内存真机复现实验报告与排障脚本） | [需求目录](docs/实战复盘/01-需求迭代/26RP4/02-AllGatherV与Reduce零拷贝模式/) |
+| 26RP4/01｜Reduce-64bit 与特殊规约分级算法（AR20260930049502，PR #3755 已合入） | [需求目录](docs/reviews/01-requirements/26RP4/01-reduce-64bit-grading/) |
+| 26RP4/02｜AllGatherV 与 Reduce 零拷贝模式（AR20261029516478，含 15P/16P 对称内存真机复现实验报告与排障脚本） | [需求目录](docs/reviews/01-requirements/26RP4/02-allgatherv-reduce-zero-copy/) |
 
-### 问题修复（`docs/实战复盘/02-问题修复/`）
+### 问题修复（`docs/reviews/02-issue-fixes/`）
 
 | 篇 | 主题 |
 | ---: | --- |
-| 1 | [UBOE/UB_RTP 建链端口注入：从 Issue 到合入](docs/实战复盘/02-问题修复/01-UBOE与UB_RTP建链端口注入实战.md) |
-| 2 | [HCCL aclgraph 模式零拷贝方案](docs/实战复盘/02-问题修复/02-HCCL-aclgraph模式零拷贝方案/03-SE设计.md)（进行中，SE 设计） |
-| 3 | [AICPU 对称内存 costmodel 适配：savedB 与零拷贝验证](docs/实战复盘/02-问题修复/03-AICPU%20对称内存%20costmodel%20适配方案/AICPU对称内存costmodel适配分析.md)（含 [验证报告](docs/实战复盘/02-问题修复/03-AICPU%20对称内存%20costmodel%20适配方案/验证报告.md) 与 checker 复现结论） |
-| 4 | [从 Reduce 讲起：一次「root 单独切读」把 8 卡环读死了](docs/实战复盘/02-问题修复/04-Reduce对称内存零拷贝收尾协议错配.md) |
+| 1 | [UBOE/UB_RTP 建链端口注入：从 Issue 到合入](docs/reviews/02-issue-fixes/01-uboe-ub-rtp-port-injection-in-practice.md) |
+| 2 | [HCCL aclgraph 模式零拷贝方案](docs/reviews/02-issue-fixes/02-hccl-aclgraph-zero-copy/03-se-design.md)（进行中，SE 设计） |
+| 3 | [AICPU 对称内存 costmodel 适配：savedB 与零拷贝验证](docs/reviews/02-issue-fixes/03-aicpu-symmetric-memory-costmodel/aicpu-symmetric-memory-costmodel-analysis.md)（含 [验证报告](docs/reviews/02-issue-fixes/03-aicpu-symmetric-memory-costmodel/verification-report.md) 与 checker 复现结论） |
+| 4 | [从 Reduce 讲起：一次「root 单独切读」把 8 卡环读死了](docs/reviews/02-issue-fixes/04-reduce-symmetric-memory-zero-copy-protocol-mismatch.md) |
 
-### 研讨笔记｜AllGather Selector 算法选择策略研究（`docs/实战复盘/03-研讨笔记/`）
+### 研讨笔记｜AllGather Selector 算法选择策略研究（`docs/reviews/03-research-notes/`）
 
 | 材料 | 说明 |
 | --- | --- |
-| [AllGather 选算法：从阈值树到代价模型](docs/实战复盘/03-研讨笔记/allgather-selector-算法选择策略研究/index.md) | 合集版：决策树、代价模型、util 阶梯、7 组 corner case、10 分钟分享稿、16 张图、交互式计算器与 PDF |
-| [A5（950/960）AllGather 算子流程：归属与调用路径](docs/实战复盘/03-研讨笔记/allgather-selector-算法选择策略研究/A5算子流程-归属与调用路径.md) | A5 AllGather 在 hccl/hcomm 两仓的入口、分流与算法归属，结论均附 file:line 代码证据 |
+| [AllGather 选算法：从阈值树到代价模型](docs/reviews/03-research-notes/allgather-selector-strategy/index.md) | 合集版：决策树、代价模型、util 阶梯、7 组 corner case、10 分钟分享稿、16 张图、交互式计算器与 PDF |
+| [A5（950/960）AllGather 算子流程：归属与调用路径](docs/reviews/03-research-notes/allgather-selector-strategy/a5-operator-flow-ownership-and-call-path.md) | A5 AllGather 在 hccl/hcomm 两仓的入口、分流与算法归属，结论均附 file:line 代码证据 |
 
 ## 杂项
 
-- **[工具与效率](docs/工具与效率/index.md)**：[VS Code + SSH + Jupyter](docs/工具与效率/vscode-remote-ssh-jupyter.md) · [Linux 服务器常用命令速查](docs/工具与效率/Linux服务器常用命令速查.md) · [Git 实用速查](docs/工具与效率/Git实用速查.md) · [VS Code 快捷键速查](docs/工具与效率/VSCode快捷键速查.md) · [opencode 使用教程](docs/工具与效率/opencode使用教程.md) · [Ghostty 快捷键速查](docs/工具与效率/Ghostty快捷键速查.md) · [macOS 快捷键速查](docs/工具与效率/macOS快捷键速查.md) · [Vim 常用按键与技巧](docs/工具与效率/Vim常用按键与技巧.md)
-- **[个人杂谈](docs/个人杂谈/index.md)**
-- **[后端知识](docs/后端知识/index.md)**
+- **[工具与效率](docs/tools/index.md)**：[VS Code + SSH + Jupyter](docs/tools/vscode-remote-ssh-jupyter.md) · [Linux 服务器常用命令速查](docs/tools/linux-server-commands.md) · [Git 实用速查](docs/tools/git-cheatsheet.md) · [VS Code 快捷键速查](docs/tools/vscode-shortcuts.md) · [opencode 使用教程](docs/tools/opencode-guide.md) · [Ghostty 快捷键速查](docs/tools/ghostty-shortcuts.md) · [macOS 快捷键速查](docs/tools/macos-shortcuts.md) · [Vim 常用按键与技巧](docs/tools/vim-keys-and-tips.md)
+- **[个人杂谈](docs/personal/index.md)**
+- **[后端知识](docs/backend-notes/index.md)**
 
 ## 交付物命名约定
 
