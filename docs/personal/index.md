@@ -49,3 +49,5 @@
 [生活化养生指南](wellness-guide.md)
 
 [柴犬日常养护笔记](shiba-inu-care-notes.md)
+
+[柴犬居家玩耍笔记：开心、信任与亲密感](shiba-inu-home-play-notes.md)

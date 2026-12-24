@@ -589,7 +589,8 @@ export default withMermaid(defineConfig({
                 { text: 'ADHD 日常管理指南', link: '/personal/adhd-daily-guide' },
                 { text: '日常抗焦虑指南', link: '/personal/anxiety-guide' },
                 { text: '生活化养生指南', link: '/personal/wellness-guide' },
-                { text: '柴犬日常养护笔记', link: '/personal/shiba-inu-care-notes' }
+                { text: '柴犬日常养护笔记', link: '/personal/shiba-inu-care-notes' },
+                { text: '柴犬居家玩耍与亲密感', link: '/personal/shiba-inu-home-play-notes' }
               ]
             }
           ]
