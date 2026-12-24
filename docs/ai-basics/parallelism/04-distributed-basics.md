@@ -34,13 +34,13 @@
 ## 这一课在整条路线中的位置
 
 ```text
-《模型全景》第 1 章 + 《并行策略》第 3 章：模型侧的并行速览
+《模型全景》第 1 章 + 《并行策略》第 1-3 章：模型侧的并行速览
         ↓
-本章：系统侧地基——进程 / 编号 / 分组 / 排布
+《集合通信》：原语、算法、拓扑与重叠（第 4-9 章的先修）
+        ↓
+本章：系统侧地基——进程 / 编号 / 分组 / 排布 ← 你在这里
         ↓
 第 5-9 章：DDP / TP / PP / CP / ZeRO 逐一展开
-        ↓
-《集合通信》：这些"组"上跑的原语与算法
 ```
 
 《集合通信》第 1 章给过 Rank 与通信域的**语义视角**（谁在说话、对谁说）；本章补上**系统视角**——这些编号和分组在进程、设备与物理网络上怎么落地。HCCL 的通信域与 RankGraph（[HCCL 源码 2](/HCCL-HCOMM/source-study/02-control-plane-life-of-comm-domain.md)）正是本章概念的源码化身。
@@ -69,7 +69,7 @@
 | 单进程多卡 | 所有卡的 Host 工作挤在一个进程里（算子下发、内存管理互相争抢）；故障域巨大 |
 | **多进程，一进程一卡** ✅ | 每进程独立调度、独立故障域；与启动器/环境变量体系天然配合 |
 
-回扣 [《昇腾与 HCCL》1-0](/ascend-ecosystem/platform/01-runtime-and-task-execution.md#_1-0-host、device-与异构计算)：每个进程就是一套完整的 Runtime 样板——自己的 `aclrtSetDevice`、自己的 Context、自己的 Stream。**进程是 Host 侧的隔离单位，卡是 Device 侧的计算单位，绑定关系由编号决定**（04-3 展开）。
+回扣 [《昇腾平台》1-0](/ascend-ecosystem/platform/01-runtime-and-task-execution.md#_1-0-host、device-与异构计算)：每个进程就是一套完整的 Runtime 样板——自己的 `aclrtSetDevice`、自己的 Context、自己的 Stream。**进程是 Host 侧的隔离单位，卡是 Device 侧的计算单位，绑定关系由编号决定**（04-3 展开）。
 
 ### 2. Rank 体系与启动器
 
@@ -185,7 +185,7 @@ dist.init_process_group(backend="hccl")  # ③ 进组：领工号、连后端
 
 两个容易踩的坑：
 
-1. **可见性重映射**：`ASCEND_RT_VISIBLE_DEVICES=4,5` 时，进程里的"卡 0"是物理 4 号卡（回扣 [《昇腾与 HCCL》1-0](/ascend-ecosystem/platform/01-runtime-and-task-execution.md#_1-0-host、device-与异构计算)）——排查"数据怎么跑到别的卡上了"先查这个；
+1. **可见性重映射**：`ASCEND_RT_VISIBLE_DEVICES=4,5` 时，进程里的"卡 0"是物理 4 号卡（回扣 [《昇腾平台》1-0](/ascend-ecosystem/platform/01-runtime-and-task-execution.md#_1-0-host、device-与异构计算)）——排查"数据怎么跑到别的卡上了"先查这个；
 2. **一卡多进程是反模式**：两个进程绑同一张卡 = 显存翻倍 + 调度互踩，通常立刻 OOM 或性能崩塌。
 
 顺带把链路接完整：**进程（Host 单位）→ local_rank 绑卡（Device 单位）→ PG 分组（通信单位）→ 拓扑对齐（物理约束）**。HCCL 启动时做的拓扑探测与分级通信（[HCCL 源码 4](/HCCL-HCOMM/source-study/04-comm-engines-and-three-engine-orchestration.md)），本质就是自动替你做本章这套对齐。
@@ -245,7 +245,7 @@ torchrun --nproc_per_node=8 demo.py
 | 启动即报卡数不匹配 | `nproc_per_node × nnodes` ≠ 可见卡数 | `npu-smi info`；核对 `ASCEND_RT_VISIBLE_DEVICES` |
 | 各进程行为错乱 | 环境变量缺失或不一致 | `env \| grep -E "RANK\|WORLD\|MASTER"`（详见 [CANN 常用命令速查](/tools/cann-commands.md)第 7 节） |
 | OOM / 设备忙 | 一卡被多进程绑定 | `npu-smi info` 看每卡进程数；核对每进程 set_device |
-| 报错栈驴唇不对马嘴 | 异步报错延迟浮出（回扣 [《昇腾与 HCCL》1-2](/ascend-ecosystem/platform/01-runtime-and-task-execution.md#_1-2-stream、event、task-与异步执行)） | 开 HCCL 日志定位（速查第 8 节），看首次报错的 rank |
+| 报错栈驴唇不对马嘴 | 异步报错延迟浮出（回扣 [《昇腾平台》1-2](/ascend-ecosystem/platform/01-runtime-and-task-execution.md#_1-2-stream、event、task-与异步执行)） | 开 HCCL 日志定位（速查第 8 节），看首次报错的 rank |
 
 ::: tip 本章收束
 地基三件套就位：**编号**（rank/local_rank/world_size）、**分组**（Process Group）、**排布**（node-major 贴拓扑）。第 5 章起，每种并行策略的第一件事都是回答"怎么切张量"，第二件事就是"在本章的哪一组上发哪个集合通信"。
@@ -253,7 +253,7 @@ torchrun --nproc_per_node=8 demo.py
 
 ## 本章总结
 
-> 返回：[第 4 章首页](#)
+> 返回：[模块目录](../index.md)
 
 ### 把本章串成一条主线
 
@@ -308,4 +308,3 @@ torchrun --nproc_per_node=8 demo.py
 
 ---
 
-<!-- chapter-navigation -->

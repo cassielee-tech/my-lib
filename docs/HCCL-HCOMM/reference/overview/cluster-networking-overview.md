@@ -2,9 +2,9 @@
 
 > **深度参考** · 前置阅读：[《集合通信》第 5 章｜拓扑、分层与重叠](/collective-comm/05-topology-hierarchy-and-overlap.md)。本篇为参考手册体例，检索导向；事实基线见文首引用块。
 
-> 本文是**集群基础设施层的总入口**（与 [networking/](/HCCL-HCOMM/reference/topology/)、[engine/](/HCCL-HCOMM/reference/engines/)、[comm/](/HCCL-HCOMM/reference/protocols/) 三个子目录平级）：从**物理组网形态**到 **RankGraph 软件建模**，再到**配置文件字段映射**与**协议/语义/算法的对应关系**。
+> 本文是**集群基础设施层的总入口**（与 [组网形态](/HCCL-HCOMM/reference/topology/)、[通信引擎](/HCCL-HCOMM/reference/engines/)、[协议与传输](/HCCL-HCOMM/reference/protocols/) 三个子目录平级）：从**物理组网形态**到 **RankGraph 软件建模**，再到**配置文件字段映射**与**协议/语义/算法的对应关系**。
 >
-> 向下分流三条线：**卡怎么连** → [networking/](/HCCL-HCOMM/reference/topology/)；**谁在搬数据（引擎）** → [engine/](/HCCL-HCOMM/reference/engines/)；**数据怎么搬（协议与传输）** → [comm/](/HCCL-HCOMM/reference/protocols/)。
+> 向下分流三条线：**卡怎么连** → [组网形态](/HCCL-HCOMM/reference/topology/)；**谁在搬数据（引擎）** → [通信引擎](/HCCL-HCOMM/reference/engines/)；**数据怎么搬（协议与传输）** → [协议与传输](/HCCL-HCOMM/reference/protocols/)。
 >
 > 事实来源（可信度：代码 > 仓内文档 > 社区资料）：
 > `hcomm/include/hccl/hccl_rank_graph.h`（`CommTopo` 枚举与层级查询接口）、`hcomm/include/hcomm_res_defs.h`（`CommProtocol`/`EndpointLocType`）、`hcomm/src/coll_communicator_mgr/rank_graph/`（RankGraph 实现）、`hccl/src/ops/op_common/inc/alg_param.h`（层级字段与容量常量）、`hccl/docs/zh/architecture/architecture-brief.md`（RankGraph 概念权威口径）、`hccl/docs/zh/user_guide/concepts.md`（典型组网与术语）、`hccl/docs/zh/user_guide/cluster_info_config/`（A2/A3/A5/910/300I Duo 五套 rank table 与拓扑文件配置）。
@@ -204,18 +204,18 @@ constexpr u32 TOPO_LEVEL_NUM_3 = 3;            // :106
 | `rank_addr_list[].addr_type` | Endpoint 地址类型 | 必选。`EID`（通过 HCCN TOOL 查询获取）/ `IPv4` / `IPv6`（**后两者只用于 Host 网卡场景**，在 Host 通过 `ifconfig -a` 获取，需配置和 NPU 只有一跳 PCIE-SW 连接的网卡） |
 | `rank_addr_list[].addr` | Endpoint 地址 | 必选，字符串，长度 1~256 |
 | `rank_addr_list[].ports` | **Endpoint** | 必选，`Die ID/端口ID` 格式。**一个端口在同一个网络层次下只能映射到一个地址**；最多 16 个端口 |
-| `rank_addr_list[].plane_id` | **多平面** | 可选，网络平面 ID，**默认值 `"0"`**。见 [multi_plane.md](/HCCL-HCOMM/reference/topology/multi-plane-network.md) |
+| `rank_addr_list[].plane_id` | **多平面** | 可选，网络平面 ID，**默认值 `"0"`**。见 [多平面网络](/HCCL-HCOMM/reference/topology/multi-plane-network.md) |
 | `device_port` / `host_port` | 通信端口 | 可选，[1,65535]（[1,1023] 为系统保留端口应避免）。**单卡多进程场景建议配置且各进程不同**，否则可能因端口冲突运行失败 |
 
 ### 4.3 五套 rank table 版本对比
 
 | 产品 | version | 顶层结构 | 层级表达能力 | 详见 |
 | --- | --- | --- | --- | --- |
-| **Atlas A2** | `1.0` | `server_count` + `server_list[server_id, device[device_id, device_ip, device_port, rank_id]]` | **隐式两级**（Server 内 / Server 间由 server_id 划分） | [server_internal.md](/HCCL-HCOMM/reference/topology/intra-node.md)、[roce_cluster.md](/HCCL-HCOMM/reference/topology/roce-cluster.md) |
-| **Atlas A3** | `1.2` | A2 结构 + `host_ip`、`super_device_id`、`backup_device_ip/port` + **`super_pod_list[super_pod_id, server_list]`** | **显式三级**（超节点由 `super_pod_list` 描述） | [ub_superpod.md](/HCCL-HCOMM/reference/topology/ub-supernode.md) |
+| **Atlas A2** | `1.0` | `server_count` + `server_list[server_id, device[device_id, device_ip, device_port, rank_id]]` | **隐式两级**（Server 内 / Server 间由 server_id 划分） | [单机内部](/HCCL-HCOMM/reference/topology/intra-node.md)、[RoCE 集群](/HCCL-HCOMM/reference/topology/roce-cluster.md) |
+| **Atlas A3** | `1.2` | A2 结构 + `host_ip`、`super_device_id`、`backup_device_ip/port` + **`super_pod_list[super_pod_id, server_list]`** | **显式三级**（超节点由 `super_pod_list` 描述） | [UB 超节点](/HCCL-HCOMM/reference/topology/ub-supernode.md) |
 | **Ascend 950PR&950DT** | `2.0` | **拓扑文件 + rank table 双文件**：`rank_count` + `rank_list[rank_id, local_id, device_id, device_port, host_port, level_list[...]]` | **显式任意级**（`level_list` 逐层描述，最多 8 层，含 `plane_id`） | 本文 §4.1-§4.2 |
 | **Atlas 训练系列（910）** | — | `rank_table_config_910.md` | 隐式 | — |
-| **Atlas 300I Duo** | — | `rank_table_config_300i_duo.md` | 单 Server | [board_form_factor.md](/HCCL-HCOMM/reference/topology/machine-forms.md) |
+| **Atlas 300I Duo** | — | `rank_table_config_300i_duo.md` | 单 Server | [整机形态](/HCCL-HCOMM/reference/topology/machine-forms.md) |
 
 > **演进主线**：A2（v1.0，Server 粒度）→ A3（v1.2，**增加超节点粒度**）→ 950（v2.0，**增加任意网络层次 + 多平面 + 拓扑文件分离**）。配置模型的演进与硬件组网能力的演进严格对应。
 
@@ -226,7 +226,7 @@ constexpr u32 TOPO_LEVEL_NUM_3 = 3;            // :106
 | `super_device_id` | 可选（**若不配置该字段，会采用"AI Server 模式"**）。AI 处理器在**超节点系统中的物理 ID**，为超节点系统中 NPU 唯一标识。查询：`npu-smi info -t spod-info -i id -c chip_id`，回显中的 **SDID** 即为此值 |
 | `super_pod_list` | 超节点列表：`super_pod_id`（超节点唯一标识）+ `server_list[server_id]`（与顶层 `server_list` 的 `server_id` 对应） |
 | `host_ip` | 可选。AI Server 的 Host IP。**开启 HCCL 重执行特性时必须配置**，否则重执行失效走无重执行流程 |
-| `backup_device_ip` / `backup_device_port` | 可选。**借轨通信**用：Device 网卡故障（RDMA 链路故障）时借用**同一 NPU 内另一个 Die 的网卡**。约束见 [ub_superpod.md](/HCCL-HCOMM/reference/topology/ub-supernode.md) |
+| `backup_device_ip` / `backup_device_port` | 可选。**借轨通信**用：Device 网卡故障（RDMA 链路故障）时借用**同一 NPU 内另一个 Die 的网卡**。约束见 [UB 超节点](/HCCL-HCOMM/reference/topology/ub-supernode.md) |
 
 > ⚠️ **A3 的 rank 粒度**：针对 Atlas A3 系列产品，**每个 NPU 包含 2 个 Device（即两个 Die），每个 Device 为一个 rank**。因此"A3 的 8 卡 Server"实际是 **16 个 rank**——这直接影响 `Level0MeshType::TWO_DIE_REGULAR/TWO_DIE_NOT_REGULAR` 的判定与 `SoleMesh2Die`/`SequenceMesh2Die` 等算法的选择。
 
@@ -236,7 +236,7 @@ constexpr u32 TOPO_LEVEL_NUM_3 = 3;            // :106
 
 | 约束 | 说明 |
 | --- | --- |
-| **按物理连接顺序排序** | 建议 rank_id 按 Device/NPU 物理连接顺序排序，将物理连接上较近的编排在一起，**否则可能对性能造成影响**（算法的"物理位置相近节点间流量最大"假设依赖此编排，见 [algorithms/nhr.md](/HCCL-HCOMM/reference/algorithms/nhr.md)） |
+| **按物理连接顺序排序** | 建议 rank_id 按 Device/NPU 物理连接顺序排序，将物理连接上较近的编排在一起，**否则可能对性能造成影响**（算法的"物理位置相近节点间流量最大"假设依赖此编排，见 [NHR](/HCCL-HCOMM/reference/algorithms/nhr.md)） |
 | **不支持跨 Server 交叉配置** | 正例：server1 的 rank_id 集合为 {0,1,2,3}，server2 为 {4,5,6,7}。<br/>反例：server1 为 {0,1,2,7}，server2 为 {3,4,5,6} |
 
 ---
@@ -257,7 +257,7 @@ constexpr u32 TOPO_LEVEL_NUM_3 = 3;            // :106
 
 | 整机形态 | 说明 |
 | --- | --- |
-| 天成 POD / A+K Server / A+X Server / PCIE 标卡 / 装备 / EVB | 由硬件 **Mainboard ID** bit[7:5] 解析为 `HcclMainboardId`，影响标卡专属算法分支与引擎约束，详见 [board_form_factor.md](/HCCL-HCOMM/reference/topology/machine-forms.md) |
+| 天成 POD / A+K Server / A+X Server / PCIE 标卡 / 装备 / EVB | 由硬件 **Mainboard ID** bit[7:5] 解析为 `HcclMainboardId`，影响标卡专属算法分支与引擎约束，详见 [整机形态](/HCCL-HCOMM/reference/topology/machine-forms.md) |
 
 ```mermaid
 flowchart TB
@@ -281,23 +281,23 @@ flowchart TB
 
 ## 6. 协议与通信语义对组网的映射
 
-> 本节给出协议在组网中的**层级落点**；各协议的**传输实现细节**（token/WQE/QP/Jetty、transport 类）见 [comm/](/HCCL-HCOMM/reference/protocols/)，承载协议的**执行引擎**见 [engine/](/HCCL-HCOMM/reference/engines/)。
+> 本节给出协议在组网中的**层级落点**；各协议的**传输实现细节**（token/WQE/QP/Jetty、transport 类）见 [协议与传输](/HCCL-HCOMM/reference/protocols/)，承载协议的**执行引擎**见 [通信引擎](/HCCL-HCOMM/reference/engines/)。
 
 ### 6.1 协议枚举全量（`hcomm/include/hcomm_res_defs.h:118-133`）
 
 | 值 | 枚举 | 说明 | 语义 | 典型层级 | 详见 |
 | --- | --- | --- | --- | --- | --- |
-| 0 | `COMM_PROTOCOL_HCCS` | Huawei Cache Coherence System 片间高速互联 | **内存语义** | L0 | [comm/hccs_pcie.md](/HCCL-HCOMM/reference/protocols/hccs_pcie.md) |
-| 1 | `COMM_PROTOCOL_ROCE` | RDMA over Converged Ethernet（v2） | **网络语义** | L1 / L2 | [comm/roce_rdma.md](/HCCL-HCOMM/reference/protocols/roce_rdma.md) |
-| 2 | `COMM_PROTOCOL_PCIE` | PCIe 主机链路（标卡卡间唯一通路） | 内存语义 | L0 | [comm/hccs_pcie.md](/HCCL-HCOMM/reference/protocols/hccs_pcie.md) |
-| 3 | `COMM_PROTOCOL_SIO` | SIO 链路（910_93 场景，`COMM_TOPO_910_93` 带 SIO） | 内存语义 | L0 | [comm/hccs_pcie.md](/HCCL-HCOMM/reference/protocols/hccs_pcie.md) |
-| 4 | `COMM_PROTOCOL_UB_CTP` | 灵衢统一总线 CTP（旧名 `UBC_CTP` / `UBC_TP`） | 网络语义 | L0 / L1 | [comm/UB网络.md](/HCCL-HCOMM/reference/protocols/ub-network.md) |
-| 6 | `COMM_PROTOCOL_UB_MEM` | UB 内存语义 | **内存语义** | L0 | [comm/ub_mem.md](/HCCL-HCOMM/reference/protocols/ub_mem.md) |
-| 7 | `COMM_PROTOCOL_UBOE` | UB over Ethernet | 网络语义 | L1 / L2 | [comm/UB网络.md](/HCCL-HCOMM/reference/protocols/ub-network.md) |
-| 8 | `COMM_PROTOCOL_HCCS_ONLY` | **一卡双 Die 使用 HCCS** | 内存语义 | L0（Die 间） | [comm/hccs_pcie.md](/HCCL-HCOMM/reference/protocols/hccs_pcie.md) |
-| 9 | `COMM_PROTOCOL_UB_RTP` | 灵衢统一总线 RTP（旧名 `UBG`） | 网络语义 | L1 / L2 | [comm/UB网络.md](/HCCL-HCOMM/reference/protocols/ub-network.md) |
+| 0 | `COMM_PROTOCOL_HCCS` | Huawei Cache Coherence System 片间高速互联 | **内存语义** | L0 | [HCCS/PCIe/SIO](/HCCL-HCOMM/reference/protocols/hccs_pcie.md) |
+| 1 | `COMM_PROTOCOL_ROCE` | RDMA over Converged Ethernet（v2） | **网络语义** | L1 / L2 | [RoCE/RDMA](/HCCL-HCOMM/reference/protocols/roce_rdma.md) |
+| 2 | `COMM_PROTOCOL_PCIE` | PCIe 主机链路（标卡卡间唯一通路） | 内存语义 | L0 | [HCCS/PCIe/SIO](/HCCL-HCOMM/reference/protocols/hccs_pcie.md) |
+| 3 | `COMM_PROTOCOL_SIO` | SIO 链路（910_93 场景，`COMM_TOPO_910_93` 带 SIO） | 内存语义 | L0 | [HCCS/PCIe/SIO](/HCCL-HCOMM/reference/protocols/hccs_pcie.md) |
+| 4 | `COMM_PROTOCOL_UB_CTP` | 灵衢统一总线 CTP（旧名 `UBC_CTP` / `UBC_TP`） | 网络语义 | L0 / L1 | [UB 网络](/HCCL-HCOMM/reference/protocols/ub-network.md) |
+| 6 | `COMM_PROTOCOL_UB_MEM` | UB 内存语义 | **内存语义** | L0 | [UB_MEM](/HCCL-HCOMM/reference/protocols/ub_mem.md) |
+| 7 | `COMM_PROTOCOL_UBOE` | UB over Ethernet | 网络语义 | L1 / L2 | [UB 网络](/HCCL-HCOMM/reference/protocols/ub-network.md) |
+| 8 | `COMM_PROTOCOL_HCCS_ONLY` | **一卡双 Die 使用 HCCS** | 内存语义 | L0（Die 间） | [HCCS/PCIe/SIO](/HCCL-HCOMM/reference/protocols/hccs_pcie.md) |
+| 9 | `COMM_PROTOCOL_UB_RTP` | 灵衢统一总线 RTP（旧名 `UBG`） | 网络语义 | L1 / L2 | [UB 网络](/HCCL-HCOMM/reference/protocols/ub-network.md) |
 
-> 另有跨协议的硬化通路 **URMA**（统一远端内存访问，CCU/AIV 经其搬运）与**对称内存**内存模型，见 [comm/urma.md](/HCCL-HCOMM/reference/protocols/urma.md)、[comm/对称内存.md](/HCCL-HCOMM/reference/protocols/symmetric-memory.md)。
+> 另有跨协议的硬化通路 **URMA**（统一远端内存访问，CCU/AIV 经其搬运）与**对称内存**内存模型，见 [URMA](/HCCL-HCOMM/reference/protocols/urma.md)、[对称内存](/HCCL-HCOMM/reference/protocols/symmetric-memory.md)。
 
 ### 6.2 语义决定实现方式
 
@@ -307,11 +307,11 @@ flowchart TB
 | **操作方式** | Write / Read / Notify | 本地拷贝（像操作本地内存） |
 | **通信模型** | 单边操作、双边操作（需两端配合） | 单边操作（只需一端发起） |
 | **适用协议** | RoCE、UB | UB_MEM、HCCS |
-| **典型组网** | [roce_cluster.md](/HCCL-HCOMM/reference/topology/roce-cluster.md)、[ub_superpod.md](/HCCL-HCOMM/reference/topology/ub-supernode.md) | [server_internal.md](/HCCL-HCOMM/reference/topology/intra-node.md) |
+| **典型组网** | [RoCE 集群](/HCCL-HCOMM/reference/topology/roce-cluster.md)、[UB 超节点](/HCCL-HCOMM/reference/topology/ub-supernode.md) | [单机内部](/HCCL-HCOMM/reference/topology/intra-node.md) |
 
 ![网络语义模型](../../../public/images/cann/hccl/wiki/architecture/semantic_communication.png) ![内存语义模型](../../../public/images/cann/hccl/wiki/architecture/memory_semantic_model.png)
 
-> 选择哪种语义**取决于底层协议与场景需求**。详见 [03_L0L1L2分级通信实现原理.md §2.2](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md)。
+> 选择哪种语义**取决于底层协议与场景需求**。详见 [L0/L1/L2 分级原理 §2.2](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md)。
 
 ### 6.3 链路类型枚举（DFX 侧，`hcomm/src/base_comm/resources/comm_engine_res/threads/res_pub.h:99-174`）
 
@@ -323,14 +323,14 @@ flowchart TB
 
 | 组网形态 | 生效层级 | 各层典型算法 | 主力引擎 | 见组网篇 |
 | --- | --- | --- | --- | --- |
-| 单服务器（8 卡 HCCS） | 仅 **L0** | `8P_RING` / 910B `NP_MESH` / 950 Mesh 族（OneShot/TwoShot/2Die） | AIV（低时延）、CCU（950）、AICPU_TS | [server_internal.md](/HCCL-HCOMM/reference/topology/intra-node.md) |
-| 服务器间 RoCE 集群 | **L0 + L1** | L0 按卡数自动；L1 默认 H-D_R（≥8 或 2 幂）/ Ring（非 2 幂），可配 NHR/NB/Pipeline/Pairwise/AHC | AICPU_TS（L1 大数据量）、CPU_TS（A2） | [roce_cluster.md](/HCCL-HCOMM/reference/topology/roce-cluster.md) |
-| UB 超节点（A3） | **L0 + L1 + L2** | L2 Ring/H-D_R/NHR/NB（AI_CPU 展开模式），default→NHR；**NHR-HCF** 处理非对称超节点；**AHC** 处理层次带宽收敛 | AICPU_TS | [ub_superpod.md](/HCCL-HCOMM/reference/topology/ub-supernode.md) |
-| 950 UB 直连 | **L0 + L1**（Mesh × NHR 组合） | `ParallelMeshNHR`、`PipeLineMeshNHR`、`ConcurMeshNHRMultiLink`、`SoleMesh2Die` | **CCU**（CCU_MS / CCU_SCHED） | [ub_superpod.md](/HCCL-HCOMM/reference/topology/ub-supernode.md) |
-| 多平面 | 跨层 | 多 Jetty / 多 Link 并发：`*MultiJetty`、`*MultiLink`、`ConcurMeshNHRMultiLink` | CCU_SCHED、AICPU_TS | [multi_plane.md](/HCCL-HCOMM/reference/topology/multi-plane-network.md) |
-| 标卡（PCIe） | 仅 **L0** | `NP_SINGLE_RING`（1 卡或 3~8 卡）/ `2P_MESH`（2 卡非 910B） | AICPU_TS（CCU_MS 被拦截报错） | [board_form_factor.md](/HCCL-HCOMM/reference/topology/machine-forms.md) |
+| 单服务器（8 卡 HCCS） | 仅 **L0** | `8P_RING` / 910B `NP_MESH` / 950 Mesh 族（OneShot/TwoShot/2Die） | AIV（低时延）、CCU（950）、AICPU_TS | [单机内部](/HCCL-HCOMM/reference/topology/intra-node.md) |
+| 服务器间 RoCE 集群 | **L0 + L1** | L0 按卡数自动；L1 默认 H-D_R（≥8 或 2 幂）/ Ring（非 2 幂），可配 NHR/NB/Pipeline/Pairwise/AHC | AICPU_TS（L1 大数据量）、CPU_TS（A2） | [RoCE 集群](/HCCL-HCOMM/reference/topology/roce-cluster.md) |
+| UB 超节点（A3） | **L0 + L1 + L2** | L2 Ring/H-D_R/NHR/NB（AI_CPU 展开模式），default→NHR；**NHR-HCF** 处理非对称超节点；**AHC** 处理层次带宽收敛 | AICPU_TS | [UB 超节点](/HCCL-HCOMM/reference/topology/ub-supernode.md) |
+| 950 UB 直连 | **L0 + L1**（Mesh × NHR 组合） | `ParallelMeshNHR`、`PipeLineMeshNHR`、`ConcurMeshNHRMultiLink`、`SoleMesh2Die` | **CCU**（CCU_MS / CCU_SCHED） | [UB 超节点](/HCCL-HCOMM/reference/topology/ub-supernode.md) |
+| 多平面 | 跨层 | 多 Jetty / 多 Link 并发：`*MultiJetty`、`*MultiLink`、`ConcurMeshNHRMultiLink` | CCU_SCHED、AICPU_TS | [多平面网络](/HCCL-HCOMM/reference/topology/multi-plane-network.md) |
+| 标卡（PCIe） | 仅 **L0** | `NP_SINGLE_RING`（1 卡或 3~8 卡）/ `2P_MESH`（2 卡非 910B） | AICPU_TS（CCU_MS 被拦截报错） | [整机形态](/HCCL-HCOMM/reference/topology/machine-forms.md) |
 
-详见 [algorithms/分层矩阵.md](/HCCL-HCOMM/reference/algorithms/hierarchical-matrix.md)。
+详见 [分层矩阵](/HCCL-HCOMM/reference/algorithms/hierarchical-matrix.md)。
 
 ---
 

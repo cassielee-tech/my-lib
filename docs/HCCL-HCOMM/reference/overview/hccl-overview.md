@@ -1,9 +1,9 @@
 # HCCL 集合通信概述
 
-> **深度参考** · 前置阅读：[《昇腾与 HCCL》第 0 章｜认识昇腾与 CANN](/ascend-ecosystem/platform/00-intro-to-ascend-and-cann.md)。本篇为参考手册体例，检索导向；事实基线见文首引用块。
+> **深度参考** · 前置阅读：[《昇腾平台》第 0 章｜认识昇腾与 CANN](/ascend-ecosystem/platform/00-intro-to-ascend-and-cann.md)。本篇为参考手册体例，检索导向；事实基线见文首引用块。
 
 > 本文基于 `hccl/docs/zh/architecture/architecture-brief.md`（官方架构简介，两仓共享同一套架构模型）、`hccl/AGENTS.md`（架构约束权威口径）与 `hccl`/`hcomm` 两仓源码整理。
-> **阅读顺序建议**：本文（是什么/在哪一层）→ [02 算子与算法总览](/HCCL-HCOMM/reference/overview/operators-and-algorithms-overview.md)（有什么）→ [03 L0/L1/L2 分级通信实现原理](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md)（怎么实现）→ [networking/](/HCCL-HCOMM/reference/topology/)（物理组网）/ [algorithms/](/HCCL-HCOMM/reference/algorithms/)（通信编排）/ [operators/](/HCCL-HCOMM/reference/operators/)（算子细节）。
+> **阅读顺序建议**：本文（是什么/在哪一层）→ [02 算子与算法总览](/HCCL-HCOMM/reference/overview/operators-and-algorithms-overview.md)（有什么）→ [03 L0/L1/L2 分级通信实现原理](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md)（怎么实现）→ [组网形态](/HCCL-HCOMM/reference/topology/)（物理组网）/ [算法参考](/HCCL-HCOMM/reference/algorithms/)（通信编排）/ [算子参考](/HCCL-HCOMM/reference/operators/)（算子细节）。
 
 ## 1. 什么是 HCCL
 
@@ -40,9 +40,9 @@ flowchart LR
 | 维度 | 能力 |
 | --- | --- |
 | **集合通信原语** | AllReduce、Broadcast、AllGather、AllGatherV、ReduceScatter、ReduceScatterV、Reduce、Scatter、AlltoAll/AlltoAllV/AlltoAllVC、Send、Recv、BatchSendRecv、Barrier（**13 个算子目录**，见 [02 总览](/HCCL-HCOMM/reference/overview/operators-and-algorithms-overview.md)） |
-| **通信算法** | **4 种基础拓扑算法**：Ring、Mesh、RHD(Halving-Doubling)、Star<br/>**自研算法**：NHR、NHR_V1、NB、AHC/AHC_BROKE、Pipeline、Pairwise<br/>**特殊算法**：分组 Full Mesh、NHR-HCF、CP<br/>见 [algorithms/](/HCCL-HCOMM/reference/algorithms/) |
-| **算法编排** | 执行器编排方式 **7 种**：Sole / Sequence / Parallel / Concur / PipeLine(OmniPipe) / StrictOrdered（+ omnipipe），见 [algorithms/算法组合.md](/HCCL-HCOMM/reference/algorithms/algorithm-combinations.md) |
-| **主要通信协议** | UB_CTP、UB_RTP、UBoE、RoCE(v2)、HCCS、UB_MEM（+ PCIE、SIO、HCCS_ONLY、UBC_TP），见 [03 §2.1](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md) |
+| **通信算法** | **4 种基础拓扑算法**：Ring、Mesh、RHD(Halving-Doubling)、Star<br/>**自研算法**：NHR、NHR_V1、NB、AHC/AHC_BROKE、Pipeline、Pairwise<br/>**特殊算法**：分组 Full Mesh、NHR-HCF、CP<br/>见 [算法参考](/HCCL-HCOMM/reference/algorithms/) |
+| **算法编排** | 执行器编排方式 **7 种**：Sole / Sequence / Parallel / Concur / PipeLine(OmniPipe) / StrictOrdered（+ omnipipe），见 [算法组合](/HCCL-HCOMM/reference/algorithms/algorithm-combinations.md) |
+| **主要通信协议** | UB_CTP、UB_RTP、UBoE、RoCE(v2)、HCCS、UB_MEM（+ PCIE、SIO、HCCS_ONLY、UBC_TP），见 [L0/L1/L2 分级原理 §2.1](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md) |
 | **通信引擎** | AICPU_TS、Host CPU_TS、AIV、CCU（CCU_MS / CCU_SCHED 两模式） |
 | **通信语义** | 内存语义（HCCS/UB_MEM）+ 网络语义（RoCE/UB） |
 | **执行模式** | **单算子模式**（`HcclXxx` API 直调）+ **图模式**（`op_graph/` 注册进 GE / Ascend IR / aclgraph） |
@@ -59,7 +59,7 @@ flowchart LR
 
 ![集合通信模型](../../../public/images/cann/hccl/wiki/architecture/coll_comm_model.excalidraw.svg)
 
-> 图源：`hccl/docs/zh/architecture/diagrams/coll_comm_model.excalidraw.svg`。RankGraph 的 Node/Endpoint/Edge/Link/netLayer/Fabric/TopoInstance 详解见 [04_昇腾集群组网总览.md](/HCCL-HCOMM/reference/overview/cluster-networking-overview.md)。
+> 图源：`hccl/docs/zh/architecture/diagrams/coll_comm_model.excalidraw.svg`。RankGraph 的 Node/Endpoint/Edge/Link/netLayer/Fabric/TopoInstance 详解见 [集群组网总览](/HCCL-HCOMM/reference/overview/cluster-networking-overview.md)。
 
 ## 6. 基础通信模型：四个原语概念
 
@@ -110,7 +110,7 @@ flowchart LR
 >
 > **一句话**：通信引擎 = Thread（执行上下文）+ 线程调度器（调度执行）；AICPU_TS 引擎即由 **AICPU 运行通信 Kernel、TS 调度 Task** 协同完成。
 
-各引擎的任务执行流程详见 [03_L0L1L2分级通信实现原理.md §4](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md)。
+各引擎的任务执行流程详见 [L0/L1/L2 分级原理 §4](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md)。
 
 ## 8. 同步机制
 
@@ -121,7 +121,7 @@ flowchart LR
 
 ![同步机制示意图](../../../public/images/cann/hccl/wiki/architecture/sync_mechanism.excalidraw.svg)
 
-> **层级对应**：L0（Server 内）主要用 ThreadNotify，L1/L2（跨 Server/超节点）用 ChannelNotify——见 [03 §3.2](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md)。
+> **层级对应**：L0（Server 内）主要用 ThreadNotify，L1/L2（跨 Server/超节点）用 ChannelNotify——见 [L0/L1/L2 分级原理 §3.2](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md)。
 
 ## 9. 软件分层逻辑
 
@@ -342,9 +342,9 @@ MC2 通算融合算子（MatmulAllReduce 等）在 GE 图模式中消费 hccl �
 
 **本 wiki**
 
-- [02_HCCL算子与算法总览.md](/HCCL-HCOMM/reference/overview/operators-and-algorithms-overview.md)：算子与算法总览
-- [03_L0L1L2分级通信实现原理.md](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md)：**分级通信实现原理（本文的实现篇）**
-- [networking/](/HCCL-HCOMM/reference/topology/)：组网（物理层）
-- [algorithms/](/HCCL-HCOMM/reference/algorithms/)：算法与编排（逻辑层）
-- [operators/](/HCCL-HCOMM/reference/operators/)：算子（语义层）
+- [算子与算法总览](/HCCL-HCOMM/reference/overview/operators-and-algorithms-overview.md)：算子与算法总览
+- [L0/L1/L2 分级原理](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md)：**分级通信实现原理（本文的实现篇）**
+- [组网形态](/HCCL-HCOMM/reference/topology/)：组网（物理层）
+- [算法参考](/HCCL-HCOMM/reference/algorithms/)：算法与编排（逻辑层）
+- [算子参考](/HCCL-HCOMM/reference/operators/)：算子（语义层）
 

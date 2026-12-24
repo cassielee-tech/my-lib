@@ -224,7 +224,7 @@ DDP 一步的完整画像：**world group 上、逐桶发起的 Ring AllReduce�
 
 ## 本章总结
 
-> 返回：[第 5 章首页](#)
+> 返回：[模块目录](../index.md)
 
 ### 把本章串成一条主线
 
@@ -280,4 +280,3 @@ Profiling 显示：反向 4 s、通信流忙 9 s 且从第 1 s 起就在飞、�
 
 ---
 
-<!-- chapter-navigation -->

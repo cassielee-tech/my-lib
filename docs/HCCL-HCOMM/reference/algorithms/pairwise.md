@@ -143,7 +143,7 @@ export HCCL_ALGO="alltoallv=level0:pairwise"
 - `hccl/docs/zh/user_guide/coll_algo_intro/algo_intro.md`：适用算子约束（仅 AlltoAll 族）与分组 Full Mesh 特殊说明
 - `hccl/docs/zh/user_guide/hccl_env/inter_server_algo_support.md`：A2/A3 的 AlltoAll 族支持 Pairwise；CP 算法回退 Pairwise
 - `hccl/src/ops/all_to_all_v/algorithm/template/aicpu/ins_temp_all_to_all_v_pairwise.cc`：950 路径实现
-- [fullmesh.md](/HCCL-HCOMM/reference/algorithms/fullmesh.md)：Pairwise 是 Mesh 的分步执行版本
-- [../operators/all_to_all_v.md](/HCCL-HCOMM/reference/operators/all_to_all_v.md)：AlltoAll/V/VC 算子解析
+- [Mesh/FullMesh](/HCCL-HCOMM/reference/algorithms/fullmesh.md)：Pairwise 是 Mesh 的分步执行版本
+- [AlltoAll/V/VC](/HCCL-HCOMM/reference/operators/all_to_all_v.md)：AlltoAll/V/VC 算子解析
 - ../ep/01_专家并行通信概述.md：EP Dispatch/Combine 的 AlltoAllv 通信内核
 

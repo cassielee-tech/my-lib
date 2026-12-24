@@ -16,7 +16,10 @@
 - **参考手册**负责“查深查全”，按知识域组织，每篇保留事实基线（代码 commit / 文档路径），适合按需检索；
 - **AIE**负责“用 AI 放大交付能力”，讨论 Agent 在规格、实现、检视、验证各环节的位置与边界，核心是流程与证据，不是提示词。
 
-**建议顺序**：先完成 [集合通信](/collective-comm/) 的算法与代价模型，再读 [昇腾平台](/ascend-ecosystem/platform/) 的 0-2 章，然后进入 [源码学习](source-study/)；读源码时把 [参考手册](reference/) 当字典用。AIE 不要求先修，建议在第一次独立负责一个算子改动时再读。
-
+**建议顺序**：先完成 [集合通信](/collective-comm/) 的算法与代价模型，再读 [昇腾平台](/ascend-ecosystem/platform/) 的第 0、1、2 章；进入源码学习前，建议先浏览 [昇腾组网心智模型](/ascend-ecosystem/ascend-network-mental-model)，读单元 2/5 时会更顺。读源码时把 [参考手册](reference/) 当字典用。AIE 不要求先修，建议在第一次独立负责一个算子改动时再读。
 
 真实需求的完整生命周期复盘见 [实战复盘](/reviews/)——Issue → 定位 → 方案 → 验证 → 检视 → 合入。
+
+---
+
+[进入源码学习 →](source-study/) · [进入参考手册 →](reference/) · [进入 AIE →](AIE/) · [学习路线 →](/learning-path) · [返回首页 →](../index.md)

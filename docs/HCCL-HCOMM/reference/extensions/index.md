@@ -1,4 +1,4 @@
-# extension：扩展机制与设计演进
+# 扩展机制：设计演进
 
 > **深度参考** · 前置阅读：[源码课程单元 10｜MC2 框架与官方样例](/HCCL-HCOMM/source-study/10-mc2-framework-and-official-examples.md)。本篇为参考手册体例，检索导向；事实基线见文首引用块。
 
@@ -29,8 +29,8 @@ flowchart TB
 
 | 扩展方式 | 目标 | 载体 | 是否改 HCCL 源码 | 详见 |
 | --- | --- | --- | --- | --- |
-| **算法插件** | 为已有算子（AllReduce/AllGather 等）添加自定义算法 | 动态库（`.so`）+ dlopen | **否** | [algo_plugin.md](/HCCL-HCOMM/reference/extensions/algorithm-plugins.md) |
-| **MC2 框架** | 开发通算融合的自定义通信算子 | `hccl_mc2.h`（KfcOpArgs/OpResCtx） | 否（用框架接口） | [mc2_and_rfc.md](/HCCL-HCOMM/reference/extensions/mc2_and_rfc.md) |
+| **算法插件** | 为已有算子（AllReduce/AllGather 等）添加自定义算法 | 动态库（`.so`）+ dlopen | **否** | [算法插件](/HCCL-HCOMM/reference/extensions/algorithm-plugins.md) |
+| **MC2 框架** | 开发通算融合的自定义通信算子 | `hccl_mc2.h`（KfcOpArgs/OpResCtx） | 否（用框架接口） | [MC2 与 RFC](/HCCL-HCOMM/reference/extensions/mc2_and_rfc.md) |
 
 ---
 
@@ -49,7 +49,7 @@ flowchart TB
 | **发布依赖** | 更新算法只需替换对应 `.so`，无需重新编译/发布整个 HCCL |
 | **选择逻辑封闭** | 在原有算法选择流程入口插入优先匹配逻辑，未命中自动回退，两套机制互不干扰 |
 
-> 详见 [algo_plugin.md](/HCCL-HCOMM/reference/extensions/algorithm-plugins.md)（三部分架构、调用时序、目录组织、接口设计、兼容性）。
+> 详见 [算法插件](/HCCL-HCOMM/reference/extensions/algorithm-plugins.md)（三部分架构、调用时序、目录组织、接口设计、兼容性）。
 
 ---
 
@@ -63,13 +63,13 @@ flowchart TB
 | `HcclKfcOpArgsSet*` | 设置算子参数：SrcDataType/DstDataType/ReduceType/Count/AlgConfig/CommEngine |
 | `HcclCreateOpResCtx` | 创建通信算子资源上下文 `OpResCtx` |
 
-> 详见 [mc2_and_rfc.md](/HCCL-HCOMM/reference/extensions/mc2_and_rfc.md)。MC2 算子清单见 ../../mc2/。
+> 详见 [MC2 与 RFC](/HCCL-HCOMM/reference/extensions/mc2_and_rfc.md)。MC2 算子清单见 ../../mc2/。
 
 ---
 
 ## 4. RFC 设计演进
 
-`hccl/docs/zh/rfcs/` 记录 HCCL 的重大架构提案（详见 [mc2_and_rfc.md §2](/HCCL-HCOMM/reference/extensions/mc2_and_rfc.md)）：
+`hccl/docs/zh/rfcs/` 记录 HCCL 的重大架构提案（详见 [MC2 与 RFC §2](/HCCL-HCOMM/reference/extensions/mc2_and_rfc.md)）：
 
 | 编号 | 标题 | 状态 | 一句话 |
 | --- | --- | --- | --- |
@@ -104,8 +104,8 @@ flowchart TB
 
 | 文档 | 内容 |
 | --- | --- |
-| [algo_plugin.md](/HCCL-HCOMM/reference/extensions/algorithm-plugins.md) | **HCCL-ALGO-Plugin（RFC 0002）**：背景动机、算子执行流程、三部分架构、调用时序（初始化/选择/执行）、目录组织、接口设计（`HcclAlgoPlugin_t`/`HcclAlgoPluginParam`/`REGISTER_HCCL_ALGO`）、兼容性 |
-| [mc2_and_rfc.md](/HCCL-HCOMM/reference/extensions/mc2_and_rfc.md) | **MC2 自定义算子框架**（`hccl_mc2.h` KfcOpArgs/OpResCtx）+ **RFC 演进**（0001 BIRS / 0002 Plugin / 0003 Executor 重构） |
+| [算法插件](/HCCL-HCOMM/reference/extensions/algorithm-plugins.md) | **HCCL-ALGO-Plugin（RFC 0002）**：背景动机、算子执行流程、三部分架构、调用时序（初始化/选择/执行）、目录组织、接口设计（`HcclAlgoPlugin_t`/`HcclAlgoPluginParam`/`REGISTER_HCCL_ALGO`）、兼容性 |
+| [MC2 与 RFC](/HCCL-HCOMM/reference/extensions/mc2_and_rfc.md) | **MC2 自定义算子框架**（`hccl_mc2.h` KfcOpArgs/OpResCtx）+ **RFC 演进**（0001 BIRS / 0002 Plugin / 0003 Executor 重构） |
 
 ---
 
@@ -116,5 +116,5 @@ flowchart TB
 - `hccl/src/common/tuner/`：`tuner_host_funcs.cc`、`tuner_setup.{h,cc}`
 - `hccl/include/hccl_mc2.h`：MC2 自定义算子框架接口
 - `hccl/experimental/`：试验性代码（ops/、eco_system/算法插件.md/）
-- 关联：[README.md](/HCCL-HCOMM/reference/extensions/)、[../algorithms/algo_selector.md](/HCCL-HCOMM/reference/algorithms/algo_selector.md)（算法选择器）、../../mc2/（通算融合算子）、[../reference/可靠性与安全.md](/HCCL-HCOMM/reference/runtime-constraints/reliability-and-security.md)（确定性计算与 BIRS）
+- 关联：[扩展机制](/HCCL-HCOMM/reference/extensions/)、[selector](/HCCL-HCOMM/reference/algorithms/algo_selector.md)（算法选择器）、../../mc2/（通算融合算子）、[可靠性与安全](/HCCL-HCOMM/reference/runtime-constraints/reliability-and-security.md)（确定性计算与 BIRS）
 

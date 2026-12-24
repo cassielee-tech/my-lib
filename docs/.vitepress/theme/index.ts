@@ -11,22 +11,31 @@ const BASE = '/my-lib/'
  * 加载本主题脚本，在此做客户端重定向。
  */
 const REDIRECTS: Array<[string, string]> = [
+  // 2026-12 Now 页移入个人杂谈
+  ['/now', '/personal/now'],
+  // 2026-12 研讨笔记文件改名：去掉 URL 中的 &
+  ['/reviews/03-research-notes/allgather-selector-strategy/tuner&costmodel', '/reviews/03-research-notes/allgather-selector-strategy/tuner-and-costmodel'],
+  // 2026-12 速通命名统一：四门 AI 基础课各用独立的 00-quickstart
+  ['/ai-basics/model-overview/00-quickstart-part1', '/ai-basics/model-overview/00-quickstart'],
+  ['/ai-basics/training-inference/00-quickstart-part2', '/ai-basics/training-inference/00-quickstart'],
+  ['/ai-basics/single-card/00-quickstart-part1', '/ai-basics/single-card/00-quickstart'],
+  ['/ai-basics/parallelism/00-quickstart-part2', '/ai-basics/parallelism/00-quickstart'],
   // 2026-11-30 分类重构：旧中文路径 -> 新分类路径（具体在前）
-  ['/模型与系统/00-速通-上篇', '/ai-basics/model-overview/00-quickstart-part1'],
+  ['/模型与系统/00-速通-上篇', '/ai-basics/model-overview/00-quickstart'],
   ['/模型与系统/01-从模型到集合通信', '/ai-basics/model-overview/01-from-model-to-collective-comm'],
   ['/模型与系统/02-张量、计算图与反向传播', '/ai-basics/model-overview/02-tensors-computation-graph-and-backprop'],
   ['/模型与系统/03-模型输入', '/ai-basics/model-overview/03-model-input'],
   ['/模型与系统/04-self-attention', '/ai-basics/model-overview/04-self-attention'],
   ['/模型与系统/05-完整Decoder-Block', '/ai-basics/model-overview/05-full-decoder-block'],
   ['/模型与系统/06-RoPE与长上下文', '/ai-basics/model-overview/06-rope-and-long-context'],
-  ['/模型与系统/00-速通-下篇', '/ai-basics/training-inference/00-quickstart-part2'],
+  ['/模型与系统/00-速通-下篇', '/ai-basics/training-inference/00-quickstart'],
   ['/模型与系统/01-训练循环', '/ai-basics/training-inference/01-training-loop'],
   ['/模型与系统/02-训练显存与计算优化', '/ai-basics/training-inference/02-training-memory-and-compute-optimization'],
   ['/模型与系统/03-推理与KV-Cache', '/ai-basics/training-inference/03-inference-and-kv-cache'],
   ['/模型与系统/04-后训练与对齐', '/ai-basics/training-inference/04-post-training-and-alignment'],
   ['/模型与系统/05-推理引擎与KV-Cache', '/ai-basics/training-inference/05-inference-engine-and-kv-cache'],
   ['/模型与系统/06-PD调度与推理指标', '/ai-basics/training-inference/06-pd-scheduling-and-inference-metrics'],
-  ['/执行与并行/00-速通-上篇', '/ai-basics/single-card/00-quickstart-part1'],
+  ['/执行与并行/00-速通-上篇', '/ai-basics/single-card/00-quickstart'],
   ['/执行与并行/01-全景与性能分析', '/ai-basics/single-card/01-overview-and-performance-analysis'],
   ['/执行与并行/02-GPU与NPU执行模型', '/ai-basics/single-card/02-gpu-and-npu-execution-model'],
   ['/执行与并行/03-存储层次与数据搬运', '/ai-basics/single-card/03-memory-hierarchy-and-data-movement'],
@@ -36,7 +45,7 @@ const REDIRECTS: Array<[string, string]> = [
   ['/执行与并行/07-Stream、Event与异步执行', '/ai-basics/single-card/07-stream-event-and-async-execution'],
   ['/执行与并行/08-数据类型、布局与融合', '/ai-basics/single-card/08-data-types-layout-and-fusion'],
   ['/执行与并行/主流AI加速卡全景', '/ai-basics/single-card/mainstream-ai-accelerators'],
-  ['/执行与并行/00-速通-下篇', '/ai-basics/parallelism/00-quickstart-part2'],
+  ['/执行与并行/00-速通-下篇', '/ai-basics/parallelism/00-quickstart'],
   ['/执行与并行/01-moe-expert-parallel', '/ai-basics/parallelism/01-moe-expert-parallel'],
   ['/执行与并行/02-效率设计', '/ai-basics/parallelism/02-efficiency-design'],
   ['/执行与并行/03-大模型系统拆解', '/ai-basics/parallelism/03-llm-system-analysis'],
@@ -256,10 +265,10 @@ const REDIRECTS: Array<[string, string]> = [
   ['/comm-ascend/hccl-hcomm/11-examples-first-op', '/HCCL-HCOMM/source-study/11-hands-on-first-operator'],
   ['/comm-ascend/hccl-hcomm/summary', '/HCCL-HCOMM/source-study/summary-source-code-reading-map'],
   // 成对专栏的速通拆为上篇/下篇（须在前缀规则之前）
-  ['/model/00-速通', '/ai-basics/model-overview/00-quickstart-part1'],
-  ['/systems/00-速通', '/ai-basics/training-inference/00-quickstart-part2'],
-  ['/device/00-速通', '/ai-basics/model-overview/00-quickstart-part1'],
-  ['/parallel/00-速通', '/ai-basics/training-inference/00-quickstart-part2'],
+  ['/model/00-速通', '/ai-basics/model-overview/00-quickstart'],
+  ['/systems/00-速通', '/ai-basics/training-inference/00-quickstart'],
+  ['/device/00-速通', '/ai-basics/single-card/00-quickstart'],
+  ['/parallel/00-速通', '/ai-basics/parallelism/00-quickstart'],
   // practice 独立成 /实战复盘/（须在 /ascend 之前）
   ['/ascend/practice', '/reviews'],
   // 六专栏 → 三专栏
@@ -271,13 +280,16 @@ const REDIRECTS: Array<[string, string]> = [
   ['/ascend', '/ascend-ecosystem']
 ]
 
+// 先匹配最长旧路径，避免宽前缀规则遮蔽更具体的文件级规则
+const ALL_REDIRECTS = [...LEGACY_CN_REDIRECTS, ...REDIRECTS].sort((a, b) => b[0].length - a[0].length)
+
 function redirectFor(pathname: string): string | null {
   try {
     let p = decodeURIComponent(pathname)
     if (!p.startsWith(BASE)) return null
     p = p.slice(BASE.length - 1)          // 保留开头的 /
     p = p.replace(/\.html$/, '').replace(/\/$/, '')
-    for (const [old, nu] of [...LEGACY_CN_REDIRECTS, ...REDIRECTS]) {
+    for (const [old, nu] of ALL_REDIRECTS) {
       if (p === old || p.startsWith(old + '/')) {
         const rest = p.slice(old.length)
         // 旧专栏目录页已合并进新专栏目录

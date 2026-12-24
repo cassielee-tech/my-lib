@@ -1,10 +1,10 @@
-# engine：通信引擎
+# 通信引擎：AICPU_TS / AIV / CCU / HostCPU_TS
 
 > **深度参考** · 前置阅读：[源码课程单元 4｜通信引擎与三引擎编排](/HCCL-HCOMM/source-study/04-comm-engines-and-three-engine-orchestration.md)。本篇为参考手册体例，检索导向；事实基线见文首引用块。
 
 > **谁在真正搬数据**。通信引擎是通信实体中**执行通信任务的核心模块**：向上接收通信资源（Endpoint/Channel/CommMem）与算法编排下发的任务，向下通过**线程执行调度器**驱动**通信硬件**完成数据搬移。
 >
-> 本目录与 [networking/](/HCCL-HCOMM/reference/topology/)（卡怎么连）、[comm/](/HCCL-HCOMM/reference/protocols/)（数据怎么搬）平级，三者共同构成集群基础设施层。引擎的**选择与回退规则**见 [../algorithms/algo_selector.md](/HCCL-HCOMM/reference/algorithms/algo_selector.md)，引擎在**分级通信中的落点**见 [../03_L0L1L2分级通信实现原理.md §4](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md)。
+> 本目录与 [组网形态](/HCCL-HCOMM/reference/topology/)（卡怎么连）、[协议与传输](/HCCL-HCOMM/reference/protocols/)（数据怎么搬）平级，三者共同构成集群基础设施层。引擎的**选择与回退规则**见 [selector](/HCCL-HCOMM/reference/algorithms/algo_selector.md)，引擎在**分级通信中的落点**见 [L0/L1/L2 分级原理 §4](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md)。
 >
 > 事实来源（可信度：代码 > 仓内文档 > 社区资料）：
 > `hcomm/include/hcomm_res_defs.h`（`CommEngine` 枚举）、`hcomm/include/ccu/`（CCU 编程接口）、`hcomm/include/hcomm_primitives.h`（数据面原语）、`hcomm/src/base_comm/primitives/`（原语实现）、`hcomm/src/legacy/ascend950/unified_platform/{aiv,ccu}/`（AIV/CCU 实现）、`hccl/src/ops/op_common/inc/alg_param.h`（`OpExecuteConfig` 加速模式）、`hcomm/docs/zh/comm_op_dev_guide/prog_models_concepts/`（`comm_engine.md`/`concurrency_model.md`/`CCU_models_concepts.md`）、`hccl/docs/zh/user_guide/hccl_env/HCCL_OP_EXPANSION_MODE.md`。
@@ -53,10 +53,10 @@
 
 | 引擎 | Thread 抽象 | 优势 | 约束 | 适用场景 | 支持产品 | 详见 |
 | --- | --- | --- | --- | --- | --- | --- |
-| **AICPU_TS** | NPU Stream | 不占计算核，通信效率高 | 静态开销大，小数据量不友好 | 大数据高带宽（**L1/L2 主力**） | 950PR&950DT、Atlas A3 | [aicpu_ts.md](/HCCL-HCOMM/reference/engines/aicpu_ts.md) |
-| **Host CPU_TS** | NPU Stream | 不占计算核 | 下发开销大，随任务数线性增加 | —（A2 历史路径） | Atlas A2 专用 | [host_cpu_ts.md](/HCCL-HCOMM/reference/engines/host_cpu_ts.md) |
-| **AIV** | AICore Block（Vector Core） | 低时延 | 占 Vector 计算核，与计算算子抢资源 | 小数据低时延（**L0 主力**） | 950PR&950DT、A3（仅超节点内）、A2（仅单机） | [aiv.md](/HCCL-HCOMM/reference/engines/aiv.md) |
-| **CCU** | Mission | 高带宽低时延，少占计算核与访存带宽 | 受片上资源限制，通信域数量有限 | 高带宽低时延（**L0/L1**） | 950PR&950DT | [ccu.md](/HCCL-HCOMM/reference/engines/ccu.md) |
+| **AICPU_TS** | NPU Stream | 不占计算核，通信效率高 | 静态开销大，小数据量不友好 | 大数据高带宽（**L1/L2 主力**） | 950PR&950DT、Atlas A3 | [AICPU_TS](/HCCL-HCOMM/reference/engines/aicpu_ts.md) |
+| **Host CPU_TS** | NPU Stream | 不占计算核 | 下发开销大，随任务数线性增加 | —（A2 历史路径） | Atlas A2 专用 | [Host CPU_TS](/HCCL-HCOMM/reference/engines/host_cpu_ts.md) |
+| **AIV** | AICore Block（Vector Core） | 低时延 | 占 Vector 计算核，与计算算子抢资源 | 小数据低时延（**L0 主力**） | 950PR&950DT、A3（仅超节点内）、A2（仅单机） | [AIV](/HCCL-HCOMM/reference/engines/aiv.md) |
+| **CCU** | Mission | 高带宽低时延，少占计算核与访存带宽 | 受片上资源限制，通信域数量有限 | 高带宽低时延（**L0/L1**） | 950PR&950DT | [CCU](/HCCL-HCOMM/reference/engines/ccu.md) |
 
 ```mermaid
 flowchart TB
@@ -87,7 +87,7 @@ flowchart TB
 
 > `Thread` 是对"并发实体 + 同步资源"的统一封装抽象——**这是 HCCL 能用同一套算法模板跑在四种引擎上的关键**。并发单元间无资源冲突即可并行执行，通信任务与 Thread 绑定。
 
-同步机制的两种场景（详见 [../03_L0L1L2分级通信实现原理.md §3.2](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md)）：
+同步机制的两种场景（详见 [L0/L1/L2 分级原理 §3.2](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md)）：
 
 | 同步方式 | 场景 | 接口 |
 | --- | --- | --- |
@@ -132,7 +132,7 @@ enum class OpExecuteConfig {
 
 ## 6. 算法名 = 引擎前缀 + 编排 + 拓扑
 
-selector 输出的算法名自带引擎信息，可直接反推该算法跑在哪种引擎上（详见 [../algorithms/algo_selector.md §4](/HCCL-HCOMM/reference/algorithms/algo_selector.md)）：
+selector 输出的算法名自带引擎信息，可直接反推该算法跑在哪种引擎上（详见 [selector §4](/HCCL-HCOMM/reference/algorithms/algo_selector.md)）：
 
 | 前缀 | 引擎（`OpExecuteConfig`） | 数据通路 | 示例 |
 | --- | --- | --- | --- |
@@ -153,7 +153,7 @@ flowchart LR
 
 ## 7. 引擎选择与回退（速查）
 
-**同一通信域默认只用一种引擎**，由算法选择器自动选定。完整规则见 [../algorithms/algo_selector.md §3](/HCCL-HCOMM/reference/algorithms/algo_selector.md)，关键回退：
+**同一通信域默认只用一种引擎**，由算法选择器自动选定。完整规则见 [selector §3](/HCCL-HCOMM/reference/algorithms/algo_selector.md)，关键回退：
 
 | 触发条件 | 回退行为 |
 | --- | --- |
@@ -168,7 +168,7 @@ flowchart LR
 
 ## 8. 引擎 × 层级 × 通信方式
 
-引擎与网络层级（L0/L1/L2）、通信方式（[comm/](/HCCL-HCOMM/reference/protocols/)）的对应：
+引擎与网络层级（L0/L1/L2）、通信方式（[协议与传输](/HCCL-HCOMM/reference/protocols/)）的对应：
 
 | 引擎 | 主力层级 | 典型通信方式 | 数据面原语入口 |
 | --- | --- | --- | --- |
@@ -183,10 +183,10 @@ flowchart LR
 
 | 文档 | 引擎 | 一句话 |
 | --- | --- | --- |
-| [aicpu_ts.md](/HCCL-HCOMM/reference/engines/aicpu_ts.md) | **AICPU_TS** | AICPU 运行通信 Kernel 下发 Task 描述符，TS/STARS 调度执行；不占计算核，大数据高带宽主力；含 Task Cache 省展开开销 |
-| [ccu.md](/HCCL-HCOMM/reference/engines/ccu.md) | **CCU** | IO Die 上的专用集合通信协处理器；片上缓存 + 三类寄存器 + Loop/LoopGroup 并发 + 微码指令流；经 URMA 搬运；CCU_MS/CCU_SCHED 两模式 |
-| [aiv.md](/HCCL-HCOMM/reference/engines/aiv.md) | **AIV** | Vector Core 直接执行通信算子；基于 Ascend C DataCopy/同步原语；低时延，占计算核；支持控核 |
-| [host_cpu_ts.md](/HCCL-HCOMM/reference/engines/host_cpu_ts.md) | **Host CPU_TS** | Host CPU 展开、向 Device TS 下发任务；Atlas A2 专用历史路径；下发开销随任务数线性增长 |
+| [AICPU_TS](/HCCL-HCOMM/reference/engines/aicpu_ts.md) | **AICPU_TS** | AICPU 运行通信 Kernel 下发 Task 描述符，TS/STARS 调度执行；不占计算核，大数据高带宽主力；含 Task Cache 省展开开销 |
+| [CCU](/HCCL-HCOMM/reference/engines/ccu.md) | **CCU** | IO Die 上的专用集合通信协处理器；片上缓存 + 三类寄存器 + Loop/LoopGroup 并发 + 微码指令流；经 URMA 搬运；CCU_MS/CCU_SCHED 两模式 |
+| [AIV](/HCCL-HCOMM/reference/engines/aiv.md) | **AIV** | Vector Core 直接执行通信算子；基于 Ascend C DataCopy/同步原语；低时延，占计算核；支持控核 |
+| [Host CPU_TS](/HCCL-HCOMM/reference/engines/host_cpu_ts.md) | **Host CPU_TS** | Host CPU 展开、向 Device TS 下发任务；Atlas A2 专用历史路径；下发开销随任务数线性增长 |
 
 ---
 

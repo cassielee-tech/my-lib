@@ -18,7 +18,7 @@
 | `COMM_PROTOCOL_UBOE` | 7 | — | UB over Ethernet（UB 经以太） | 网络语义 | L1 / L2 |
 | `COMM_PROTOCOL_UB_RTP` | 9 | `UBG` | 灵衢统一总线 RTP | 网络语义 | L1 / L2 |
 
-> **UB（Unified Bus，灵衢总线）**：华为新一代互联协议，统一数据中心内部所有互联，提供低时延、高带宽通信（`shmem/docs/glossary.md`）。UB 超节点组网详见 [../networking/UB超节点.md](/HCCL-HCOMM/reference/topology/ub-supernode.md)。
+> **UB（Unified Bus，灵衢总线）**：华为新一代互联协议，统一数据中心内部所有互联，提供低时延、高带宽通信（`shmem/docs/glossary.md`）。UB 超节点组网详见 [UB 超节点](/HCCL-HCOMM/reference/topology/ub-supernode.md)。
 
 `TpProtocol` 枚举（`orion_adapter_hccp.h:465`）：
 
@@ -43,7 +43,7 @@ UB 网络语义与 [RoCE](/HCCL-HCOMM/reference/protocols/roce_rdma.md) 同属�
 | **TP** | — | Transport，`TpProtocol`（CTP/TP/UBOE/UB_RTP） |
 | **EID** | IP/GID | Endpoint ID（16 字节），UB 寻址 |
 | **Notify** | Notify | 同步信号 |
-| **Variable** | —（CCU 独有） | CCU 通用寄存器同步（见 [../engine/ccu.md](/HCCL-HCOMM/reference/engines/ccu.md)） |
+| **Variable** | —（CCU 独有） | CCU 通用寄存器同步（见 [CCU](/HCCL-HCOMM/reference/engines/ccu.md)） |
 
 ---
 
@@ -65,7 +65,7 @@ HrtRaUbJettyCreatedOutParam HrtRaUbCreateJetty(RdmaHandle handle, const HrtRaUbC
 | `HOST_OPBASE` | Host 展开单算子，需指定 sqeBbNum |
 | `DEV_USED` | 在 Dev 的 AICPU 展开算子，STARS 不能用 UB DirectWQE task，可用 UB DbSend task |
 | `CACHE_LOCK_DWQE` | STARS 仅能用 UB DirectWQE task，不能用 DbSend task，需指定 sqeBbNum |
-| `CCU_CCUM_CACHE` | CCU 专用（不需要指定 sqeBbNum），见 [../engine/ccu.md §13](/HCCL-HCOMM/reference/engines/ccu.md) |
+| `CCU_CCUM_CACHE` | CCU 专用（不需要指定 sqeBbNum），见 [CCU §13](/HCCL-HCOMM/reference/engines/ccu.md) |
 
 **预留 jettyId**（`orion_adapter_hccp.h:485-487`）：`[1024, 1024+127]` 为 ccuJetty 预留；`[1024+192, 1024+192+4K-1]` 为 starsJetty 预留。
 
@@ -142,7 +142,7 @@ std::vector<HrtDevEidInfo> HrtRaGetDevEidInfoList(const HRaInfo& raInfo);
 HcclResult HrtRaGetEidByIp(RdmaHandle handle, const vector<IpAddress>& ipV4AddrList, vector<IpAddress>& eidAddrList);
 ```
 
-> rank table 的 `rank_addr_list[].addr_type=EID` 即通过 HCCN TOOL 查询获取（见 [../04_昇腾集群组网总览.md §4.2](/HCCL-HCOMM/reference/overview/cluster-networking-overview.md)）。`devFeature` 右移 19 位取 UBoE 标志位（`HrtCheckUboeSupported`）。
+> rank table 的 `rank_addr_list[].addr_type=EID` 即通过 HCCN TOOL 查询获取（见 [集群组网总览 §4.2](/HCCL-HCOMM/reference/overview/cluster-networking-overview.md)）。`devFeature` 右移 19 位取 UBoE 标志位（`HrtCheckUboeSupported`）。
 
 ---
 
@@ -171,13 +171,13 @@ HcclResult HrtRaGetEidByIp(RdmaHandle handle, const vector<IpAddress>& ipV4AddrL
 | `CcuTransport::CcuConnectionType::UB_CTP` | UB_CTP | `CcuCtpConnection` |
 | 其它（UB_RTP） | UB_RTP | `CcuTpConnection` |
 
-CCU Jetty 模式为 `CCU_CCUM_CACHE`、JFC 模式为 `CCU_POLL`（`ccu_jetty.cpp:32-34`），详见 [../engine/ccu.md §13](/HCCL-HCOMM/reference/engines/ccu.md)。
+CCU Jetty 模式为 `CCU_CCUM_CACHE`、JFC 模式为 `CCU_POLL`（`ccu_jetty.cpp:32-34`），详见 [CCU §13](/HCCL-HCOMM/reference/engines/ccu.md)。
 
 ---
 
 ## 8. 多平面与多 Jetty
 
-UB 网络语义支持每卡多网口形成多个对等平面（详见 [../networking/多平面网络.md](/HCCL-HCOMM/reference/topology/multi-plane-network.md)）：
+UB 网络语义支持每卡多网口形成多个对等平面（详见 [多平面网络](/HCCL-HCOMM/reference/topology/multi-plane-network.md)）：
 
 | 机制 | 说明 |
 | --- | --- |
@@ -222,5 +222,5 @@ UB 网络语义支持每卡多网口形成多个对等平面（详见 [../networ
 - `hccl/docs/zh/user_guide/cluster_info_config/rank_table_config_a5.md`：`protocols=UB_CTP/UB_RTP/UBOE`、EID 地址类型
 - `shmem/docs/glossary.md`：UB 协议术语
 - 灵衢 UB 官网（unifiedbus.com）：UB 协议公开资料
-- 关联：[README.md](/HCCL-HCOMM/reference/protocols/)（通信方式总览）、[urma.md](/HCCL-HCOMM/reference/protocols/urma.md)、[ub_mem.md](/HCCL-HCOMM/reference/protocols/ub_mem.md)、[../networking/UB超节点.md](/HCCL-HCOMM/reference/topology/ub-supernode.md)、[../networking/多平面网络.md](/HCCL-HCOMM/reference/topology/multi-plane-network.md)、[../engine/ccu.md](/HCCL-HCOMM/reference/engines/ccu.md)
+- 关联：[协议与传输](/HCCL-HCOMM/reference/protocols/)（通信方式总览）、[URMA](/HCCL-HCOMM/reference/protocols/urma.md)、[UB_MEM](/HCCL-HCOMM/reference/protocols/ub_mem.md)、[UB 超节点](/HCCL-HCOMM/reference/topology/ub-supernode.md)、[多平面网络](/HCCL-HCOMM/reference/topology/multi-plane-network.md)、[CCU](/HCCL-HCOMM/reference/engines/ccu.md)
 

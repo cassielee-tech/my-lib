@@ -107,7 +107,7 @@
 | 优点 | 透明，编程省心 | 行为可预期，能精确排流水 |
 | 代价 | 命中率不确定、不可搬控 | 编程负担重，要自己管理容量与生命周期 |
 
-GPU 两者都有：L1/L2 是 Cache，Shared Memory 是可编程 Buffer；NPU 主推 Buffer 路线：UB（Unified Buffer）服务 Vector 通路，L0A/L0B/L0C 服务 Cube 通路，由 DMA/MTE 指令显式搬运（详见 《昇腾与 HCCL》的 [01-1](/ascend-ecosystem/platform/00-intro-to-ascend-and-cann.md#_0-0-npu、达芬奇架构与-ai-core)）。
+GPU 两者都有：L1/L2 是 Cache，Shared Memory 是可编程 Buffer；NPU 主推 Buffer 路线：UB（Unified Buffer）服务 Vector 通路，L0A/L0B/L0C 服务 Cube 通路，由 DMA/MTE 指令显式搬运（详见 《昇腾平台》的 [01-1](/ascend-ecosystem/platform/00-intro-to-ascend-and-cann.md#_0-0-npu、达芬奇架构与-ai-core)）。
 
 ::: warning "Cache 友好"不等于"Buffer 友好"
 依赖硬件缓存的代码只要访问局部性好即可；显式 Buffer 的代码还必须回答"数据何时搬入、何时用完、空间够不够"——这是第 4 章流水的核心问题。
@@ -271,7 +271,7 @@ GEMM 分块是局部性的教科书案例。设片上 Buffer 能装下 $[T_m, T_
 
 ## 本章总结
 
-> 返回：[第 3 章首页](#)
+> 返回：[模块目录](../index.md)
 
 ### 把本章串成一条主线
 
@@ -331,4 +331,3 @@ FP16 数据，两个 $4096 \times 4096$ 的输入矩阵：
 
 ---
 
-<!-- chapter-navigation -->

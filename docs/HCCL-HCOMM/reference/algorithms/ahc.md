@@ -142,7 +142,7 @@ export HCCL_ALGO="allreduce=level0:NA;level1:AHC"
 - `hccl/docs/zh/user_guide/hccl_env/HCCL_ALGO.md`：AHC 配置语法与 **L2 联动规则**
 - `hccl/docs/zh/user_guide/hccl_env/inter_server_algo_support.md`：仅 Atlas A3 支持
 - `hcomm/src/legacy/ascend910/algorithm/base/alg_template/asymmetric_hierarchical_concatenate_base.h`：AHC 基类实现
-- [nhr.md](/HCCL-HCOMM/reference/algorithms/nhr.md)、[nb.md](/HCCL-HCOMM/reference/algorithms/nb.md)：AHC 内部可选的拼接算法
-- [algo_level_matrix.md](/HCCL-HCOMM/reference/algorithms/hierarchical-matrix.md)：L1/L2 联动与产品支持度
-- [../networking/UB超节点.md](/HCCL-HCOMM/reference/topology/ub-supernode.md)：非对称超节点组网（AHC 的目标场景）
+- [NHR](/HCCL-HCOMM/reference/algorithms/nhr.md)、[NB](/HCCL-HCOMM/reference/algorithms/nb.md)：AHC 内部可选的拼接算法
+- [分层矩阵](/HCCL-HCOMM/reference/algorithms/hierarchical-matrix.md)：L1/L2 联动与产品支持度
+- [UB 超节点](/HCCL-HCOMM/reference/topology/ub-supernode.md)：非对称超节点组网（AHC 的目标场景）
 

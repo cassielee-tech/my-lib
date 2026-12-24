@@ -18,7 +18,7 @@
 | `COMM_PROTOCOL_SIO` | 3 | Serial I/O Link，昇腾 A3 片内**两个物理 Die 之间**的高速互联通路 | 内存语义 | 910_93 场景、A3 Die 间（L0） |
 | `COMM_PROTOCOL_HCCS_ONLY` | 8 | **一卡双 Die 使用 HCCS**（Die 间互联） | 内存语义 | A3 一卡双 Die（L0，Die 间） |
 
-> 全部为**内存语义**、全部落在 **L0**、拓扑类型均为 **`1DMESH`**（Device 间直连全互联）。详见 [../networking/单机内部.md](/HCCL-HCOMM/reference/topology/intra-node.md)。
+> 全部为**内存语义**、全部落在 **L0**、拓扑类型均为 **`1DMESH`**（Device 间直连全互联）。详见 [单机内部](/HCCL-HCOMM/reference/topology/intra-node.md)。
 
 ---
 
@@ -101,7 +101,7 @@ flowchart LR
 
 ## 4. 链路类型探测（DCMI）
 
-L0 算法自动选择依赖 **DCMI 驱动探测的链路类型**（`hcomm/src/legacy/ascend950/framework/topo/topo_addr_info/src/hal.h:113-125`，详见 [../networking/单机内部.md §3.2](/HCCL-HCOMM/reference/topology/intra-node.md)）：
+L0 算法自动选择依赖 **DCMI 驱动探测的链路类型**（`hcomm/src/legacy/ascend950/framework/topo/topo_addr_info/src/hal.h:113-125`，详见 [单机内部 §3.2](/HCCL-HCOMM/reference/topology/intra-node.md)）：
 
 ```c
 DCMI_TOPO_TYPE_SELF = 0,   // 同一设备
@@ -126,11 +126,11 @@ DCMI_TOPO_TYPE_UB,         // 灵衢总线（网卡与 NPU 亲和）
 
 | 协议 | 组网形态 | L0 算法 | 详见 |
 | --- | --- | --- | --- |
-| **HCCS / HCCS_ONLY** | Server 内 8 卡（A3 为 16 rank）直连全互联；A3 一卡双 Die 经 HCCS_ONLY | 8 卡 `8P_RING`、910B `NP_MESH`、950 Mesh 族、A3 `SoleMesh2Die`/`SequenceMesh2Die` | [../networking/单机内部.md](/HCCL-HCOMM/reference/topology/intra-node.md)、[../networking/UB超节点.md](/HCCL-HCOMM/reference/topology/ub-supernode.md) |
-| **PCIe** | 标卡卡间唯一通路 | 2 卡 `2P_MESH`（非 910B）/ 1 卡或 3~8 卡 `NP_SINGLE_RING` | [../networking/整机形态.md](/HCCL-HCOMM/reference/topology/machine-forms.md) |
-| **SIO** | 910_93 场景、A3 片内双 Die | `NP_DOUBLE_RING`（HCCS_SW=2×SIO）/ `NP_SINGLE_RING` | [../networking/单机内部.md](/HCCL-HCOMM/reference/topology/intra-node.md) |
+| **HCCS / HCCS_ONLY** | Server 内 8 卡（A3 为 16 rank）直连全互联；A3 一卡双 Die 经 HCCS_ONLY | 8 卡 `8P_RING`、910B `NP_MESH`、950 Mesh 族、A3 `SoleMesh2Die`/`SequenceMesh2Die` | [单机内部](/HCCL-HCOMM/reference/topology/intra-node.md)、[UB 超节点](/HCCL-HCOMM/reference/topology/ub-supernode.md) |
+| **PCIe** | 标卡卡间唯一通路 | 2 卡 `2P_MESH`（非 910B）/ 1 卡或 3~8 卡 `NP_SINGLE_RING` | [整机形态](/HCCL-HCOMM/reference/topology/machine-forms.md) |
+| **SIO** | 910_93 场景、A3 片内双 Die | `NP_DOUBLE_RING`（HCCS_SW=2×SIO）/ `NP_SINGLE_RING` | [单机内部](/HCCL-HCOMM/reference/topology/intra-node.md) |
 
-> **标卡引擎约束**：标卡（PCIe）环境配置 CCU_MS **直接拦截报错**；CCU_SCHED 遇 PCIe 链路域回退 AICPU_TS（>8 卡再回退 AIV）。详见 [../algorithms/algo_selector.md §3](/HCCL-HCOMM/reference/algorithms/algo_selector.md)。
+> **标卡引擎约束**：标卡（PCIe）环境配置 CCU_MS **直接拦截报错**；CCU_SCHED 遇 PCIe 链路域回退 AICPU_TS（>8 卡再回退 AIV）。详见 [selector §3](/HCCL-HCOMM/reference/algorithms/algo_selector.md)。
 
 ---
 
@@ -140,7 +140,7 @@ Atlas A3 的 HCCS 场景支持对称内存（`HcclCommSymWinRegister.md`）：�
 
 ![对称内存实现模型](../../../public/images/cann/hccl/wiki/comm/symmetric_memory.png)
 
-> 图源：`hcomm/docs/zh/api_ref/comm_mgr_c/figures/symmetric_memory.png`。仅支持超节点内 AI Server 间 **HCCS 链路 SDMA 通信**，不支持 RoCE RDMA（即不支持 `HCCL_INTER_HCCS_DISABLE=TRUE`）；仅支持 AllGather/ReduceScatter/AllReduce/AlltoAll。详见 [symmetric_mem.md](/HCCL-HCOMM/reference/protocols/symmetric-memory.md)。
+> 图源：`hcomm/docs/zh/api_ref/comm_mgr_c/figures/symmetric_memory.png`。仅支持超节点内 AI Server 间 **HCCS 链路 SDMA 通信**，不支持 RoCE RDMA（即不支持 `HCCL_INTER_HCCS_DISABLE=TRUE`）；仅支持 AllGather/ReduceScatter/AllReduce/AlltoAll。详见 [对称内存](/HCCL-HCOMM/reference/protocols/symmetric-memory.md)。
 
 ---
 
@@ -176,5 +176,5 @@ Atlas A3 的 HCCS 场景支持对称内存（`HcclCommSymWinRegister.md`）：�
 - `hccl/docs/zh/user_guide/concepts.md`：HCCS/SDMA/PCIe/PCIe-SW 术语
 - `hccl/docs/zh/user_guide/cluster_info_config/rank_table_config_a5.md`：拓扑文件 `protocols=HCCS`、`link_type=PEER2PEER`
 - `shmem/docs/glossary.md`：HCCS / SIO / SDMA 术语
-- 关联：[README.md](/HCCL-HCOMM/reference/protocols/)（通信方式总览）、[ub_mem.md](/HCCL-HCOMM/reference/protocols/ub_mem.md)、[symmetric_mem.md](/HCCL-HCOMM/reference/protocols/symmetric-memory.md)、[../networking/单机内部.md](/HCCL-HCOMM/reference/topology/intra-node.md)、[../networking/整机形态.md](/HCCL-HCOMM/reference/topology/machine-forms.md)
+- 关联：[协议与传输](/HCCL-HCOMM/reference/protocols/)（通信方式总览）、[UB_MEM](/HCCL-HCOMM/reference/protocols/ub_mem.md)、[对称内存](/HCCL-HCOMM/reference/protocols/symmetric-memory.md)、[单机内部](/HCCL-HCOMM/reference/topology/intra-node.md)、[整机形态](/HCCL-HCOMM/reference/topology/machine-forms.md)
 

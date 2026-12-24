@@ -5,8 +5,8 @@
 > HCCL 通信算法解析。枚举：`HCCL_ALGO_TYPE_PIPELINE`（`hccl/src/common/alg_type.h:23`）；层级枚举 `ALG_LEVEL1_PIPELINE`（名称映射 `"pipeline"`）。
 > 权威描述：`hccl/docs/zh/user_guide/coll_algo_intro/Pipeline.md`。
 >
-> **Pipeline 本质是一种「分层算法组合」**：它把 **L0（Server 内，通常 FullMesh）与 L1（Server 间，通常 Ring）两层子算法流水并行组合**，两层链路并发使用——因此它与 Sequence/Parallel/Concur 一样是**组合方式**的一种（流水组合），而非孤立的拓扑算法。组合视角与逐算子 L0/L1/L2 组合总表见 [combination.md §3](/HCCL-HCOMM/reference/algorithms/algorithm-combinations.md)。
-> ⚠️ **务必区分两个同名概念**：本文是**算法类型 PIPELINE**（L0+L1 流水组合）；另有**执行器编排方式 PipeLine/OmniPipe**（更通用的流水容器，任何子算法都可编排进流水阶段），见 [combination.md §2.1.5](/HCCL-HCOMM/reference/algorithms/algorithm-combinations.md)。
+> **Pipeline 本质是一种「分层算法组合」**：它把 **L0（Server 内，通常 FullMesh）与 L1（Server 间，通常 Ring）两层子算法流水并行组合**，两层链路并发使用——因此它与 Sequence/Parallel/Concur 一样是**组合方式**的一种（流水组合），而非孤立的拓扑算法。组合视角与逐算子 L0/L1/L2 组合总表见 [算法组合 §3](/HCCL-HCOMM/reference/algorithms/algorithm-combinations.md)。
+> ⚠️ **务必区分两个同名概念**：本文是**算法类型 PIPELINE**（L0+L1 流水组合）；另有**执行器编排方式 PipeLine/OmniPipe**（更通用的流水容器，任何子算法都可编排进流水阶段），见 [算法组合 §2.1.5](/HCCL-HCOMM/reference/algorithms/algorithm-combinations.md)。
 
 ## 1. 算法描述与动机
 
@@ -174,6 +174,6 @@ export HCCL_ALGO="pipeline{mesh,nhr}"
 - `hccl/docs/zh/rfcs/0003-executor-template-refactor.md`：OmniPipe 执行策略与切片计算重构
 - `hccl/docs/zh/user_guide/hccl_env/inter_server_algo_support.md`、`inter_superpod_algo_support.md`
 - `hccl/src/ops/op_common/omnipipe_data_slice_calc.h`：流水切片参数
-- [combination.md §2.1.5](/HCCL-HCOMM/reference/algorithms/algorithm-combinations.md)：执行器编排 PipeLine/OmniPipe 详解
-- [ring.md](/HCCL-HCOMM/reference/algorithms/ring.md)、[fullmesh.md](/HCCL-HCOMM/reference/algorithms/fullmesh.md)：Pipeline 的两个组成算法
+- [算法组合 §2.1.5](/HCCL-HCOMM/reference/algorithms/algorithm-combinations.md)：执行器编排 PipeLine/OmniPipe 详解
+- [Ring](/HCCL-HCOMM/reference/algorithms/ring.md)、[Mesh/FullMesh](/HCCL-HCOMM/reference/algorithms/fullmesh.md)：Pipeline 的两个组成算法
 

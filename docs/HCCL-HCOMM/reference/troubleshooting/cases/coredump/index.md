@@ -1,5 +1,7 @@
 # coredump 问题定位
 
+> **深度参考** · 前置阅读：[实战复盘（真实需求案例）](/reviews/)。本篇为参考手册体例，检索导向；事实基线见文首引用块。
+
 > **问题类型**：某 rank 进程崩溃（core dump）或异常退出，导致通信域内其他 rank 等待超时、SDMA 异常或心跳丢失，业务整体中断。
 >
 > 事实来源：`hccl/docs/zh/user_guide/fault_diagnosis/debug_thinking.md`（core dump 排查）、`task_exception_mechanism_troubleshooting.md`（远端 core dump 触发 SDMA）、`cluster_heartbeat_mechanism_troubleshooting.md`（STUCK/LOST）、`process_hang_or_peer_heartbeat_loss_example.md`。
@@ -48,7 +50,7 @@ flowchart TB
     B --> C{"crimer rank<br/>status？"}
     C -->|"LOST"| D["进程退出<br/>→ 查该节点 core dump"]
     C -->|"STUCK"| E["进程卡死<br/>→ 查该节点是否 hang"]
-    C -->|"ERROR CQE"| F["网络问题<br/>→ 见 whole_network.md"]
+    C -->|"ERROR CQE"| F["网络问题<br/>→ 见 network/index.md"]
     D --> G["③ 在崩溃节点定位<br/>core dump 文件 + 业务日志<br/>排查脚本/算子/版本"]
 ```
 
@@ -66,7 +68,7 @@ flowchart TB
 | `HeartbeatAbnormal` + `STUCK` | 心跳检测到进程卡死（每隔 1/3 `HCCL_EXEC_TIMEOUT` 轮询算子入/出次数） |
 | `crimer rank[IP/ID]` | 心跳日志中的**故障根节点**信息 |
 
-心跳异常日志格式（详见 [../定位流程.md §3.1](/HCCL-HCOMM/reference/troubleshooting/troubleshooting-workflow.md)）：
+心跳异常日志格式（详见 [定位流程 §3.1](/HCCL-HCOMM/reference/troubleshooting/troubleshooting-workflow.md)）：
 
 ```text
 [HeartbeatAbnormal]local rank[IP/ID]: crimer rank[IP/ID] status[LOST] by informer rank[IP/ID]
@@ -81,7 +83,7 @@ flowchart TB
 | **定位崩溃根因** | 在 crimer rank 节点查 core dump 文件、业务日志，排查训练脚本、自定义算子、版本兼容性 |
 | **区分本端/远端** | 建议 `HCCL_CONNECT_TIMEOUT` < `HCCL_EXEC_TIMEOUT`，以正确上报首报错、区分阻塞原因在本端还是远端 |
 | **task 级跟踪** | A3/A2 开启 `HCCL_DIAGNOSE_ENABLE` 跟踪 task 级信息 |
-| **容错恢复** | A3 可配合算子重执行（`HCCL_OP_RETRY_ENABLE`）+ 通信域挂起恢复（`HcclCommSuspend/Resume`）提升容错，见 [../../reference/可靠性与安全.md](/HCCL-HCOMM/reference/runtime-constraints/reliability-and-security.md) |
+| **容错恢复** | A3 可配合算子重执行（`HCCL_OP_RETRY_ENABLE`）+ 通信域挂起恢复（`HcclCommSuspend/Resume`）提升容错，见 [可靠性与安全](/HCCL-HCOMM/reference/runtime-constraints/reliability-and-security.md) |
 
 ---
 
@@ -92,5 +94,5 @@ flowchart TB
 - `hccl/docs/zh/user_guide/fault_diagnosis/cluster_heartbeat_mechanism_troubleshooting.md`：STUCK/LOST 心跳检测
 - `hccl/docs/zh/user_guide/fault_diagnosis/process_hang_or_peer_heartbeat_loss_example.md`：进程卡死/心跳丢失案例
 - `hccl/docs/zh/user_guide/fault_diagnosis/sdma_error_EI0012.md`：SDMA 异常
-- 关联：[README.md](/HCCL-HCOMM/reference/troubleshooting/cases/)、[whole_network](/HCCL-HCOMM/reference/troubleshooting/cases/network/)（整网心跳）、[../定位流程.md](/HCCL-HCOMM/reference/troubleshooting/troubleshooting-workflow.md)（task exception 机制）、[../EI错误码全表.md](/HCCL-HCOMM/reference/troubleshooting/ei-error-codes.md)
+- 关联：[排障案例](/HCCL-HCOMM/reference/troubleshooting/cases/)、[整网](/HCCL-HCOMM/reference/troubleshooting/cases/network/)（整网心跳）、[定位流程](/HCCL-HCOMM/reference/troubleshooting/troubleshooting-workflow.md)（task exception 机制）、[EI 错误码全表](/HCCL-HCOMM/reference/troubleshooting/ei-error-codes.md)
 

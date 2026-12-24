@@ -102,7 +102,7 @@ flowchart LR
 | `hccl/src/common/alg_env_config.cc` | `HCCL_ALGO` 中 NB 的解析 |
 | `hccl/src/ops/scatter/scatter.cc` | Scatter Server 间 Ring/NHR/NB 白名单 |
 
-> **注意**：950/A5 路径中 NB 仅保留 Scatter 一个模板；AllReduce/AllGather/ReduceScatter 的 NB 实现均在 `hcomm/src/legacy/ascend910/`。此外 AHC 算法内部可选择 NB 作为组内/组间的拼接算法（见 [ahc.md](/HCCL-HCOMM/reference/algorithms/ahc.md)）。
+> **注意**：950/A5 路径中 NB 仅保留 Scatter 一个模板；AllReduce/AllGather/ReduceScatter 的 NB 实现均在 `hcomm/src/legacy/ascend910/`。此外 AHC 算法内部可选择 NB 作为组内/组间的拼接算法（见 [AHC](/HCCL-HCOMM/reference/algorithms/ahc.md)）。
 
 ## 7. 配置
 
@@ -118,6 +118,6 @@ export HCCL_ALGO="reducescatter=level0:NA;level1:NB"
 - `hccl/docs/zh/user_guide/coll_algo_intro/AHC.md`：AHC 内部可选 NB 作为拼接算法
 - `hccl/docs/zh/user_guide/hccl_env/HCCL_ALGO.md`、`inter_server_algo_support.md`、`inter_superpod_algo_support.md`
 - `hcomm/src/legacy/ascend910/algorithm/base/alg_template/nonuniform_bruck_base.h`：NB 基类实现
-- [nhr.md](/HCCL-HCOMM/reference/algorithms/nhr.md)：同为对数复杂度的自研路线（生成树 vs 多重环）
-- [hdr.md](/HCCL-HCOMM/reference/algorithms/rhd-recursive-doubling.md)：NB 改进的对象（非 2 幂的数据合并开销）
+- [NHR](/HCCL-HCOMM/reference/algorithms/nhr.md)：同为对数复杂度的自研路线（生成树 vs 多重环）
+- [RHD（递归倍增）](/HCCL-HCOMM/reference/algorithms/rhd-recursive-doubling.md)：NB 改进的对象（非 2 幂的数据合并开销）
 

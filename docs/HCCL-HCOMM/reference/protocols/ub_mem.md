@@ -146,7 +146,7 @@ MAKE_ENUM(UBTransportStatus, INIT, SOCKET_OK, SEND_MEM_INFO, RECV_MEM_INFO,
 | `GetRmtHandshakeMsg()` / `GetLocalHandshakeMsg()` | 握手消息 |
 | `GetRmtOpAcceState()` / `GetLocalOpAcceState()` | 对端/本端加速状态（默认 `AcceleratorState::AIV`） |
 
-> AIV 侧 UB_MEM 通过**提前预留相同大小、相同布局的虚拟地址**实现对称内存（见 [symmetric_mem.md](/HCCL-HCOMM/reference/protocols/symmetric-memory.md) 的 AIV + UB Memory 场景）。
+> AIV 侧 UB_MEM 通过**提前预留相同大小、相同布局的虚拟地址**实现对称内存（见 [对称内存](/HCCL-HCOMM/reference/protocols/symmetric-memory.md) 的 AIV + UB Memory 场景）。
 
 ---
 
@@ -182,5 +182,5 @@ MAKE_ENUM(UBTransportStatus, INIT, SOCKET_OK, SEND_MEM_INFO, RECV_MEM_INFO,
 - `hcomm/docs/zh/architecture/architecture-brief.md` §2.3.1：内存语义原语 vs 网络语义原语
 - `hccl/docs/zh/user_guide/cluster_info_config/rank_table_config_a5.md`：拓扑文件 `protocols=UB_MEM`
 - `shmem/docs/glossary.md`：`UBMEM`/`UBmem` 术语（华为新一代互联协议，提供内存语义通信）
-- 关联：[README.md](/HCCL-HCOMM/reference/protocols/)（通信方式总览）、[urma.md](/HCCL-HCOMM/reference/protocols/urma.md)、[hccs_pcie.md](/HCCL-HCOMM/reference/protocols/hccs_pcie.md)、[symmetric_mem.md](/HCCL-HCOMM/reference/protocols/symmetric-memory.md)、[../engine/aiv.md](/HCCL-HCOMM/reference/engines/aiv.md)
+- 关联：[协议与传输](/HCCL-HCOMM/reference/protocols/)（通信方式总览）、[URMA](/HCCL-HCOMM/reference/protocols/urma.md)、[HCCS/PCIe/SIO](/HCCL-HCOMM/reference/protocols/hccs_pcie.md)、[对称内存](/HCCL-HCOMM/reference/protocols/symmetric-memory.md)、[AIV](/HCCL-HCOMM/reference/engines/aiv.md)
 

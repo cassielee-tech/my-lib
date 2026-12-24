@@ -309,7 +309,7 @@ Attention 本身描述单个逻辑张量上的运算。当隐藏维、Head 或�
 
 ## 本章总结
 
-> 返回：[第 4 章首页](#)
+> 返回：[模块目录](../index.md)
 
 ::: tip 本章核心结论
 1. Q 表示“我要找什么”，K 表示“我有什么特征”，V 表示“真正取回什么内容”。
@@ -409,6 +409,21 @@ BF16 每元素 2 Byte：
 
 使用 `torch.nn.functional.scaled_dot_product_attention(q,k,v,is_causal=True)` 计算相同输入，注意该 API 常用 shape 为 `[B,heads,S,D]`，对比结果与朴素实现是否接近。
 
+### 14. 自检题
+
+先合上正文作答，再展开下面的参考答案：
+
+1. Q、K、V 分别解决什么问题？
+2. 为什么使用三组投影？
+3. QKᵀ 为什么得到 `[B,S,S]`？
+4. 为什么除以 √D？
+5. Causal Mask 为什么在 Softmax 前加入？
+6. 为什么每行和为 1？
+7. 多头怎样保持 H 不变？
+8. S 变成 2S 时关系矩阵怎样变化？
+9. Flash Attention 主要减少什么？
+10. Attention 并行为什么产生通信？
+
 ### 15. 参考答案
 
 ::: details 1. Q、K、V 分别解决什么问题？
@@ -481,4 +496,3 @@ Softmax 对每个 Query 的所有 Key 分数进行归一化。每行因此成为
 
 ---
 
-<!-- chapter-navigation -->

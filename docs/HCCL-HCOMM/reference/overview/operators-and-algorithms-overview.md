@@ -4,7 +4,7 @@
 
 盘点 `hccl` 仓的通信算子（API 层）与通信算法（算法层），并给出**算子 × 算法 × 引擎 × 层级**的全景对照。
 
-> 阅读本文前建议先看 [01_HCCL集合通信概述.md](/HCCL-HCOMM/reference/overview/hccl-overview.md)（架构分层）；实现细节见 [03_L0L1L2分级通信实现原理.md](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md)。
+> 阅读本文前建议先看 [HCCL 概述](/HCCL-HCOMM/reference/overview/hccl-overview.md)（架构分层）；实现细节见 [L0/L1/L2 分级原理](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md)。
 
 通信引擎按组网与负载自动选择：
 
@@ -20,31 +20,31 @@
 
 | 算子 | API | 功能 | 关键参数 |
 | --- | --- | --- | --- |
-| [all_reduce](/HCCL-HCOMM/reference/operators/all_reduce.md) | `HcclAllReduce` | 全 rank 归约后结果发到**所有**节点（梯度同步主力） | `count`, `dataType`, `op` |
-| [reduce](/HCCL-HCOMM/reference/operators/reduce.md) | `HcclReduce` | 归约后结果**只发 root** | `count`, `dataType`, `op`, **`root`** |
-| [reduce_scatter](/HCCL-HCOMM/reference/operators/reduce_scatter.md) | `HcclReduceScatter` | 归约 + 按编号散布（每卡收自己那段，输出为输入的 1/rankSize） | **`recvCount`**, `dataType`, `op` |
-| [reduce_scatter_v](/HCCL-HCOMM/reference/operators/reduce_scatter_v.md) | `HcclReduceScatterV` | 变长版 ReduceScatter（同 rank 各编号段可不等长，**跨 rank 同编号须等长**） | **`sendCounts`**, **`sendDispls`**, `recvCount`, `op` |
+| [AllReduce](/HCCL-HCOMM/reference/operators/all_reduce.md) | `HcclAllReduce` | 全 rank 归约后结果发到**所有**节点（梯度同步主力） | `count`, `dataType`, `op` |
+| [Reduce](/HCCL-HCOMM/reference/operators/reduce.md) | `HcclReduce` | 归约后结果**只发 root** | `count`, `dataType`, `op`, **`root`** |
+| [ReduceScatter](/HCCL-HCOMM/reference/operators/reduce_scatter.md) | `HcclReduceScatter` | 归约 + 按编号散布（每卡收自己那段，输出为输入的 1/rankSize） | **`recvCount`**, `dataType`, `op` |
+| [ReduceScatterV](/HCCL-HCOMM/reference/operators/reduce_scatter_v.md) | `HcclReduceScatterV` | 变长版 ReduceScatter（同 rank 各编号段可不等长，**跨 rank 同编号须等长**） | **`sendCounts`**, **`sendDispls`**, `recvCount`, `op` |
 
 ### 1.2 聚合/分发类
 
 | 算子 | API | 功能 | 关键参数 |
 | --- | --- | --- | --- |
-| [all_gather](/HCCL-HCOMM/reference/operators/all_gather.md) | `HcclAllGather` | 按 rank id 升序拼接，结果发到所有节点 | **`sendCount`**, `dataType` |
-| [all_gather_v](/HCCL-HCOMM/reference/operators/all_gather_v.md) | `HcclAllGatherV` | 变长聚合（各 rank 输入量可不同） | `sendCount`, **`recvCounts`**, **`recvDispls`** |
-| [broadcast](/HCCL-HCOMM/reference/operators/broadcast.md) | `HcclBroadcast` | root 数据广播到所有 rank（**单一 `buf`，原地语义**） | **`buf`**, `count`, `root` |
-| [scatter](/HCCL-HCOMM/reference/operators/scatter.md) | `HcclScatter` | root 数据均分散布（**非 root 的 sendBuf 可为空**） | `sendBuf`, `recvBuf`, **`recvCount`**, `root` |
+| [AllGather](/HCCL-HCOMM/reference/operators/all_gather.md) | `HcclAllGather` | 按 rank id 升序拼接，结果发到所有节点 | **`sendCount`**, `dataType` |
+| [AllGatherV](/HCCL-HCOMM/reference/operators/all_gather_v.md) | `HcclAllGatherV` | 变长聚合（各 rank 输入量可不同） | `sendCount`, **`recvCounts`**, **`recvDispls`** |
+| [Broadcast](/HCCL-HCOMM/reference/operators/broadcast.md) | `HcclBroadcast` | root 数据广播到所有 rank（**单一 `buf`，原地语义**） | **`buf`**, `count`, `root` |
+| [Scatter](/HCCL-HCOMM/reference/operators/scatter.md) | `HcclScatter` | root 数据均分散布（**非 root 的 sendBuf 可为空**） | `sendBuf`, `recvBuf`, **`recvCount`**, `root` |
 
 ### 1.3 交换与点对点类
 
 | 算子 | API | 功能 | 关键参数 |
 | --- | --- | --- | --- |
-| [all_to_all_v](/HCCL-HCOMM/reference/operators/all_to_all_v.md) | `HcclAlltoAll` | 全交换（**定长**）：按维度切分重排 | `sendCount`, `sendType`, `recvCount`, `recvType` |
+| [AlltoAll/V/VC](/HCCL-HCOMM/reference/operators/all_to_all_v.md) | `HcclAlltoAll` | 全交换（**定长**）：按维度切分重排 | `sendCount`, `sendType`, `recvCount`, `recvType` |
 | | `HcclAlltoAllV` | 全交换（**变长**，本端视角） | **`sendCounts`**, **`sdispls`**, **`recvCounts`**, **`rdispls`** |
 | | `HcclAlltoAllVC` | 全交换（变长，**全局矩阵**） | **`sendCountMatrix`** |
-| [send](/HCCL-HCOMM/reference/operators/send.md) | `HcclSend` | 点对点发送（**同步阻塞，须与 Recv 配对**） | `count`, `dataType`, **`destRank`** |
-| [recv](/HCCL-HCOMM/reference/operators/recv.md) | `HcclRecv` | 点对点接收 | `count`, `dataType`, **`srcRank`** |
-| [batch_send_recv](/HCCL-HCOMM/reference/operators/batch_send_recv.md) | `HcclBatchSendRecv` | **异步批量**点对点（卡内收发不互相阻塞，双工并发） | **`HcclSendRecvItem[]`**, `itemNum` |
-| [barrier](/HCCL-HCOMM/reference/operators/barrier.md) | `HcclBarrier` | 全卡同步栅栏（**无数据负载**；API 文档在 hcomm 仓） | 仅 `comm`, `stream` |
+| [Send](/HCCL-HCOMM/reference/operators/send.md) | `HcclSend` | 点对点发送（**同步阻塞，须与 Recv 配对**） | `count`, `dataType`, **`destRank`** |
+| [Recv](/HCCL-HCOMM/reference/operators/recv.md) | `HcclRecv` | 点对点接收 | `count`, `dataType`, **`srcRank`** |
+| [BatchSendRecv](/HCCL-HCOMM/reference/operators/batch_send_recv.md) | `HcclBatchSendRecv` | **异步批量**点对点（卡内收发不互相阻塞，双工并发） | **`HcclSendRecvItem[]`**, `itemNum` |
+| [Barrier](/HCCL-HCOMM/reference/operators/barrier.md) | `HcclBarrier` | 全卡同步栅栏（**无数据负载**；API 文档在 hcomm 仓） | 仅 `comm`, `stream` |
 
 ### 1.4 算子结构对比（代码实测）
 
@@ -74,20 +74,20 @@
 
 | 算法 | 枚举 | 通信模式 | 复杂度 | 一句话 | 详见 |
 | --- | --- | --- | --- | --- | --- |
-| **Ring** | `HCCL_ALGO_TYPE_RING` | 首尾相连分块轮转 | 线性 O(p−1) | 带宽满载、抗拥塞，大消息首选 | [ring.md](/HCCL-HCOMM/reference/algorithms/ring.md) |
-| **Mesh / FullMesh** | `HCCL_ALGO_TYPE_FULLMESH` | 两两直连一步直达 | **O(1)** | 并发多路 HCCS，双工双向带宽同时利用，小消息低时延 | [fullmesh.md](/HCCL-HCOMM/reference/algorithms/fullmesh.md) |
-| **RHD / HDR** | `HCCL_ALGO_TYPE_HDR` | 递归折半-倍增配对 | 对数 ⌈log₂p⌉ | 2·log₂(N) 步；**非 2 幂引入额外通信量** | [hdr.md](/HCCL-HCOMM/reference/algorithms/rhd-recursive-doubling.md) |
-| **Star** | `ALG_LEVEL0_NP_STAR` / `ALG_LEVEL1_STAR` | 根 rank 汇聚分发 | **1 步** | 有根算子一步直达（$\alpha+\beta n$）；根为热点 | [star.md](/HCCL-HCOMM/reference/algorithms/star.md) |
+| **Ring** | `HCCL_ALGO_TYPE_RING` | 首尾相连分块轮转 | 线性 O(p−1) | 带宽满载、抗拥塞，大消息首选 | [Ring](/HCCL-HCOMM/reference/algorithms/ring.md) |
+| **Mesh / FullMesh** | `HCCL_ALGO_TYPE_FULLMESH` | 两两直连一步直达 | **O(1)** | 并发多路 HCCS，双工双向带宽同时利用，小消息低时延 | [Mesh/FullMesh](/HCCL-HCOMM/reference/algorithms/fullmesh.md) |
+| **RHD / HDR** | `HCCL_ALGO_TYPE_HDR` | 递归折半-倍增配对 | 对数 ⌈log₂p⌉ | 2·log₂(N) 步；**非 2 幂引入额外通信量** | [RHD（递归倍增）](/HCCL-HCOMM/reference/algorithms/rhd-recursive-doubling.md) |
+| **Star** | `ALG_LEVEL0_NP_STAR` / `ALG_LEVEL1_STAR` | 根 rank 汇聚分发 | **1 步** | 有根算子一步直达（$\alpha+\beta n$）；根为热点 | [Star](/HCCL-HCOMM/reference/algorithms/star.md) |
 
 ### 2.2 自研扩展算法
 
 | 算法 | 枚举 | 核心机制 | 适用 | 详见 |
 | --- | --- | --- | --- | --- |
-| **NHR** | `HCCL_ALGO_TYPE_NHR` / `NHR_V1` | **N 个节点构建 N 棵生成树** + 数据片重排聚合发送；流量集中在物理相近节点 | Server 数较多且 Pipeline 不适用；**950 的唯一自适应算法** | [nhr.md](/HCCL-HCOMM/reference/algorithms/nhr.md) |
-| **NB** | `HCCL_ALGO_TYPE_NB` | **动态调整步长的多重环状结构**；非 2 幂无额外数据量增长 | Server 数较多且 Pipeline 不适用 | [nb.md](/HCCL-HCOMM/reference/algorithms/nb.md) |
-| **AHC** | `HCCL_ALGO_TYPE_AHC` / `AHC_BROKE` | 分组 + **LCM 切片** + **"逻辑同号卡"**非对称拼接 | **仅 RS/AG/AR**；多层对称或非对称分布；**层间带宽收敛时收益更好**（仅 A3） | [ahc.md](/HCCL-HCOMM/reference/algorithms/ahc.md) |
-| **Pipeline** | `HCCL_ALGO_TYPE_PIPELINE` | **并发使用 Server 内与 Server 间链路**（细粒度分级流水） | 数据量大、每机多卡；A2 下不支持确定性计算 | [pipeline.md](/HCCL-HCOMM/reference/algorithms/pipeline.md) |
-| **Pairwise** | `HCCL_ALGO_TYPE_PAIRWISE` | **Mesh 的分步执行版本**：每步只从 1 个节点收、向 1 个节点发 | **仅 AlltoAll/V/VC**；规避"一打多" | [pairwise.md](/HCCL-HCOMM/reference/algorithms/pairwise.md) |
+| **NHR** | `HCCL_ALGO_TYPE_NHR` / `NHR_V1` | **N 个节点构建 N 棵生成树** + 数据片重排聚合发送；流量集中在物理相近节点 | Server 数较多且 Pipeline 不适用；**950 的唯一自适应算法** | [NHR](/HCCL-HCOMM/reference/algorithms/nhr.md) |
+| **NB** | `HCCL_ALGO_TYPE_NB` | **动态调整步长的多重环状结构**；非 2 幂无额外数据量增长 | Server 数较多且 Pipeline 不适用 | [NB](/HCCL-HCOMM/reference/algorithms/nb.md) |
+| **AHC** | `HCCL_ALGO_TYPE_AHC` / `AHC_BROKE` | 分组 + **LCM 切片** + **"逻辑同号卡"**非对称拼接 | **仅 RS/AG/AR**；多层对称或非对称分布；**层间带宽收敛时收益更好**（仅 A3） | [AHC](/HCCL-HCOMM/reference/algorithms/ahc.md) |
+| **Pipeline** | `HCCL_ALGO_TYPE_PIPELINE` | **并发使用 Server 内与 Server 间链路**（细粒度分级流水） | 数据量大、每机多卡；A2 下不支持确定性计算 | [Pipeline](/HCCL-HCOMM/reference/algorithms/pipeline.md) |
+| **Pairwise** | `HCCL_ALGO_TYPE_PAIRWISE` | **Mesh 的分步执行版本**：每步只从 1 个节点收、向 1 个节点发 | **仅 AlltoAll/V/VC**；规避"一打多" | [Pairwise](/HCCL-HCOMM/reference/algorithms/pairwise.md) |
 
 ### 2.3 特殊算法（不可配置）
 
@@ -101,9 +101,9 @@
 
 | 文档 | 内容 |
 | --- | --- |
-| [algorithms/算法组合.md](/HCCL-HCOMM/reference/algorithms/algorithm-combinations.md) | **算法分类与组合**：执行器编排（Sole/Sequence/Parallel/Concur/PipeLine/StrictOrdered）× 算法类型 × 层级 → selector 算法名；含各编排的执行语义、线程模型、变体与 `HCCL_ALGO` 语法 |
-| [algorithms/分层矩阵.md](/HCCL-HCOMM/reference/algorithms/hierarchical-matrix.md) | **各算子分层算法选择矩阵**：L0/L1/L2 默认选择、各算法特点、按产品的算子支持度、分级通信编排表 |
-| [algorithms/algo_selector.md](/HCCL-HCOMM/reference/algorithms/algo_selector.md) | **`HcclAlgoType` 全枚举（13 值）与自动选择机制**：选择流程、优先级、引擎回退规则、**算法 × 算子实现矩阵**、selector 组件构成 |
+| [算法组合](/HCCL-HCOMM/reference/algorithms/algorithm-combinations.md) | **算法分类与组合**：执行器编排（Sole/Sequence/Parallel/Concur/PipeLine/StrictOrdered）× 算法类型 × 层级 → selector 算法名；含各编排的执行语义、线程模型、变体与 `HCCL_ALGO` 语法 |
+| [分层矩阵](/HCCL-HCOMM/reference/algorithms/hierarchical-matrix.md) | **各算子分层算法选择矩阵**：L0/L1/L2 默认选择、各算法特点、按产品的算子支持度、分级通信编排表 |
+| [selector](/HCCL-HCOMM/reference/algorithms/algo_selector.md) | **`HcclAlgoType` 全枚举（13 值）与自动选择机制**：选择流程、优先级、引擎回退规则、**算法 × 算子实现矩阵**、selector 组件构成 |
 
 ---
 
@@ -154,8 +154,8 @@ flowchart LR
 | **默认（DEFAULT）** | `selector/<op>_auto_selector` 按数据量、rank 数、三层拓扑（L0 节点内 × L1/L2 节点间）自动选算法与拓扑组合 |
 | **显式覆盖** | 环境变量经 `alg_env_config`/`alg_parse` 指定（`HCCL_ALGO` 等）；**`HcclCommConfig` 的 `hcclAlgo`（通信域粒度）优先于环境变量** |
 | **插件** | `src/算法插件.md/` 自定义算法插件 + `op_common/selector/inc/hccl_tuner_plugin.h`（RFC 0002） |
-| **组合机制** | 算法分类（执行器编排）× 算法类型 × 层级三维组合，详见 [algorithms/算法组合.md](/HCCL-HCOMM/reference/algorithms/algorithm-combinations.md) |
-| **分层矩阵** | 各算子 L0/L1/L2 默认选择与分级编排，详见 [algorithms/分层矩阵.md](/HCCL-HCOMM/reference/algorithms/hierarchical-matrix.md) |
+| **组合机制** | 算法分类（执行器编排）× 算法类型 × 层级三维组合，详见 [算法组合](/HCCL-HCOMM/reference/algorithms/algorithm-combinations.md) |
+| **分层矩阵** | 各算子 L0/L1/L2 默认选择与分级编排，详见 [分层矩阵](/HCCL-HCOMM/reference/algorithms/hierarchical-matrix.md) |
 | **引擎回退** | 保序模式不支持 CCU_MS/CCU_SCHED → 回退 AICPU；CCU 资源不足 → AI_CPU；CCU_SCHED 大数据量 → AI_CPU；标卡 CCU_MS → 拦截报错；Scatter 的 L1 非 Ring/NHR/NB → Ring |
 
 ### 4.1 `HCCL_ALGO` 配置语法
@@ -219,7 +219,7 @@ flowchart TB
 | **NHR-HCF** | — | — | ✅ | — | ✅（**非对称超节点默认，不可配**） | — | — |
 | **CP** | — | ✅ | — | — | — | ✅（**仅 AlltoAllV 单算子**，回退 Pairwise） | — |
 
-详见 [algorithms/分层矩阵.md](/HCCL-HCOMM/reference/algorithms/hierarchical-matrix.md)。
+详见 [分层矩阵](/HCCL-HCOMM/reference/algorithms/hierarchical-matrix.md)。
 
 ---
 
@@ -256,16 +256,16 @@ flowchart TB
 ```mermaid
 flowchart TB
     subgraph 语义层["语义层：算子做什么"]
-        OP["operators/（13 篇）<br/>功能 · 原型 · 约束 · 分级编排<br/>真实代码结构 · 可选算法名"]
+        OP["operators/（13 篇正文 + 目录）<br/>功能 · 原型 · 约束 · 分级编排<br/>真实代码结构 · 可选算法名"]
     end
     subgraph 编排层["编排层：怎么分层跑"]
-        AL["algorithms/（12 篇）<br/>9 篇算法原理 + 耗时模型<br/>combination（编排）· algo_level_matrix（分层矩阵）· algo_selector（选择机制）"]
+        AL["algorithms/（12 篇正文 + 目录）<br/>9 篇算法原理 + 耗时模型<br/>combination（编排）· hierarchical-matrix（分层矩阵）· algo_selector（选择机制）"]
     end
     subgraph 物理层["物理层：卡怎么连"]
-        NW["networking/（7 篇）<br/>RankGraph 模型 · 配置字段映射<br/>5 种组网形态 + 整机形态"]
+        NW["topology/（6 篇正文 + 目录）<br/>RankGraph 模型 · 配置字段映射<br/>5 种组网形态 + 整机形态"]
     end
     subgraph 主干["实现主干"]
-        M["03_L0L1L2分级通信实现原理.md<br/>协议 · 语义 · 引擎 · 原语 · 端到端数据流"]
+        M["l0-l1-l2-grading-principles.md<br/>协议 · 语义 · 引擎 · 原语 · 端到端数据流"]
     end
     OP --> AL --> NW
     M -.贯通.-> OP & AL & NW
@@ -273,10 +273,10 @@ flowchart TB
 
 | 想知道 | 看哪里 |
 | --- | --- |
-| HCCL 是什么、在 CANN 哪一层、API 如何分层 | [01_HCCL集合通信概述.md](/HCCL-HCOMM/reference/overview/hccl-overview.md) |
+| HCCL 是什么、在 CANN 哪一层、API 如何分层 | [HCCL 概述](/HCCL-HCOMM/reference/overview/hccl-overview.md) |
 | 有哪些算子和算法、怎么选 | 本文 |
-| 一次通信在硬件上怎么跑完（L0/L1/L2） | [03_L0L1L2分级通信实现原理.md](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md) |
-| 卡怎么连、层级怎么划分、配置文件怎么写 | [networking/](/HCCL-HCOMM/reference/topology/) |
-| 某个算法的原理、耗时公式、适用场景 | [algorithms/](/HCCL-HCOMM/reference/algorithms/) 各篇 |
-| 某个算子的语义、约束、真实代码结构 | [operators/](/HCCL-HCOMM/reference/operators/) 各篇 |
+| 一次通信在硬件上怎么跑完（L0/L1/L2） | [L0/L1/L2 分级原理](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md) |
+| 卡怎么连、层级怎么划分、配置文件怎么写 | [组网形态](/HCCL-HCOMM/reference/topology/) |
+| 某个算法的原理、耗时公式、适用场景 | [算法参考](/HCCL-HCOMM/reference/algorithms/) 各篇 |
+| 某个算子的语义、约束、真实代码结构 | [算子参考](/HCCL-HCOMM/reference/operators/) 各篇 |
 

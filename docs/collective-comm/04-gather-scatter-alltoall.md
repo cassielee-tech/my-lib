@@ -21,7 +21,7 @@
 
 ## 这一课在整条路线中的位置
 
-第 1 章的原语卡片在这里展开成完整推导，第 2 章的 Ring 两半场在这里各自独立成军。模型侧的对应叙事在 [《模型全景》第 1 章（并行通信总览）](/ai-basics/model-overview/01-from-model-to-collective-comm.md#_01-2-并行策略为什么产生通信) 与 [《训练与推理系统》第 5 章 MoE](/ai-basics/parallelism/01-moe-expert-parallel.md#_01-3-token-重排与-alltoall)——本章是它们的系统视角补全。
+第 1 章的原语卡片在这里展开成完整推导，第 2 章的 Ring 两半场在这里各自独立成军。模型侧的对应叙事在 [《模型全景》第 1 章（并行通信总览）](/ai-basics/model-overview/01-from-model-to-collective-comm.md#_01-2-并行策略为什么产生通信) 与 [《并行策略》第 1 章 MoE](/ai-basics/parallelism/01-moe-expert-parallel.md#_01-3-token-重排与-alltoall)——本章是它们的系统视角补全。
 
 ## 04-1｜AllGather：从分片到完整
 
@@ -58,7 +58,7 @@ $$
 | **FSDP** | forward/backward 取参数前 | 参数平时分片存着，用时 AG 展开成完整副本 |
 
 ::: tip TP+SP 的"一半魔法"
-Megatron 的 TP+SP 组合里，前向用 **AG**、反向用 **RS**（下一单元）——恰好把 AllReduce 拆成两半分别挂在前后向，通信量减半。这正是第 1 章恒等式在工程里的变现（详见 [大模型基础：并行通信总览](/ai-basics/model-overview/01-from-model-to-collective-comm.md#_01-2-并行策略为什么产生通信)）。
+Megatron 的 TP+SP 组合里，前向用 **AG**、反向用 **RS**（下一单元）——恰好把 AllReduce 拆成两半分别挂在前后向，通信量减半。这正是第 1 章恒等式在工程里的变现（详见 [《模型全景》第 1 章：并行通信总览](/ai-basics/model-overview/01-from-model-to-collective-comm.md#_01-2-并行策略为什么产生通信)）。
 :::
 
 ## 04-2｜ReduceScatter：规约后分着拿
@@ -189,7 +189,7 @@ A2A：定向搬运  ← MoE dispatch/combine / 布局互转（难在动态失衡
 
 ## 本章总结
 
-> 返回：[第 4 章首页](#)
+> 返回：[模块目录](../index.md)
 
 ### 把本章串成一条主线
 
@@ -240,7 +240,6 @@ Megatron TP+SP 组合中，前向用 AG、反向用 RS。设每层激活 512 MB�
 
 ---
 
-<!-- chapter-navigation -->
 
 ## 深度参考
 

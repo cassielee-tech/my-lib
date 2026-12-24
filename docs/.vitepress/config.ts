@@ -44,6 +44,12 @@ export default withMermaid(defineConfig({
   base: '/my-lib/',
   cleanUrls: true,
   lastUpdated: true,
+  // 不把非站点内容渲染成页面：public/ 内的源文件、本地草稿与未发布需求预调研
+  srcExclude: [
+    'public/**',
+    'note.md',
+    'reviews/01-requirements/26RP4/03-alltoallvc-graph-sym-aicpu-cache/**'
+  ],
   sitemap: {
     hostname: 'https://cassielee-tech.github.io/my-lib/'
   },
@@ -74,13 +80,14 @@ export default withMermaid(defineConfig({
   themeConfig: {
     nav: [
       { text: '首页', link: '/' },
+      { text: '学习路线', link: '/learning-path' },
       {
         text: 'AI基础',
         items: [
           { text: '专栏目录', link: '/ai-basics/' },
           { text: '模型全景', link: '/ai-basics/model-overview/' },
-          { text: '训练与推理系统', link: '/ai-basics/training-inference/' },
           { text: '单卡执行系统', link: '/ai-basics/single-card/' },
+          { text: '训练与推理系统', link: '/ai-basics/training-inference/' },
           { text: '并行策略', link: '/ai-basics/parallelism/' }
         ]
       },
@@ -89,8 +96,9 @@ export default withMermaid(defineConfig({
         text: '昇腾生态',
         items: [
           { text: '专栏目录', link: '/ascend-ecosystem/' },
+          { text: '昇腾平台（课程）', link: '/ascend-ecosystem/platform/' },
           { text: '产品全景', link: '/ascend-ecosystem/ascend-product-overview' },
-          { text: '昇腾平台', link: '/ascend-ecosystem/platform/' }
+          { text: '组网心智模型', link: '/ascend-ecosystem/ascend-network-mental-model' }
         ]
       },
       {
@@ -103,7 +111,6 @@ export default withMermaid(defineConfig({
         ]
       },
       { text: '实战复盘', link: '/reviews/' },
-      { text: '后端知识', link: '/backend-notes/' },
       { text: '工具与效率', link: '/tools/' },
       { text: '个人杂谈', link: '/personal/' }
     ],
@@ -115,10 +122,10 @@ export default withMermaid(defineConfig({
           items: [
             { text: '专栏目录', link: '/ai-basics/' },
             {
-              text: '模型全景（第 1-6 章）', collapsed: false,
+              text: '模型全景（第 1-6 章）', collapsed: true,
               items: [
                 { text: '导读', link: '/ai-basics/model-overview/' },
-                { text: '⚡ 速通版｜模型全景', link: '/ai-basics/model-overview/00-quickstart-part1' },
+                { text: '⚡ 速通版｜模型全景', link: '/ai-basics/model-overview/00-quickstart' },
                 { text: '第 1 章｜从模型到集合通信', link: '/ai-basics/model-overview/01-from-model-to-collective-comm' },
                 { text: '第 2 章｜张量、计算图与反向传播', link: '/ai-basics/model-overview/02-tensors-computation-graph-and-backprop' },
                 { text: '第 3 章｜模型输入', link: '/ai-basics/model-overview/03-model-input' },
@@ -128,10 +135,26 @@ export default withMermaid(defineConfig({
               ]
             },
             {
-              text: '训练与推理系统（第 1-6 章）', collapsed: false,
+              text: '单卡执行系统（第 1-8 章 + 专题）', collapsed: true,
+              items: [
+                { text: '导读', link: '/ai-basics/single-card/' },
+                { text: '⚡ 速通版｜单卡执行', link: '/ai-basics/single-card/00-quickstart' },
+                { text: '第 1 章｜全景与性能分析', link: '/ai-basics/single-card/01-overview-and-performance-analysis' },
+                { text: '第 2 章｜GPU/NPU 执行模型', link: '/ai-basics/single-card/02-gpu-and-npu-execution-model' },
+                { text: '第 3 章｜存储层次与数据搬运', link: '/ai-basics/single-card/03-memory-hierarchy-and-data-movement' },
+                { text: '第 4 章｜Kernel、Tiling 与流水线', link: '/ai-basics/single-card/04-kernel-tiling-and-pipeline' },
+                { text: '第 5 章｜FLOPs、带宽与 Roofline', link: '/ai-basics/single-card/05-flops-bandwidth-and-roofline' },
+                { text: '第 6 章｜Eager、计算图与图编译', link: '/ai-basics/single-card/06-eager-graph-and-graph-compilation' },
+                { text: '第 7 章｜Stream、Event 与异步执行', link: '/ai-basics/single-card/07-stream-event-and-async-execution' },
+                { text: '第 8 章｜数据类型、布局与融合', link: '/ai-basics/single-card/08-data-types-layout-and-fusion' },
+                { text: '专题｜2026 主流 AI 加速卡全景（选修）', link: '/ai-basics/single-card/mainstream-ai-accelerators' }
+              ]
+            },
+            {
+              text: '训练与推理系统（第 1-6 章）', collapsed: true,
               items: [
                 { text: '导读', link: '/ai-basics/training-inference/' },
-                { text: '⚡ 速通版｜训练与推理', link: '/ai-basics/training-inference/00-quickstart-part2' },
+                { text: '⚡ 速通版｜训练与推理', link: '/ai-basics/training-inference/00-quickstart' },
                 { text: '第 1 章｜训练循环', link: '/ai-basics/training-inference/01-training-loop' },
                 { text: '第 2 章｜训练显存与计算优化', link: '/ai-basics/training-inference/02-training-memory-and-compute-optimization' },
                 { text: '第 3 章｜推理与 KV Cache（选修）', link: '/ai-basics/training-inference/03-inference-and-kv-cache' },
@@ -141,35 +164,21 @@ export default withMermaid(defineConfig({
               ]
             },
             {
-              text: '单卡执行系统（第 1-8 章 + 专题）', collapsed: false,
-              items: [
-                { text: '导读', link: '/ai-basics/single-card/' },
-                { text: '⚡ 速通版｜单卡执行', link: '/ai-basics/single-card/00-quickstart-part1' },
-                { text: '第 1 章｜全景与性能分析', link: '/ai-basics/single-card/01-overview-and-performance-analysis' },
-                { text: '第 2 章｜GPU/NPU 执行模型', link: '/ai-basics/single-card/02-gpu-and-npu-execution-model' },
-                { text: '第 3 章｜存储层次与数据搬运', link: '/ai-basics/single-card/03-memory-hierarchy-and-data-movement' },
-                { text: '第 4 章｜Kernel、Tiling 与流水线', link: '/ai-basics/single-card/04-kernel-tiling-and-pipeline' },
-                { text: '第 5 章｜FLOPs、带宽与 Roofline', link: '/ai-basics/single-card/05-flops-bandwidth-and-roofline' },
-                { text: '第 6 章｜Eager、计算图与图编译', link: '/ai-basics/single-card/06-eager-graph-and-graph-compilation' },
-                { text: '第 7 章｜Stream、Event 与异步执行', link: '/ai-basics/single-card/07-stream-event-and-async-execution' },
-                { text: '第 8 章｜数据类型、布局与融合', link: '/ai-basics/single-card/08-data-types-layout-and-fusion' },
-                { text: '专题｜2026 主流 AI 加速卡全景', link: '/ai-basics/single-card/mainstream-ai-accelerators' }
-              ]
-            },
-            {
-              text: '并行策略（第 1-9 章）', collapsed: false,
+              text: '并行策略（第 1-9 章）', collapsed: true,
               items: [
                 { text: '导读', link: '/ai-basics/parallelism/' },
-                { text: '⚡ 速通版｜并行策略', link: '/ai-basics/parallelism/00-quickstart-part2' },
+                { text: '⚡ 速通版｜并行策略', link: '/ai-basics/parallelism/00-quickstart' },
                 { text: '第 1 章｜MoE 与 Expert Parallel', link: '/ai-basics/parallelism/01-moe-expert-parallel' },
                 { text: '第 2 章｜效率设计（选修）', link: '/ai-basics/parallelism/02-efficiency-design' },
                 { text: '第 3 章｜系统分析', link: '/ai-basics/parallelism/03-llm-system-analysis' },
+                { text: '先读｜集合通信 →', link: '/collective-comm/' },
                 { text: '第 4 章｜分布式基础', link: '/ai-basics/parallelism/04-distributed-basics' },
                 { text: '第 5 章｜数据并行与 DDP', link: '/ai-basics/parallelism/05-data-parallel-and-ddp' },
                 { text: '第 6 章｜Tensor Parallel', link: '/ai-basics/parallelism/06-tensor-parallel' },
                 { text: '第 7 章｜Pipeline Parallel', link: '/ai-basics/parallelism/07-pipeline-parallel' },
                 { text: '第 8 章｜Sequence/Context Parallel', link: '/ai-basics/parallelism/08-context-parallel' },
-                { text: '第 9 章｜ZeRO、FSDP 与混合并行', link: '/ai-basics/parallelism/09-zero-fsdp-and-hybrid-parallel' }
+                { text: '第 9 章｜ZeRO、FSDP 与混合并行', link: '/ai-basics/parallelism/09-zero-fsdp-and-hybrid-parallel' },
+                { text: '下一步｜昇腾生态 →', link: '/ascend-ecosystem/' }
               ]
             }
           ]
@@ -196,15 +205,20 @@ export default withMermaid(defineConfig({
           text: '昇腾生态',
           items: [
             { text: '专栏目录', link: '/ascend-ecosystem/' },
-            { text: '产品全景', link: '/ascend-ecosystem/ascend-product-overview' },
-            { text: '组网心智模型', link: '/ascend-ecosystem/ascend-network-mental-model' },
             {
-              text: '昇腾平台', collapsed: false,
+              text: '课程｜昇腾平台', collapsed: false,
               items: [
                 { text: '导读', link: '/ascend-ecosystem/platform/' },
                 { text: '第 0 章｜认识昇腾与 CANN', link: '/ascend-ecosystem/platform/00-intro-to-ascend-and-cann' },
                 { text: '第 1 章｜Runtime 与任务执行', link: '/ascend-ecosystem/platform/01-runtime-and-task-execution' },
-                { text: '第 2 章｜从 PyTorch 走向 HCCL', link: '/ascend-ecosystem/platform/02-from-pytorch-to-hccl' },
+                { text: '第 2 章｜从 PyTorch 走向 HCCL', link: '/ascend-ecosystem/platform/02-from-pytorch-to-hccl' }
+              ]
+            },
+            {
+              text: '参考资料', collapsed: false,
+              items: [
+                { text: '产品全景', link: '/ascend-ecosystem/ascend-product-overview' },
+                { text: '组网心智模型', link: '/ascend-ecosystem/ascend-network-mental-model' },
                 { text: '笔记｜CANN Learning Hub', link: '/ascend-ecosystem/platform/cann-learning-hub' }
               ]
             },
@@ -227,7 +241,7 @@ export default withMermaid(defineConfig({
         {
           text: 'AIE｜AI Engineering',
           items: [
-            { text: '专栏导览', link: '/HCCL-HCOMM/AIE/' },
+            { text: '导读', link: '/HCCL-HCOMM/AIE/' },
             { text: '0｜现状调研：CANN 集合通信的 AI 工程化版图', link: '/HCCL-HCOMM/AIE/00-cann-collective-comm-ai-engineering-landscape' },
             { text: '1｜HCCL 技能包：一键安装与使用指南', link: '/HCCL-HCOMM/AIE/01-hccl-skills-quickstart' },
             { text: 'HCCL & HCOMM →', link: '/HCCL-HCOMM/' }
@@ -238,20 +252,20 @@ export default withMermaid(defineConfig({
         {
           text: 'HCCL 与 HCOMM 源码学习',
           items: [
-            { text: '课程导学', link: '/HCCL-HCOMM/source-study/' },
-            { text: '0｜双仓全景与调用链旅程', link: '/HCCL-HCOMM/source-study/00-two-repos-overview-and-call-chain' },
-            { text: '1｜软件架构与六族 API', link: '/HCCL-HCOMM/source-study/01-software-architecture-and-six-api-families' },
+            { text: '导读', link: '/HCCL-HCOMM/source-study/' },
+            { text: '0｜双仓全景与一次 AllReduce 的旅程', link: '/HCCL-HCOMM/source-study/00-two-repos-overview-and-call-chain' },
+            { text: '1｜软件架构：分层、六族 API 与两仓边界', link: '/HCCL-HCOMM/source-study/01-software-architecture-and-six-api-families' },
             { text: '2｜控制面：通信域的一生', link: '/HCCL-HCOMM/source-study/02-control-plane-life-of-comm-domain' },
             { text: '3｜数据面：原语与资源', link: '/HCCL-HCOMM/source-study/03-data-plane-primitives-and-resources' },
-            { text: '4｜通信引擎与三引擎编排', link: '/HCCL-HCOMM/source-study/04-comm-engines-and-three-engine-orchestration' },
-            { text: '5｜算法与 selector', link: '/HCCL-HCOMM/source-study/05-algorithms-and-selector' },
+            { text: '4｜通信引擎：模型、瀑布与三引擎编排', link: '/HCCL-HCOMM/source-study/04-comm-engines-and-three-engine-orchestration' },
+            { text: '5｜集合通信算法与 selector 选择器', link: '/HCCL-HCOMM/source-study/05-algorithms-and-selector' },
             { text: '6｜AllReduce 调用链走读', link: '/HCCL-HCOMM/source-study/06-allreduce-call-chain-walkthrough' },
-            { text: '7｜executor 与 template', link: '/HCCL-HCOMM/source-study/07-executor-template' },
-            { text: '8｜资源地基与 dlsym', link: '/HCCL-HCOMM/source-study/08-resource-foundation-and-dlsym' },
-            { text: '9｜自定义算子七步流程', link: '/HCCL-HCOMM/source-study/09-custom-operator-seven-steps' },
-            { text: '10｜MC2 框架与官方样例', link: '/HCCL-HCOMM/source-study/10-mc2-framework-and-official-examples' },
-            { text: '11｜实战与第一个算子', link: '/HCCL-HCOMM/source-study/11-hands-on-first-operator' },
-            { text: '课程总结｜源码阅读地图', link: '/HCCL-HCOMM/source-study/summary-source-code-reading-map' },
+            { text: '7｜executor 与 template：执行机制', link: '/HCCL-HCOMM/source-study/07-executor-template' },
+            { text: '8｜资源地基与 dlsym 解耦', link: '/HCCL-HCOMM/source-study/08-resource-foundation-and-dlsym' },
+            { text: '9｜自定义算子开发：AI CPU 七步流程', link: '/HCCL-HCOMM/source-study/09-custom-operator-seven-steps' },
+            { text: '10｜MC2 自定义算子框架与官方样例', link: '/HCCL-HCOMM/source-study/10-mc2-framework-and-official-examples' },
+            { text: '11｜实战：examples 与第一个自定义算子', link: '/HCCL-HCOMM/source-study/11-hands-on-first-operator' },
+            { text: '课程总结｜HCCL 与 HCOMM 源码阅读地图', link: '/HCCL-HCOMM/source-study/summary-source-code-reading-map' },
             { text: 'HCCL 参考手册 →', link: '/HCCL-HCOMM/reference/' }
           ]
         }
@@ -275,11 +289,11 @@ export default withMermaid(defineConfig({
                   items: [
                     { text: '目录', link: '/HCCL-HCOMM/reference/operators/' },
                     { text: 'AllReduce', link: '/HCCL-HCOMM/reference/operators/all_reduce' },
-                    { text: 'AllGather', link: '/HCCL-HCOMM/reference/operators/all_gather' },
-                    { text: 'AllGatherV', link: '/HCCL-HCOMM/reference/operators/all_gather_v' },
                     { text: 'Reduce', link: '/HCCL-HCOMM/reference/operators/reduce' },
                     { text: 'ReduceScatter', link: '/HCCL-HCOMM/reference/operators/reduce_scatter' },
                     { text: 'ReduceScatterV', link: '/HCCL-HCOMM/reference/operators/reduce_scatter_v' },
+                    { text: 'AllGather', link: '/HCCL-HCOMM/reference/operators/all_gather' },
+                    { text: 'AllGatherV', link: '/HCCL-HCOMM/reference/operators/all_gather_v' },
                     { text: 'Broadcast', link: '/HCCL-HCOMM/reference/operators/broadcast' },
                     { text: 'Scatter', link: '/HCCL-HCOMM/reference/operators/scatter' },
                     { text: 'AlltoAll/V/VC', link: '/HCCL-HCOMM/reference/operators/all_to_all_v' },
@@ -293,6 +307,9 @@ export default withMermaid(defineConfig({
                   text: '算法参考', collapsed: true,
                   items: [
                     { text: '目录', link: '/HCCL-HCOMM/reference/algorithms/' },
+                    { text: '机制｜selector', link: '/HCCL-HCOMM/reference/algorithms/algo_selector' },
+                    { text: '机制｜组合', link: '/HCCL-HCOMM/reference/algorithms/algorithm-combinations' },
+                    { text: '机制｜分层矩阵', link: '/HCCL-HCOMM/reference/algorithms/hierarchical-matrix' },
                     { text: 'Ring', link: '/HCCL-HCOMM/reference/algorithms/ring' },
                     { text: 'Mesh/FullMesh', link: '/HCCL-HCOMM/reference/algorithms/fullmesh' },
                     { text: 'RHD（递归倍增）', link: '/HCCL-HCOMM/reference/algorithms/rhd-recursive-doubling' },
@@ -301,21 +318,18 @@ export default withMermaid(defineConfig({
                     { text: 'NB', link: '/HCCL-HCOMM/reference/algorithms/nb' },
                     { text: 'AHC', link: '/HCCL-HCOMM/reference/algorithms/ahc' },
                     { text: 'Pipeline', link: '/HCCL-HCOMM/reference/algorithms/pipeline' },
-                    { text: 'Pairwise', link: '/HCCL-HCOMM/reference/algorithms/pairwise' },
-                    { text: '机制｜selector', link: '/HCCL-HCOMM/reference/algorithms/algo_selector' },
-                    { text: '机制｜分层矩阵', link: '/HCCL-HCOMM/reference/algorithms/hierarchical-matrix' },
-                    { text: '机制｜组合', link: '/HCCL-HCOMM/reference/algorithms/algorithm-combinations' }
+                    { text: 'Pairwise', link: '/HCCL-HCOMM/reference/algorithms/pairwise' }
                   ]
                 },
                 {
                   text: '组网形态', collapsed: true,
                   items: [
                     { text: '目录', link: '/HCCL-HCOMM/reference/topology/' },
+                    { text: '单机内部', link: '/HCCL-HCOMM/reference/topology/intra-node' },
                     { text: 'RoCE 集群', link: '/HCCL-HCOMM/reference/topology/roce-cluster' },
                     { text: 'UB 超节点', link: '/HCCL-HCOMM/reference/topology/ub-supernode' },
                     { text: '多平面网络', link: '/HCCL-HCOMM/reference/topology/multi-plane-network' },
                     { text: '层次化混合组网', link: '/HCCL-HCOMM/reference/topology/hierarchical-hybrid-network' },
-                    { text: '单机内部', link: '/HCCL-HCOMM/reference/topology/intra-node' },
                     { text: '整机形态', link: '/HCCL-HCOMM/reference/topology/machine-forms' }
                   ]
                 },
@@ -323,12 +337,12 @@ export default withMermaid(defineConfig({
                   text: '协议与传输', collapsed: true,
                   items: [
                     { text: '目录', link: '/HCCL-HCOMM/reference/protocols/' },
-                    { text: 'HCCS/PCIe/SIO', link: '/HCCL-HCOMM/reference/protocols/hccs_pcie' },
-                    { text: 'RoCE/RDMA', link: '/HCCL-HCOMM/reference/protocols/roce_rdma' },
-                    { text: '对称内存', link: '/HCCL-HCOMM/reference/protocols/symmetric-memory' },
                     { text: 'UB_MEM', link: '/HCCL-HCOMM/reference/protocols/ub_mem' },
+                    { text: 'URMA', link: '/HCCL-HCOMM/reference/protocols/urma' },
+                    { text: 'RoCE/RDMA', link: '/HCCL-HCOMM/reference/protocols/roce_rdma' },
+                    { text: 'HCCS/PCIe/SIO', link: '/HCCL-HCOMM/reference/protocols/hccs_pcie' },
                     { text: 'UB 网络（CTP/RTP/UBoE）', link: '/HCCL-HCOMM/reference/protocols/ub-network' },
-                    { text: 'URMA', link: '/HCCL-HCOMM/reference/protocols/urma' }
+                    { text: '对称内存', link: '/HCCL-HCOMM/reference/protocols/symmetric-memory' }
                   ]
                 },
                 {
@@ -344,8 +358,8 @@ export default withMermaid(defineConfig({
                   items: [
                     { text: '目录', link: '/HCCL-HCOMM/reference/engines/' },
                     { text: 'AICPU_TS', link: '/HCCL-HCOMM/reference/engines/aicpu_ts' },
-                    { text: 'AIV', link: '/HCCL-HCOMM/reference/engines/aiv' },
                     { text: 'CCU', link: '/HCCL-HCOMM/reference/engines/ccu' },
+                    { text: 'AIV', link: '/HCCL-HCOMM/reference/engines/aiv' },
                     { text: 'Host CPU_TS', link: '/HCCL-HCOMM/reference/engines/host_cpu_ts' }
                   ]
                 },
@@ -365,13 +379,13 @@ export default withMermaid(defineConfig({
                     { text: 'EI 错误码全表', link: '/HCCL-HCOMM/reference/troubleshooting/ei-error-codes' },
                     { text: '案例目录', link: '/HCCL-HCOMM/reference/troubleshooting/cases/' },
                     { text: '案例｜精度', link: '/HCCL-HCOMM/reference/troubleshooting/cases/precision/' },
-                    { text: '案例｜建链', link: '/HCCL-HCOMM/reference/troubleshooting/cases/connection/' },
-                    { text: '案例｜整网', link: '/HCCL-HCOMM/reference/troubleshooting/cases/network/' },
                     { text: '案例｜coredump', link: '/HCCL-HCOMM/reference/troubleshooting/cases/coredump/' },
+                    { text: '案例｜AIC', link: '/HCCL-HCOMM/reference/troubleshooting/cases/aic/' },
+                    { text: '案例｜AIV', link: '/HCCL-HCOMM/reference/troubleshooting/cases/aiv/' },
                     { text: '案例｜资料配置', link: '/HCCL-HCOMM/reference/troubleshooting/cases/data-config/' },
                     { text: '案例｜拦截', link: '/HCCL-HCOMM/reference/troubleshooting/cases/intercept/' },
-                    { text: '案例｜AIC', link: '/HCCL-HCOMM/reference/troubleshooting/cases/aic/' },
-                    { text: '案例｜AIV', link: '/HCCL-HCOMM/reference/troubleshooting/cases/aiv/' }
+                    { text: '案例｜整网', link: '/HCCL-HCOMM/reference/troubleshooting/cases/network/' },
+                    { text: '案例｜建链', link: '/HCCL-HCOMM/reference/troubleshooting/cases/connection/' }
                   ]
                 },
                 {
@@ -386,8 +400,8 @@ export default withMermaid(defineConfig({
                   text: '运行与约束', collapsed: true,
                   items: [
                     { text: '目录', link: '/HCCL-HCOMM/reference/runtime-constraints/' },
-                    { text: '约束', link: '/HCCL-HCOMM/reference/runtime-constraints/constraints' },
                     { text: '环境变量', link: '/HCCL-HCOMM/reference/runtime-constraints/environment-variables' },
+                    { text: '约束', link: '/HCCL-HCOMM/reference/runtime-constraints/constraints' },
                     { text: '可靠性与安全', link: '/HCCL-HCOMM/reference/runtime-constraints/reliability-and-security' },
                     { text: '支持与构建', link: '/HCCL-HCOMM/reference/runtime-constraints/support-and-build' }
                   ]
@@ -409,7 +423,7 @@ export default withMermaid(defineConfig({
           items: [
             { text: '专栏目录', link: '/reviews/' },
             {
-              text: '模板与方法论', collapsed: false,
+              text: '模板与方法论', collapsed: true,
               items: [
                 { text: '复盘写作模板｜复盘手记', link: '/reviews/00-templates/review-writing-template' },
                 { text: 'SRS/SD 文档模板', link: '/reviews/00-templates/01-srs-sd-template' },
@@ -419,8 +433,9 @@ export default withMermaid(defineConfig({
               ]
             },
             {
-              text: '需求迭代', collapsed: false,
+              text: '需求迭代', collapsed: true,
               items: [
+                { text: '需求迭代总览', link: '/reviews/01-requirements/' },
                 {
                   text: '26RP4/01｜Reduce-64bit 分级算法', collapsed: true,
                   items: [
@@ -442,6 +457,7 @@ export default withMermaid(defineConfig({
                     { text: 'SE 设计', link: '/reviews/01-requirements/26RP4/02-allgatherv-reduce-zero-copy/03-se-design' },
                     { text: 'SRS/SD', link: '/reviews/01-requirements/26RP4/02-allgatherv-reduce-zero-copy/04-SRS_SD' },
                     { text: '经验总结', link: '/reviews/01-requirements/26RP4/02-allgatherv-reduce-zero-copy/09-lessons-learned' },
+                    { text: '脚本说明', link: '/reviews/01-requirements/26RP4/02-allgatherv-reduce-zero-copy/scripts/README' },
                     {
                       text: '实验报告', collapsed: true,
                       items: [
@@ -456,18 +472,21 @@ export default withMermaid(defineConfig({
               ]
             },
             {
-              text: '问题修复', collapsed: false,
+              text: '问题修复', collapsed: true,
               items: [
+                { text: '问题修复总览', link: '/reviews/02-issue-fixes/' },
                 { text: '01｜UBOE/UB_RTP 建链端口注入实战', link: '/reviews/02-issue-fixes/01-uboe-ub-rtp-port-injection-in-practice' },
                 {
                   text: '02｜HCCL aclgraph 零拷贝方案', collapsed: true,
                   items: [
+                    { text: '方案总览', link: '/reviews/02-issue-fixes/02-hccl-aclgraph-zero-copy/' },
                     { text: 'SE 设计', link: '/reviews/02-issue-fixes/02-hccl-aclgraph-zero-copy/03-se-design' }
                   ]
                 },
                 {
                   text: '03｜AICPU 对称内存 costmodel 适配', collapsed: true,
                   items: [
+                    { text: '材料总览', link: '/reviews/02-issue-fixes/03-aicpu-symmetric-memory-costmodel/' },
                     { text: '适配方案', link: '/reviews/02-issue-fixes/03-aicpu-symmetric-memory-costmodel/aicpu-symmetric-memory-costmodel-analysis' },
                     { text: '验证报告', link: '/reviews/02-issue-fixes/03-aicpu-symmetric-memory-costmodel/verification-report' },
                     { text: 'Checker 复现结论（00031）', link: '/reviews/02-issue-fixes/03-aicpu-symmetric-memory-costmodel/00031-checker-repro-conclusion-20261210' },
@@ -478,7 +497,7 @@ export default withMermaid(defineConfig({
               ]
             },
             {
-              text: '研讨笔记', collapsed: false,
+              text: '研讨笔记', collapsed: true,
               items: [
                 {
                   text: 'AllGather Selector 算法选择策略研究', collapsed: true,
@@ -486,7 +505,7 @@ export default withMermaid(defineConfig({
                     { text: '研究合集（决策树 · 代价模型 · Corner Case）', link: '/reviews/03-research-notes/allgather-selector-strategy/' },
                     { text: 'A5（950/960）AllGather 算子流程', link: '/reviews/03-research-notes/allgather-selector-strategy/a5-operator-flow-ownership-and-call-path' },
                     { text: 'AllGather 分级通信：机型与算法适配', link: '/reviews/03-research-notes/allgather-selector-strategy/allgather-hierarchical-comm-machine-and-algorithm-adaptation' },
-                    { text: 'tuner & costmodel', link: '/reviews/03-research-notes/allgather-selector-strategy/tuner&costmodel' }
+                    { text: 'tuner & costmodel', link: '/reviews/03-research-notes/allgather-selector-strategy/tuner-and-costmodel' }
                   ]
                 }
               ]
@@ -494,21 +513,31 @@ export default withMermaid(defineConfig({
           ]
         }
       ],
-      '/backend-notes/': [{ text: '后端知识', items: [{ text: '目录', link: '/backend-notes/' }] }],
+      '/backend-notes/': [{ text: '后端知识', items: [{ text: '专栏目录', link: '/backend-notes/' }] }],
       '/tools/': [
         {
           text: '工具与效率',
           items: [
-            { text: '目录', link: '/tools/' },
-            { text: 'VS Code + SSH + Jupyter', link: '/tools/vscode-remote-ssh-jupyter' },
-            { text: 'Linux 服务器常用命令速查', link: '/tools/linux-server-commands' },
-            { text: 'CANN 常用命令速查', link: '/tools/cann-commands' },
-            { text: 'Git 实用速查', link: '/tools/git-cheatsheet' },
-            { text: 'VS Code 快捷键速查', link: '/tools/vscode-shortcuts' },
-            { text: 'opencode 使用教程', link: '/tools/opencode-guide' },
-            { text: 'Ghostty 快捷键速查', link: '/tools/ghostty-shortcuts' },
-            { text: 'macOS 快捷键速查', link: '/tools/macos-shortcuts' },
-            { text: 'Vim 常用按键与技巧', link: '/tools/vim-keys-and-tips' }
+            { text: '专栏目录', link: '/tools/' },
+            {
+              text: '开发工作流', collapsed: false,
+              items: [
+                { text: 'VS Code + SSH + Jupyter', link: '/tools/vscode-remote-ssh-jupyter' },
+                { text: 'Linux 服务器常用命令速查', link: '/tools/linux-server-commands' },
+                { text: 'CANN 常用命令速查', link: '/tools/cann-commands' },
+                { text: 'Git 实用速查', link: '/tools/git-cheatsheet' },
+                { text: 'opencode 使用教程', link: '/tools/opencode-guide' }
+              ]
+            },
+            {
+              text: '快捷键速查', collapsed: true,
+              items: [
+                { text: 'VS Code 快捷键速查', link: '/tools/vscode-shortcuts' },
+                { text: 'Ghostty 快捷键速查', link: '/tools/ghostty-shortcuts' },
+                { text: 'macOS 快捷键速查', link: '/tools/macos-shortcuts' },
+                { text: 'Vim 常用按键与技巧', link: '/tools/vim-keys-and-tips' }
+              ]
+            }
           ]
         }
       ],
@@ -517,6 +546,7 @@ export default withMermaid(defineConfig({
           text: '个人杂谈',
           items: [
             { text: '专栏目录', link: '/personal/' },
+            { text: 'Now｜我在做什么', link: '/personal/now' },
             {
               text: '读书笔记',
               collapsed: true,

@@ -374,7 +374,7 @@ weak_alias(__HcclDlopen, HcclDlopen);     // 允许测试环境覆盖 dlopen 行
 3. **可测试性**：ST 仿真桩 `hccl_stub.cc` 只需覆盖外部符号（`HcclAllReduceInner`/`HcclGetRankSize` 全是桩），不依赖真实 hcomm；
 4. **编译可移植**：一份源码三代头文件环境（8.5/9.0/9.1）都能编。
 
-## 13. 思考题
+### 13. 思考题
 
 1. topoInfo 缓存 key 用 `AllReduce_<commName>` 而资源缓存 key 用 `algTag`（含算法名）——为什么粒度不同？
 2. 图模式非 CCU 不复用资源，为什么 CCU 例外？
@@ -407,6 +407,11 @@ weak_alias(__HcclDlopen, HcclDlopen);     // 允许测试环境覆盖 dlopen 行
 - [HCCL & HCOMM 软件架构简介（官方文档）](https://gitcode.com/cann/hccl/blob/master/docs/zh/architecture/architecture-brief.md)
 - [HCCL 性能分析：通信数据通路（usermem/hcclbuffer）](https://gitcode.com/cann/hccl/blob/master/docs/zh/user_guide/perf_analysis/perf_data_analysis.md)
 - [源码构建（官方文档）](https://gitcode.com/cann/hccl/blob/master/docs/zh/build/build.md)
+
+## 深度参考
+
+- [扩展机制](/HCCL-HCOMM/reference/extensions/)
+- [HCCL 概述](/HCCL-HCOMM/reference/overview/hccl-overview.md)
 
 ---
 

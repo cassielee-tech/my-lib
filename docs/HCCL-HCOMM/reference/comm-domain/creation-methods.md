@@ -2,7 +2,7 @@
 
 > **深度参考** · 前置阅读：[源码课程单元 2｜控制面：通信域的一生](/HCCL-HCOMM/source-study/02-control-plane-life-of-comm-domain.md)。本篇为参考手册体例，检索导向；事实基线见文首引用块。
 
-> 通信域创建是 HCCL 控制面的第一步。本文详解 [README.md §3](/HCCL-HCOMM/reference/comm-domain/) 的四种创建方式的**完整流程、参数与代码示例**。
+> 通信域创建是 HCCL 控制面的第一步。本文详解 [通信域 §3](/HCCL-HCOMM/reference/comm-domain/) 的四种创建方式的**完整流程、参数与代码示例**。
 >
 > 事实来源：`hccl/docs/zh/user_guide/api_comm_impl.md`（通信域管理权威）、`hcomm/docs/zh/api_ref/comm_mgr_c/`（各创建接口）、`hcomm/docs/zh/api_ref/comm_mgr_c/figures/`（流程图）。
 
@@ -28,7 +28,7 @@ HcclCommInitClusterInfo(rankTableFile, devId, &hcclComm);  // 初始化
 HcclCommDestroy(hcclComm);                       // 销毁
 ```
 
-> **要点**：rank table 的文件路径、权限须正确，且**在集群各 rank 保持一致**——HCCL 会在后续算子的参数面建链过程中做 rank table **一致性校验**，不满足则终止业务。rank table 配置详见 [../04_昇腾集群组网总览.md §4](/HCCL-HCOMM/reference/overview/cluster-networking-overview.md)。
+> **要点**：rank table 的文件路径、权限须正确，且**在集群各 rank 保持一致**——HCCL 会在后续算子的参数面建链过程中做 rank table **一致性校验**，不满足则终止业务。rank table 配置详见 [集群组网总览 §4](/HCCL-HCOMM/reference/overview/cluster-networking-overview.md)。
 
 ---
 
@@ -145,7 +145,7 @@ export HCCL_HOST_SOCKET_PORT_RANGE="auto"
 export HCCL_NPU_SOCKET_PORT_RANGE="auto"
 ```
 
-> 多进程会对资源开销、通信性能产生一定影响。各产品单卡多进程的支持与并发约束详见 [../reference/约束.md](/HCCL-HCOMM/reference/runtime-constraints/constraints.md)。
+> 多进程会对资源开销、通信性能产生一定影响。各产品单卡多进程的支持与并发约束详见 [约束](/HCCL-HCOMM/reference/runtime-constraints/constraints.md)。
 
 ---
 
@@ -168,5 +168,5 @@ export HCCL_NPU_SOCKET_PORT_RANGE="auto"
 - `hcomm/docs/zh/api_ref/comm_mgr_c/`：`HcclCommInitClusterInfo.md`、`HcclCommInitRootInfo.md`、`HcclGetRootInfo.md`、`HcclCommInitAll.md`、`HcclCreateSubCommConfig.md`、`HcclCommConfigInit.md`
 - `hccl/docs/zh/user_guide/hccl_env/`：`HCCL_IF_IP.md`、`HCCL_SOCKET_IFNAME.md`、`HCCL_SOCKET_FAMILY.md`、`HCCL_CONNECT_TIMEOUT.md`、`HCCL_HOST_SOCKET_PORT_RANGE.md`、`HCCL_NPU_SOCKET_PORT_RANGE.md`
 - 示例代码：`hcomm/examples/01_communicators/`（one_device_per_process / rank_table / per_pthread）
-- 关联：[README.md](/HCCL-HCOMM/reference/comm-domain/)、[config.md](/HCCL-HCOMM/reference/comm-domain/configuration.md)、[../04_昇腾集群组网总览.md](/HCCL-HCOMM/reference/overview/cluster-networking-overview.md)（rank table 配置）、[../debug/定位流程.md](/HCCL-HCOMM/reference/troubleshooting/troubleshooting-workflow.md)（创建失败诊断）
+- 关联：[通信域](/HCCL-HCOMM/reference/comm-domain/)、[配置](/HCCL-HCOMM/reference/comm-domain/configuration.md)、[集群组网总览](/HCCL-HCOMM/reference/overview/cluster-networking-overview.md)（rank table 配置）、[定位流程](/HCCL-HCOMM/reference/troubleshooting/troubleshooting-workflow.md)（创建失败诊断）
 

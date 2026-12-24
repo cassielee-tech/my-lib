@@ -146,7 +146,7 @@ flowchart LR
 
 ## 6. Profiling 实测形态
 
-L1 数据面在 Profiling 中表现为 **RDMASend + notify 组合**（`typical_op_behavior.md`，详见 [../03_L0L1L2分级通信实现原理.md §5](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md)）：
+L1 数据面在 Profiling 中表现为 **RDMASend + notify 组合**（`typical_op_behavior.md`，详见 [L0/L1/L2 分级原理 §5](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md)）：
 
 ![节点间 AllReduce](../../../public/images/cann/hccl/wiki/hierarchical/inter_allreduce.png)
 
@@ -162,11 +162,11 @@ L1 数据面在 Profiling 中表现为 **RDMASend + notify 组合**（`typical_o
 
 ## 7. CLOS 软件适配
 
-RoCE 经交换机 CLOS 组网，软件需适配（详见 [../networking/RoCE集群.md](/HCCL-HCOMM/reference/topology/roce-cluster.md)）：
+RoCE 经交换机 CLOS 组网，软件需适配（详见 [RoCE 集群](/HCCL-HCOMM/reference/topology/roce-cluster.md)）：
 
 | 适配 | 说明 |
 | --- | --- |
-| **多端口 / 多 Jetty** | 每卡多网口，`MultiJetty`/`MultiLink` 算法名后缀（见 [../networking/多平面网络.md](/HCCL-HCOMM/reference/topology/multi-plane-network.md)） |
+| **多端口 / 多 Jetty** | 每卡多网口，`MultiJetty`/`MultiLink` 算法名后缀（见 [多平面网络](/HCCL-HCOMM/reference/topology/multi-plane-network.md)） |
 | **Z 轴绕路** | 交换机拥塞时绕路：`detour_rules.cc`/`detour_service.cc`（hcomm rank_graph_builder）+ `*_Z_axis_detour` 模板 |
 | **多 QP** | `HCCL_RDMA_QPS_PER_CONNECTION`、`HCCL_MULTI_QP_THRESHOLD` 控制每连接 QP 数 |
 | **负载均衡** | `QpInfo.lbValue`（支持负载均衡 lbmax>0 的网卡才更新） |
@@ -212,5 +212,5 @@ RoCE 经交换机 CLOS 组网，软件需适配（详见 [../networking/RoCE集�
 - `hccl/docs/zh/user_guide/perf_analysis/typical_op_behavior.md`：RDMASend Profiling 形态
 - `hccl/docs/zh/user_guide/hccl_env/`：`HCCL_RDMA_*` 系列调优环境变量
 - `hccl/docs/zh/user_guide/fault_diagnosis/`：RDMA 建链/链路故障诊断错误码
-- 关联：[README.md](/HCCL-HCOMM/reference/protocols/)（通信方式总览）、[ub_network.md](/HCCL-HCOMM/reference/protocols/ub-network.md)（UB 网络语义对比）、[../networking/RoCE集群.md](/HCCL-HCOMM/reference/topology/roce-cluster.md)（RoCE 组网）、[../engine/aicpu_ts.md](/HCCL-HCOMM/reference/engines/aicpu_ts.md)
+- 关联：[协议与传输](/HCCL-HCOMM/reference/protocols/)（通信方式总览）、[UB 网络](/HCCL-HCOMM/reference/protocols/ub-network.md)（UB 网络语义对比）、[RoCE 集群](/HCCL-HCOMM/reference/topology/roce-cluster.md)（RoCE 组网）、[AICPU_TS](/HCCL-HCOMM/reference/engines/aicpu_ts.md)
 

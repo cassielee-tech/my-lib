@@ -8,7 +8,7 @@
 >
 > **主线案例**：需求 AR20260930049502（Reduce 算子 64bit/PROD 两级分级算法）。理论是通用的，案例是本需求独有的沉淀。
 >
-> **配套交付物**（与本篇同目录）：《[02-前置知识](02-prerequisites.md)》（小白版理论向导）、《[03-SE设计](03-se-design.md)》（SE 串讲版设计）、《[04-SRS_SD](04-SRS_SD.md)》（SRS/SD 全文）、`05-STC.xlsx`（用例台账 58 条）、`06-srs-sd-review.xlsx`（评审记录 9 条）、`07-code-review-pr3755.xlsx`（代码评审 20 条）、《[08-问题对齐](08-issue-alignment-dpu-reduce-non-root-output-buffer.md)》、《[09-经验总结](09-lessons-learned.md)》、`scripts/`（UT/ST/Checker/NPU 一键脚本）。xlsx 台账与脚本从仓库对应目录下载。
+> **配套交付物**（与本篇同目录）：《[02-前置知识](02-prerequisites.md)》（小白版理论向导）、《[03-SE设计](03-se-design.md)》（SE 串讲版设计）、《[04-SRS_SD](04-SRS_SD.md)》（SRS/SD 全文）、`05-STC.xlsx`（用例台账 58 条）、`06-srs-sd-review.xlsx`（评审记录 9 条）、`07-code-review-pr3755.xlsx`（代码评审 20 条）、《[08-问题对齐](08-issue-alignment-dpu-reduce-non-root-output-buffer.md)》、《[09-经验总结](09-lessons-learned.md)》、《[脚本说明](scripts/README.md)》（UT/ST/Checker/NPU 一键脚本）。xlsx 台账与脚本从仓库对应目录下载。
 
 ---
 
@@ -287,4 +287,4 @@ UT 首版 7/7 里 UT-5 段错误（SIOF）：`REGISTER_ALG_ATTRS` 的全局 ctor
 
 ---
 
-[返回实践总结 →](index.md) · [返回实战复盘 →](/reviews/)
+[返回实战复盘 →](/reviews/) · [进入下一个需求（26RP4/02） →](../02-allgatherv-reduce-zero-copy/)

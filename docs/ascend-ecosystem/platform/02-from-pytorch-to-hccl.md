@@ -12,19 +12,20 @@
 
 ## 本章单元
 
-- **0-0（约 15 分钟）**：[torch_npu：框架与 CANN 之间的桥](#_0-0-torch-npu-框架与-cann-之间的桥)
-- **0-1（约 15 分钟）**：[torch.distributed 的门面：ProcessGroup](#_0-1-torch-distributed-的门面-processgroup)
-- **0-2（约 15 分钟）**：[Stream 与 Notify 的桥接](#_0-2-stream-与-notify-的桥接)
-- **0-3（约 15 分钟）**：[一次 AllReduce 的完整旅程](#_0-3-一次-allreduce-的完整旅程)
+- **2-0（约 15 分钟）**：[torch_npu：框架与 CANN 之间的桥](#_2-0-torch-npu-框架与-cann-之间的桥)
+- **2-1（约 15 分钟）**：[torch.distributed 的门面：ProcessGroup](#_2-1-torch-distributed-的门面-processgroup)
+- **2-2（约 15 分钟）**：[Stream 与 Notify 的桥接](#_2-2-stream-与-notify-的桥接)
+- **2-3（约 15 分钟）**：[一次 AllReduce 的完整旅程](#_2-3-一次-allreduce-的完整旅程)
 - **本章总结**：[追踪一次计算与集合通信的交汇点](#本章总结)
 
 ## 这一章在整条路线中的位置
 
 ```text
-《并行策略》：并行策略为什么产生通信（需求侧）
-《昇腾与 HCCL》昇腾篇第 0-1 章：CANN 分层与 Runtime 执行模型（平台地基）
+AI基础：并行策略第 1-3 章 → 集合通信 → 并行策略第 4-9 章（DP/TP 为什么产生通信）
+          ↓
+《昇腾平台》第 0、1 章：CANN 分层与 Runtime 执行模型（平台地基）
         ↓
-本章：框架调用链——torch_npu / ProcessGroup / Stream 三座桥（缝合处）
+本章：框架调用链——torch_npu / ProcessGroup / Stream 三座桥（缝合处） ← 你在这里
         ↓
 HCCL 源码 6：AllReduce 在通信库内部的下潜（供给侧）
 ```
@@ -33,9 +34,9 @@ HCCL 源码 6：AllReduce 在通信库内部的下潜（供给侧）
 
 ---
 
-[开始单元 0-0 →](#_0-0-torch-npu-框架与-cann-之间的桥)
+[开始单元 2-0 →](#_2-0-torch-npu-框架与-cann-之间的桥)
 
-## 0-0｜torch_npu：框架与 CANN 之间的桥
+## 2-0｜torch_npu：框架与 CANN 之间的桥
 
 ::: info 本单元目标
 读完后，你能够说出 **torch_npu 的三件注册（设备、算子、流/事件）与 `y = a + b` 的完整计算路径**，并对照 CUDA 生态说出每个组件的对应物。
@@ -111,9 +112,9 @@ AI Core 执行
 
 ---
 
-下一单元将进入 **03-2：torch.distributed 的门面：ProcessGroup**。
+下一单元将进入 **2-1：torch.distributed 的门面：ProcessGroup**。
 
-## 0-1｜torch.distributed 的门面：ProcessGroup
+## 2-1｜torch.distributed 的门面：ProcessGroup
 
 ::: info 本单元目标
 读完后，你能够说出 **torch.distributed 的四层结构、`init_process_group(backend="hccl")` 背后发生的三步、`dist.all_reduce` 的下降路径**——从框架 API 一路到 HCCL 入口。
@@ -184,9 +185,9 @@ HcclAllReduce(dst, src, count, dtype, op, comm, stream)   # HCCL 入口
 
 ---
 
-下一单元将进入 **03-3：Stream 与 Notify 的桥接**。
+下一单元将进入 **2-2：Stream 与 Notify 的桥接**。
 
-## 0-2｜Stream 与 Notify 的桥接
+## 2-2｜Stream 与 Notify 的桥接
 
 ::: info 本单元目标
 读完后，你能够说出 **框架流怎样传进 HCCL、Event 与 Notify 各管哪一层同步、通信计算重叠的完整闭环**——两个世界的异步体系如何缝合。
@@ -249,9 +250,9 @@ DDP 的选择是后者：反向 hook 触发时把桶的 AllReduce 发到通信�
 
 ---
 
-下一单元将进入 **03-4：一次 AllReduce 的完整旅程**。
+下一单元将进入 **2-3：一次 AllReduce 的完整旅程**。
 
-## 0-3｜一次 AllReduce 的完整旅程
+## 2-3｜一次 AllReduce 的完整旅程
 
 ::: info 本单元目标
 读完后，你能够**独立追踪 `dist.all_reduce` 从 DDP 的 backward hook 到 HCCL 入口的每一步**，说出每层职责与源码地图，为 HCCL 源码 6 的下潜做好准备。
@@ -273,7 +274,7 @@ DDP 的选择是后者：反向 hook 触发时把桶的 AllReduce 发到通信�
 ② dist.all_reduce(bucket, op=SUM)          # Python（c10d）
         ↓
 ③ ProcessGroupHCCL::allreduce              # 检查 dtype/contiguous/设备
-   取流：当前流或通信流（03-3 的缝合线）
+   取流：当前流或通信流（2-2 的缝合线）
         ↓
 ④ HcclAllReduce(dst, src, count, dtype,    # HCCL 入口：comm + stream
                 op, comm, stream)
@@ -337,21 +338,21 @@ DDP 的选择是后者：反向 hook 触发时把桶的 AllReduce 发到通信�
                     （第 1 章）             → transport → 引擎（HCCL 源码 4-7）
 ```
 
-上半段（计算路径）由 03-1 铺设，下半段（通信路径）由 03-2/03-3 铺设，03-4 把两段在**同一条 Stream 时间线**上缝合——这就是"计算与集合通信的交汇点"的准确含义。
+上半段（计算路径）由 2-0 铺设，下半段（通信路径）由 2-1/2-2 铺设，2-3 把两段在**同一条 Stream 时间线**上缝合——这就是"计算与集合通信的交汇点"的准确含义。
 
 ### 必须带走的概念清单
 
 | 概念 | 一句话 | 出处 |
 | --- | --- | --- |
-| 三件注册 | 设备、算子、流/事件——torch_npu 的桥 | 03-1 |
-| dispatcher | 按设备键路由，框架不感知后端 | 03-1 |
-| op-plugin | aten 语义 → aclnn 两段式的翻译层 | 03-1 |
-| 四层结构 | Python → c10d → ProcessGroup → 后端实现 | 03-2 |
-| init 三步 | 签到 → 建 PG → 建通信域（HcclComm） | 03-2 |
-| 职责分界线 | 框架管"何时/对谁/哪条流"，HCCL 管"怎么跑" | 03-2 |
-| 流的缝合线 | torch.npu.Stream = aclrtStream = stream 参数 | 03-3 |
-| Event vs Notify | 框架层流间依赖 vs 库内跨设备握手 | 03-3 |
-| 六站时序 | hook → dist → PGHCCL → 入口 → 库内 → 挂流返回 | 03-4 |
+| 三件注册 | 设备、算子、流/事件——torch_npu 的桥 | 2-0 |
+| dispatcher | 按设备键路由，框架不感知后端 | 2-0 |
+| op-plugin | aten 语义 → aclnn 两段式的翻译层 | 2-0 |
+| 四层结构 | Python → c10d → ProcessGroup → 后端实现 | 2-1 |
+| init 三步 | 签到 → 建 PG → 建通信域（HcclComm） | 2-1 |
+| 职责分界线 | 框架管"何时/对谁/哪条流"，HCCL 管"怎么跑" | 2-1 |
+| 流的缝合线 | torch.npu.Stream = aclrtStream = stream 参数 | 2-2 |
+| Event vs Notify | 框架层流间依赖 vs 库内跨设备握手 | 2-2 |
+| 六站时序 | hook → dist → PGHCCL → 入口 → 库内 → 挂流返回 | 2-3 |
 
 ### 章节自检清单
 
@@ -361,7 +362,7 @@ DDP 的选择是后者：反向 hook 触发时把桶的 AllReduce 发到通信�
 
 ### 与主线的接口
 
-本章是 **HCCL 开发主线全部主线材料的收官**：模型全景 → 训练与推理系统 → 单卡执行系统 → 并行策略 → 集合通信 → 昇腾平台与调用链——需求侧（为什么通信）与供给侧（怎么实现）在本章会师。
+本章是 **HCCL 开发主线理论材料的收官**：模型全景 → 单卡执行系统 → 训练与推理系统 → 并行策略（1-3 章）→ 集合通信 → 并行策略（4-9 章）→ 昇腾平台与调用链——需求侧（为什么通信）与供给侧（怎么实现）在本章会师。
 
 下一步的两个方向：
 
@@ -375,3 +376,11 @@ DDP 的选择是后者：反向 hook 触发时把桶的 AllReduce 发到通信�
 - [昇腾社区：PyTorch 框架适配](https://www.hiascend.com/cn/developer/software/ai-frameworks/pytorch)
 - [《模型全景》01-3：从 PyTorch 调用到 HCCL（模型视角）](/ai-basics/model-overview/01-from-model-to-collective-comm.md#_01-3-从-pytorch-调用到-hccl)
 - [《并行策略》第 4-5 章：分布式基础与 DDP](/ai-basics/parallelism/04-distributed-basics.md)
+
+---
+
+## 深度参考
+
+- [HCCL 参考手册｜ACL Graph 图捕获](/HCCL-HCOMM/reference/execution-modes/acl-graph-capture.md)
+- [HCCL 参考手册｜框架集成](/HCCL-HCOMM/reference/execution-modes/framework-integration.md)
+- [HCCL 源码 6：AllReduce 调用链走读](../../HCCL-HCOMM/source-study/06-allreduce-call-chain-walkthrough.md)

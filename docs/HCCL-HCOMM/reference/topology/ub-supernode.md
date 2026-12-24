@@ -93,7 +93,7 @@ CCU（Collective Communication Unit，集合通信加速单元）是**位于 IO 
 | **通信语义** | 网络语义（UB_MEM 为内存语义） | 网络语义 |
 | **通道实体** | **UB Jetty** 连接 | RoCE QP / UB Jetty |
 | **可选算法** | Ring、HD、Pipeline、NHR、NHR_V1、NB、AHC、AHC_BROKE、Star | **Ring、HD、NHR、NB**（+ AG/RS 的 Pipeline，**仅单算子模式且开启零拷贝**） |
-| **默认算法** | 见 [roce_cluster.md §5.2](/HCCL-HCOMM/reference/topology/roce-cluster.md) | **代码 default 分支选 NHR**（`scatter.cc` `SetAlgoLevel2` 注释"Level2默认选择NHR算法"）；HCCL_ALGO.md 口径：超节点个数 <8 且非 2 幂 → Ring，其他 → H-D_R |
+| **默认算法** | 见 [RoCE 集群 §5.2](/HCCL-HCOMM/reference/topology/roce-cluster.md) | **代码 default 分支选 NHR**（`scatter.cc` `SetAlgoLevel2` 注释"Level2默认选择NHR算法"）；HCCL_ALGO.md 口径：超节点个数 <8 且非 2 幂 → Ring，其他 → H-D_R |
 | **可否配置** | ✅ `HCCL_ALGO` level1 | ✅ `HCCL_ALGO` level2；但 **L1 配 AHC 时 L2 自动采用 AHC，显式配置不生效** |
 | **产品支持** | A3、950PR&950DT | **仅 Atlas A3** |
 | **展开模式** | 任意 | **需 AI_CPU 展开模式**（`HCCL_OP_EXPANSION_MODE`） |
@@ -145,7 +145,7 @@ flowchart TB
 | **核心机制** | 基于拓扑重新分组 → 求分组数的**最小公倍数 LCM**，切成 **LCM × G** 份 → 组内并行 ReduceScatter → 划分**"逻辑同号卡"** → 逻辑同号卡间 AllReduce → 组内 AllGather |
 | **L2 联动** | **L1 配置 AHC 时，L2 自动采用 AHC，显式配置的其他 L2 算法不生效** |
 
-详见 [../algorithms/ahc.md](/HCCL-HCOMM/reference/algorithms/ahc.md)。
+详见 [AHC](/HCCL-HCOMM/reference/algorithms/ahc.md)。
 
 ## 5. 借轨通信（L2 可靠性机制）
 
@@ -308,8 +308,8 @@ export HCCL_LOGIC_SUPERPOD_ID=super_pod_id_1
 - `hcomm/src/coll_communicator_mgr/rank_graph/rank_graph_builder/updater_for_64_plus_1.cc`：非对称超节点的 RankGraph 更新
 - `hccl/src/common/alg_type.h:66-73`：`AlgTypeLevel2` 枚举
 - `hccl/src/ops/op_common/inc/alg_param.h:253-264`：超节点建模字段
-- [04_昇腾集群组网总览.md](/HCCL-HCOMM/reference/overview/cluster-networking-overview.md)：RankGraph 模型与配置映射
-- [roce_cluster.md](/HCCL-HCOMM/reference/topology/roce-cluster.md)：L1 的 RoCE 实现；[hierarchical.md](/HCCL-HCOMM/reference/topology/hierarchical-hybrid-network.md)：多级嵌套
-- [../algorithms/ahc.md](/HCCL-HCOMM/reference/algorithms/ahc.md)、[../algorithms/nhr.md](/HCCL-HCOMM/reference/algorithms/nhr.md)
-- [../03_L0L1L2分级通信实现原理.md](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md)：L2 的算法/引擎/可靠性
+- [集群组网总览](/HCCL-HCOMM/reference/overview/cluster-networking-overview.md)：RankGraph 模型与配置映射
+- [RoCE 集群](/HCCL-HCOMM/reference/topology/roce-cluster.md)：L1 的 RoCE 实现；[层次化混合组网](/HCCL-HCOMM/reference/topology/hierarchical-hybrid-network.md)：多级嵌套
+- [AHC](/HCCL-HCOMM/reference/algorithms/ahc.md)、[NHR](/HCCL-HCOMM/reference/algorithms/nhr.md)
+- [L0/L1/L2 分级原理](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md)：L2 的算法/引擎/可靠性
 

@@ -154,9 +154,9 @@ flowchart TB
 
 | 承载通路 | 引擎 | 协议 | 产品 |
 | --- | --- | --- | --- |
-| **URMA** | AIV / AICPU | 基于 UB 总线（见 [urma.md](/HCCL-HCOMM/reference/protocols/urma.md)） | 950PR&950DT |
-| **UB Memory** | AIV | UB_MEM（见 [ub_mem.md](/HCCL-HCOMM/reference/protocols/ub_mem.md)） | 950PR&950DT |
-| **HCCS + SDMA** | — | HCCS（见 [hccs_pcie.md](/HCCL-HCOMM/reference/protocols/hccs_pcie.md)） | Atlas A3 |
+| **URMA** | AIV / AICPU | 基于 UB 总线（见 [URMA](/HCCL-HCOMM/reference/protocols/urma.md)） | 950PR&950DT |
+| **UB Memory** | AIV | UB_MEM（见 [UB_MEM](/HCCL-HCOMM/reference/protocols/ub_mem.md)） | 950PR&950DT |
+| **HCCS + SDMA** | — | HCCS（见 [HCCS/PCIe/SIO](/HCCL-HCOMM/reference/protocols/hccs_pcie.md)） | Atlas A3 |
 | **RDMA / xDMA / MTE** | AICore（SHMEM 库） | RoCE / UB | SHMEM 库（A2/A3/950） |
 
 ---
@@ -183,5 +183,5 @@ flowchart TB
 - `shmem/README.md`：SHMEM 特性、通信通路、代码结构
 - `shmem/docs/glossary.md`：对称内存术语（PE/Team/RMA/AMO/SO/CC/MO、MTE/SDMA/UDMA/RDMA、D2D/gm2gm/ub2gm）
 - `shmem/docs/principles/init_finalize.md`：初始化与对称堆建立流程
-- 关联：[README.md](/HCCL-HCOMM/reference/protocols/)（通信方式总览）、[urma.md](/HCCL-HCOMM/reference/protocols/urma.md)、[ub_mem.md](/HCCL-HCOMM/reference/protocols/ub_mem.md)、[hccs_pcie.md](/HCCL-HCOMM/reference/protocols/hccs_pcie.md)、[../engine/aiv.md](/HCCL-HCOMM/reference/engines/aiv.md)
+- 关联：[协议与传输](/HCCL-HCOMM/reference/protocols/)（通信方式总览）、[URMA](/HCCL-HCOMM/reference/protocols/urma.md)、[UB_MEM](/HCCL-HCOMM/reference/protocols/ub_mem.md)、[HCCS/PCIe/SIO](/HCCL-HCOMM/reference/protocols/hccs_pcie.md)、[AIV](/HCCL-HCOMM/reference/engines/aiv.md)
 

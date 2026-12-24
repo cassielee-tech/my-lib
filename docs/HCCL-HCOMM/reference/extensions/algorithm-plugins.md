@@ -259,5 +259,5 @@ extern "C" const HcclAlgoPluginAlgEntry* HcclAlgoPluginQueryEntries(int* count);
 - `hccl/docs/zh/rfcs/0002-HCCL-ALGO-Plugin.md`：HCCL-ALGO-Plugin RFC（本文主要来源，起始 2026-05-29，PR 1285，Issue 126）
 - `hccl/src/算法插件.md/`：Plugin 管理器实现
 - `hccl/experimental/eco_system/算法插件.md/`：算法插件生态示例
-- 关联：[README.md](/HCCL-HCOMM/reference/extensions/)（扩展机制总览）、[mc2_and_rfc.md](/HCCL-HCOMM/reference/extensions/mc2_and_rfc.md)（MC2 框架与 RFC 演进）、[../algorithms/algo_selector.md](/HCCL-HCOMM/reference/algorithms/algo_selector.md)（原有算法选择器）
+- 关联：[扩展机制](/HCCL-HCOMM/reference/extensions/)（扩展机制总览）、[MC2 与 RFC](/HCCL-HCOMM/reference/extensions/mc2_and_rfc.md)（MC2 框架与 RFC 演进）、[selector](/HCCL-HCOMM/reference/algorithms/algo_selector.md)（原有算法选择器）
 

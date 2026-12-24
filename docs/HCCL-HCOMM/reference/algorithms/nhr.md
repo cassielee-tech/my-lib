@@ -180,6 +180,6 @@ export HCCL_ALGO="not(parallel{mesh,nhr})"    # 禁用该组合
 - `hccl/docs/zh/user_guide/hccl_env/HCCL_ALGO.md`、`inter_server_algo_support.md`、`inter_superpod_algo_support.md`
 - `hcomm/src/legacy/ascend910/algorithm/base/alg_template/nonuniform_hierarchical_ring_base.h`：NHR 基类实现
 - `hccl/src/ops/op_common/algorithm/template/wrapper/dpu_alg_nhr_opt_wrapper.cc`：950 NHR 优化
-- [hdr.md](/HCCL-HCOMM/reference/algorithms/rhd-recursive-doubling.md)：NHR 改进的对象；[nb.md](/HCCL-HCOMM/reference/algorithms/nb.md)：同为对数复杂度的另一自研路线
-- [algo_level_matrix.md](/HCCL-HCOMM/reference/algorithms/hierarchical-matrix.md)：L1/L2 默认选择与产品支持度
+- [RHD（递归倍增）](/HCCL-HCOMM/reference/algorithms/rhd-recursive-doubling.md)：NHR 改进的对象；[NB](/HCCL-HCOMM/reference/algorithms/nb.md)：同为对数复杂度的另一自研路线
+- [分层矩阵](/HCCL-HCOMM/reference/algorithms/hierarchical-matrix.md)：L1/L2 默认选择与产品支持度
 

@@ -123,7 +123,7 @@ broadcast/
 | 要点 | 说明 |
 | --- | --- |
 | **910 路径模板覆盖全部算法族** | `temp_broadcast/` 9 个模板：`broadcast_oneshot`（一步直达）、`broadcast_ring`、`broadcast_star`、`broadcast_nb`、`broadcast_nb_binary`（NB 二叉变体）、`broadcast_nhr`、`broadcast_nhr_oneshot`、`broadcast_nhr_v1`、`bcast_recursive_halvingdoubling` |
-| **Star 算法的两个落点之一** | `broadcast_star.cc`——官方 Star 文档即**以 Broadcast 为例**讲解（"根节点 Root 利用星型拓扑从其他各节点收集数据"），见 [../algorithms/star.md](/HCCL-HCOMM/reference/algorithms/star.md) |
+| **Star 算法的两个落点之一** | `broadcast_star.cc`——官方 Star 文档即**以 Broadcast 为例**讲解（"根节点 Root 利用星型拓扑从其他各节点收集数据"），见 [Star](/HCCL-HCOMM/reference/algorithms/star.md) |
 | **无归约语义** | 纯数据分发，模板不含 `_reduce_`；耗时公式无 γ 项 |
 | **CCU_MS 支持** | Broadcast 是 CCU_MS 模式支持的 5 个算子之一（Broadcast/Reduce/AllReduce/ReduceScatter/AllGather），仅单机场景 |
 | **AIV 支持** | Broadcast 在 AIV 展开模式的支持列表内 |
@@ -142,7 +142,7 @@ broadcast/
 | L1 算法约束 | 无特殊限制 | **仅 Ring/NHR/NB**（其余重定向为 Ring） |
 | op_graph | ✅ `broadcast_proto.cc` | ❌ 无 |
 
-详见 [scatter.md](/HCCL-HCOMM/reference/operators/scatter.md)。
+详见 [Scatter](/HCCL-HCOMM/reference/operators/scatter.md)。
 
 ## 9. 上层消费方
 
@@ -162,6 +162,6 @@ broadcast/
 - `hccl/docs/zh/user_guide/coll_algo_intro/NHR.md`：Broadcast = Scatter + AllGather 耗时公式
 - `hccl/src/ops/broadcast/`：950/A5 路径实现
 - `hcomm/src/legacy/ascend910/algorithm/base/alg_template/temp_broadcast/`：910/A2/A3 路径 9 个模板
-- [scatter.md](/HCCL-HCOMM/reference/operators/scatter.md)：镜像算子；[../algorithms/star.md](/HCCL-HCOMM/reference/algorithms/star.md)
-- 算法详解：[../algorithms/](/HCCL-HCOMM/reference/algorithms/)；层级原理：[../03_L0L1L2分级通信实现原理.md](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md)
+- [Scatter](/HCCL-HCOMM/reference/operators/scatter.md)：镜像算子；[Star](/HCCL-HCOMM/reference/algorithms/star.md)
+- 算法详解：[算法参考](/HCCL-HCOMM/reference/algorithms/)；层级原理：[L0/L1/L2 分级原理](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md)
 

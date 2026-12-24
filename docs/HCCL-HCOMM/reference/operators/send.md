@@ -153,6 +153,6 @@ send/
 - `hccl/src/common/alg_parse.cc:23,894,1029`：`Dpu` 前缀与 `OpExecuteConfig::HOSTCPU` 映射
 - `hcomm/include/hcomm_res_defs.h`：`EndpointLocType`（DEVICE=0 / HOST=1）
 - `hcomm/include/hccl/hccl_rank_graph.h`：`HcclRankGraphGetLinks` 与 `EndpointDesc`
-- [recv.md](/HCCL-HCOMM/reference/operators/recv.md)：配对的接收算子；[batch_send_recv.md](/HCCL-HCOMM/reference/operators/batch_send_recv.md)：异步批量版本
-- 层级原理：[../03_L0L1L2分级通信实现原理.md](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md)
+- [Recv](/HCCL-HCOMM/reference/operators/recv.md)：配对的接收算子；[BatchSendRecv](/HCCL-HCOMM/reference/operators/batch_send_recv.md)：异步批量版本
+- 层级原理：[L0/L1/L2 分级原理](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md)
 

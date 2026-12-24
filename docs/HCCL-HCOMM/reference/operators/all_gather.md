@@ -55,7 +55,7 @@ HcclResult HcclAllGather(void *sendBuf, void *recvBuf, uint64_t sendCount, HcclD
 > 图源：`hccl/docs/zh/user_guide/coll_algo_intro/figures/allgather_hierarchical_flow.png`
 > 官方说明：AllGather 算子要求**第 i 个 rank 的输入数据出现在结果的第 i 个位置上**，为了保证 Server 间通信数据块的连续性，首先在 Server 内执行 AllGather，再在 Server 间执行。
 
-> **与 ReduceScatter 顺序相反**：AG 先层内后层间，RS 先层间后层内——两者都为了让跨机数据块地址连续。AllReduce 则把 AG 放在**最后**一阶段（L0），见 [all_reduce.md §4](/HCCL-HCOMM/reference/operators/all_reduce.md)。
+> **与 ReduceScatter 顺序相反**：AG 先层内后层间，RS 先层间后层内——两者都为了让跨机数据块地址连续。AllReduce 则把 AG 放在**最后**一阶段（L0），见 [AllReduce §4](/HCCL-HCOMM/reference/operators/all_reduce.md)。
 
 ## 4. 实现流程图（真实代码路径）
 
@@ -135,7 +135,7 @@ all_gather/
 | **TP/SP 并行主力** | 张量并行/序列并行的前向与反向权重汇聚常用；ZeRO-3/FSDP 参数聚合亦依赖 AG |
 | **无归约语义** | 纯数据搬运，因此模板不含 `_reduce_`；γ 项为 0，耗时公式比 RS 少 $\frac{p-1}{p}n\gamma$ |
 | **910 路径 23 个模板** | `_ring_direct`（直连环）、`_ring_concurrent_direct`（并发直连环）、`_slim_ring`（精简环）、`_mesh_direct`、`_mesh_atomic`、`_mesh_mix`、`_hccs_sio`（HCCS+SIO 双链路）、`_hd_stage`、`_unified_march`、`aligned_*_double_ring`、`_graph_pipeline`、`_v_pipeline`、`_v_graph_pipeline` |
-| **Pipeline 是 AG 的重点算法** | 官方 Pipeline 文档即以 **AllGather 为例**讲解（Server 间 Ring + Server 内 FullMesh 并发），见 [../algorithms/pipeline.md](/HCCL-HCOMM/reference/algorithms/pipeline.md) |
+| **Pipeline 是 AG 的重点算法** | 官方 Pipeline 文档即以 **AllGather 为例**讲解（Server 间 Ring + Server 内 FullMesh 并发），见 [Pipeline](/HCCL-HCOMM/reference/algorithms/pipeline.md) |
 | **AHC 支持** | 仅 RS/AG/AR 三算子支持 AHC（`all_gather_ahc.cc`、`_ahc_broke.cc`），仅 Atlas A3 |
 | **跨双 Die 专用模板** | `ccu_temp_all_gather_2dies_mesh_1D*`——A3 每 NPU 含 2 Die，需专门的跨 Die 聚合路径 |
 | **无 order_preserved** | 保序执行器仅 AllReduce 与 ReduceScatter 有；AllGather 天然保序（按 rank id 拼接）无需额外机制 |
@@ -160,6 +160,6 @@ all_gather/
 - `hccl/docs/zh/user_guide/coll_algo_intro/Pipeline.md`：以 AllGather 为例的流水算法讲解
 - `hccl/src/ops/all_gather/`：950/A5 路径实现
 - `hcomm/src/legacy/ascend910/algorithm/base/alg_template/temp_all_gather/`：910/A2/A3 路径 23 个模板
-- [all_gather_v.md](/HCCL-HCOMM/reference/operators/all_gather_v.md)：变长版本；[reduce_scatter.md](/HCCL-HCOMM/reference/operators/reduce_scatter.md)：镜像算子（顺序相反）
-- 算法详解：[../algorithms/](/HCCL-HCOMM/reference/algorithms/)；层级原理：[../03_L0L1L2分级通信实现原理.md](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md)
+- [AllGatherV](/HCCL-HCOMM/reference/operators/all_gather_v.md)：变长版本；[ReduceScatter](/HCCL-HCOMM/reference/operators/reduce_scatter.md)：镜像算子（顺序相反）
+- 算法详解：[算法参考](/HCCL-HCOMM/reference/algorithms/)；层级原理：[L0/L1/L2 分级原理](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md)
 

@@ -330,7 +330,7 @@ DPO 不需要显式 Reward Model 和在线 PPO Rollout，但通常仍要计算�
 
 ## 本章总结
 
-> 返回：[第 4 章首页](#)
+> 返回：[模块目录](../index.md)
 
 ::: tip 本章核心结论
 1. 预训练学习续写能力，SFT 用示范塑造指令行为，偏好对齐进一步调整回答倾向。
@@ -384,8 +384,7 @@ DPO 不需要显式 Reward Model 和在线 PPO Rollout，但通常仍要计算�
 - [Training Language Models to Follow Instructions with Human Feedback](https://arxiv.org/abs/2203.02155)
 - [Direct Preference Optimization](https://arxiv.org/abs/2305.18290)
 
-下一课将进入 MoE，学习 Router 怎样只激活少数 Expert，以及 Expert Parallel 为什么会把 Token 送入 AlltoAll 通信。
+下一课将进入推理引擎与 KV Cache 管理（第 5 章）；MoE 与 Expert Parallel 在下一专栏《并行策略》第 1 章展开。
 
 ---
 
-<!-- chapter-navigation -->

@@ -1,10 +1,10 @@
-# comm：通信方式
+# 协议与传输：通信方式
 
 > **深度参考** · 前置阅读：[源码课程单元 3｜数据面：原语与资源](/HCCL-HCOMM/source-study/03-data-plane-primitives-and-resources.md)。本篇为参考手册体例，检索导向；事实基线见文首引用块。
 
-> **数据怎么搬**。通信方式（协议 + 传输实现）决定了通信实体之间**以何种语义、经何种硬件通路**搬运数据与同步。本目录与 [networking/](/HCCL-HCOMM/reference/topology/)（卡怎么连）、[engine/](/HCCL-HCOMM/reference/engines/)（谁在搬数据）平级，三者共同构成集群基础设施层。
+> **数据怎么搬**。通信方式（协议 + 传输实现）决定了通信实体之间**以何种语义、经何种硬件通路**搬运数据与同步。本目录与 [组网形态](/HCCL-HCOMM/reference/topology/)（卡怎么连）、[通信引擎](/HCCL-HCOMM/reference/engines/)（谁在搬数据）平级，三者共同构成集群基础设施层。
 >
-> 通信方式与引擎正交：同一引擎可走多种协议（如 AICPU_TS 可走 RoCE 或 UB），同一协议也可被多引擎使用（如 URMA 被 CCU 与 AIV 使用）。协议在**组网中的层级落点**见 [../04_昇腾集群组网总览.md §6](/HCCL-HCOMM/reference/overview/cluster-networking-overview.md)，协议在**分级通信中的差异**见 [../03_L0L1L2分级通信实现原理.md §2](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md)。
+> 通信方式与引擎正交：同一引擎可走多种协议（如 AICPU_TS 可走 RoCE 或 UB），同一协议也可被多引擎使用（如 URMA 被 CCU 与 AIV 使用）。协议在**组网中的层级落点**见 [集群组网总览 §6](/HCCL-HCOMM/reference/overview/cluster-networking-overview.md)，协议在**分级通信中的差异**见 [L0/L1/L2 分级原理 §2](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md)。
 >
 > 事实来源（可信度：代码 > 仓内文档 > 社区资料）：
 > `hcomm/include/hcomm_res_defs.h`（`CommProtocol` 枚举）、`hcomm/include/hcomm_channel.h`（Channel 接口）、`hcomm/src/legacy/ascend950/unified_platform/resource/transport/`（传输实现）、`hcomm/src/legacy/ascend950/unified_platform/external_system/orion_adapter_hccp.h`（HCCP/Jetty/QP 适配）、`hcomm/src/legacy/ascend910/platform/remote_access/`（RoCE 远端访问）、`hcomm/docs/zh/comm_op_dev_guide/prog_models_concepts/comm_model.md`（通信模型权威）、`shmem/docs/glossary.md`（对称内存术语）。
@@ -23,7 +23,7 @@ HCCL 的通信模型分为**网络语义**与**内存语义**两类（`comm_mode
 | **适用协议** | RoCE、UB（CTP/RTP/UBoE） | UB_MEM、HCCS、PCIe、SIO |
 | **Channel 含义** | 真正的数据通道，关联 1~N 个 QP/Jetty，建链时 QP 建链 | 仅表示"两对象间内存映射已启用"，**不承载数据** |
 | **典型层级** | L1 / L2（Server 间 / 超节点间） | L0（Server 内） |
-| **详见** | [roce_rdma.md](/HCCL-HCOMM/reference/protocols/roce_rdma.md)、[ub_network.md](/HCCL-HCOMM/reference/protocols/ub-network.md) | [ub_mem.md](/HCCL-HCOMM/reference/protocols/ub_mem.md)、[hccs_pcie.md](/HCCL-HCOMM/reference/protocols/hccs_pcie.md) |
+| **详见** | [RoCE/RDMA](/HCCL-HCOMM/reference/protocols/roce_rdma.md)、[UB 网络](/HCCL-HCOMM/reference/protocols/ub-network.md) | [UB_MEM](/HCCL-HCOMM/reference/protocols/ub_mem.md)、[HCCS/PCIe/SIO](/HCCL-HCOMM/reference/protocols/hccs_pcie.md) |
 
 ![网络语义模型](../../../public/images/cann/hccl/wiki/architecture/semantic_communication.png) ![内存语义模型](../../../public/images/cann/hccl/wiki/architecture/memory_semantic_model.png)
 
@@ -37,16 +37,16 @@ HCCL 的通信模型分为**网络语义**与**内存语义**两类（`comm_mode
 
 | 值 | 枚举 | 说明 | 语义 | 典型层级 | 详见 |
 | --- | --- | --- | --- | --- | --- |
-| 0 | `COMM_PROTOCOL_HCCS` | Huawei Cache Coherence System 片间高速互联 | **内存语义** | L0 | [hccs_pcie.md](/HCCL-HCOMM/reference/protocols/hccs_pcie.md) |
-| 1 | `COMM_PROTOCOL_ROCE` | RDMA over Converged Ethernet（v2） | **网络语义** | L1 / L2 | [roce_rdma.md](/HCCL-HCOMM/reference/protocols/roce_rdma.md) |
-| 2 | `COMM_PROTOCOL_PCIE` | PCIe 主机链路（标卡卡间唯一通路） | 内存语义 | L0 | [hccs_pcie.md](/HCCL-HCOMM/reference/protocols/hccs_pcie.md) |
-| 3 | `COMM_PROTOCOL_SIO` | SIO 链路（910_93 场景，A3 片内双 Die 互联） | 内存语义 | L0 | [hccs_pcie.md](/HCCL-HCOMM/reference/protocols/hccs_pcie.md) |
-| 4 | `COMM_PROTOCOL_UB_CTP` | 灵衢统一总线 CTP（旧名 `UBC_CTP`/`UBC_TP`） | 网络语义 | L0 / L1 | [ub_network.md](/HCCL-HCOMM/reference/protocols/ub-network.md) |
-| 5 | `COMM_PROTOCOL_UBC_TP` | 华为统一总线 UBC_TP | 网络语义 | L0 / L1 | [ub_network.md](/HCCL-HCOMM/reference/protocols/ub-network.md) |
-| 6 | `COMM_PROTOCOL_UB_MEM` | UB 内存语义 | **内存语义** | L0 | [ub_mem.md](/HCCL-HCOMM/reference/protocols/ub_mem.md) |
-| 7 | `COMM_PROTOCOL_UBOE` | UB over Ethernet | 网络语义 | L1 / L2 | [ub_network.md](/HCCL-HCOMM/reference/protocols/ub-network.md) |
-| 8 | `COMM_PROTOCOL_HCCS_ONLY` | 一卡双 Die 使用 HCCS | 内存语义 | L0（Die 间） | [hccs_pcie.md](/HCCL-HCOMM/reference/protocols/hccs_pcie.md) |
-| 9 | `COMM_PROTOCOL_UB_RTP` | 灵衢统一总线 RTP（旧名 `UBG`） | 网络语义 | L1 / L2 | [ub_network.md](/HCCL-HCOMM/reference/protocols/ub-network.md) |
+| 0 | `COMM_PROTOCOL_HCCS` | Huawei Cache Coherence System 片间高速互联 | **内存语义** | L0 | [HCCS/PCIe/SIO](/HCCL-HCOMM/reference/protocols/hccs_pcie.md) |
+| 1 | `COMM_PROTOCOL_ROCE` | RDMA over Converged Ethernet（v2） | **网络语义** | L1 / L2 | [RoCE/RDMA](/HCCL-HCOMM/reference/protocols/roce_rdma.md) |
+| 2 | `COMM_PROTOCOL_PCIE` | PCIe 主机链路（标卡卡间唯一通路） | 内存语义 | L0 | [HCCS/PCIe/SIO](/HCCL-HCOMM/reference/protocols/hccs_pcie.md) |
+| 3 | `COMM_PROTOCOL_SIO` | SIO 链路（910_93 场景，A3 片内双 Die 互联） | 内存语义 | L0 | [HCCS/PCIe/SIO](/HCCL-HCOMM/reference/protocols/hccs_pcie.md) |
+| 4 | `COMM_PROTOCOL_UB_CTP` | 灵衢统一总线 CTP（旧名 `UBC_CTP`/`UBC_TP`） | 网络语义 | L0 / L1 | [UB 网络](/HCCL-HCOMM/reference/protocols/ub-network.md) |
+| 5 | `COMM_PROTOCOL_UBC_TP` | 华为统一总线 UBC_TP | 网络语义 | L0 / L1 | [UB 网络](/HCCL-HCOMM/reference/protocols/ub-network.md) |
+| 6 | `COMM_PROTOCOL_UB_MEM` | UB 内存语义 | **内存语义** | L0 | [UB_MEM](/HCCL-HCOMM/reference/protocols/ub_mem.md) |
+| 7 | `COMM_PROTOCOL_UBOE` | UB over Ethernet | 网络语义 | L1 / L2 | [UB 网络](/HCCL-HCOMM/reference/protocols/ub-network.md) |
+| 8 | `COMM_PROTOCOL_HCCS_ONLY` | 一卡双 Die 使用 HCCS | 内存语义 | L0（Die 间） | [HCCS/PCIe/SIO](/HCCL-HCOMM/reference/protocols/hccs_pcie.md) |
+| 9 | `COMM_PROTOCOL_UB_RTP` | 灵衢统一总线 RTP（旧名 `UBG`） | 网络语义 | L1 / L2 | [UB 网络](/HCCL-HCOMM/reference/protocols/ub-network.md) |
 
 > 拓扑文件 `protocols` 字段可取值：`UB_CTP`、`UB_RTP`、`ROCE`、`HCCS`、`TCP`、`UB_MEM`、`UBOE`（`rank_table_config_a5.md:74`）。
 
@@ -54,8 +54,8 @@ HCCL 的通信模型分为**网络语义**与**内存语义**两类（`comm_mode
 
 | 名称 | 说明 | 详见 |
 | --- | --- | --- |
-| **URMA** | Unified Remote Memory Access，统一远端内存访问——基于 UB 总线的硬件数据通路，CCU/AIV 经其搬运 | [urma.md](/HCCL-HCOMM/reference/protocols/urma.md) |
-| **对称内存** | Symmetric Memory，各 rank 全局可见、无需显式地址交换的内存模型（shmem / SymWin） | [symmetric_mem.md](/HCCL-HCOMM/reference/protocols/symmetric-memory.md) |
+| **URMA** | Unified Remote Memory Access，统一远端内存访问——基于 UB 总线的硬件数据通路，CCU/AIV 经其搬运 | [URMA](/HCCL-HCOMM/reference/protocols/urma.md) |
+| **对称内存** | Symmetric Memory，各 rank 全局可见、无需显式地址交换的内存模型（shmem / SymWin） | [对称内存](/HCCL-HCOMM/reference/protocols/symmetric-memory.md) |
 
 ---
 
@@ -110,7 +110,7 @@ flowchart TB
 | **通信设备 Endpoint** | 网络通信的逻辑接口，含协议与地址 | NPU 网口 / Host NIC |
 | **通信通道 Channel** | 两端通信设备间的数据通道（含同步 Notify） | RoCE QP / UB Jetty 连接 |
 | **通信内存 CommMem** | 注册到通信域、可被 Endpoint 访问的内存段 | NPU 片上内存 / Host 内存 |
-| **通信引擎 CommEngine** | 执行通信任务的模块（见 [engine/](/HCCL-HCOMM/reference/engines/)） | AICPU_TS / CCU / AIV |
+| **通信引擎 CommEngine** | 执行通信任务的模块（见 [通信引擎](/HCCL-HCOMM/reference/engines/)） | AICPU_TS / CCU / AIV |
 
 > **组合关系**：Channel = 两端通信设备 + 通信协议 + N 个 Notify。
 
@@ -129,7 +129,7 @@ flowchart TB
 | **RoCE** | 1~N 个 **QP**（Queue Pair）+ N 个 **Notify** | ![RoCE Channel](../../../public/images/cann/hccl/wiki/architecture/roce_channel_model.png) |
 | **CCU（UB）** | N 个 **Notify**（同步寄存器）+ N 个 **Variable**（通用寄存器） | ![CCU Channel](../../../public/images/cann/hccl/wiki/architecture/ccu_channel.png) |
 
-> RoCE Channel 建链时对应 QP 建链；CCU Channel 额外支持 Variable（与对端同步寄存器数据），是 CCU 相对 RoCE 的增强。详见 [roce_rdma.md](/HCCL-HCOMM/reference/protocols/roce_rdma.md)、[ccu.md](/HCCL-HCOMM/reference/engines/ccu.md)。
+> RoCE Channel 建链时对应 QP 建链；CCU Channel 额外支持 Variable（与对端同步寄存器数据），是 CCU 相对 RoCE 的增强。详见 [RoCE/RDMA](/HCCL-HCOMM/reference/protocols/roce_rdma.md)、[CCU](/HCCL-HCOMM/reference/engines/ccu.md)。
 
 ---
 
@@ -142,7 +142,7 @@ flowchart TB
 | **950** | `orion_adapter_hccp.{h,cc}` | `hcomm/src/legacy/ascend950/unified_platform/external_system/` |
 | **910** | `adapter_hccp.cc` | `hcomm/src/legacy/ascend910/platform/common/adapter/` |
 
-HCCP 统一管理 RoCE 的 QP/CQ/MR 与 UB 的 Jetty/JFC/TP，向上层传输提供一致的建链、内存注册、WQE 下发接口（详见 [roce_rdma.md](/HCCL-HCOMM/reference/protocols/roce_rdma.md)、[ub_network.md](/HCCL-HCOMM/reference/protocols/ub-network.md)）。
+HCCP 统一管理 RoCE 的 QP/CQ/MR 与 UB 的 Jetty/JFC/TP，向上层传输提供一致的建链、内存注册、WQE 下发接口（详见 [RoCE/RDMA](/HCCL-HCOMM/reference/protocols/roce_rdma.md)、[UB 网络](/HCCL-HCOMM/reference/protocols/ub-network.md)）。
 
 ---
 
@@ -150,14 +150,14 @@ HCCP 统一管理 RoCE 的 QP/CQ/MR 与 UB 的 Jetty/JFC/TP，向上层传输提
 
 | 协议 | 语义 | 典型层级 | 通道实体 | 搬运硬件 | 主力引擎 | 文档 |
 | --- | --- | --- | --- | --- | --- | --- |
-| HCCS / HCCS_ONLY | 内存 | L0 | 映射内存 | SDMA / 片间直连 | AIV、AICPU_TS | [hccs_pcie.md](/HCCL-HCOMM/reference/protocols/hccs_pcie.md) |
-| PCIe | 内存 | L0（标卡） | 映射内存 | SDMA | AICPU_TS | [hccs_pcie.md](/HCCL-HCOMM/reference/protocols/hccs_pcie.md) |
-| SIO | 内存 | L0（910_93/A3 Die 间） | 映射内存 | SDMA | AICPU_TS | [hccs_pcie.md](/HCCL-HCOMM/reference/protocols/hccs_pcie.md) |
-| UB_MEM | 内存 | L0 | 映射内存（token） | UB 引擎 | AIV、AICPU_TS | [ub_mem.md](/HCCL-HCOMM/reference/protocols/ub_mem.md) |
-| URMA | 内存 | L0 / L1 | WQE + token | UB 引擎（硬化） | CCU、AIV | [urma.md](/HCCL-HCOMM/reference/protocols/urma.md) |
-| RoCE(v2) | 网络 | L1 / L2 | QP | RDMA 网卡 | AICPU_TS、Host CPU_TS | [roce_rdma.md](/HCCL-HCOMM/reference/protocols/roce_rdma.md) |
-| UB_CTP / UB_RTP / UBoE | 网络 | L0 / L1 / L2 | Jetty | UB 网卡 | AICPU_TS、CCU | [ub_network.md](/HCCL-HCOMM/reference/protocols/ub-network.md) |
-| 对称内存 | 内存（全局可见） | L0 / L1 | SymWin / 对称堆 | URMA/UB_MEM/HCCS/RDMA | AIV、AICPU | [symmetric_mem.md](/HCCL-HCOMM/reference/protocols/symmetric-memory.md) |
+| HCCS / HCCS_ONLY | 内存 | L0 | 映射内存 | SDMA / 片间直连 | AIV、AICPU_TS | [HCCS/PCIe/SIO](/HCCL-HCOMM/reference/protocols/hccs_pcie.md) |
+| PCIe | 内存 | L0（标卡） | 映射内存 | SDMA | AICPU_TS | [HCCS/PCIe/SIO](/HCCL-HCOMM/reference/protocols/hccs_pcie.md) |
+| SIO | 内存 | L0（910_93/A3 Die 间） | 映射内存 | SDMA | AICPU_TS | [HCCS/PCIe/SIO](/HCCL-HCOMM/reference/protocols/hccs_pcie.md) |
+| UB_MEM | 内存 | L0 | 映射内存（token） | UB 引擎 | AIV、AICPU_TS | [UB_MEM](/HCCL-HCOMM/reference/protocols/ub_mem.md) |
+| URMA | 内存 | L0 / L1 | WQE + token | UB 引擎（硬化） | CCU、AIV | [URMA](/HCCL-HCOMM/reference/protocols/urma.md) |
+| RoCE(v2) | 网络 | L1 / L2 | QP | RDMA 网卡 | AICPU_TS、Host CPU_TS | [RoCE/RDMA](/HCCL-HCOMM/reference/protocols/roce_rdma.md) |
+| UB_CTP / UB_RTP / UBoE | 网络 | L0 / L1 / L2 | Jetty | UB 网卡 | AICPU_TS、CCU | [UB 网络](/HCCL-HCOMM/reference/protocols/ub-network.md) |
+| 对称内存 | 内存（全局可见） | L0 / L1 | SymWin / 对称堆 | URMA/UB_MEM/HCCS/RDMA | AIV、AICPU | [对称内存](/HCCL-HCOMM/reference/protocols/symmetric-memory.md) |
 
 ---
 
@@ -165,12 +165,12 @@ HCCP 统一管理 RoCE 的 QP/CQ/MR 与 UB 的 Jetty/JFC/TP，向上层传输提
 
 | 文档 | 通信方式 | 一句话 |
 | --- | --- | --- |
-| [ub_mem.md](/HCCL-HCOMM/reference/protocols/ub_mem.md) | **UB_MEM** | UB 内存语义：远端内存经 token/memKey 导入本地地址空间，直接本地拷贝；L0 主力，AIV/AICPU_TS |
-| [urma.md](/HCCL-HCOMM/reference/protocols/urma.md) | **URMA** | 统一远端内存访问：基于 UB 总线的硬化数据通路，CCU/AIV 直接组装 WQE 搬运；token 移位、AiRMAWQ/CQ |
-| [roce_rdma.md](/HCCL-HCOMM/reference/protocols/roce_rdma.md) | **RoCE / RDMA** | 以太 RDMA(v2) 网络语义：QP/CQ/MR/WR，WQE 下发 + notify；L1/L2 主力，AICPU_TS/Host CPU_TS |
-| [hccs_pcie.md](/HCCL-HCOMM/reference/protocols/hccs_pcie.md) | **HCCS / PCIe / SIO** | 片间直连内存语义：P2P transport、IPC notify、enable p2p、SDMA 搬运；L0，含一卡双 Die HCCS_ONLY |
-| [ub_network.md](/HCCL-HCOMM/reference/protocols/ub-network.md) | **UB_CTP / UB_RTP / UBoE** | UB 网络语义：Jetty/JFC/TP，HCCP 适配，EID 寻址；L0/L1/L2，AICPU_TS/CCU |
-| [symmetric_mem.md](/HCCL-HCOMM/reference/protocols/symmetric-memory.md) | **对称内存** | 各 rank 全局可见、无需地址交换的内存模型：shmem 库（PE/team/RMA/AMO）+ HCCL SymWin；零拷贝 |
+| [UB_MEM](/HCCL-HCOMM/reference/protocols/ub_mem.md) | **UB_MEM** | UB 内存语义：远端内存经 token/memKey 导入本地地址空间，直接本地拷贝；L0 主力，AIV/AICPU_TS |
+| [URMA](/HCCL-HCOMM/reference/protocols/urma.md) | **URMA** | 统一远端内存访问：基于 UB 总线的硬化数据通路，CCU/AIV 直接组装 WQE 搬运；token 移位、AiRMAWQ/CQ |
+| [RoCE/RDMA](/HCCL-HCOMM/reference/protocols/roce_rdma.md) | **RoCE / RDMA** | 以太 RDMA(v2) 网络语义：QP/CQ/MR/WR，WQE 下发 + notify；L1/L2 主力，AICPU_TS/Host CPU_TS |
+| [HCCS/PCIe/SIO](/HCCL-HCOMM/reference/protocols/hccs_pcie.md) | **HCCS / PCIe / SIO** | 片间直连内存语义：P2P transport、IPC notify、enable p2p、SDMA 搬运；L0，含一卡双 Die HCCS_ONLY |
+| [UB 网络](/HCCL-HCOMM/reference/protocols/ub-network.md) | **UB_CTP / UB_RTP / UBoE** | UB 网络语义：Jetty/JFC/TP，HCCP 适配，EID 寻址；L0/L1/L2，AICPU_TS/CCU |
+| [对称内存](/HCCL-HCOMM/reference/protocols/symmetric-memory.md) | **对称内存** | 各 rank 全局可见、无需地址交换的内存模型：shmem 库（PE/team/RMA/AMO）+ HCCL SymWin；零拷贝 |
 
 ---
 

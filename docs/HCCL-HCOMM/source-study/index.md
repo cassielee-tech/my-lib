@@ -1,5 +1,7 @@
 # 课程｜HCCL 与 HCOMM 源码学习
 
+> 返回：[HCCL & HCOMM](../index.md) · [首页](../../index.md)
+
 > 课程目标：从"会用 HCCL 跑分布式训练"进入"能读懂内置算子、并能基于 HCOMM 写出扩展通信算子"。围绕 [hccl](https://gitcode.com/cann/hccl) 与 [hcomm](https://gitcode.com/cann/hcomm) 两个开源仓，概念地图（官方文档导读）与逐段精读（源码行级走读）**双轨融合**，建立 **全景 → 架构 → 底座 → 算法与调用链 → 支撑系统 → 扩展** 的完整认知，最终能独立走读一个通信算子的实现、写出第一个自定义通信算子。
 
 ## 为什么要做这个课程
@@ -21,7 +23,7 @@
 ## 课程信息
 
 - **参考资料**：[HCCL 开源仓库](https://gitcode.com/cann/hccl) 与 [HCOMM 通信基础库仓库](https://gitcode.com/cann/hcomm) 及各自的 `docs/zh` 目录（架构简介、用户指南、通信算子开发指南、API 参考）；
-- **前置知识**：[第 0 章｜认识昇腾与 CANN](../../ascend-ecosystem/platform/00-intro-to-ascend-and-cann.md)、[第 1 章｜Runtime 与任务执行](../../ascend-ecosystem/platform/01-runtime-and-task-execution.md)、[第 2 章｜从 PyTorch 走向 HCCL](../../ascend-ecosystem/platform/02-from-pytorch-to-hccl.md)；
+- **前置知识**：[集合通信](../../collective-comm/index.md) 的 5 章（算法与代价模型）；[昇腾平台](../../ascend-ecosystem/platform/index.md) 的 [第 0 章](../../ascend-ecosystem/platform/00-intro-to-ascend-and-cann.md)、[第 1 章](../../ascend-ecosystem/platform/01-runtime-and-task-execution.md)、[第 2 章](../../ascend-ecosystem/platform/02-from-pytorch-to-hccl.md)；以及 [昇腾组网心智模型](../../ascend-ecosystem/ascend-network-mental-model.md)（读单元 2/5 前建议先看）；
 - **学习节奏**：**12 个学习单元 + 1 篇总结**，分四幕推进，每单元约 20～30 分钟；强烈建议本地 `git clone --depth 1` 两个仓库对照目录与代码阅读；
 - **行号约定**：精读段的行号引用格式 `文件:行号`，均以课程整理时的仓快照为准。
 
@@ -32,7 +34,7 @@
 | 单元 | 主题 | 精读对象 |
 | ---: | --- | --- |
 | 0 | [双仓全景与一次 AllReduce 的旅程](00-two-repos-overview-and-call-chain.md) | 两仓目录地图、调用链总览 |
-| 1 | [软件架构：分层、五层 API 与两仓边界](01-software-architecture-and-six-api-families.md) | `include/hccl.h`（262 行） |
+| 1 | [软件架构：分层、六族 API 与两仓边界](01-software-architecture-and-six-api-families.md) | `include/hccl.h`（262 行） |
 
 ### 第二幕·底座：HCOMM 的名词与动词
 
@@ -90,4 +92,4 @@ HCCL 与 HCOMM 同处快速演进期：开源仓库的目录结构、模块命�
 
 ---
 
-[开始单元 0 →](00-two-repos-overview-and-call-chain.md)
+[开始单元 0 →](00-two-repos-overview-and-call-chain.md) · [进入参考手册 →](../reference/) · [进入 AIE →](../AIE/)

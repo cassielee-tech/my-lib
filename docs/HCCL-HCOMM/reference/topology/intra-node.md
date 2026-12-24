@@ -87,7 +87,7 @@ DCMI_TOPO_TYPE_UB,         // 灵衢总线（网卡与 NPU 亲和）
 #define TOPO_TYPE_SERVER_16FM (3)   // 两个服务器组 16p fullmesh
 ```
 
-> `TOPO_TYPE_SERVER_16FM`：**两台 Server 组成 16 卡 Fullmesh**——此时"Server 间"链路质量接近 Server 内，L0/L1 的边界被打破，是超节点组网的雏形（见 [ub_superpod.md](/HCCL-HCOMM/reference/topology/ub-supernode.md)）。
+> `TOPO_TYPE_SERVER_16FM`：**两台 Server 组成 16 卡 Fullmesh**——此时"Server 间"链路质量接近 Server 内，L0/L1 的边界被打破，是超节点组网的雏形（见 [UB 超节点](/HCCL-HCOMM/reference/topology/ub-supernode.md)）。
 
 ## 4. L0 算法自动选择规则
 
@@ -120,7 +120,7 @@ DCMI_TOPO_TYPE_UB,         // 灵衢总线（网卡与 NPU 亲和）
 | **其他** | `ALG_LEVEL0_WHOLE_RING` | **与 L1/L2 共同组成一个大环**（单层拓扑） |
 | **910B**（HCCS 链路使能、非多 Module 异卡数） | `ALG_LEVEL0_NP_MESH` | 服务器内 3~8p 组 Mesh |
 | **910_93** | HCCS_SW 数 = 2×SIO 数 → `NP_DOUBLE_RING`；否则 `NP_SINGLE_RING` | **双环吃满链路** |
-| **标卡 2 卡** | 910B → `NP_SINGLE_RING`；其余 → `2P_MESH` | 见 [board_form_factor.md](/HCCL-HCOMM/reference/topology/machine-forms.md) |
+| **标卡 2 卡** | 910B → `NP_SINGLE_RING`；其余 → `2P_MESH` | 见 [整机形态](/HCCL-HCOMM/reference/topology/machine-forms.md) |
 | **标卡 1 卡或 3~8 卡** | `NP_SINGLE_RING` | `TOPO_TYPE_NP_SINGLE_RING` 仅用于标卡 |
 
 ```mermaid
@@ -250,9 +250,9 @@ A2 的 rank table 无 `level_list`——L0/L1 由 `server_id` **隐式划分**�
 | 场景 | 说明 |
 | --- | --- |
 | **单机 SMP 训练/推理** | 8 卡（A3 为 16 rank）单 Server，仅 L0 生效，无跨机通信 |
-| **多机集群的 L0 层** | 作为层次化组合的最内层参与分级通信（见 [hierarchical.md](/HCCL-HCOMM/reference/topology/hierarchical-hybrid-network.md)）——AllReduce 的第一/第三阶段、AllGather 的第一阶段、Broadcast 的第一/第三阶段都在 L0 完成 |
+| **多机集群的 L0 层** | 作为层次化组合的最内层参与分级通信（见 [层次化混合组网](/HCCL-HCOMM/reference/topology/hierarchical-hybrid-network.md)）——AllReduce 的第一/第三阶段、AllGather 的第一阶段、Broadcast 的第一/第三阶段都在 L0 完成 |
 | **AIV / CCU 引擎的唯一完整支持域** | AIV 在 A3 上**仅支持超节点内通信场景**、在 A2 上**仅支持单机通信场景**；CCU_MS **仅支持单机场景** |
-| **标卡（PCIe）场景** | 无 HCCS 直连，卡间只走 PCIe 主机链路，L0 算法退化为单环，详见 [board_form_factor.md](/HCCL-HCOMM/reference/topology/machine-forms.md) |
+| **标卡（PCIe）场景** | 无 HCCS 直连，卡间只走 PCIe 主机链路，L0 算法退化为单环，详见 [整机形态](/HCCL-HCOMM/reference/topology/machine-forms.md) |
 
 ## 9. 参考资料
 
@@ -267,7 +267,7 @@ A2 的 rank table 无 `level_list`——L0/L1 由 `server_id` **隐式划分**�
 - `hcomm/src/legacy/ascend910/algorithm/impl/alg_configurator.cc`：`SetAlgoLevel0StandardCard` / `GetDefaultAlgoLevel0StandardCard`
 - `hccl/src/ops/scatter/scatter.cc`：`GetDefaultAlgoLevel0Module`
 - `hccl/src/common/alg_type.h:36-50`：`AlgTypeLevel0` 枚举
-- [04_昇腾集群组网总览.md](/HCCL-HCOMM/reference/overview/cluster-networking-overview.md)：RankGraph 模型与配置映射
-- [../algorithms/fullmesh.md](/HCCL-HCOMM/reference/algorithms/fullmesh.md)、[../algorithms/ring.md](/HCCL-HCOMM/reference/algorithms/ring.md)、[../algorithms/star.md](/HCCL-HCOMM/reference/algorithms/star.md)：L0 可用算法
-- [../03_L0L1L2分级通信实现原理.md](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md)：L0 的语义/引擎/原语实现
+- [集群组网总览](/HCCL-HCOMM/reference/overview/cluster-networking-overview.md)：RankGraph 模型与配置映射
+- [Mesh/FullMesh](/HCCL-HCOMM/reference/algorithms/fullmesh.md)、[Ring](/HCCL-HCOMM/reference/algorithms/ring.md)、[Star](/HCCL-HCOMM/reference/algorithms/star.md)：L0 可用算法
+- [L0/L1/L2 分级原理](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md)：L0 的语义/引擎/原语实现
 

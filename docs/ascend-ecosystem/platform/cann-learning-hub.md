@@ -1,7 +1,11 @@
 ---
-title: cann学习笔记
-description:
+title: CANN Learning Hub
+description: CANN 与 CUDA 生态对照表：算子库、通信库、运行时、驱动与 Profiling 的对应关系。
 ---
+
+# CANN Learning Hub｜CANN 与 CUDA 生态对照
+
+> 返回：[昇腾平台](index.md) · [昇腾生态](../index.md) · [首页](../../index.md)
 
 算子库：
 ops-math / ops-nn / ops-cv / ops-transformer
@@ -83,3 +87,8 @@ CANN 与 CUDA 的对照
 <td style="text-align: left;">性能分析工具</td>
 </tr>
 </table>
+
+---
+
+[← 返回昇腾平台](index.md) · [进入 HCCL & HCOMM 源码学习 →](/HCCL-HCOMM/source-study/)
+

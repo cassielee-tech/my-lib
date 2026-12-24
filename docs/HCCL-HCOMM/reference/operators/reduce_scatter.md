@@ -30,7 +30,7 @@ HcclResult HcclReduceScatter(void *sendBuf, void *recvBuf, uint64_t recvCount, H
 | `op` | 输入 | 归约操作类型 |
 | `comm` / `stream` | 输入 | 通信域 / 本 rank 的 stream |
 
-> **通信量特征**：每卡输出仅为输入的 1/rankSize——ReduceScatter 是**降低跨机数据量**的关键算子，因此被 AllReduce 用作第一阶段（见 [all_reduce.md §4](/HCCL-HCOMM/reference/operators/all_reduce.md)）。
+> **通信量特征**：每卡输出仅为输入的 1/rankSize——ReduceScatter 是**降低跨机数据量**的关键算子，因此被 AllReduce 用作第一阶段（见 [AllReduce §4](/HCCL-HCOMM/reference/operators/all_reduce.md)）。
 
 ## 2. 产品支持与数据类型
 
@@ -177,6 +177,6 @@ reduce_scatter/
 - `hccl/docs/zh/rfcs/0001-add-batch-invariant-reducescatter.md`：批量不变性 ReduceScatter（保序）
 - `hccl/src/ops/reduce_scatter/`：950/A5 路径实现
 - `hcomm/src/legacy/ascend910/algorithm/base/alg_template/temp_reduce_scatter/`：910/A2/A3 路径 27 个模板
-- [reduce_scatter_v.md](/HCCL-HCOMM/reference/operators/reduce_scatter_v.md)：变长版本；[all_reduce.md](/HCCL-HCOMM/reference/operators/all_reduce.md)：以 RS 为第一阶段的组合算子
-- 算法详解：[../algorithms/](/HCCL-HCOMM/reference/algorithms/)；层级原理：[../03_L0L1L2分级通信实现原理.md](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md)
+- [ReduceScatterV](/HCCL-HCOMM/reference/operators/reduce_scatter_v.md)：变长版本；[AllReduce](/HCCL-HCOMM/reference/operators/all_reduce.md)：以 RS 为第一阶段的组合算子
+- 算法详解：[算法参考](/HCCL-HCOMM/reference/algorithms/)；层级原理：[L0/L1/L2 分级原理](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md)
 

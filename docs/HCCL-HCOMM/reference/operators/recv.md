@@ -143,6 +143,6 @@ recv/
 - `hccl/src/ops/recv/algorithm/executor/*.cc`：4 个执行器与注册宏（`:186`、`:200`、`:220`、`:303`）
 - `hcomm/src/legacy/ascend910/algorithm/base/alg_template/temp_send_recv/send_receive.cc`：910 路径 Send/Recv 共用模板
 - `hcomm/include/hcomm_primitives.h`：`HcommReadOnThread`/`HcommReadNbi`/`HcommChannelNotifyWait`/`HcommChannelDrainOnThread`
-- [send.md](/HCCL-HCOMM/reference/operators/send.md)：配对的发送算子；[batch_send_recv.md](/HCCL-HCOMM/reference/operators/batch_send_recv.md)：异步批量版本
-- 层级原理：[../03_L0L1L2分级通信实现原理.md](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md)
+- [Send](/HCCL-HCOMM/reference/operators/send.md)：配对的发送算子；[BatchSendRecv](/HCCL-HCOMM/reference/operators/batch_send_recv.md)：异步批量版本
+- 层级原理：[L0/L1/L2 分级原理](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md)
 

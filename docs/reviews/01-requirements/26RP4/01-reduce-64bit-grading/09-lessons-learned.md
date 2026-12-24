@@ -3,7 +3,7 @@
 > **面向读者**：组内同行——有集合通信与分布式训练背景，不要求读过 hccl 仓源码。
 > **事实基准**：hccl 仓 `feature/reduce-64bit-prod-2level-hier` 分支 `e012c9c6`（2026-10-28）；文中 文件:行号 均按此基线核对，可直接跳转源码验证。
 > **主线案例**：需求 AR20260930049502（Reduce 算子 64bit/PROD 两级分级算法）。理论是通用的，案例是本需求独有的沉淀。
-> **配套文档**：同目录《02-prerequisites.md》（小白版向导）、《04-SRS_SD.md》（需求与设计全文）、《reverse-walkthrough-64bit分级算子.md》（反串讲）。
+> **配套文档**：同目录《02-prerequisites.md》（小白版向导）、《04-SRS_SD.md》（需求与设计全文）、《reverse-walkthrough-64bit分级算子.md》（反串讲，未随博客发布）。
 
 ---
 
@@ -277,6 +277,6 @@ UT 首版 7/7 里 UT-5 段错误（SIOF）：`REGISTER_ALG_ATTRS` 的全局 ctor
 
 **延伸阅读**：
 
-- 本需求全量材料（同目录）：《02-prerequisites.md》（小白版理论向导）、《04-SRS_SD.md》（SRS/SD 全文，含决策记录与实测数据）、《reverse-walkthrough-64bit分级算子.md》、《08-issue-alignment-dpu-reduce-non-root-output-buffer.md》、`scripts/`（NPU/ST/Checker 一键执行）；
+- 本需求全量材料（同目录）：《02-prerequisites.md》（小白版理论向导）、《04-SRS_SD.md》（SRS/SD 全文，含决策记录与实测数据）、《reverse-walkthrough-64bit分级算子.md》（未随博客发布）、《08-issue-alignment-dpu-reduce-non-root-output-buffer.md》、`scripts/`（NPU/ST/Checker 一键执行）；
 - 课程（理论体系）：[集合通信专栏](/collective-comm/)（语义/代价模型/Ring/树/拓扑分级）、《[HCCL 与 HCOMM 源码学习](/HCCL-HCOMM/source-study/)》（13 单元源码精读）；
 - hccl 仓官方文档：`docs/zh/architecture/architecture-brief.md`（分层与架构约束）、`docs/zh/user_guide/coll_algo_intro/`（算法原理：algo_intro/NHR/hierarchical_comm_principle）、`docs/zh/user_guide/hccl_env/HCCL_ALGO.md`（算法指定方法）。

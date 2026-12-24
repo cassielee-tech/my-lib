@@ -224,7 +224,7 @@ flowchart LR
     S4 --> OUT["user output"]
 ```
 
-CCL Buffer 对半分为 **ccl-in / ccl-out** 两区，阶段间数据交接全部通过 `BufferType::HCCL_BUFFER` 显式声明。详见 [../algorithms/算法组合.md §2.1.2](/HCCL-HCOMM/reference/algorithms/algorithm-combinations.md)。
+CCL Buffer 对半分为 **ccl-in / ccl-out** 两区，阶段间数据交接全部通过 `BufferType::HCCL_BUFFER` 显式声明。详见 [算法组合 §2.1.2](/HCCL-HCOMM/reference/algorithms/algorithm-combinations.md)。
 
 ## 6. 层级信息流转全链路
 
@@ -279,7 +279,7 @@ A+X Server（昇腾 AI 处理器 + x86 CPU）场景下，Module 是 **CPU 侧的
 | **引擎** | L0 可用 AIV/CCU；L1/L2 主力 AICPU_TS；A2 用 Host CPU_TS |
 | **拓扑匹配器** | 层级数与形态（two_level / three_level / nlevel / squeeze_2d / pcie_mix / ubx） |
 
-详见 [../algorithms/分层矩阵.md](/HCCL-HCOMM/reference/algorithms/hierarchical-matrix.md)、[../03_L0L1L2分级通信实现原理.md](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md)。
+详见 [分层矩阵](/HCCL-HCOMM/reference/algorithms/hierarchical-matrix.md)、[L0/L1/L2 分级原理](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md)。
 
 ## 9. 适用场景
 

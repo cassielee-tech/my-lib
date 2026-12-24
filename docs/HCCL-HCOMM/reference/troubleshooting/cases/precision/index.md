@@ -1,5 +1,7 @@
 # 精度问题定位
 
+> **深度参考** · 前置阅读：[实战复盘（真实需求案例）](/reviews/)。本篇为参考手册体例，检索导向；事实基线见文首引用块。
+
 > **问题类型**：归约类通信算子（AllReduce/ReduceScatter/ReduceScatterV/Reduce）多次执行结果不一致、精度偏差、训练/推理结果不可复现。
 >
 > 事实来源：`hccl/docs/zh/user_guide/hccl_env/HCCL_DETERMINISTIC.md`、`hcomm/docs/zh/api_ref/comm_mgr_c/data_type_definition/HcclCommConfig.md`（hcclDeterministic）、`hccl/docs/zh/rfcs/0001-add-batch-invariant-reducescatter.md`（BIRS）。
@@ -82,7 +84,7 @@ flowchart TB
 | **性能权衡** | 开启确定性后算子执行变慢、性能下降；一般无需开启，仅在结果不可复现或精度调优时开启辅助调试 |
 | **与 AIV 优先级** | 同时设 `HCCL_DETERMINISTIC` 与展开模式 AIV 时，**确定性优先级更高**，某些场景 AIV 展开不生效 |
 | **配置优先级** | 通信域粒度 `hcclDeterministic` > 环境变量 `HCCL_DETERMINISTIC` > 默认 |
-| **BIRS 算法** | A3 可用 BIRS（批大小不变 ReduceScatter）在保证确定性前提下提升大消息性能（相比 RHD 最高 +25%），见 [../../extension/mc2_and_rfc.md](/HCCL-HCOMM/reference/extensions/mc2_and_rfc.md) |
+| **BIRS 算法** | A3 可用 BIRS（批大小不变 ReduceScatter）在保证确定性前提下提升大消息性能（相比 RHD 最高 +25%），见 [MC2 与 RFC](/HCCL-HCOMM/reference/extensions/mc2_and_rfc.md) |
 
 ---
 
@@ -91,5 +93,5 @@ flowchart TB
 - `hccl/docs/zh/user_guide/hccl_env/HCCL_DETERMINISTIC.md`：确定性计算/保序配置（本文主要来源）
 - `hcomm/docs/zh/api_ref/comm_mgr_c/data_type_definition/HcclCommConfig.md`：hcclDeterministic 字段
 - `hccl/docs/zh/rfcs/0001-add-batch-invariant-reducescatter.md`：BIRS 批大小不变 ReduceScatter
-- 关联：[README.md](/HCCL-HCOMM/reference/troubleshooting/cases/)（案例索引）、[../../reference/可靠性与安全.md](/HCCL-HCOMM/reference/runtime-constraints/reliability-and-security.md)（确定性计算）、[../../extension/mc2_and_rfc.md](/HCCL-HCOMM/reference/extensions/mc2_and_rfc.md)（BIRS）、[../../operators/reduce_scatter.md](/HCCL-HCOMM/reference/operators/reduce_scatter.md)（保序算子）
+- 关联：[排障案例](/HCCL-HCOMM/reference/troubleshooting/cases/)（案例索引）、[可靠性与安全](/HCCL-HCOMM/reference/runtime-constraints/reliability-and-security.md)（确定性计算）、[MC2 与 RFC](/HCCL-HCOMM/reference/extensions/mc2_and_rfc.md)（BIRS）、[ReduceScatter](/HCCL-HCOMM/reference/operators/reduce_scatter.md)（保序算子）
 

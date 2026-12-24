@@ -165,7 +165,7 @@ SIMT（Single Instruction, Multiple Threads）要求一个 Warp 同一时刻只�
 
 现在从人海队走进预制厂：这里没有海量同构的小工，而是浇筑机（Cube）、打磨线（Vector）、领班（Scalar）外加专职料车各司其职。先带一个直觉进本单元：一次矩阵乘法是整条生产线的协作，任何一环慢，浇筑机就得停线等——瓶颈往往不在"机器不够快"，而在"料没到"。
 
-本单元以昇腾 NPU 为例看 NPU 的执行模型；昇腾细节的完整展开在 《昇腾与 HCCL》的 [01-1：NPU、达芬奇架构与 AI Core](/ascend-ecosystem/platform/00-intro-to-ascend-and-cann.md#_0-0-npu、达芬奇架构与-ai-core)，此处只保留通用主线。
+本单元以昇腾 NPU 为例看 NPU 的执行模型；昇腾细节的完整展开在 《昇腾平台》的 [01-1：NPU、达芬奇架构与 AI Core](/ascend-ecosystem/platform/00-intro-to-ascend-and-cann.md#_0-0-npu、达芬奇架构与-ai-core)，此处只保留通用主线。
 
 #### 6.1 设计思路：为张量计算铺专用通路
 
@@ -269,7 +269,7 @@ $$
 
 ## 本章总结
 
-> 返回：[第 2 章首页](#)
+> 返回：[模块目录](../index.md)
 
 ### 把本章串成一条主线
 
@@ -324,4 +324,3 @@ $$
 
 ---
 
-<!-- chapter-navigation -->

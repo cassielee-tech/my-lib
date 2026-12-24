@@ -1310,8 +1310,11 @@ if (IsTwoLevelNetLayer(topoInfo, opParam) && topoInfo->userRankSize == 2 && data
 
 | 文件 | 说明 |
 |---|---|
-| `index.md` | 本文（合集版） |
-| `corner_case_scan.csv` | 7 组断点翻转的完整数值 |
+| [index.md](index.md) | 本文（合集版） |
+| [a5-operator-flow-ownership-and-call-path.md](a5-operator-flow-ownership-and-call-path.md) | A5（950/960）AllGather 入口、分流与算法归属 |
+| [allgather-hierarchical-comm-machine-and-algorithm-adaptation.md](allgather-hierarchical-comm-machine-and-algorithm-adaptation.md) | 各代机型的分级拓扑与算法适配 |
+| [tuner-and-costmodel.md](tuner-and-costmodel.md) | 为什么必须用代价模型选算法 |
+| `corner_case_scan.csv` | 7 组断点翻转的完整数值（仓库同目录） |
 | `/tools/allgather-cost-calculator.html` | 交互式计算器 |
 | `/files/allgather-selector/allgather-algorithm-selection-10min-share.pdf` | 合并 PDF |
 

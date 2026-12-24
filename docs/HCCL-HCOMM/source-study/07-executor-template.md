@@ -324,7 +324,7 @@ wrapper 的增值：DataSlice 抽象（地址+偏移+大小+元素数）、零�
 
 CCU 模板的精髓：**资源声明里连"算法的实现函数"都注册好了**（名字 + 函数指针 + 参数包），`FillCachedArgs` 把参数填进 `cachedArgs[]` 数组缓存——单元 6"CCU fast launch"快速路径的原材料。且 CalcRes 里连通道选择都带拓扑意识（`MESH_1D_CLOS` 时只挑 `COMM_PROTOCOL_UBC_CTP` 协议的通道，ccu_temp_all_reduce_mesh_1D_mem2mem.cc:92~99）。
 
-## 13. 本单元在全链路中的位置
+### 13. 本单元在全链路中的位置
 
 ```text
 模板调用栈（一次框内 ReduceScatter）：
@@ -337,7 +337,7 @@ InsTempReduceScatterMesh1DIntra::KernelRun
 
 至此主线闭环：**API（单元 1）→ op 入口（单元 6）→ selector 选名（单元 5）→ executor 组装（本单元）→ template 落到 Hcomm 原语（本单元）**。剩下三个单元往扩展走：资源地基与 dlsym 解耦（单元 8），然后转入自定义算子开发——七步流程（单元 9）、MC2 扩展框架（单元 10）。
 
-## 14. 思考题
+### 14. 思考题
 
 1. 为什么执行器注册表存 creator 工厂函数，而 selector 注册表存单例指针？（提示：executor 每次 `new` 是否携带状态？`unique_ptr` 生命周期在哪结束）
 2. 四步串行取 `max` 合并资源，那 parallel executor（数据分块并行）的资源应该怎么合并？为什么？
@@ -369,6 +369,12 @@ InsTempReduceScatterMesh1DIntra::KernelRun
 
 - [HCCL & HCOMM 软件架构简介（官方文档）](https://gitcode.com/cann/hccl/blob/master/docs/zh/architecture/architecture-brief.md)
 - [通信算子执行行为（性能分析）](https://gitcode.com/cann/hccl/blob/master/docs/zh/user_guide/perf_analysis/profiling_op_behavior.md)
+
+## 深度参考
+
+- [算法参考｜组合机制](/HCCL-HCOMM/reference/algorithms/algorithm-combinations.md)
+- [算法参考｜分层矩阵](/HCCL-HCOMM/reference/algorithms/hierarchical-matrix.md)
+- [通信引擎](/HCCL-HCOMM/reference/engines/)
 
 ---
 

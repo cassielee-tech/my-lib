@@ -6,7 +6,7 @@
 | 涉及算子 | Reduce（HcclReduce 单算子 / 图模式入口） |
 | 引擎 / 拓扑 | aicpu（AICPU_TS）/ 两级拓扑（topoLevelNums == 2） |
 | 文档模板 | `project_mgr/2026年10月迭代材料/srs_sd/SRS-SD文档模板.md` |
-| 关联文档 | 同目录《reverse-walkthrough-64bit分级算子.md》（反串讲）、《02-prerequisites.md》、《08-issue-alignment-dpu-reduce-non-root-output-buffer.md》（存量缺陷对齐材料）、《05-STC.xlsx》（用例设计与执行结果）、`scripts/`（NPU/ST/Checker 一键执行脚本）；SE 串讲文档《plan-64bit分级算子.md》 |
+| 关联文档 | 同目录《reverse-walkthrough-64bit分级算子.md》（反串讲，未随博客发布）、《02-prerequisites.md》、《08-issue-alignment-dpu-reduce-non-root-output-buffer.md》（存量缺陷对齐材料）、《05-STC.xlsx》（用例设计与执行结果）、`scripts/`（NPU/ST/Checker 一键执行脚本）；SE 串讲文档《plan-64bit分级算子.md》（未随博客发布） |
 | 事实基准 | hccl 仓 `feature/reduce-64bit-prod-2level-hier` 分支 `e012c9c6`（2026-10-28；CI 压缩版 `5bbdb792`、CI 通过 tip `47e390f1`。关键论断均带 文件:行号，经反串讲与实测核实） |
 
 ---
@@ -410,7 +410,7 @@ sequenceDiagram
 
 **cost v2 迭代记录（四轮，前三轮 NPU 实测驱动）**：①v1（Ds 口径，`316e57f0`）规约项进 totalD max 地板被吞、新算法低价 0.000893 侥幸胜出；②v2（reduceCopies 口径，`1bf16813`）规约如实加法计价后暴露 **SoleMesh 存量建模缺失 AICPU 规约**（64bit 走 host 标量 LocalReduce 实测 ~150ms 零计价，8.4ms 失真低价抢走全部 64bit 场景、实测慢 7.7 倍）；③补漏（`574e85da`）给 ReduceMesh1D 补 `reduceCopies=(N-1)×dataRatio×rankSize` 后 SoleMesh 计价恢复 0.159，三算法计价与实测全部同量级吻合，自适应公平竞争下新算法自然胜出；④终态合入（`86c09ee8`+`e68baf9a`+`14061870`，2026-10-27/28，随分支重定基以同事三算子统一实现落库）：NHRPcie 新增模板级真实系数、RS AicpuReduce 系 isPod 不减半、portNum 判空守卫，两级 MESH_1D 自适应路径计价与实测同量级吻合（见上表）。**结论：64bit 池内所有候选算法的规约计价必须补齐**（ReduceMesh1DTwoShot/ReduceNHR 经查不参选问题池未改，列为框架侧后续项）。
 
-**阈值实验（SoleMesh↔新算法选路临界点，2026-10-28 设计就绪）**：ST 仿真测得两级 MESH_1D + INT64 场景 SoleMesh→新算法的 cost 翻转临界 **count\*=13549（=108392B/rank）**；NPU 实机验证实验区 `NPU_RD_TH_*` 已就绪（`scripts/run_reduce_npu_test.sh`，尾部自动汇总 `threshold_summary.tsv`）——实验一 TH_S 自适应选路邻域扫描 13 点（8 远端校准 + 108384/108392/108400 临界±8B 邻域 + 64m 远端校准，验证真机翻转临界与仿真吻合度）；实验二 TH_P 双算法强制计时 7 点×2（`reduce:sole{mesh}` 强制 SoleMesh 与 `reduce:sequence{nhraicpureduce,nhr}` 新算法对照，测真机性能交叉点评估 cost 模型校准）。真机结果：【待回填：TH_S 各点位 selectedAlgo/耗时、TH_P 交叉点与仿真临界 108392B/rank 的偏差】。
+**阈值实验（SoleMesh↔新算法选路临界点，2026-10-28 设计就绪）**：ST 仿真测得两级 MESH_1D + INT64 场景 SoleMesh→新算法的 cost 翻转临界 **count\*=13549（=108392B/rank）**；NPU 实机验证实验区 `NPU_RD_TH_*` 已就绪（`scripts/run_reduce_npu_test.sh`，尾部自动汇总 `threshold_summary.tsv`）——实验一 TH_S 自适应选路邻域扫描 13 点（8 远端校准 + 108384/108392/108400 临界±8B 邻域 + 64m 远端校准，验证真机翻转临界与仿真吻合度）；实验二 TH_P 双算法强制计时 7 点×2（`reduce:sole{mesh}` 强制 SoleMesh 与 `reduce:sequence{nhraicpureduce,nhr}` 新算法对照，测真机性能交叉点评估 cost 模型校准）。真机结果：待补（TH_S / TH_P 脚本与用例已就绪，真机数据尚未回填）。
 
 **正确性验收矩阵（ST，双机两级环境；已落地为 `reduce_aicpu_testcase.cc` 22 用例 = STC ST_RD_2L_001-015，auto/spec 双模式）**：
 

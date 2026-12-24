@@ -88,7 +88,7 @@ AlltoAll 族是**唯一使用 Pairwise 算法**的算子族，也是**分组 Ful
 | **分组 Full Mesh** | **仅 Atlas A3** | 集群规模较大时以一定并发度**分多组**完成：超节点内并发度高、时延小；超节点间并发度低、时延相对较高 | ❌ 不支持配置 |
 | **CP 算法** | **仅 Atlas A2 的 AlltoAllV**（单算子模式） | 不支持时**回退 Pairwise** | — |
 
-详见 [../algorithms/pairwise.md](/HCCL-HCOMM/reference/algorithms/pairwise.md)、[../algorithms/fullmesh.md](/HCCL-HCOMM/reference/algorithms/fullmesh.md)。
+详见 [Pairwise](/HCCL-HCOMM/reference/algorithms/pairwise.md)、[Mesh/FullMesh](/HCCL-HCOMM/reference/algorithms/fullmesh.md)。
 
 ## 5. 实现流程图（真实代码路径）
 
@@ -206,6 +206,6 @@ AlltoAllv 是 **MoE 专家并行**的通信内核：
 - `hccl/docs/zh/user_guide/hccl_env/HCCL_BUFFSIZE.md`：缓存区大小对 AlltoAll 性能的影响
 - `hccl/src/ops/all_to_all_v/`：950/A5 路径实现（含 `hier/` 分级阶段注册表）
 - `hcomm/src/legacy/ascend910/algorithm/base/alg_template/temp_alltoall/`、`temp_alltoallv/`：910/A2/A3 路径 12 个模板
-- [../algorithms/pairwise.md](/HCCL-HCOMM/reference/algorithms/pairwise.md)、[../algorithms/fullmesh.md](/HCCL-HCOMM/reference/algorithms/fullmesh.md)
+- [Pairwise](/HCCL-HCOMM/reference/algorithms/pairwise.md)、[Mesh/FullMesh](/HCCL-HCOMM/reference/algorithms/fullmesh.md)
 - ../../ep/：EP Dispatch/Combine 消费方
 

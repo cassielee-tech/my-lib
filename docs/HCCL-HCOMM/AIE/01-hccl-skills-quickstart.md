@@ -336,3 +336,7 @@ hccl-architect（设计 / Dataflow Spec）
 - Skill 目录：[`communication/`](https://gitcode.com/cann/cannbot-skills/tree/master/communication)
 - 安装指南：[docs/installation-guide.md](https://gitcode.com/cann/cannbot-skills/blob/master/docs/installation-guide.md)
 - 共享跨层契约：[`hccl-aicpu-best-practice/aicpu-shared-contract.md`](https://gitcode.com/cann/cannbot-skills/blob/master/communication/hccl-aicpu-best-practice/aicpu-shared-contract.md)
+
+---
+
+[← 返回 AIE 导览](index.md) · [进入 HCCL 源码学习 →](../source-study/) · [返回 HCCL & HCOMM →](../index.md)

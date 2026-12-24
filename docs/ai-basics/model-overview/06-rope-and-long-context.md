@@ -218,7 +218,7 @@ RoPE 本身通常不触发集合通信，但分布式实现仍有正确性约束
 
 ## 本章总结
 
-> 返回：[第 6 章首页](#)
+> 返回：[模块目录](../index.md)
 
 ::: tip 本章核心结论
 1. Attention 只比较内容，本身不知道 Token 的先后顺序。
@@ -281,8 +281,7 @@ $$
 - [Hugging Face Transformers：RoPE utilities](https://huggingface.co/docs/transformers/internal/rope_utils)
 - [Attention Is All You Need](https://arxiv.org/abs/1706.03762)
 
-下一课将进入训练循环，把 Loss、反向传播、AdamW、学习率、混合精度和梯度累积连成一次完整的参数更新。
+下一课将进入 [《单卡执行系统》第 1 章：AI Infra 全景与性能分析](../single-card/01-overview-and-performance-analysis.md)，看模型代码怎样穿过框架、编译器、Runtime、算子与硬件。
 
 ---
 
-<!-- chapter-navigation -->

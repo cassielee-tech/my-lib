@@ -1,4 +1,4 @@
-# 单元 1｜软件架构：分层、五层 API 与两仓边界
+# 单元 1｜软件架构：分层、六族 API 与两仓边界
 
 > 所属课程：[HCCL 与 HCOMM 源码学习](index.md) · 第 1 单元（共 12 单元）
 > 精读对象：`include/hccl.h`（262 行）——L1 算子 API 的全部声明
@@ -207,6 +207,11 @@ extern HcclResult HcclAllReduce(
 - [HCCL & HCOMM 软件架构简介（官方文档）](https://gitcode.com/cann/hccl/blob/master/docs/zh/architecture/architecture-brief.md)
 - [HCOMM 通信基础库仓库](https://gitcode.com/cann/hcomm)
 - [HCCL 头文件与库文件说明](https://gitcode.com/cann/hccl/blob/master/docs/zh/api_ref/hccl_header_and_lib.md)
+
+## 深度参考
+
+- [HCCL 参考手册｜HCCL 概述](/HCCL-HCOMM/reference/overview/hccl-overview.md)
+- [L0/L1/L2 分级通信实现原理](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md)
 
 ---
 

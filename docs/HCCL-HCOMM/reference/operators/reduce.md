@@ -127,7 +127,7 @@ reduce/
 | --- | --- |
 | **唯一 3D OmniPipe** | `ins_v2_reduce_omnipipe_3d_executor.cc`——Reduce 沿 X/Y/Z 三维铺流水阶段（对比 AllReduce/AllGather/ReduceScatter/Scatter/Broadcast 最多 2D）。原因：Reduce 的三阶段编排（L0 RS → L1 Reduce → L0 Gather）天然需要三维切片 |
 | **Gather 是内部阶段而非独立算子** | HCCL 不提供 `HcclGather` API；Gather 以阶段模板形式存在（`ins_temp_gather_mesh_1D_intra`、`ins_temp_gather_dpu_inter`、`ccu_temp_gather_omnipipe_*`；910 路径 `gather_mesh.cc`、`gather_ring.cc`、`gather_star.cc`） |
-| **Star 算法的两个落点之一** | `gather_star.cc`——Gather 语义（所有 rank 一步发给 root）天然匹配 Star，见 [../algorithms/star.md](/HCCL-HCOMM/reference/algorithms/star.md) |
+| **Star 算法的两个落点之一** | `gather_star.cc`——Gather 语义（所有 rank 一步发给 root）天然匹配 Star，见 [Star](/HCCL-HCOMM/reference/algorithms/star.md) |
 | **910 路径模板最少** | `temp_reduce/` 仅 3 个（`reduce_nhr_oneshot`、`reduce_recursive_hd`、`reduce_ring`）——Reduce 使用频率远低于 AllReduce |
 | **CCU_SCHED 回退** | 单机 Reduce 数据量超阈值时自动切换 AI_CPU 模式（与 AllReduce/ReduceScatter 同规则） |
 | **保序不支持** | Reduce 无 `order_preserved` 执行器（仅 AllReduce/ReduceScatter 支持严格保序） |
@@ -148,6 +148,6 @@ reduce/
 - `hccl/docs/zh/rfcs/0003-executor-template-refactor.md`：OmniPipe 2D/3D 维度排布
 - `hccl/src/ops/reduce/`：950/A5 路径实现
 - `hcomm/src/legacy/ascend910/algorithm/base/alg_template/temp_reduce/`、`temp_gather/`：910/A2/A3 路径
-- [all_reduce.md](/HCCL-HCOMM/reference/operators/all_reduce.md)：无 root 的对应算子；[../algorithms/star.md](/HCCL-HCOMM/reference/algorithms/star.md)：Gather 的星型实现
-- 算法详解：[../algorithms/](/HCCL-HCOMM/reference/algorithms/)；层级原理：[../03_L0L1L2分级通信实现原理.md](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md)
+- [AllReduce](/HCCL-HCOMM/reference/operators/all_reduce.md)：无 root 的对应算子；[Star](/HCCL-HCOMM/reference/algorithms/star.md)：Gather 的星型实现
+- 算法详解：[算法参考](/HCCL-HCOMM/reference/algorithms/)；层级原理：[L0/L1/L2 分级原理](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md)
 

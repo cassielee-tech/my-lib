@@ -57,5 +57,5 @@ flowchart LR
 - `hcomm/src/legacy/ascend910/framework/communicator/impl/hccl_communicator_host.cc`：标卡判定（HCCS/SIO 链路探测）
 - `hcomm/src/legacy/ascend910/algorithm/impl/alg_configurator.cc`：标卡 Level0 算法默认选择
 - `hccl/docs/zh/user_guide/fault_diagnosis/debug_thinking.md`：整机形态相关日志关键字
-- [04_昇腾集群组网总览.md](/HCCL-HCOMM/reference/overview/cluster-networking-overview.md)：组网拓扑维度（与本文整机形态维度正交）
+- [集群组网总览](/HCCL-HCOMM/reference/overview/cluster-networking-overview.md)：组网拓扑维度（与本文整机形态维度正交）
 

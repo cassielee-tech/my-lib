@@ -204,7 +204,7 @@ mpirun -n 8 ./bin/all_reduce_test -b 8 -e 1G -f 2 -w 5
 
 ## 本章总结
 
-> 返回：[第 3 章首页](#)
+> 返回：[模块目录](../index.md)
 
 ### 把本章串成一条主线
 
@@ -256,7 +256,6 @@ Tree（03-2）：上行归约 + 下行广播，2·log₂N 轮
 
 ---
 
-<!-- chapter-navigation -->
 
 ## 深度参考
 

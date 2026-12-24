@@ -77,7 +77,7 @@ constexpr u32 PHYSICAL_LEVEL_NUM_LIMIT  = 10;  // 物理层级上限 10（alg_pa
 
 这是本文最核心的一张表——**同一个算子在不同层级，用的协议、语义、引擎、原语、算法全都不同**：
 
-> 下表的**协议与传输实现**（UB_MEM/URMA/RoCE/HCCS/UB 网络语义/对称内存）详见 [comm/](/HCCL-HCOMM/reference/protocols/)；**引擎**详见 [engine/](/HCCL-HCOMM/reference/engines/)。
+> 下表的**协议与传输实现**（UB_MEM/URMA/RoCE/HCCS/UB 网络语义/对称内存）详见 [协议与传输](/HCCL-HCOMM/reference/protocols/)；**引擎**详见 [通信引擎](/HCCL-HCOMM/reference/engines/)。
 
 | 维度 | **L0（Server 内）** | **L1（Server 间）** | **L2（超节点间）** |
 | --- | --- | --- | --- |
@@ -168,7 +168,7 @@ RoCE 场景的 Channel 内部结构（QP + Notify）：
 
 引擎决定"通信逻辑跑在哪种核上、用什么调度器"。**同一通信域默认只用一种引擎**，由算法选择器自动选定。
 
-> 本节为引擎概览；各引擎的执行模型、编程接口、资源与约束详见 [engine/](/HCCL-HCOMM/reference/engines/)（[AICPU_TS](/HCCL-HCOMM/reference/engines/aicpu_ts.md)、[CCU](/HCCL-HCOMM/reference/engines/ccu.md)、[AIV](/HCCL-HCOMM/reference/engines/aiv.md)、[Host CPU_TS](/HCCL-HCOMM/reference/engines/host_cpu_ts.md)）。协议与传输实现详见 [comm/](/HCCL-HCOMM/reference/protocols/)。
+> 本节为引擎概览；各引擎的执行模型、编程接口、资源与约束详见 [通信引擎](/HCCL-HCOMM/reference/engines/)（[AICPU_TS](/HCCL-HCOMM/reference/engines/aicpu_ts.md)、[CCU](/HCCL-HCOMM/reference/engines/ccu.md)、[AIV](/HCCL-HCOMM/reference/engines/aiv.md)、[Host CPU_TS](/HCCL-HCOMM/reference/engines/host_cpu_ts.md)）。协议与传输实现详见 [协议与传输](/HCCL-HCOMM/reference/protocols/)。
 
 ### 4.1 四种引擎对比（`hcomm/docs/zh/comm_op_dev_guide/prog_models_concepts/comm_engine.md`）
 
@@ -465,13 +465,13 @@ flowchart LR
 - **减少 β 项**：先在 L0 归约，把跨机数据量压到 1/p₀；L0 内部用 Mesh（O(1) 步）吃满 HCCS 双向带宽
 - **减少 γ 项**：归约尽量放在算力近数据的一侧（随路运算 / ReduceInline）
 
-各算法的完整耗时公式见 [algorithms/](/HCCL-HCOMM/reference/algorithms/) 各篇。
+各算法的完整耗时公式见 [算法参考](/HCCL-HCOMM/reference/algorithms/) 各篇。
 
 ---
 
 ## 9. 层级信息的来源：从配置文件到 RankGraph
 
-L0/L1/L2 的划分不是软件猜的，而是**由集群配置显式描述**（详见 [networking/](/HCCL-HCOMM/reference/topology/)）：
+L0/L1/L2 的划分不是软件猜的，而是**由集群配置显式描述**（详见 [组网形态](/HCCL-HCOMM/reference/topology/)）：
 
 ```mermaid
 flowchart LR
@@ -494,7 +494,7 @@ flowchart LR
 | `topo_instance_id` | 拓扑文件 | **TopoInstance** | 同层内的拓扑实例编号 |
 | `local_a_ports` | 拓扑文件 | **Endpoint** | 格式 `Die ID/端口ID`，如 `"1/0"` = Die1 的 0 号端口 |
 | `net_instance_id` | rank table | **NetInstance** | 如 `az0-rack0-pod0`（L0）、`az0`（L1）——命名即层级语义 |
-| `plane_id` | rank table | 多平面 | 网络平面 ID，默认 `0`，见 [networking/多平面网络.md](/HCCL-HCOMM/reference/topology/multi-plane-network.md) |
+| `plane_id` | rank table | 多平面 | 网络平面 ID，默认 `0`，见 [多平面网络](/HCCL-HCOMM/reference/topology/multi-plane-network.md) |
 | `position` | 拓扑文件 | Endpoint 位置 | `HOST` / `DEVICE`（默认） |
 
 `PhysicalLevelView`（`alg_param.h`）区分本 rank 对层级的可见性——这是 RankGraph 两组接口的能力差异，无法互相推导：
@@ -547,13 +547,13 @@ flowchart TB
 
 | 想知道 | 看哪里 |
 | --- | --- |
-| 卡怎么连、层级怎么划分 | [04_昇腾集群组网总览.md](/HCCL-HCOMM/reference/overview/cluster-networking-overview.md)、[networking/](/HCCL-HCOMM/reference/topology/) |
-| **谁在搬数据**（引擎细节） | [engine/](/HCCL-HCOMM/reference/engines/)（AICPU_TS/CCU/AIV/Host CPU_TS） |
-| **数据怎么搬**（协议与传输细节） | [comm/](/HCCL-HCOMM/reference/protocols/)（UB_MEM/URMA/RoCE/HCCS/UB 网络语义/对称内存） |
-| 每层用什么算法、怎么选 | [algorithms/分层矩阵.md](/HCCL-HCOMM/reference/algorithms/hierarchical-matrix.md) |
-| 算法怎么编排（Sole/Sequence/Parallel/Concur） | [algorithms/算法组合.md](/HCCL-HCOMM/reference/algorithms/algorithm-combinations.md) |
-| 单个算法的原理与耗时公式 | [algorithms/](/HCCL-HCOMM/reference/algorithms/) 各篇 |
-| 算子语义、原型、约束 | [operators/](/HCCL-HCOMM/reference/operators/) 各篇 |
+| 卡怎么连、层级怎么划分 | [集群组网总览](/HCCL-HCOMM/reference/overview/cluster-networking-overview.md)、[组网形态](/HCCL-HCOMM/reference/topology/) |
+| **谁在搬数据**（引擎细节） | [通信引擎](/HCCL-HCOMM/reference/engines/)（AICPU_TS/CCU/AIV/Host CPU_TS） |
+| **数据怎么搬**（协议与传输细节） | [协议与传输](/HCCL-HCOMM/reference/protocols/)（UB_MEM/URMA/RoCE/HCCS/UB 网络语义/对称内存） |
+| 每层用什么算法、怎么选 | [分层矩阵](/HCCL-HCOMM/reference/algorithms/hierarchical-matrix.md) |
+| 算法怎么编排（Sole/Sequence/Parallel/Concur） | [算法组合](/HCCL-HCOMM/reference/algorithms/algorithm-combinations.md) |
+| 单个算法的原理与耗时公式 | [算法参考](/HCCL-HCOMM/reference/algorithms/) 各篇 |
+| 算子语义、原型、约束 | [算子参考](/HCCL-HCOMM/reference/operators/) 各篇 |
 | 引擎/原语/协议概览 | 本文 §2–§4 |
 | 端到端数据流与 Profiling 对应 | 本文 §5 |
 

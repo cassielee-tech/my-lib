@@ -329,7 +329,7 @@ KV Cache 可以随 KV Head 按 Tensor Parallel Rank 分片。每个 Rank 保存�
 
 ## 本章总结
 
-> 返回：[第 3 章首页](#)
+> 返回：[模块目录](../index.md)
 
 ::: tip 本章核心结论
 1. 自回归生成每次只产生一个新 Token，再把它追加到上下文继续计算。
@@ -388,4 +388,3 @@ KV Cache 可以随 KV Head 按 Tensor Parallel Rank 分片。每个 Rank 保存�
 
 ---
 
-<!-- chapter-navigation -->

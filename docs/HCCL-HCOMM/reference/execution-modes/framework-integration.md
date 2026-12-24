@@ -100,5 +100,5 @@ flowchart LR
 - `hccl/src/common/framework/tf_plugin/`：TensorFlow 适配插件
 - cann/ge 仓：《图开发指南》`docs/zh/user_guides/graph_dev/README.md`
 - 《TorchNPU 产品文档》、MindSpore 官网、《TensorFlow 模型迁移指南》
-- 关联：[README.md](/HCCL-HCOMM/reference/execution-modes/)（执行模式总览）、[aclgraph.md](/HCCL-HCOMM/reference/execution-modes/acl-graph-capture.md)（图捕获）、[../communicator/创建方式.md](/HCCL-HCOMM/reference/comm-domain/creation-methods.md)（通信域创建）
+- 关联：[执行模式](/HCCL-HCOMM/reference/execution-modes/)（执行模式总览）、[ACL Graph 图捕获](/HCCL-HCOMM/reference/execution-modes/acl-graph-capture.md)（图捕获）、[创建方式](/HCCL-HCOMM/reference/comm-domain/creation-methods.md)（通信域创建）
 

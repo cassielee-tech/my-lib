@@ -151,6 +151,6 @@ reduce_scatter_v/
 - `hccl/docs/zh/user_guide/hccl_env/inter_server_algo_support.md`：RSV 的 L1 算法支持度
 - `hccl/src/ops/reduce_scatter_v/`：950/A5 路径实现（含 `:119` 告警）
 - `hcomm/src/legacy/ascend910/algorithm/base/alg_template/temp_reduce_scatter/reduce_scatter_v_pipeline.cc`：A2 的 RSV Pipeline
-- [reduce_scatter.md](/HCCL-HCOMM/reference/operators/reduce_scatter.md)：定长版本（实现丰富得多）；[all_gather_v.md](/HCCL-HCOMM/reference/operators/all_gather_v.md)：结构对称的变长聚合
-- 算法详解：[../algorithms/](/HCCL-HCOMM/reference/algorithms/)；层级原理：[../03_L0L1L2分级通信实现原理.md](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md)
+- [ReduceScatter](/HCCL-HCOMM/reference/operators/reduce_scatter.md)：定长版本（实现丰富得多）；[AllGatherV](/HCCL-HCOMM/reference/operators/all_gather_v.md)：结构对称的变长聚合
+- 算法详解：[算法参考](/HCCL-HCOMM/reference/algorithms/)；层级原理：[L0/L1/L2 分级原理](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md)
 

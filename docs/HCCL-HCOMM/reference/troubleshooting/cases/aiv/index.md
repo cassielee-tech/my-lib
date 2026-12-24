@@ -1,5 +1,7 @@
 # AIV 问题定位
 
+> **深度参考** · 前置阅读：[实战复盘（真实需求案例）](/reviews/)。本篇为参考手册体例，检索导向；事实基线见文首引用块。
+
 > **问题类型**：AIV（Vector Core）通信算子执行失败。启用 AIV 模式（`HCCL_OP_EXPANSION_MODE=AIV`）后，HCCL 以 kernel 执行方式实现通信算子编排与执行，若执行异常会打印 `fault kernel_name=aiv_*`。
 >
 > 事实来源：`hccl/docs/zh/user_guide/fault_diagnosis/aiv_comm_op_exec_fail.md`（AIV 执行失败权威）、`hccl/docs/zh/user_guide/hccl_env/HCCL_OP_EXPANSION_MODE.md`（AIV 约束/控核）、`hcomm/src/legacy/ascend950/unified_platform/aiv/`（AIV 数据通路）。
@@ -26,7 +28,7 @@ flowchart TB
     A --> B{"是否全量超时？"}
     B -->|"是"| C["排查是否集群中某节点<br/>先发生异常（根节点）"]
     B -->|"否"| D["排查本端 AIV kernel<br/>控核/数据量/数据类型"]
-    C --> E["见 whole_network.md /<br/>coredump.md"]
+    C --> E["见 network/index.md /<br/>coredump/index.md"]
     D --> F{"根因类型？"}
     F -->|"控核不足"| G["Vector 核数不满足算法编排<br/>→ HCCL 报错提示最低核数"]
     F -->|"数据量超阈值"| H["部分算子自动切 AI_CPU<br/>或性能劣化"]
@@ -43,8 +45,8 @@ flowchart TB
 | **数据量超阈值** | AIV 适合小数据低时延；大数据量部分算子自动切 AI_CPU，或性能劣化 | AlltoAllV/VC、AlltoAll（多机）配 AIV **不自动切换**——任意两 rank 间最大数据量 ≤1MB 才建议 AIV |
 | **多通信域并发抢核** | 不支持多个通信域同时配 AIV，否则抢核死锁等不可预期行为 | 用 `HcclCommConfig` 将**某个**通信域单独设 AIV，避免多域并发 AIV |
 | **数据类型不支持** | 归约类算子数据类型受限 | Reduce/AllReduce/ReduceScatter：int8/16/32/64、float16/32、bfp16；ReduceScatter 额外支持 hifloat8 |
-| **对端先异常** | 集群中某节点先崩溃/慢，导致 AIV 算子 notify wait 超时 | 见 [coredump](/HCCL-HCOMM/reference/troubleshooting/cases/coredump/)、[whole_network](/HCCL-HCOMM/reference/troubleshooting/cases/network/) |
-| **确定性优先级** | 同时设 `HCCL_DETERMINISTIC` 时确定性优先级更高，AIV 展开可能不生效 | 见 [precision](/HCCL-HCOMM/reference/troubleshooting/cases/precision/) |
+| **对端先异常** | 集群中某节点先崩溃/慢，导致 AIV 算子 notify wait 超时 | 见 [coredump](/HCCL-HCOMM/reference/troubleshooting/cases/coredump/)、[整网](/HCCL-HCOMM/reference/troubleshooting/cases/network/) |
+| **确定性优先级** | 同时设 `HCCL_DETERMINISTIC` 时确定性优先级更高，AIV 展开可能不生效 | 见 [精度](/HCCL-HCOMM/reference/troubleshooting/cases/precision/) |
 
 ---
 
@@ -71,7 +73,7 @@ AIV 模式支持控核，核数不足会报错（`HCCL_OP_EXPANSION_MODE.md`）�
 | `Aicore kernel execute failed` | AICore kernel 执行失败 |
 | `TaskExecStage` / `Task run failed` | task exception 上报（三级关键字 `AIV`） |
 
-> 950 的三级关键字含 `AIV`：`[TaskExecStage][RunFailed][AIV]` 表示 AIV 执行异常（见 [../EI错误码全表.md §3](/HCCL-HCOMM/reference/troubleshooting/ei-error-codes.md)）。
+> 950 的三级关键字含 `AIV`：`[TaskExecStage][RunFailed][AIV]` 表示 AIV 执行异常（见 [EI 错误码全表 §3](/HCCL-HCOMM/reference/troubleshooting/ei-error-codes.md)）。
 
 ---
 
@@ -93,5 +95,5 @@ AIV 模式支持控核，核数不足会报错（`HCCL_OP_EXPANSION_MODE.md`）�
 - `hccl/docs/zh/user_guide/hccl_env/HCCL_OP_EXPANSION_MODE.md`：AIV 约束、控核、数据类型、数据量回退
 - `hccl/docs/zh/user_guide/fault_diagnosis/notify_wait_timeout_EI0002.md`：notify wait 超时排查
 - `hcomm/src/legacy/ascend950/unified_platform/aiv/`：`ub_memory_transport.*`、`urma_direct_transport.*`
-- 关联：[README.md](/HCCL-HCOMM/reference/troubleshooting/cases/)、[aic](/HCCL-HCOMM/reference/troubleshooting/cases/aic/)（Cube 核问题）、[../../engine/aiv.md](/HCCL-HCOMM/reference/engines/aiv.md)（AIV 引擎）、[precision](/HCCL-HCOMM/reference/troubleshooting/cases/precision/)（确定性优先级）、[../定位流程.md](/HCCL-HCOMM/reference/troubleshooting/troubleshooting-workflow.md)（task exception）
+- 关联：[排障案例](/HCCL-HCOMM/reference/troubleshooting/cases/)、[AIC](/HCCL-HCOMM/reference/troubleshooting/cases/aic/)（Cube 核问题）、[AIV](/HCCL-HCOMM/reference/engines/aiv.md)（AIV 引擎）、[精度](/HCCL-HCOMM/reference/troubleshooting/cases/precision/)（确定性优先级）、[定位流程](/HCCL-HCOMM/reference/troubleshooting/troubleshooting-workflow.md)（task exception）
 

@@ -158,7 +158,7 @@ Concur（并发执行器）在**同一层次内并行执行多个不同算法**�
 | `ConcurMeshNHRMultiLink` | **NHR 多链路并发** |
 | `MeshMultiJetty` / `MeshConcur` | 多 Jetty、**CLOS Z 轴绕路**（`CLOS_PORT_NUM = 4` 四端口） |
 
-> **适用场景**（`combination.md` 口径）：物理链路多（HCCS 多平面、CLOS 多端口、多 Jetty）而**单算法吃不满链路**的场景，用多份算法实例把链路利用率打满；**对多路径组网收益明显**。
+> **适用场景**（`algorithm-combinations.md` 口径）：物理链路多（HCCS 多平面、CLOS 多端口、多 Jetty）而**单算法吃不满链路**的场景，用多份算法实例把链路利用率打满；**对多路径组网收益明显**。
 
 ```mermaid
 flowchart LR
@@ -185,7 +185,7 @@ flowchart LR
 | **集群链路诊断** | hcomm `experimental/cluster_link_diag` 提供组网链路的探测与可视化 |
 | **分层分域探测** | hcomm RFC 0001（`0001-topology-based-ccl-monitor.md`）：面向 RoCE 无损集群的"分层分域最小代价网络探测 + 链路级故障定位"。通过拓扑发现识别 Device、Host、ToR/Leaf 与上层网络域之间的关系，在域内使用可求解的环形路径集合，在相邻域之间按需构造探测任务；再联合 HCCN PingPong 的路径时延/通过率和 RNIC 的 **PFC、CNP 计数器**，输出 **L1 链路指标、L2 路径指标及异常链路候选** |
 | **CLOS Z 轴绕路** | `detour_rules.cc` / `detour_service.cc`（hcomm rank_graph_builder）+ `*_Z_axis_detour` 模板（hccl，6 个文件）——Spine 层拥塞时绕路 |
-| **借轨通信** | 网卡故障时借用同 NPU 另一 Die 的网卡（`backup_device_ip`）——本质是**Die 维度的平面切换**，见 [ub_superpod.md §5](/HCCL-HCOMM/reference/topology/ub-supernode.md) |
+| **借轨通信** | 网卡故障时借用同 NPU 另一 Die 的网卡（`backup_device_ip`）——本质是**Die 维度的平面切换**，见 [UB 超节点 §5](/HCCL-HCOMM/reference/topology/ub-supernode.md) |
 | **慢卡分析** | `hccl/docs/zh/user_guide/perf_analysis/slow_fast_card_analysis.md`；交换机拥塞丢包分析 `switch_congestion_loss.md` |
 
 ## 7. 适用场景
@@ -210,8 +210,8 @@ flowchart LR
 - `hccl/src/ops/*/algorithm/template/ccu/ccu_temp_*_multi_jetty*.cc`：20 个多 Jetty 模板
 - `hccl/src/ops/*/algorithm/executor/ins_v2_*_concurrent_executor.cc`：Concur 编排
 - `hccl/src/ops/op_common/algorithm/topo_match/topo_match_squeeze_2d.cc`、`topo_match_concurrent.cc`：多路径拓扑匹配
-- [04_昇腾集群组网总览.md](/HCCL-HCOMM/reference/overview/cluster-networking-overview.md)：RankGraph 模型与配置映射
-- [roce_cluster.md](/HCCL-HCOMM/reference/topology/roce-cluster.md)：CLOS 组网与多 QP；[ub_superpod.md](/HCCL-HCOMM/reference/topology/ub-supernode.md)：UB Jetty 与借轨
-- [../algorithms/算法组合.md](/HCCL-HCOMM/reference/algorithms/algorithm-combinations.md)：Concur / Parallel 编排详解
-- [../03_L0L1L2分级通信实现原理.md](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md)：Channel / Link / Endpoint 的实现
+- [集群组网总览](/HCCL-HCOMM/reference/overview/cluster-networking-overview.md)：RankGraph 模型与配置映射
+- [RoCE 集群](/HCCL-HCOMM/reference/topology/roce-cluster.md)：CLOS 组网与多 QP；[UB 超节点](/HCCL-HCOMM/reference/topology/ub-supernode.md)：UB Jetty 与借轨
+- [算法组合](/HCCL-HCOMM/reference/algorithms/algorithm-combinations.md)：Concur / Parallel 编排详解
+- [L0/L1/L2 分级原理](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md)：Channel / Link / Endpoint 的实现
 

@@ -1,12 +1,12 @@
-# debug：故障定位与调试
+# 排障手册：故障定位与调试
 
 > **深度参考** · 前置阅读：[实战复盘（真实需求案例）](/reviews/)。本篇为参考手册体例，检索导向；事实基线见文首引用块。
 
 > HCCL 集合通信是通信域内**全局协同行为**——某节点的异常报错往往是因等待某对端超时。故障定位需收集**集群下所有节点**的 CANN 日志（debug + run 目录），结合错误码与多级检索关键字定位根因。本目录是排障总入口，含**定位流程**、**错误码体系**与**按问题类型分类的定位案例**。
 >
-> - **定位流程**（[localization_flow.md](/HCCL-HCOMM/reference/troubleshooting/troubleshooting-workflow.md)）：三阶段排障 + 建链根节点定位 + 集群心跳 + task exception 机制
-> - **错误码全表**（[error_codes.md](/HCCL-HCOMM/reference/troubleshooting/ei-error-codes.md)）：EI0001~EI0020
-> - **问题定位案例**（[cases/](/HCCL-HCOMM/reference/troubleshooting/cases/)）：精度 / coredump / AIC / AIV / 资料 / 拦截 / 整网 / 建链
+> - **定位流程**（[定位流程](/HCCL-HCOMM/reference/troubleshooting/troubleshooting-workflow.md)）：三阶段排障 + 建链根节点定位 + 集群心跳 + task exception 机制
+> - **错误码全表**（[EI 错误码全表](/HCCL-HCOMM/reference/troubleshooting/ei-error-codes.md)）：EI0001~EI0020
+> - **问题定位案例**（[案例目录](/HCCL-HCOMM/reference/troubleshooting/cases/)）：精度 / coredump / AIC / AIV / 资料 / 拦截 / 整网 / 建链
 >
 > 事实来源（可信度：代码 > 仓内文档 > 社区资料）：
 > `hccl/docs/zh/user_guide/fault_diagnosis/`（42 篇诊断文档）、`hcomm/docs/zh/EI错误码全表.md/`（EI0001~EI0020 错误码定义）、`hccl/docs/zh/user_guide/fault_diagnosis/debug_thinking.md`（定位思路权威）。
@@ -86,7 +86,7 @@ HCCL 在 run/plog 日志中提供关键信息检索字：
 | `LocalRank Key Info` | 本端：`userRank`、`hostIp`、`devicePhyId`、`server`、`deviceIp`、`superPodId`、`useSuperPodMode`、`isStandardCard` |
 | `LinkInfo` | 链路：`userRank`、`remoteRank`、`localProtocol`、`remoteProtocol`、`engine`、`channel[当前/总数]` |
 | `HCCL_ENV` | 各环境变量实际生效值与来源（环境变量/默认值） |
-| `HeartbeatAbnormal` | 心跳异常事件（见 [localization_flow.md](/HCCL-HCOMM/reference/troubleshooting/troubleshooting-workflow.md)） |
+| `HeartbeatAbnormal` | 心跳异常事件（见 [定位流程](/HCCL-HCOMM/reference/troubleshooting/troubleshooting-workflow.md)） |
 
 > 通信域初始化/析构默认打印；通信算子下发需开启 `HCCL_ENTRY_LOG_ENABLE`。
 
@@ -107,7 +107,7 @@ HCCL 在 run/plog 日志中提供关键信息检索字：
 
 ## 6. 错误码体系（EI0001~EI0020）
 
-完整错误码清单见 [error_codes.md](/HCCL-HCOMM/reference/troubleshooting/ei-error-codes.md)。速览：
+完整错误码清单见 [EI 错误码全表](/HCCL-HCOMM/reference/troubleshooting/ei-error-codes.md)。速览：
 
 | 阶段 | 错误码 |
 | --- | --- |
@@ -121,7 +121,7 @@ HCCL 在 run/plog 日志中提供关键信息检索字：
 
 ## 7. 问题分类定位案例
 
-除按**阶段**定位外，HCCL 故障也可按**问题类型**归类。[cases/](/HCCL-HCOMM/reference/troubleshooting/cases/) 目录按问题类型组织定位案例：
+除按**阶段**定位外，HCCL 故障也可按**问题类型**归类。[案例目录](/HCCL-HCOMM/reference/troubleshooting/cases/) 目录按问题类型组织定位案例：
 
 ```mermaid
 flowchart TB
@@ -142,10 +142,10 @@ flowchart TB
 | [cases/coredump/](/HCCL-HCOMM/reference/troubleshooting/cases/coredump/) | **coredump 问题** | 进程崩溃、远端 core dump 触发 SDMA 异常、STUCK/LOST |
 | [cases/aic/](/HCCL-HCOMM/reference/troubleshooting/cases/aic/) | **AIC 问题** | Cube 核（通算融合 MC2）执行失败、`fault kernel_name`、抢核 |
 | [cases/aiv/](/HCCL-HCOMM/reference/troubleshooting/cases/aiv/) | **AIV 问题** | `fault kernel_name=aiv_*`、控核不足、多域抢核死锁、数据量回退 |
-| [cases/config_data/](/HCCL-HCOMM/reference/troubleshooting/cases/data-config/) | **资料问题** | rank table 加载/字段/校验、环境变量配置、集群信息协商（EI0001/EI0004/EI0014/EI0015/EI0016） |
-| [cases/interception/](/HCCL-HCOMM/reference/troubleshooting/cases/intercept/) | **拦截问题** | CCU_MS 标卡拦截、参数校验、一致性校验、AIV 多域拦截、算法重定向 |
-| [cases/whole_network/](/HCCL-HCOMM/reference/troubleshooting/cases/network/) | **整网问题** | 集群心跳（ERROR CQE/STUCK/LOST、crimer rank）、行为一致性、快慢卡、交换机拥塞 |
-| [cases/link/](/HCCL-HCOMM/reference/troubleshooting/cases/connection/) | **建链问题** | 参数面建链超时、级联传播、根节点定位、socket/QP（EI0005/EI0006/EI0011/EI0019） |
+| [cases/data-config/](/HCCL-HCOMM/reference/troubleshooting/cases/data-config/) | **资料问题** | rank table 加载/字段/校验、环境变量配置、集群信息协商（EI0001/EI0004/EI0014/EI0015/EI0016） |
+| [cases/intercept/](/HCCL-HCOMM/reference/troubleshooting/cases/intercept/) | **拦截问题** | CCU_MS 标卡拦截、参数校验、一致性校验、AIV 多域拦截、算法重定向 |
+| [cases/network/](/HCCL-HCOMM/reference/troubleshooting/cases/network/) | **整网问题** | 集群心跳（ERROR CQE/STUCK/LOST、crimer rank）、行为一致性、快慢卡、交换机拥塞 |
+| [cases/connection/](/HCCL-HCOMM/reference/troubleshooting/cases/connection/) | **建链问题** | 参数面建链超时、级联传播、根节点定位、socket/QP（EI0005/EI0006/EI0011/EI0019） |
 
 ---
 
@@ -153,9 +153,9 @@ flowchart TB
 
 | 文档 | 内容 |
 | --- | --- |
-| [localization_flow.md](/HCCL-HCOMM/reference/troubleshooting/troubleshooting-workflow.md) | **定位流程**：三阶段排障（初始化/建链/执行）、快速定位定界、**建链根节点定位机制**、**集群心跳机制**、**task exception 机制**、典型案例 |
-| [error_codes.md](/HCCL-HCOMM/reference/troubleshooting/ei-error-codes.md) | **EI0001~EI0020 错误码全表**（编号/英文名/中文含义/典型触发场景/对应诊断文档）+ 950 与 A3/A2 故障码对照 |
-| [cases/](/HCCL-HCOMM/reference/troubleshooting/cases/) | **问题定位案例**（8 类）：精度 / coredump / AIC / AIV / 资料 / 拦截 / 整网 / 建链 |
+| [定位流程](/HCCL-HCOMM/reference/troubleshooting/troubleshooting-workflow.md) | **定位流程**：三阶段排障（初始化/建链/执行）、快速定位定界、**建链根节点定位机制**、**集群心跳机制**、**task exception 机制**、典型案例 |
+| [EI 错误码全表](/HCCL-HCOMM/reference/troubleshooting/ei-error-codes.md) | **EI0001~EI0020 错误码全表**（编号/英文名/中文含义/典型触发场景/对应诊断文档）+ 950 与 A3/A2 故障码对照 |
+| [案例目录](/HCCL-HCOMM/reference/troubleshooting/cases/) | **问题定位案例**（8 类）：精度 / coredump / AIC / AIV / 资料 / 拦截 / 整网 / 建链 |
 
 ---
 
@@ -164,5 +164,5 @@ flowchart TB
 - `hccl/docs/zh/user_guide/fault_diagnosis/`：`README.md`（诊断目录）、`debug_thinking.md`（定位思路）、`comm_domain_init_stage.md`/`comm_domain_init_flow.md`（初始化）、`param_link_stage_troubleshooting.md`（建链）、`task_exec_stage_troubleshooting.md`（执行）、`cluster_heartbeat_mechanism_troubleshooting.md`（心跳）、`task_exception_mechanism_troubleshooting.md`（任务异常）、`aiv_comm_op_exec_fail.md`（AIV 执行失败）、各 `*_EI00xx.md`（错误码场景）
 - `hcomm/docs/zh/EI错误码全表.md/`：EI0001~EI0020 错误码定义（现象/原因/解决方法）
 - `hccl/docs/zh/user_guide/hccl_env/`：`HCCL_CONNECT_TIMEOUT`、`HCCL_EXEC_TIMEOUT`、`HCCL_ENTRY_LOG_ENABLE`、`HCCL_DEBUG_CONFIG`、`HCCL_DFS_CONFIG`、`HCCL_DIAGNOSE_ENABLE`、`HCCL_DETERMINISTIC`
-- 关联：[README.md](/HCCL-HCOMM/reference/troubleshooting/)、[../communicator/创建方式.md](/HCCL-HCOMM/reference/comm-domain/creation-methods.md)（通信域创建）、[../profiling/](/HCCL-HCOMM/reference/performance/)（性能问题定位）、[../reference/环境变量.md](/HCCL-HCOMM/reference/runtime-constraints/environment-variables.md)（环境变量）、[../reference/可靠性与安全.md](/HCCL-HCOMM/reference/runtime-constraints/reliability-and-security.md)（可靠性/确定性）
+- 关联：[排障手册](/HCCL-HCOMM/reference/troubleshooting/)、[创建方式](/HCCL-HCOMM/reference/comm-domain/creation-methods.md)（通信域创建）、[性能分析](/HCCL-HCOMM/reference/performance/)（性能问题定位）、[环境变量](/HCCL-HCOMM/reference/runtime-constraints/environment-variables.md)（环境变量）、[可靠性与安全](/HCCL-HCOMM/reference/runtime-constraints/reliability-and-security.md)（可靠性/确定性）
 

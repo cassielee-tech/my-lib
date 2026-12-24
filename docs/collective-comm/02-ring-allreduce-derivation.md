@@ -214,7 +214,7 @@ HCCL 的 Ring 族（Ring、RHD、NHR、NB 等，见 [HCCL 源码 5](/HCCL-HCOMM/
 
 ## 本章总结
 
-> 返回：[第 2 章首页](#)
+> 返回：[模块目录](../index.md)
 
 ### 把本章串成一条主线
 
@@ -267,7 +267,6 @@ S=512 MB、BW=25 GB/s、α=25 µs。分别计算 N=8 与 N=64 时 Ring AllReduce
 
 ---
 
-<!-- chapter-navigation -->
 
 ## 深度参考
 

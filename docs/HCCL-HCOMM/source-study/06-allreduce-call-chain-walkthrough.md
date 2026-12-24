@@ -323,6 +323,12 @@ if (forceLog || GetExternalInputHcclEnableEntryLog()) {   // 环境变量开关
 - [快速入门样例](https://gitcode.com/cann/hccl/blob/master/docs/zh/user_guide/quick_start.md)
 - [examples：集合通信样例](https://gitcode.com/cann/hccl/tree/master/examples)
 
+## 深度参考
+
+- [算子参考｜AllReduce](/HCCL-HCOMM/reference/operators/all_reduce.md)
+- [算法参考｜Ring](/HCCL-HCOMM/reference/algorithms/ring.md)
+- [L0/L1/L2 分级原理](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md)
+
 ---
 
 下一单元进入 **[7｜executor 与 template：执行机制](07-executor-template.md)**。

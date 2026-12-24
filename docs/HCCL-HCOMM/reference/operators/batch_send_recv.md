@@ -161,6 +161,6 @@ batch_send_recv/
 - `hccl/docs/zh/user_guide/hccl_env/HCCL_INTRA_ROCE_ENABLE.md`、`HCCL_INTRA_PCIE_ENABLE.md`：Server 内链路协议切换
 - `hccl/src/ops/batch_send_recv/`：实现（`ins_v2_batch_send_recv_executor.cc:467` 注册）
 - `hcomm/include/hcomm_primitives.h`：`HcommBatchTransferOnThread`、`HcommBatchModeStart/End`、`HcommWriteNbi`/`HcommReadNbi`、`HcommChannelDrainOnThread`
-- [send.md](/HCCL-HCOMM/reference/operators/send.md)、[recv.md](/HCCL-HCOMM/reference/operators/recv.md)：单发单收版本
-- 层级原理：[../03_L0L1L2分级通信实现原理.md](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md)
+- [Send](/HCCL-HCOMM/reference/operators/send.md)、[Recv](/HCCL-HCOMM/reference/operators/recv.md)：单发单收版本
+- 层级原理：[L0/L1/L2 分级原理](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md)
 

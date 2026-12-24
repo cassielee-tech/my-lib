@@ -133,7 +133,7 @@ barrier/
 | `Aicpu` | `AicpuBarrierSoleNHR` | **Sole** | `ins_v2_barrier_sole_executor` | 单级（纯 L0 或扁平 NHR） |
 | `Dpu` | `DpuBarrierSequenceMeshNHR` | **Sequence** | `ins_v2_barrier_sequence_executor` | 两级（**L0 Mesh → L1 NHR**） |
 
-> **算法名直接暴露分级结构**：`SequenceMeshNHR` = Sequence 编排 + L0 Mesh + L1 NHR——与 AllReduce 的 `SequenceMeshConcurNHR` 同一命名规则，见 [../algorithms/算法组合.md](/HCCL-HCOMM/reference/algorithms/algorithm-combinations.md)。
+> **算法名直接暴露分级结构**：`SequenceMeshNHR` = Sequence 编排 + L0 Mesh + L1 NHR——与 AllReduce 的 `SequenceMeshConcurNHR` 同一命名规则，见 [算法组合](/HCCL-HCOMM/reference/algorithms/algorithm-combinations.md)。
 
 ## 8. 实现要点
 
@@ -156,7 +156,7 @@ barrier/
 - `hcomm/include/hcomm_primitives.h`：`HcommThreadNotifyRecordOnThread`/`WaitOnThread`、`HcommChannelNotifyRecord`/`Wait`、`HcommAclrtNotifyRecordOnThread`/`WaitOnThread`、`HcommFenceOnThread`、`HcommChannelDrainOnThread`
 - `hccl/src/ops/barrier/`：实现（2 执行器 + 3 AICPU 模板）
 - `hccl/src/common/alg_parse.cc:894`：`Dpu` → `OpExecuteConfig::HOSTCPU` 映射
-- [../algorithms/算法组合.md](/HCCL-HCOMM/reference/algorithms/algorithm-combinations.md)：Sequence 编排详解；[../algorithms/nhr.md](/HCCL-HCOMM/reference/algorithms/nhr.md)、[../algorithms/fullmesh.md](/HCCL-HCOMM/reference/algorithms/fullmesh.md)
-- [../03_L0L1L2分级通信实现原理.md](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md) §3.2：同步机制的层级差异
+- [算法组合](/HCCL-HCOMM/reference/algorithms/algorithm-combinations.md)：Sequence 编排详解；[NHR](/HCCL-HCOMM/reference/algorithms/nhr.md)、[Mesh/FullMesh](/HCCL-HCOMM/reference/algorithms/fullmesh.md)
+- [L0/L1/L2 分级原理](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md) §3.2：同步机制的层级差异
 - ../../mc2/operators/distribute_barrier.md：通算融合场景的屏障算子
 

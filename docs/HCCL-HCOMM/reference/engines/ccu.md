@@ -17,7 +17,7 @@
 | **并发实体** | Mission（CCU 任务） |
 | **同步实现** | CCU 同步寄存器（Notify）+ 通用寄存器（Variable） |
 | **物理位置** | IO Die 上的专用协处理器 |
-| **数据搬运** | 经 **URMA**（统一远端内存访问），见 [../comm/urma.md](/HCCL-HCOMM/reference/protocols/urma.md) |
+| **数据搬运** | 经 **URMA**（统一远端内存访问），见 [URMA](/HCCL-HCOMM/reference/protocols/urma.md) |
 | **优势** | 减少访存带宽与计算核占用；高带宽、低时延；升精度归约提升确定性 |
 | **约束** | 受限于片上资源，支持的通信域数量有限；不能跨 Die 使用另一 IO Die 的网络设备 |
 | **适用场景** | 高带宽、低时延通信（**L0/L1**） |
@@ -377,5 +377,5 @@ CCU 内存类型位图（`orion_adapter_hccp.h:773-794`，`CcuMemTypeBitmap`）�
 - `hcomm/docs/zh/api_ref/comm_opdev/data_plane_api/ccu/`：CCU 数据面 API（arg_load_store / data_movement / execution_control / resource_allocation_operation / synchronization）
 - `hcomm/docs/zh/api_ref/comm_opdev/control_plane_api/ccu_resource_mgmt/`、`ccu_kernel_launch_execution/`：CCU 控制面 API
 - `hccl/docs/zh/user_guide/hccl_env/HCCL_OP_EXPANSION_MODE.md`：CCU_MS/CCU_SCHED 模式与回退
-- 关联：[README.md](/HCCL-HCOMM/reference/engines/)（引擎总览）、[../comm/urma.md](/HCCL-HCOMM/reference/protocols/urma.md)（URMA 数据通路）、[../comm/UB网络.md](/HCCL-HCOMM/reference/protocols/ub-network.md)（UB Jetty/HCCP）、[../algorithms/algo_selector.md](/HCCL-HCOMM/reference/algorithms/algo_selector.md)（引擎回退规则）
+- 关联：[通信引擎](/HCCL-HCOMM/reference/engines/)（引擎总览）、[URMA](/HCCL-HCOMM/reference/protocols/urma.md)（URMA 数据通路）、[UB 网络](/HCCL-HCOMM/reference/protocols/ub-network.md)（UB Jetty/HCCP）、[selector](/HCCL-HCOMM/reference/algorithms/algo_selector.md)（引擎回退规则）
 

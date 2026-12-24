@@ -160,7 +160,7 @@ scatter/
 | --- | --- |
 | **两套执行器体系并存** | 全 HCCL 唯一：`algorithm/` 顶层的旧式执行器（`scatter_single/mesh/ring/comm_executor`，基类 `scatter_executor_base`）与 `algorithm/executor/` 的 ins_v2 执行器同时存在——反映 Scatter 从旧架构向执行器-模板架构迁移的中间态 |
 | **顶层算法模板** | 6 个模板直接放在 `algorithm/template/` 而非引擎子目录（`scatter_mesh/ring/ring_direct/nhr/nb`、`nhr_base`）——引擎无关的算法逻辑 |
-| **`SetAlgoLevel0/1/2` 源码样本** | `scatter.cc` 是理解 HCCL 三层算法映射的**最佳入口**：`GetDefaultAlgoLevel0Module`（L0 按卡数/链路形态）、`GetDefaultAlgoLevel1V1`（L1 按 Server 数/2 幂）、`SetAlgoLevel2`（L2 default→NHR）全部在此，[../algorithms/分层矩阵.md](/HCCL-HCOMM/reference/algorithms/hierarchical-matrix.md) 的规则表即源自此文件 |
+| **`SetAlgoLevel0/1/2` 源码样本** | `scatter.cc` 是理解 HCCL 三层算法映射的**最佳入口**：`GetDefaultAlgoLevel0Module`（L0 按卡数/链路形态）、`GetDefaultAlgoLevel1V1`（L1 按 Server 数/2 幂）、`SetAlgoLevel2`（L2 default→NHR）全部在此，[分层矩阵](/HCCL-HCOMM/reference/algorithms/hierarchical-matrix.md) 的规则表即源自此文件 |
 | **无 op_graph** | Scatter 不注册进 GE 图模式——图模式下无 Scatter 算子 |
 | **910 路径含多 root 与双环** | `temp_scatter/` 8 个模板：`multi_root_scatter_ring`（**多 root** Scatter）、`scatter_double_ring_direct`、`scatter_ring_direct`、`scatter_ring_concurrent_direct`、`scatter_ring`、`scatter_mesh`、`scatter_nhr`、`scatter_nb` |
 | **NB 的 hccl 仓落点** | `scatter/algorithm/template/scatter_nb.cc` 是 NB 算法在 hccl 仓的**唯一模板文件**（其余 NB 实现均在 hcomm 910 路径） |
@@ -188,7 +188,7 @@ scatter/
 - `hccl/src/ops/scatter/scatter.cc`：**`SetAlgoLevel0/1/2` 与 `GetDefaultAlgoLevel0Module`/`GetDefaultAlgoLevel1V1` 层级映射源码**（:652 L1 白名单）
 - `hcomm/src/legacy/ascend910/algorithm/base/alg_template/temp_scatter/`：910/A2/A3 路径 8 个模板
 - `hcomm/src/legacy/ascend910/algorithm/impl/alg_configurator.cc`：`SetAlgoLevel0StandardCard`/`GetDefaultAlgoLevel0StandardCard`（标卡分支）
-- [broadcast.md](/HCCL-HCOMM/reference/operators/broadcast.md)：镜像算子；[../algorithms/nb.md](/HCCL-HCOMM/reference/algorithms/nb.md)：NB 算法
-- [../algorithms/分层矩阵.md](/HCCL-HCOMM/reference/algorithms/hierarchical-matrix.md)：L0/L1/L2 选择矩阵（源自 scatter.cc）
-- [../networking/整机形态.md](/HCCL-HCOMM/reference/topology/machine-forms.md)：标卡场景的 L0 算法分支
+- [Broadcast](/HCCL-HCOMM/reference/operators/broadcast.md)：镜像算子；[NB](/HCCL-HCOMM/reference/algorithms/nb.md)：NB 算法
+- [分层矩阵](/HCCL-HCOMM/reference/algorithms/hierarchical-matrix.md)：L0/L1/L2 选择矩阵（源自 scatter.cc）
+- [整机形态](/HCCL-HCOMM/reference/topology/machine-forms.md)：标卡场景的 L0 算法分支
 

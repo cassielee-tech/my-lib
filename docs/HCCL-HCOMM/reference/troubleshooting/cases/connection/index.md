@@ -1,5 +1,7 @@
 # 建链问题定位
 
+> **深度参考** · 前置阅读：[实战复盘（真实需求案例）](/reviews/)。本篇为参考手册体例，检索导向；事实基线见文首引用块。
+
 > **问题类型**：参数面建链失败/超时。调用通信算子时，HCCL 通过参数面网络基于 **TCP 协议**进行 socket 连接创建，交换地址等信息；若部分 rank 未调用到预期算子、网络连通性或行为一致性问题，会导致 socket 连接超时。属**建链阶段**（InitChannelStage），报错日志含 `transport` 关键字。
 >
 > 事实来源：`hccl/docs/zh/user_guide/fault_diagnosis/param_link_stage_troubleshooting.md`（建链失败定位思路权威）、`link_timeout_EI0006.md`、`param_consistency_check_EI0005.md`、`param_port_bind_fail_EI0019.md`、`qp_mem_resource_apply_EI0011.md`。
@@ -88,7 +90,7 @@ flowchart TB
 for i in *;do cd $i;pwd;grep -rnc "connection fail" | grep -v ":0" | wc -l; cd ..;done
 ```
 
-> 若探测无任何事件，很可能是**行为一致性问题**——各 rank 均已进入建链阶段并响应探测，但彼此调用的通信算子不一致导致链路互等超时。可通过 `Alloc transports failed` 的 tag 信息推测算子行为（见 [whole_network §4](/HCCL-HCOMM/reference/troubleshooting/cases/network/)）。
+> 若探测无任何事件，很可能是**行为一致性问题**——各 rank 均已进入建链阶段并响应探测，但彼此调用的通信算子不一致导致链路互等超时。可通过 `Alloc transports failed` 的 tag 信息推测算子行为（见 [整网 §4](/HCCL-HCOMM/reference/troubleshooting/cases/network/)）。
 
 ---
 
@@ -102,7 +104,7 @@ for i in *;do cd $i;pwd;grep -rnc "connection fail" | grep -v ":0" | wc -l; cd .
 | **EI0011** | QP 内存资源申请失败（Device 内存不足） |
 | **EI0019/EI0020** | 端口绑定失败 |
 | `Alloc transports failed` | 建链失败（tag 信息可推测算子行为） |
-| `InitChannelStage][Timeout` | 建链超时关键字 |
+| `[InitChannelStage][Timeout]` | 建链超时关键字 |
 
 ---
 
@@ -124,5 +126,5 @@ for i in *;do cd $i;pwd;grep -rnc "connection fail" | grep -v ":0" | wc -l; cd .
 - `hccl/docs/zh/user_guide/fault_diagnosis/link_timeout_EI0006.md`：建链超时
 - `hccl/docs/zh/user_guide/fault_diagnosis/param_consistency_check_EI0005.md`：参数一致性校验
 - `hccl/docs/zh/user_guide/fault_diagnosis/param_port_bind_fail_EI0019.md`、`qp_mem_resource_apply_EI0011.md`
-- 关联：[README.md](/HCCL-HCOMM/reference/troubleshooting/cases/)、[config_data](/HCCL-HCOMM/reference/troubleshooting/cases/data-config/)（资料/一致性）、[whole_network](/HCCL-HCOMM/reference/troubleshooting/cases/network/)（行为一致性）、[../定位流程.md](/HCCL-HCOMM/reference/troubleshooting/troubleshooting-workflow.md)（建链阶段）、[../EI错误码全表.md](/HCCL-HCOMM/reference/troubleshooting/ei-error-codes.md)、[../../comm/roce_rdma.md](/HCCL-HCOMM/reference/protocols/roce_rdma.md)（QP/建链）
+- 关联：[排障案例](/HCCL-HCOMM/reference/troubleshooting/cases/)、[资料配置](/HCCL-HCOMM/reference/troubleshooting/cases/data-config/)（资料/一致性）、[整网](/HCCL-HCOMM/reference/troubleshooting/cases/network/)（行为一致性）、[定位流程](/HCCL-HCOMM/reference/troubleshooting/troubleshooting-workflow.md)（建链阶段）、[EI 错误码全表](/HCCL-HCOMM/reference/troubleshooting/ei-error-codes.md)、[RoCE/RDMA](/HCCL-HCOMM/reference/protocols/roce_rdma.md)（QP/建链）
 

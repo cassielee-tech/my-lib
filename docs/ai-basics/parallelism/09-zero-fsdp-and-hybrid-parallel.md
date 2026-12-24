@@ -35,7 +35,7 @@
 本章：ZeRO/FSDP（第五把刀：切训练状态的存储）
       + 组合策略 → 五把刀的完整方法论 → 专栏收官
         ↓
-《集合通信》/《昇腾与 HCCL》：这些"需求"怎样被通信库高效供给
+《集合通信》/《昇腾平台》：这些"需求"怎样被通信库高效供给
 ```
 
 [第 5 章](05-data-parallel-and-ddp.md)的 DDP 账本（三大件全员复制）、[《集合通信》04-2](/collective-comm/04-gather-scatter-alltoall.md#_04-2-reducescatter-规约后分着拿) 的"RS 比 AllReduce 省一半"、[《训练与推理系统》02-3](/ai-basics/training-inference/02-training-memory-and-compute-optimization.md#_02-3-梯度累积与-offload-腾挪空间) 的 Offload——三条线索在本章汇合。
@@ -234,7 +234,7 @@ ZeRO-2/3（+ Offload）× DP —— 一行 wrap，云上弹性伸缩
 
 ## 本章总结
 
-> 返回：[第 9 章首页](#)
+> 返回：[模块目录](../index.md)
 
 ### 把本章串成一条主线
 
@@ -291,4 +291,7 @@ FSDP（09-2）：Z3 的工程化身 —— 逐层"用时拼、用完还"
 
 ---
 
-<!-- chapter-navigation -->
+
+---
+
+[← 返回《并行策略》模块目录](index.md) · [进入《集合通信》 →](/collective-comm/) · [进入《昇腾生态》 →](/ascend-ecosystem/)

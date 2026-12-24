@@ -1,5 +1,7 @@
 # AIC 问题定位
 
+> **深度参考** · 前置阅读：[实战复盘（真实需求案例）](/reviews/)。本篇为参考手册体例，检索导向；事实基线见文首引用块。
+
 > **问题类型**：AIC（AI Cube，立方核，负责矩阵运算）相关的执行失败。**纯 HCCL 通信算子跑在 AIV/AICPU/CCU 上，不直接使用 AIC**——AIC 问题主要出现在**通算融合（MC2）场景**（Cube 执行 matmul + 通信融合），以及 AICore kernel 执行失败、AIC/AIV 抢核等。
 >
 > 事实来源：`hccl/docs/zh/user_guide/fault_diagnosis/aiv_comm_op_exec_fail.md`（AICore kernel 执行失败机制，AIC/AIV 同源）、`hccl/include/hccl_mc2.h`（MC2 通算融合框架）、`shmem/docs/glossary.md`（AIC = Cube Core）、`hcomm/docs/zh/ACL-Graph图捕获.md/aclgraph_introduction.md`（计算 stream 与通信 stream 并行）。
@@ -11,7 +13,7 @@
 | 概念 | 说明 |
 | --- | --- |
 | **AIC（AI Cube）** | 昇腾分离架构下的 Cube Core，负责矩阵运算（matmul） |
-| **AIV（AI Vector）** | Vector Core，负责向量计算与**低时延通信**（见 [aiv](/HCCL-HCOMM/reference/troubleshooting/cases/aiv/)） |
+| **AIV（AI Vector）** | Vector Core，负责向量计算与**低时延通信**（见 [AIV](/HCCL-HCOMM/reference/troubleshooting/cases/aiv/)） |
 | **纯通信算子** | AllReduce/AllGather 等由 AIV/AICPU/CCU 承载，**不用 AIC** |
 | **通算融合（MC2）** | MatmulAllReduce、AllGatherMatmul 等——**AIC 执行 matmul，通信并行**，此时 AIC 问题会影响融合算子 |
 
@@ -51,7 +53,7 @@ flowchart TB
     S["通算融合算子异常"] --> Q1{"日志有 fault kernel_name？"}
     Q1 -->|"是（Cube kernel）"| A["AICore kernel 执行失败<br/>→ 查 kernel 名、device_id、task_id"]
     Q1 -->|否| Q2{"是通信 task 失败？"}
-    Q2 -->|"是"| B["task exception<br/>→ 见 localization_flow.md §3.2"]
+    Q2 -->|"是"| B["task exception<br/>→ 见 troubleshooting-workflow.md §3.2"]
     Q2 -->|"超时"| C["notify wait 超时 EI0002<br/>→ 排查抢核/对端"]
     A --> D["结合 task exception 信息<br/>分析根因（是否全量超时、<br/>是否有先异常节点）"]
     B --> D
@@ -66,9 +68,9 @@ flowchart TB
 | --- | --- | --- |
 | **Cube kernel 本身异常** | 融合算子的 matmul kernel 执行失败（非法地址、参数错误） | 查 `fault kernel_name`、device_id、program id |
 | **AIC/AIV 抢核** | 计算核与通信核资源争抢，通算融合下并发配置不当 | 检查控核配置、并发图数量（≤6） |
-| **通信 task 失败连带** | 融合算子中通信段失败（notify 超时、SDMA 异常） | 见 [../定位流程.md §3.2](/HCCL-HCOMM/reference/troubleshooting/troubleshooting-workflow.md)（task exception） |
-| **对端异常** | 对端 rank 先崩溃/慢，导致本端融合算子通信段超时 | 见 [coredump](/HCCL-HCOMM/reference/troubleshooting/cases/coredump/)、[whole_network](/HCCL-HCOMM/reference/troubleshooting/cases/network/) |
-| **多通信域并发** | 单卡并发图 >6 导致 AI CPU 核占满、通信阻塞 | 见 [../../reference/约束.md](/HCCL-HCOMM/reference/runtime-constraints/constraints.md) |
+| **通信 task 失败连带** | 融合算子中通信段失败（notify 超时、SDMA 异常） | 见 [定位流程 §3.2](/HCCL-HCOMM/reference/troubleshooting/troubleshooting-workflow.md)（task exception） |
+| **对端异常** | 对端 rank 先崩溃/慢，导致本端融合算子通信段超时 | 见 [coredump](/HCCL-HCOMM/reference/troubleshooting/cases/coredump/)、[整网](/HCCL-HCOMM/reference/troubleshooting/cases/network/) |
+| **多通信域并发** | 单卡并发图 >6 导致 AI CPU 核占满、通信阻塞 | 见 [约束](/HCCL-HCOMM/reference/runtime-constraints/constraints.md) |
 
 ---
 
@@ -89,7 +91,7 @@ flowchart TB
 | 处置 | 说明 |
 | --- | --- |
 | **定位失败 kernel** | 按 `fault kernel_name` + device_id + task_id 定位是哪个 Cube kernel 失败 |
-| **检查通算融合配置** | MC2 算子需正确配置 KfcOpArgs（数据类型/归约类型/通信引擎），见 [../../extension/mc2_and_rfc.md](/HCCL-HCOMM/reference/extensions/mc2_and_rfc.md) |
+| **检查通算融合配置** | MC2 算子需正确配置 KfcOpArgs（数据类型/归约类型/通信引擎），见 [MC2 与 RFC](/HCCL-HCOMM/reference/extensions/mc2_and_rfc.md) |
 | **控核与并发** | 合理配置 Vector/Cube 核数，避免抢核；图模式并发图 ≤6 |
 | **task 级跟踪** | A3/A2 开启 `HCCL_DIAGNOSE_ENABLE` 跟踪 task 级信息 |
 
@@ -101,5 +103,5 @@ flowchart TB
 - `hccl/docs/zh/user_guide/fault_diagnosis/task_exception_mechanism_troubleshooting.md`：task exception 机制
 - `hccl/include/hccl_mc2.h`、`hccl/src/common/hccl_mc2.cc`：MC2 通算融合框架
 - `shmem/docs/glossary.md`：AIC（Cube Core）/AIV（Vector Core）术语
-- 关联：[README.md](/HCCL-HCOMM/reference/troubleshooting/cases/)、[aiv](/HCCL-HCOMM/reference/troubleshooting/cases/aiv/)（Vector 核问题）、../../mc2/（通算融合算子）、[../../extension/mc2_and_rfc.md](/HCCL-HCOMM/reference/extensions/mc2_and_rfc.md)（MC2 框架）、[../定位流程.md](/HCCL-HCOMM/reference/troubleshooting/troubleshooting-workflow.md)（task exception）
+- 关联：[排障案例](/HCCL-HCOMM/reference/troubleshooting/cases/)、[AIV](/HCCL-HCOMM/reference/troubleshooting/cases/aiv/)（Vector 核问题）、../../mc2/（通算融合算子）、[MC2 与 RFC](/HCCL-HCOMM/reference/extensions/mc2_and_rfc.md)（MC2 框架）、[定位流程](/HCCL-HCOMM/reference/troubleshooting/troubleshooting-workflow.md)（task exception）
 

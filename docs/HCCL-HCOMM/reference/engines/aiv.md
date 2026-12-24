@@ -97,8 +97,8 @@ AIV 引擎在 950 平台有两条专用数据通路（`hcomm/src/legacy/ascend95
 
 | 通路 | 类 | 协议 / 语义 | 说明 |
 | --- | --- | --- | --- |
-| **UB Memory** | `UbMemoryTransport` | UB_MEM · 内存语义 | 基于 IPC 的对称内存映射，交换 CclBufferInfo（addr/size/tokenId/tokenValue），见 [../comm/ub_mem.md](/HCCL-HCOMM/reference/protocols/ub_mem.md) |
-| **URMA Direct** | `UrmaDirectTransport` | URMA · 内存语义 | 直接组装 WQE 经 URMA 搬运，提供 `GetAiRMAWQ`/`GetAiRMACQ`，见 [../comm/urma.md](/HCCL-HCOMM/reference/protocols/urma.md) |
+| **UB Memory** | `UbMemoryTransport` | UB_MEM · 内存语义 | 基于 IPC 的对称内存映射，交换 CclBufferInfo（addr/size/tokenId/tokenValue），见 [UB_MEM](/HCCL-HCOMM/reference/protocols/ub_mem.md) |
+| **URMA Direct** | `UrmaDirectTransport` | URMA · 内存语义 | 直接组装 WQE 经 URMA 搬运，提供 `GetAiRMAWQ`/`GetAiRMACQ`，见 [URMA](/HCCL-HCOMM/reference/protocols/urma.md) |
 
 `UbMemoryTransport`（`aiv/ub_memory_transport.h`）状态机：`INIT → SOCKET_OK → SEND_MEM_INFO → RECV_MEM_INFO → RECV_MEM_INFO_PROCESS → SEND_NAME → RECV_NAME → READY`；向算子开发暴露 `GetLocMemBuffer(bufIndex)` / `GetRmtMemBuffer(bufIndex)`。
 
@@ -142,7 +142,7 @@ AIV 模式支持**控核**——业务根据计算算子与通信算子的并发
 | **大数据量回退** | A3/950 的 Broadcast/AllReduce/ReduceScatter/AllGather/AlltoAll（单机）数据量超阈值自动切换 AI_CPU；AlltoAllV/VC、AlltoAll（多机）配 AIV **不自动切换**——任意两 rank 间最大数据量 ≤ 1MB 时建议 AIV，否则用 AI_CPU |
 | **确定性计算优先级** | 设 `HCCL_DETERMINISTIC=true/strict` 时确定性计算优先级更高，某些场景 AIV 展开可能不生效 |
 | **A2 Box16 异构子框** | Atlas 200T A2 Box16 异构子框不支持跨框通信 |
-| **对称内存** | AIV + URMA、AIV + UB Memory 两场景支持对称内存注册（见 [../comm/对称内存.md](/HCCL-HCOMM/reference/protocols/symmetric-memory.md)） |
+| **对称内存** | AIV + URMA、AIV + UB Memory 两场景支持对称内存注册（见 [对称内存](/HCCL-HCOMM/reference/protocols/symmetric-memory.md)） |
 
 ---
 
@@ -176,5 +176,5 @@ AIV 模式支持**控核**——业务根据计算算子与通信算子的并发
 - `hcomm/docs/zh/comm_op_dev_guide/aiv_comm_op_dev/`：`overall_flow.md`、`task_sched.md`、`algo_select.md`、`op_dispatch.md`、`create_res.md`、`query_topo.md`、`define_op_if.md`
 - `hccl/docs/zh/user_guide/hccl_env/HCCL_OP_EXPANSION_MODE.md`：AIV 约束、控核、数据类型
 - `hccl/docs/zh/user_guide/concepts.md`：AIV 术语
-- 关联：[README.md](/HCCL-HCOMM/reference/engines/)（引擎总览）、[../comm/ub_mem.md](/HCCL-HCOMM/reference/protocols/ub_mem.md)、[../comm/urma.md](/HCCL-HCOMM/reference/protocols/urma.md)、[../comm/对称内存.md](/HCCL-HCOMM/reference/protocols/symmetric-memory.md)
+- 关联：[通信引擎](/HCCL-HCOMM/reference/engines/)（引擎总览）、[UB_MEM](/HCCL-HCOMM/reference/protocols/ub_mem.md)、[URMA](/HCCL-HCOMM/reference/protocols/urma.md)、[对称内存](/HCCL-HCOMM/reference/protocols/symmetric-memory.md)
 

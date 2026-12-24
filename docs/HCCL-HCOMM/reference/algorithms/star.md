@@ -111,7 +111,7 @@ Reduce 算子的三阶段编排（`algo_intro.md` 权威表）中，第三阶段
 - `hccl/docs/zh/architecture/architecture-brief.md`：4 种基础拓扑算法（Ring、Mesh、RHD、Star）+ 自研算法
 - `hcomm/src/legacy/ascend910/algorithm/base/alg_template/temp_broadcast/broadcast_star.cc`、`temp_gather/gather_star.cc`：Star 实现
 - `hccl/src/common/alg_type.h`：`ALG_LEVEL0_NP_STAR` / `ALG_LEVEL1_STAR` 枚举与名称映射
-- [fullmesh.md](/HCCL-HCOMM/reference/algorithms/fullmesh.md)：Star 可视为全连接拓扑下的一步直达特例
-- [../operators/broadcast.md](/HCCL-HCOMM/reference/operators/broadcast.md)、[../operators/reduce.md](/HCCL-HCOMM/reference/operators/reduce.md)：使用 Star 的算子
-- [algo_level_matrix.md](/HCCL-HCOMM/reference/algorithms/hierarchical-matrix.md)：L0 默认选择规则
+- [Mesh/FullMesh](/HCCL-HCOMM/reference/algorithms/fullmesh.md)：Star 可视为全连接拓扑下的一步直达特例
+- [Broadcast](/HCCL-HCOMM/reference/operators/broadcast.md)、[Reduce](/HCCL-HCOMM/reference/operators/reduce.md)：使用 Star 的算子
+- [分层矩阵](/HCCL-HCOMM/reference/algorithms/hierarchical-matrix.md)：L0 默认选择规则
 

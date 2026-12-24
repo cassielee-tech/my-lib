@@ -52,7 +52,7 @@ flowchart LR
 
 Host CPU_TS 与 AICPU_TS **共用同一套** L3-prim 数据面原语（`hcomm/include/hcomm_primitives.h`）：`HcommLocalCopyOnThread`、`HcommWrite/ReadOnThread`、`HcommThreadNotify*`、`HcommChannelNotify*` 等。差异仅在**展开位置**（Host vs Device AICPU）与 **C 接口适配**（`cpu_primitives_c_adpt.cc` vs `aicpu_ts_primitives_c_adpt.cc`）。
 
-原语分类详见 [aicpu_ts.md §3](/HCCL-HCOMM/reference/engines/aicpu_ts.md) 与 [../03_L0L1L2分级通信实现原理.md §3](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md)。
+原语分类详见 [AICPU_TS §3](/HCCL-HCOMM/reference/engines/aicpu_ts.md) 与 [L0/L1/L2 分级原理 §3](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md)。
 
 ---
 
@@ -84,5 +84,5 @@ Host CPU_TS 与 AICPU_TS **共用同一套** L3-prim 数据面原语（`hcomm/in
 - `hcomm/docs/zh/comm_op_dev_guide/prog_models_concepts/comm_engine.md`：Host CPU+TS 执行流程
 - `hcomm/docs/zh/comm_op_dev_guide/prog_models_concepts/concurrency_model.md`：Stream + NPU Notify 寄存器
 - `hccl/docs/zh/user_guide/hccl_env/HCCL_OP_EXPANSION_MODE.md`：A2 的 HOST/HOST_TS 配置
-- 关联：[README.md](/HCCL-HCOMM/reference/engines/)（引擎总览）、[aicpu_ts.md](/HCCL-HCOMM/reference/engines/aicpu_ts.md)（共用数据面原语）、[../networking/RoCE集群.md](/HCCL-HCOMM/reference/topology/roce-cluster.md)（A2 的 L1 组网）
+- 关联：[通信引擎](/HCCL-HCOMM/reference/engines/)（引擎总览）、[AICPU_TS](/HCCL-HCOMM/reference/engines/aicpu_ts.md)（共用数据面原语）、[RoCE 集群](/HCCL-HCOMM/reference/topology/roce-cluster.md)（A2 的 L1 组网）
 

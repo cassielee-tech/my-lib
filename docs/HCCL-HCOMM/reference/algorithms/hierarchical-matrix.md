@@ -4,7 +4,7 @@
 
 > HCCL 通信算法解析。整理各通信算子在 Server 内（L0）、Server 间（L1）、超节点间（L2）三个层级的默认算法选择、特点与适用场景。依据：`hccl/docs/zh/user_guide/coll_algo_intro/algo_intro.md`（官方算法简介与分级通信表）、`hccl/src/ops/scatter/scatter.cc`（SetAlgoLevel0/1/2 层级映射源码样本）、`hcomm/legacy/.../alg_configurator.cc`（910 系列）、`hccl/docs/zh/user_guide/hccl_env/HCCL_ALGO.md` 与 inter_server/inter_superpod 支持度列表、各算子 `selector/<op>_auto_selector.cc`。
 >
-> **L0/L1/L2 的实现原理**（每层的协议、通信语义、引擎、数据面原语、端到端数据流）见 [../03_L0L1L2分级通信实现原理.md](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md)；**编排方式的执行语义**见 [combination.md](/HCCL-HCOMM/reference/algorithms/algorithm-combinations.md)；**算法名全量与选择/回退机制**见 [algo_selector.md](/HCCL-HCOMM/reference/algorithms/algo_selector.md)；**各算法原理与耗时公式**见 [ring](/HCCL-HCOMM/reference/algorithms/ring.md) / [fullmesh](/HCCL-HCOMM/reference/algorithms/fullmesh.md) / [hdr](/HCCL-HCOMM/reference/algorithms/rhd-recursive-doubling.md) / [star](/HCCL-HCOMM/reference/algorithms/star.md) / [nhr](/HCCL-HCOMM/reference/algorithms/nhr.md) / [nb](/HCCL-HCOMM/reference/algorithms/nb.md) / [ahc](/HCCL-HCOMM/reference/algorithms/ahc.md) / [pipeline](/HCCL-HCOMM/reference/algorithms/pipeline.md) / [pairwise](/HCCL-HCOMM/reference/algorithms/pairwise.md)。
+> **L0/L1/L2 的实现原理**（每层的协议、通信语义、引擎、数据面原语、端到端数据流）见 [L0/L1/L2 分级原理](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md)；**编排方式的执行语义**见 [算法组合](/HCCL-HCOMM/reference/algorithms/algorithm-combinations.md)；**算法名全量与选择/回退机制**见 [selector](/HCCL-HCOMM/reference/algorithms/algo_selector.md)；**各算法原理与耗时公式**见 [Ring](/HCCL-HCOMM/reference/algorithms/ring.md) / [Mesh/FullMesh](/HCCL-HCOMM/reference/algorithms/fullmesh.md) / [RHD（递归倍增）](/HCCL-HCOMM/reference/algorithms/rhd-recursive-doubling.md) / [Star](/HCCL-HCOMM/reference/algorithms/star.md) / [NHR](/HCCL-HCOMM/reference/algorithms/nhr.md) / [NB](/HCCL-HCOMM/reference/algorithms/nb.md) / [AHC](/HCCL-HCOMM/reference/algorithms/ahc.md) / [Pipeline](/HCCL-HCOMM/reference/algorithms/pipeline.md) / [Pairwise](/HCCL-HCOMM/reference/algorithms/pairwise.md)。
 
 ## 1. 分层选择框架
 
@@ -14,7 +14,7 @@
 | **L1（Server 间）** | **自适应**选择 | 可配（HCCL_ALGO level1，配置后自适应失效） | 产品形态、Server 数、数据量 |
 | **L2（超节点间）** | 自适应选择（仅 Atlas A3，且仅 AI_CPU 展开模式） | 可配（HCCL_ALGO level2） | 超节点个数、数据量 |
 
-流程：`GetAlgType`（解析环境变量 → 未配置则走各层默认函数）→ `AlgType{L0,L1,L2}` → `SelectAlg` 输出组合算法名 → executor 执行。组合维度详见 [combination.md](/HCCL-HCOMM/reference/algorithms/algorithm-combinations.md)。
+流程：`GetAlgType`（解析环境变量 → 未配置则走各层默认函数）→ `AlgType{L0,L1,L2}` → `SelectAlg` 输出组合算法名 → executor 执行。组合维度详见 [算法组合](/HCCL-HCOMM/reference/algorithms/algorithm-combinations.md)。
 
 ## 2. L0：Server 内算法
 
@@ -31,7 +31,7 @@
 | 910B（HCCS 链路使能、非多 Module 异卡数） | `ALG_LEVEL0_NP_MESH` | 服务器内 3~8p 组 Mesh |
 | 910_93 | HCCS_SW 数 = 2×SIO 数 → `NP_DOUBLE_RING`，否则 `NP_SINGLE_RING` | 双环吃满链路 |
 
-### 2.2 标卡分支（见 [board_form_factor.md](/HCCL-HCOMM/reference/topology/machine-forms.md)）
+### 2.2 标卡分支（见 [整机形态](/HCCL-HCOMM/reference/topology/machine-forms.md)）
 
 2 卡：910B 用 `NP_SINGLE_RING`、其余 `2P_MESH`；1 卡或 3~8 卡：`NP_SINGLE_RING`（`TOPO_TYPE_NP_SINGLE_RING` 仅用于标卡）。
 
@@ -113,17 +113,17 @@ Atlas A2 单算子模式（两级拓扑，algo_intro.md 权威表）：
 | **Reduce** | Server 内 RS | Server 间 Reduce | Server 内 Gather（结果仅发 root） |
 | **AlltoAll / V / VC** | Server 内 A2A | Server 间 A2A | — |
 
-编排要点：归约/散布类先层间后层内（保证 Server 间数据块连续），聚合类先层内后层间；AllReduce 把大数据量阶段放高带宽的 Server 内。950 Sequence 执行器即此编排的四级实例：框内 RS → 框间 RS → 框间 AG → 框内 AG（见 [combination.md 2.1.2](/HCCL-HCOMM/reference/algorithms/algorithm-combinations.md)）。三阶段顺序表详见 [algo_selector.md](/HCCL-HCOMM/reference/algorithms/algo_selector.md)。
+编排要点：归约/散布类先层间后层内（保证 Server 间数据块连续），聚合类先层内后层间；AllReduce 把大数据量阶段放高带宽的 Server 内。950 Sequence 执行器即此编排的四级实例：框内 RS → 框间 RS → 框间 AG → 框内 AG（见 [algorithm-combinations.md 2.1.2](/HCCL-HCOMM/reference/algorithms/algorithm-combinations.md)）。三阶段顺序表详见 [selector](/HCCL-HCOMM/reference/algorithms/algo_selector.md)。
 
 ## 6. 按组网形态汇总
 
 | 组网形态 | 生效层级 | 各层典型算法 | 见组网篇 |
 | --- | --- | --- | --- |
-| 单服务器（8 卡 HCCS） | 仅 L0 | 8P_RING / 910B NP_MESH / 950 Mesh 族 | [server_internal.md](/HCCL-HCOMM/reference/topology/intra-node.md) |
-| 服务器间 RoCE 集群 | L0 + L1 | L0 按 2.1/2.3；L1 默认 H-D_R/Ring，可配 NHR/NB/Pipeline/Pairwise/AHC | [roce_cluster.md](/HCCL-HCOMM/reference/topology/roce-cluster.md) |
-| UB 超节点（A3） | L0 + L1 + L2 | L2 Ring/H-D_R/NHR/NB（AI_CPU 模式），NHR-HCF 处理非对称超节点 | [ub_superpod.md](/HCCL-HCOMM/reference/topology/ub-supernode.md) |
-| 950 UB 直连 | L0 + L1（Mesh×NHR 组合） | `ParallelMeshNHR` 等，CCU 引擎 | [ub_superpod.md](/HCCL-HCOMM/reference/topology/ub-supernode.md) |
-| 标卡（PCIe） | 仅 L0 | NP_SINGLE_RING / 2P_MESH | [board_form_factor.md](/HCCL-HCOMM/reference/topology/machine-forms.md) |
+| 单服务器（8 卡 HCCS） | 仅 L0 | 8P_RING / 910B NP_MESH / 950 Mesh 族 | [单机内部](/HCCL-HCOMM/reference/topology/intra-node.md) |
+| 服务器间 RoCE 集群 | L0 + L1 | L0 按 2.1/2.3；L1 默认 H-D_R/Ring，可配 NHR/NB/Pipeline/Pairwise/AHC | [RoCE 集群](/HCCL-HCOMM/reference/topology/roce-cluster.md) |
+| UB 超节点（A3） | L0 + L1 + L2 | L2 Ring/H-D_R/NHR/NB（AI_CPU 模式），NHR-HCF 处理非对称超节点 | [UB 超节点](/HCCL-HCOMM/reference/topology/ub-supernode.md) |
+| 950 UB 直连 | L0 + L1（Mesh×NHR 组合） | `ParallelMeshNHR` 等，CCU 引擎 | [UB 超节点](/HCCL-HCOMM/reference/topology/ub-supernode.md) |
+| 标卡（PCIe） | 仅 L0 | NP_SINGLE_RING / 2P_MESH | [整机形态](/HCCL-HCOMM/reference/topology/machine-forms.md) |
 
 ## 7. 特殊算法
 

@@ -366,7 +366,7 @@ AllReduce / ReduceScatter：合成后续需要的结果
 
 ## 本章总结
 
-> 返回：[第 5 章首页](#)
+> 返回：[模块目录](../index.md)
 
 ::: tip 本章核心结论
 1. Attention 在 Token 之间混合信息，SwiGLU FFN 在每个 Token 内部混合特征。
@@ -455,6 +455,21 @@ Block 最终输出:     [2,128,2048]
 
 :::
 
+### 15. 自检题
+
+先合上正文作答，再展开下面的参考答案：
+
+1. Pre-Norm Decoder Block 的顺序是什么？
+2. RMSNorm 沿哪个维度计算？
+3. 为什么残差分支要恢复 H？
+4. Attention 与 MLP 分别混合什么？
+5. SwiGLU 为什么有三个矩阵？
+6. Attention 参数为什么约为 4H²？
+7. SwiGLU 参数为什么约为 3HI？
+8. 为什么参数量不等于训练显存？
+9. 哪些操作更可能受内存带宽影响？
+10. 为什么切分后的 Down 可能需要 AllReduce？
+
 ### 16. 参考答案
 
 ::: details 1. Pre-Norm Decoder Block 的顺序是什么？
@@ -527,4 +542,3 @@ RMSNorm、残差相加、SiLU 和逐元素门控等操作每读取一个元素�
 
 ---
 
-<!-- chapter-navigation -->

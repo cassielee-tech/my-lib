@@ -1,6 +1,8 @@
 # HCCL 环境变量参考
 
-> HCCL 提供约 40 个环境变量，分**六大类**：功能 / 性能 / 网络 / 调试 / 可靠性 / 安全。配置优先级：**通信域级别（`HcclCommConfig`）> 环境变量 > 默认值**（见 [../communicator/配置.md](/HCCL-HCOMM/reference/comm-domain/configuration.md)）。
+> **深度参考** · 前置阅读：[CANN 常用命令速查](/tools/cann-commands.md) · [通信域配置](/HCCL-HCOMM/reference/comm-domain/configuration.md)。本篇为参考手册体例，检索导向；事实基线见文首引用块。
+
+> HCCL 提供约 40 个环境变量，分**六大类**：功能 / 性能 / 网络 / 调试 / 可靠性 / 安全。配置优先级：**通信域级别（`HcclCommConfig`）> 环境变量 > 默认值**（见 [配置](/HCCL-HCOMM/reference/comm-domain/configuration.md)）。
 >
 > 事实来源：`hccl/docs/zh/user_guide/hccl_env/`（各环境变量文档 + 六大分类 README）。生效值可在 CANN 日志 run/plog 中检索 `HCCL_ENV` 查询。
 
@@ -21,7 +23,7 @@
 | `HCCL_DETERMINISTIC` | 确定性计算开关（false/true/strict） | false（950 归约类强制确定性） |
 | `HCCL_LOGIC_SUPERPOD_ID` | 逻辑超节点划分 ID | 0 |
 
-> `HCCL_OP_EXPANSION_MODE` 详解见 [../engine/README.md §5](/HCCL-HCOMM/reference/engines/)；`HCCL_ALGO` 语法见 [../algorithms/algo_selector.md](/HCCL-HCOMM/reference/algorithms/algo_selector.md)；`HCCL_DETERMINISTIC` 见 [reliability_security.md](/HCCL-HCOMM/reference/runtime-constraints/reliability-and-security.md)。
+> `HCCL_OP_EXPANSION_MODE` 详解见 [通信引擎 §5](/HCCL-HCOMM/reference/engines/)；`HCCL_ALGO` 语法见 [selector](/HCCL-HCOMM/reference/algorithms/algo_selector.md)；`HCCL_DETERMINISTIC` 见 [可靠性与安全](/HCCL-HCOMM/reference/runtime-constraints/reliability-and-security.md)。
 
 ---
 
@@ -37,7 +39,7 @@
 | `HCCL_ALG_MULTIPLE_DIMENSION_SPLIT_RATIO` | 多维度切分比例 | — |
 | `HCCL_UB_MULTI_CHANNEL_NUM` | UB 多 Channel 数（多平面/多 Jetty） | — |
 
-> RDMA 调优详见 [../comm/roce_rdma.md §8](/HCCL-HCOMM/reference/protocols/roce_rdma.md)；多平面多 Jetty 详见 [../networking/多平面网络.md](/HCCL-HCOMM/reference/topology/multi-plane-network.md)。
+> RDMA 调优详见 [RoCE/RDMA §8](/HCCL-HCOMM/reference/protocols/roce_rdma.md)；多平面多 Jetty 详见 [多平面网络](/HCCL-HCOMM/reference/topology/multi-plane-network.md)。
 
 ---
 
@@ -59,7 +61,7 @@
 | `HCOMM_TA_RTP_UB_TIMEOUT` | UB_RTP 传输超时 | — |
 | `HCOMM_TA_RTP_UBOE_TIMEOUT` | UBoE 传输超时 | — |
 
-> 网卡选择优先级：`HCCL_IF_IP` > `HCCL_SOCKET_IFNAME` > 自动（docker/lo 以外网卡字典序升序 > docker 网卡 > lo 网卡）。详见 [../communicator/创建方式.md §2.3](/HCCL-HCOMM/reference/comm-domain/creation-methods.md)。
+> 网卡选择优先级：`HCCL_IF_IP` > `HCCL_SOCKET_IFNAME` > 自动（docker/lo 以外网卡字典序升序 > docker 网卡 > lo 网卡）。详见 [创建方式 §2.3](/HCCL-HCOMM/reference/comm-domain/creation-methods.md)。
 
 ---
 
@@ -73,7 +75,7 @@
 | `HCOMM_DEBUG_CONFIG` | HCOMM 模块级日志开关 | — |
 | `HCCL_DFS_CONFIG` | 高级故障探测配置（建议保持默认） | — |
 
-> 调试环境变量详见 [../debug/README.md §5](/HCCL-HCOMM/reference/troubleshooting/)。
+> 调试环境变量详见 [排障手册 §5](/HCCL-HCOMM/reference/troubleshooting/)。
 
 ---
 
@@ -84,7 +86,7 @@
 | `HCCL_OP_RETRY_ENABLE` | 算子重执行开关，按层级独立配置 `"L0:0,L1:1,L2:1"` | L0:0,L1:0,L2:0 |
 | `HCCL_OP_RETRY_PARAMS` | 重执行参数 `MaxCnt/HoldTime/IntervalTime` | MaxCnt:1, HoldTime:5000ms, IntervalTime:1000ms |
 
-> 重执行仅 A3 支持，详见 [reliability_security.md](/HCCL-HCOMM/reference/runtime-constraints/reliability-and-security.md)；重执行对整网性能影响见 `comm_retry_perf_impact.md`。
+> 重执行仅 A3 支持，详见 [可靠性与安全](/HCCL-HCOMM/reference/runtime-constraints/reliability-and-security.md)；重执行对整网性能影响见 `comm_retry_perf_impact.md`。
 
 ---
 
@@ -95,7 +97,7 @@
 | `HCCL_WHITELIST_DISABLE` | 白名单功能使能控制（0=启用白名单） | 0 |
 | `HCCL_WHITELIST_FILE` | 白名单配置文件路径 | — |
 
-> 白名单与 TLS 加密详见 [reliability_security.md §3](/HCCL-HCOMM/reference/runtime-constraints/reliability-and-security.md)。
+> 白名单与 TLS 加密详见 [可靠性与安全 §3](/HCCL-HCOMM/reference/runtime-constraints/reliability-and-security.md)。
 
 ---
 
@@ -113,5 +115,5 @@
 
 - `hccl/docs/zh/user_guide/hccl_env/`：`README.md`（六大分类）、各 `HCCL_*.md`/`HCOMM_*.md`、`feature_related.md`/`performance_related.md`/`network_related.md`/`debug_related.md`/`reliability_related.md`/`security_related.md`、`reference.md`
 - `hccl/docs/zh/user_guide/fault_diagnosis/debug_thinking.md`：`HCCL_ENV` 日志检索、环境变量生效值查询
-- 关联：[README.md](/HCCL-HCOMM/reference/runtime-constraints/)、[../communicator/配置.md](/HCCL-HCOMM/reference/comm-domain/configuration.md)（通信域级配置与优先级）、[../debug/README.md](/HCCL-HCOMM/reference/troubleshooting/)（诊断环境变量）、[../engine/README.md](/HCCL-HCOMM/reference/engines/)（展开模式）
+- 关联：[运行与约束](/HCCL-HCOMM/reference/runtime-constraints/)、[配置](/HCCL-HCOMM/reference/comm-domain/configuration.md)（通信域级配置与优先级）、[排障手册](/HCCL-HCOMM/reference/troubleshooting/)（诊断环境变量）、[通信引擎](/HCCL-HCOMM/reference/engines/)（展开模式）
 

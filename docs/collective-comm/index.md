@@ -28,4 +28,4 @@
 
 **下一步**：把通用算法落到平台上——进入 [昇腾生态｜昇腾平台](/ascend-ecosystem/platform/)，或直接进入 [HCCL & HCOMM](/HCCL-HCOMM/) 读源码与查手册。
 
-[返回首页 →](../index.md)
+[查看完整学习路线 →](/learning-path) · [返回首页 →](../index.md)

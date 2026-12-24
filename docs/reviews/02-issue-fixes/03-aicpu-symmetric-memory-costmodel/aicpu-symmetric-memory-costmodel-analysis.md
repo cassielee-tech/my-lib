@@ -2,7 +2,7 @@
 
 > 基线：`cann/hccl` master `b1ed8ff4`（2026-11 同步）。范围：AICPU_TS 引擎，全15算子。
 > 本版补充 AllGatherV/Reduce：两者数据面已支持零拷贝（master `a6370823`），但 cost 系数未扣减、入口探测仍在选路之后。
-> 详细调研见同目录 `AICPU对称内存costmodel适配分析_详细版.md`。
+> 详细调研的完整版未随博客发布；本篇保留可公开的适配方案与结论，验证材料见同目录[验证报告](verification-report.md)。
 
 ## 1. 现状
 

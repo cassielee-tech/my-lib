@@ -6,7 +6,7 @@
 >
 > **"算法组合"的核心视角**：一次算子执行 = 对 **L0/L1/L2 三层算法的一种组合**——同一算子在不同层级跑不同子算法，再由某种**组合方式**（串行 Sequence / 并行 Parallel / **流水 PipeLine** / 并发 Concur）拼接成完整通信。**Pipeline 即"流水组合"**（L0 Mesh + L1 Ring 流水并行），是一种组合方式而非孤立算法类型。逐算子的 L0/L1/L2 组合总表与组合方式详见下文 **§3 分层算法组合**。
 >
-> 层级（L0/L1/L2）的实现原理见 [../03_L0L1L2分级通信实现原理.md](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md)；各算子的分层默认选择见 [algo_level_matrix.md](/HCCL-HCOMM/reference/algorithms/hierarchical-matrix.md)；算法名全量与选择机制见 [algo_selector.md](/HCCL-HCOMM/reference/algorithms/algo_selector.md)。
+> 层级（L0/L1/L2）的实现原理见 [L0/L1/L2 分级原理](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md)；各算子的分层默认选择见 [分层矩阵](/HCCL-HCOMM/reference/algorithms/hierarchical-matrix.md)；算法名全量与选择机制见 [selector](/HCCL-HCOMM/reference/algorithms/algo_selector.md)。
 
 ## 1. 三维组合模型总览
 
@@ -108,7 +108,7 @@ flowchart TD
 
 **执行语义**：**同一层次内并行执行多个不同算法**（或多链路副本），与 Parallel 的区别：Parallel 切数据到两个拓扑维度，Concur 不分层、在单层内并发多个算法/链路实例。典型实现：`SoleMeshConcur`（Mesh 与 NHR 两算法并发跑同一份数据）、`ConcurMeshNHRMultiLink`（NHR 多链路并发）、`MeshMultiJetty`/`MeshConcur`（多 Jetty、CLOS Z 轴绕路，`CLOS_PORT_NUM=4` 四端口）。
 
-**适用场景**：物理链路多（HCCS 多平面、CLOS 多端口、多 Jetty）而单算法吃不满链路的场景，用多份算法实例把链路利用率打满；对多路径组网（见 [networking/多平面网络.md](/HCCL-HCOMM/reference/topology/multi-plane-network.md)）收益明显。
+**适用场景**：物理链路多（HCCS 多平面、CLOS 多端口、多 Jetty）而单算法吃不满链路的场景，用多份算法实例把链路利用率打满；对多路径组网（见 [多平面网络](/HCCL-HCOMM/reference/topology/multi-plane-network.md)）收益明显。
 
 ```mermaid
 flowchart LR
@@ -124,7 +124,7 @@ flowchart LR
 
 **执行语义**：数据按切片（slice）沿算法阶段**流水推进**：阶段 k 处理第 i 片的同时，阶段 k+1 处理第 i-1 片，收发与计算重叠。切片布局由 `omnipipe_data_slice_calc.h` 统一计算（`OmniPipeSliceParam`/`OmniPipeScratchParam`，含 `outerStepNum/innerStepNum/levelAlgType` 等）；执行器持有两组模板：`InsRsAlgTemplateX/Y/Z`（归约段）与 `InsAgAlgTemplateX/Y/Z`（聚合段），按 2D/3D 维度排布流水（`omnipipe_executor` / `omnipipe_2d_executor`，Reduce 算子另有 `omnipipe_3d`）。RFC 0003 将其执行策略归为 OMNIPIPE（流水交叉）。
 
-**与算法类型 PIPELINE 的区别**：`HCCL_ALGO_TYPE_PIPELINE` 是 Server 间/超节点间可选的**算法类型**（[pipeline.md](/HCCL-HCOMM/reference/algorithms/pipeline.md)）；OmniPipe 是**执行器编排**——任何算法类型都可能被编排进流水阶段。
+**与算法类型 PIPELINE 的区别**：`HCCL_ALGO_TYPE_PIPELINE` 是 Server 间/超节点间可选的**算法类型**（[Pipeline](/HCCL-HCOMM/reference/algorithms/pipeline.md)）；OmniPipe 是**执行器编排**——任何算法类型都可能被编排进流水阶段。
 
 **适用场景**：大数据量（切片填充流水深度）、多层级（2D/3D 模板沿 X/Y/Z 维度铺阶段）场景，隐藏层间时延。
 
@@ -145,10 +145,10 @@ flowchart TD
 
 | 类型 | 通信模式 | 复杂度 | 详见 |
 | --- | --- | --- | --- |
-| **Ring**（环） | 首尾相连分块轮转 | 线性步数，带宽满载 | [ring.md](/HCCL-HCOMM/reference/algorithms/ring.md) |
-| **Mesh**（网状/FullMesh） | 两两直连一步直达 | 常数步，小消息低时延 | [fullmesh.md](/HCCL-HCOMM/reference/algorithms/fullmesh.md) |
-| **RHD**（递归二分-倍增） | 逐级折半/倍增配对 | 对数步数 | [hdr.md](/HCCL-HCOMM/reference/algorithms/rhd-recursive-doubling.md) |
-| **Star**（星型） | 根 rank 汇聚分发 | 1 跳到根，根为热点 | [star.md](/HCCL-HCOMM/reference/algorithms/star.md) |
+| **Ring**（环） | 首尾相连分块轮转 | 线性步数，带宽满载 | [Ring](/HCCL-HCOMM/reference/algorithms/ring.md) |
+| **Mesh**（网状/FullMesh） | 两两直连一步直达 | 常数步，小消息低时延 | [Mesh/FullMesh](/HCCL-HCOMM/reference/algorithms/fullmesh.md) |
+| **RHD**（递归二分-倍增） | 逐级折半/倍增配对 | 对数步数 | [RHD（递归倍增）](/HCCL-HCOMM/reference/algorithms/rhd-recursive-doubling.md) |
+| **Star**（星型） | 根 rank 汇聚分发 | 1 跳到根，根为热点 | [Star](/HCCL-HCOMM/reference/algorithms/star.md) |
 
 自研扩展：[NHR](/HCCL-HCOMM/reference/algorithms/nhr.md)（非均衡层次环）、[NB](/HCCL-HCOMM/reference/algorithms/nb.md)（非均匀 Bruck）、[AHC](/HCCL-HCOMM/reference/algorithms/ahc.md)（层次化拼接）、[Pairwise](/HCCL-HCOMM/reference/algorithms/pairwise.md)（成对，规避一打多）。
 
@@ -193,7 +193,7 @@ export HCCL_ALGO="level0:NA;level1:NHR"
 export HCCL_ALGO="allreduce=level0:NA;level1:ring" # 按算子配置
 ```
 
-显式指定后自适应选择（[algo_selector.md](/HCCL-HCOMM/reference/algorithms/algo_selector.md)）不再生效；`HcclCommConfig` 的 `hcclAlgo` 参数（通信域粒度）优先于环境变量。
+显式指定后自适应选择（[selector](/HCCL-HCOMM/reference/algorithms/algo_selector.md)）不再生效；`HcclCommConfig` 的 `hcclAlgo` 参数（通信域粒度）优先于环境变量。
 
 ## 3. 分层算法组合（L0/L1/L2 逐算子组合）
 
@@ -213,7 +213,7 @@ flowchart TB
 
 | 组合要素 | 含义 |
 | --- | --- |
-| **各层子算法** | L0/L1/L2 每层独立选一个拓扑算法（Ring/Mesh/NHR/...），见 §2.3 与 [algo_level_matrix.md](/HCCL-HCOMM/reference/algorithms/hierarchical-matrix.md) |
+| **各层子算法** | L0/L1/L2 每层独立选一个拓扑算法（Ring/Mesh/NHR/...），见 §2.3 与 [分层矩阵](/HCCL-HCOMM/reference/algorithms/hierarchical-matrix.md) |
 | **组合方式** | 三层子算法**如何拼接执行**：串行 / 并行 / 流水 / 并发（即执行器编排，见 §2.1） |
 | **组合结果** | selector 输出的算法名（如 `ParallelMeshNHR` = Parallel 组合 + L0 Mesh + L1 NHR） |
 
@@ -246,7 +246,7 @@ flowchart LR
     end
 ```
 
-> **关键澄清**：[pipeline.md](/HCCL-HCOMM/reference/algorithms/pipeline.md) 的 **算法类型 PIPELINE**（`HCCL_ALGO_TYPE_PIPELINE`）本质就是"L0 Mesh + L1 Ring 的**流水组合**"——它是一种**组合**，与 Sequence/Parallel/Concur 并列；而 **执行器编排 PipeLine/OmniPipe** 是更通用的流水容器（任何子算法都可被编排进流水阶段）。两者的辨析见 [pipeline.md §6](/HCCL-HCOMM/reference/algorithms/pipeline.md)。
+> **关键澄清**：[Pipeline](/HCCL-HCOMM/reference/algorithms/pipeline.md) 的 **算法类型 PIPELINE**（`HCCL_ALGO_TYPE_PIPELINE`）本质就是"L0 Mesh + L1 Ring 的**流水组合**"——它是一种**组合**，与 Sequence/Parallel/Concur 并列；而 **执行器编排 PipeLine/OmniPipe** 是更通用的流水容器（任何子算法都可被编排进流水阶段）。两者的辨析见 [Pipeline §6](/HCCL-HCOMM/reference/algorithms/pipeline.md)。
 
 ### 3.3 逐算子 L0/L1/L2 组合总表
 
@@ -277,7 +277,7 @@ flowchart LR
     S4 --> OUT["user output"]
 ```
 
-> 即 `L0 Mesh → L1 Mesh → L1/L2 NHR → L0 Mesh` 的四段串行组合（CCL Buffer 对半分 ccl-in/ccl-out 作阶段间传递）。各算子分级编排的完整表见 [algo_level_matrix.md §5](/HCCL-HCOMM/reference/algorithms/hierarchical-matrix.md)。
+> 即 `L0 Mesh → L1 Mesh → L1/L2 NHR → L0 Mesh` 的四段串行组合（CCL Buffer 对半分 ccl-in/ccl-out 作阶段间传递）。各算子分级编排的完整表见 [分层矩阵 §5](/HCCL-HCOMM/reference/algorithms/hierarchical-matrix.md)。
 
 ### 3.4 Pipeline 组合示例（L0 Mesh + L1 Ring 流水并行）
 
@@ -297,10 +297,10 @@ flowchart TB
 | --- | --- |
 | **两层并发** | L1 Ring 与 L0 Mesh **同时**用各自链路（相对纯分级算法的核心优势——纯分级时 Server 间传输时 Server 内链路空闲） |
 | **流水吸收** | L0 传输**隐藏在 L1 Ring 的每一步中**；初始块的 Server 内传输藏在 Ring 第一步 |
-| **耗时** | 每步取 inter/intra 的 **MAX**（两维并行，慢者决定节拍），见 [pipeline.md §3](/HCCL-HCOMM/reference/algorithms/pipeline.md) |
+| **耗时** | 每步取 inter/intra 的 **MAX**（两维并行，慢者决定节拍），见 [Pipeline §3](/HCCL-HCOMM/reference/algorithms/pipeline.md) |
 | **算法名** | `PipeLineMeshNHR`（流水组合 + L0 Mesh + L1 NHR）、`HCCL_ALGO="level1:pipeline"` |
 
-> 完整的 Pipeline 数据块流转、Rank0 视角任务编排、双链路 α–β 耗时公式见 [pipeline.md](/HCCL-HCOMM/reference/algorithms/pipeline.md)。
+> 完整的 Pipeline 数据块流转、Rank0 视角任务编排、双链路 α–β 耗时公式见 [Pipeline](/HCCL-HCOMM/reference/algorithms/pipeline.md)。
 
 ### 3.5 组合算法名解构
 

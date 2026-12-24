@@ -46,7 +46,7 @@ typedef struct HcclCommConfigDef {
 | **hcclDeterministic** | 确定性计算开关 | 0/1/2 | 见 §2.1 |
 | **hcclCommName** | 通信域名称 | ≤128，不指定则自动生成 | 须唯一；**避免以 `_negotiation` 结尾**（CCU 模式内部用此后缀） |
 | **hcclUdi** | 用户自定义信息 | ≤128，默认空 | — |
-| **hcclOpExpansionMode** | 算子展开模式（引擎） | 0/1/2/3/4/5/6 | 见 §2.2，通信域粒度，对应 [../engine/](/HCCL-HCOMM/reference/engines/) |
+| **hcclOpExpansionMode** | 算子展开模式（引擎） | 0/1/2/3/4/5/6 | 见 §2.2，通信域粒度，对应 [通信引擎](/HCCL-HCOMM/reference/engines/) |
 | **hcclRdmaTrafficClass** | RDMA traffic class | [0,255]，4 的整数倍，默认 132 | RoCE v2 对应 IP 头 ToS；÷4 = DSCP；`0xFFFFFFFF` 表示无效（取环境变量/默认） |
 | **hcclRdmaServiceLevel** | RDMA service level | [0,7]，默认 4 | 须与网卡 PFC 优先级一致，否则性能劣化 |
 | **hcclWorldRankID** | NSLB-DP 全局 rank ID | — | 数据面网络级负载均衡；**950 不支持** |
@@ -69,7 +69,7 @@ typedef struct HcclCommConfigDef {
 | **1** | 开启归约类算子确定性计算（相同硬件+输入 → 相同输出） | 全部（950 默认） |
 | **2** | **严格确定性（保序）**：所有 bit 位归约顺序一致 | 950/A2/A3 |
 
-> **值 2（保序）约束**：950 要求 rank size ≥3、仅 INF/NaN 模式、**仅 AI CPU 展开**（CCU_MS/CCU_SCHED/AIV 回退 AI CPU）；A2/A3 仅多机对称分布、不支持饱和模式、有性能下降（建议推理场景）。详见 [../reference/可靠性与安全.md](/HCCL-HCOMM/reference/runtime-constraints/reliability-and-security.md)。
+> **值 2（保序）约束**：950 要求 rank size ≥3、仅 INF/NaN 模式、**仅 AI CPU 展开**（CCU_MS/CCU_SCHED/AIV 回退 AI CPU）；A2/A3 仅多机对称分布、不支持饱和模式、有性能下降（建议推理场景）。详见 [可靠性与安全](/HCCL-HCOMM/reference/runtime-constraints/reliability-and-security.md)。
 
 ### 2.2 hcclOpExpansionMode（展开模式 ↔ 引擎）
 
@@ -83,7 +83,7 @@ typedef struct HcclCommConfigDef {
 | 5 | CCU_MS（CcuBuffer 中转，**950PR 不支持**） | √ | — | — |
 | 6 | CCU_SCHED（UB WQE 调度） | √ | — | — |
 
-> 各引擎的支持算子、数据类型、控核要求详见 [../engine/](/HCCL-HCOMM/reference/engines/) 与 `HCCL_OP_EXPANSION_MODE.md`。多通信域并行时**不支持多个域同时配 3/4（AIV）**。
+> 各引擎的支持算子、数据类型、控核要求详见 [通信引擎](/HCCL-HCOMM/reference/engines/) 与 `HCCL_OP_EXPANSION_MODE.md`。多通信域并行时**不支持多个域同时配 3/4（AIV）**。
 
 ---
 
@@ -138,7 +138,7 @@ flowchart TB
 | `HcclTeamMemberToRank` / `HcclTeamRankToMember` | team 成员号 ↔ 通信域 rank 号 |
 | `HcclTeamDestroy(team)` | 销毁 team |
 
-> **约束**：worldTeam 自动创建无需手动；`HcclTeamCreate` 不支持多线程并发；常与对称内存配合（AIV+URMA 场景需先 `HcclTeamCreate`，见 [../comm/对称内存.md](/HCCL-HCOMM/reference/protocols/symmetric-memory.md)）。
+> **约束**：worldTeam 自动创建无需手动；`HcclTeamCreate` 不支持多线程并发；常与对称内存配合（AIV+URMA 场景需先 `HcclTeamCreate`，见 [对称内存](/HCCL-HCOMM/reference/protocols/symmetric-memory.md)）。
 
 ---
 
@@ -152,7 +152,7 @@ flowchart TB
 | `HcclCommGetStatus(comm, status)` | 查询通信域状态 | 运行态监控 |
 | `HcclGetCommAsyncError(comm, error)` | 获取异步错误 | 异步错误检测 |
 
-> 挂起/恢复与**算子重执行**（`hcclRetryEnable`）、**借轨通信**、**N 秒快恢**共同构成 HCCL 可靠性机制，详见 [../reference/可靠性与安全.md](/HCCL-HCOMM/reference/runtime-constraints/reliability-and-security.md)。
+> 挂起/恢复与**算子重执行**（`hcclRetryEnable`）、**借轨通信**、**N 秒快恢**共同构成 HCCL 可靠性机制，详见 [可靠性与安全](/HCCL-HCOMM/reference/runtime-constraints/reliability-and-security.md)。
 
 ---
 
@@ -163,5 +163,5 @@ flowchart TB
 - `hcomm/docs/zh/api_ref/comm_opdev/control_plane_api/comms_domain_resource_mgmt/HcclTeamCreate.md`（含完整调用示例）、`HcclTeamCreateDescInit.md`、`HcclTeamGetLsaTeam.md`、`HcclTeamDestroy.md`
 - `hcomm/docs/zh/api_ref/comm_mgr_c/HcclCommSuspend.md`、`HcclCommResume.md`、`HcclCommDestroy.md`、`HcclCommGetStatus.md`、`HcclGetCommAsyncError.md`
 - `hccl/docs/zh/user_guide/hccl_env/`：`HCCL_BUFFSIZE.md`、`HCCL_DETERMINISTIC.md`、`HCCL_OP_EXPANSION_MODE.md`、`HCCL_ALGO.md`、`HCCL_OP_RETRY_ENABLE.md`、`HCCL_OP_RETRY_PARAMS.md`、`HCCL_EXEC_TIMEOUT.md`
-- 关联：[README.md](/HCCL-HCOMM/reference/comm-domain/)、[creation.md](/HCCL-HCOMM/reference/comm-domain/creation-methods.md)、[../engine/README.md](/HCCL-HCOMM/reference/engines/)（展开模式↔引擎）、[../reference/可靠性与安全.md](/HCCL-HCOMM/reference/runtime-constraints/reliability-and-security.md)、[../reference/环境变量.md](/HCCL-HCOMM/reference/runtime-constraints/environment-variables.md)
+- 关联：[通信域](/HCCL-HCOMM/reference/comm-domain/)、[创建方式](/HCCL-HCOMM/reference/comm-domain/creation-methods.md)、[通信引擎](/HCCL-HCOMM/reference/engines/)（展开模式↔引擎）、[可靠性与安全](/HCCL-HCOMM/reference/runtime-constraints/reliability-and-security.md)、[环境变量](/HCCL-HCOMM/reference/runtime-constraints/environment-variables.md)
 

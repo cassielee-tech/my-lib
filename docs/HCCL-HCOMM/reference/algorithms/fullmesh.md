@@ -58,7 +58,7 @@ flowchart LR
 ## 4. 适用场景
 
 - **L0（Server 内）小数据量、低时延**首选——官方口径：Server 内支持 Mesh、Ring、Double-Ring、Star，按硬件拓扑自动选择，**用户无须配置也不支持配置**
-- 规模增大后（如 4K rank）Mesh 无法组成全连接，需换 RHD/NHR/NB（见 [hdr.md](/HCCL-HCOMM/reference/algorithms/rhd-recursive-doubling.md)、[nhr.md](/HCCL-HCOMM/reference/algorithms/nhr.md)）
+- 规模增大后（如 4K rank）Mesh 无法组成全连接，需换 RHD/NHR/NB（见 [RHD（递归倍增）](/HCCL-HCOMM/reference/algorithms/rhd-recursive-doubling.md)、[NHR](/HCCL-HCOMM/reference/algorithms/nhr.md)）
 - **分组 Full Mesh**（特殊算法）：仅 Atlas A3 的 AlltoAll/AlltoAllV/AlltoAllVC，集群规模较大时以一定并发度分多组完成——超节点内并发度高、时延小，超节点间并发度低（规避"一打多"）。**不支持 HCCL_ALGO 配置**
 
 ## 5. 层级与算子支持
@@ -77,7 +77,7 @@ enum class Level0MeshType { NOT_MESH = 0, SINGLE_DIE = 1, TWO_DIE_REGULAR = 2, T
 
 ## 6. 950/A5 路径的 Mesh 算法名（selector 实测）
 
-950 系列 selector 按拓扑与数据量输出 Mesh 系算法名（前缀即引擎，见 [../03_L0L1L2分级通信实现原理.md §7.4](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md)）：
+950 系列 selector 按拓扑与数据量输出 Mesh 系算法名（前缀即引擎，见 [L0/L1/L2 分级原理 §7.4](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md)）：
 
 | 算法名 | 编排 | 选择条件 |
 | --- | --- | --- |
@@ -119,6 +119,6 @@ enum class Level0MeshType { NOT_MESH = 0, SINGLE_DIE = 1, TWO_DIE_REGULAR = 2, T
 - `hccl/docs/zh/user_guide/coll_algo_intro/algo_intro.md`：Server 内算法与分组 Full Mesh 特殊说明
 - `hccl/docs/zh/user_guide/coll_algo_intro/RHD.md`：Mesh 在大规模下的局限与 RHD 的动机
 - `hccl/src/common/alg_type.h`：`ALG_LEVEL0_*_MESH` 枚举与 `"fullmesh"` 名称映射
-- [algo_level_matrix.md](/HCCL-HCOMM/reference/algorithms/hierarchical-matrix.md)：L0 默认选择规则
-- [combination.md](/HCCL-HCOMM/reference/algorithms/algorithm-combinations.md)：Mesh 与各执行器编排的组合
+- [分层矩阵](/HCCL-HCOMM/reference/algorithms/hierarchical-matrix.md)：L0 默认选择规则
+- [算法组合](/HCCL-HCOMM/reference/algorithms/algorithm-combinations.md)：Mesh 与各执行器编排的组合
 

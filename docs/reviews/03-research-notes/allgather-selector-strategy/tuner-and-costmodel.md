@@ -1,4 +1,6 @@
+# tuner 与 costmodel：为什么必须用代价模型选算法
 
+> 所属研讨：[AllGather Selector 算法选择策略研究](index.md)
 
 ## 1. 组合空间爆炸，实测覆盖不过来
 

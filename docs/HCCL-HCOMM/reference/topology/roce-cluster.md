@@ -32,7 +32,7 @@ flowchart TB
     B1 --> SW2
 ```
 
-> **"同号卡"概念**：Server 间通信优先在**相同 local_id 的卡**之间进行（Server0 的 NPU0 ↔ Server1 的 NPU0）。这是分级网络架构的物理布线约定，也是 Pipeline 算法"Server 间 Ring + Server 内 FullMesh 并发"能成立的前提（见 [../algorithms/pipeline.md](/HCCL-HCOMM/reference/algorithms/pipeline.md)）。
+> **"同号卡"概念**：Server 间通信优先在**相同 local_id 的卡**之间进行（Server0 的 NPU0 ↔ Server1 的 NPU0）。这是分级网络架构的物理布线约定，也是 Pipeline 算法"Server 间 Ring + Server 内 FullMesh 并发"能成立的前提（见 [Pipeline](/HCCL-HCOMM/reference/algorithms/pipeline.md)）。
 
 ## 2. 层级特征
 
@@ -103,16 +103,16 @@ flowchart LR
 
 | 值 | 枚举 | 名称映射 | 详见 |
 | --- | --- | --- | --- |
-| 0 | `ALG_LEVEL1_WHOLE_RING` | `"ring"` | [ring.md](/HCCL-HCOMM/reference/algorithms/ring.md)（单层拓扑，所有 level 均为 Whole Ring 时组成一个大环） |
-| 1 | `ALG_LEVEL1_HD` | `"H-D"` | [hdr.md](/HCCL-HCOMM/reference/algorithms/rhd-recursive-doubling.md) |
-| 2 | `ALG_LEVEL1_RING` | `"ring"` | [ring.md](/HCCL-HCOMM/reference/algorithms/ring.md) |
-| 3 | `ALG_LEVEL1_PIPELINE` | `"pipeline"` | [pipeline.md](/HCCL-HCOMM/reference/algorithms/pipeline.md) |
-| 4 | `ALG_LEVEL1_STAR` | — | [star.md](/HCCL-HCOMM/reference/algorithms/star.md) |
-| 5 | `ALG_LEVEL1_NHR` | `"NHR"` | [nhr.md](/HCCL-HCOMM/reference/algorithms/nhr.md) |
-| 6 | `ALG_LEVEL1_NHR_V1` | `"NHR_V1"` | [nhr.md](/HCCL-HCOMM/reference/algorithms/nhr.md)（逐步停用） |
-| 7 | `ALG_LEVEL1_NB` | `"NB"` | [nb.md](/HCCL-HCOMM/reference/algorithms/nb.md) |
-| 8 | `ALG_LEVEL1_AHC` | `"AHC"` | [ahc.md](/HCCL-HCOMM/reference/algorithms/ahc.md) |
-| 9 | `ALG_LEVEL1_AHC_BROKE` | `"AHC_BROKE"` | [ahc.md](/HCCL-HCOMM/reference/algorithms/ahc.md) |
+| 0 | `ALG_LEVEL1_WHOLE_RING` | `"ring"` | [Ring](/HCCL-HCOMM/reference/algorithms/ring.md)（单层拓扑，所有 level 均为 Whole Ring 时组成一个大环） |
+| 1 | `ALG_LEVEL1_HD` | `"H-D"` | [RHD（递归倍增）](/HCCL-HCOMM/reference/algorithms/rhd-recursive-doubling.md) |
+| 2 | `ALG_LEVEL1_RING` | `"ring"` | [Ring](/HCCL-HCOMM/reference/algorithms/ring.md) |
+| 3 | `ALG_LEVEL1_PIPELINE` | `"pipeline"` | [Pipeline](/HCCL-HCOMM/reference/algorithms/pipeline.md) |
+| 4 | `ALG_LEVEL1_STAR` | — | [Star](/HCCL-HCOMM/reference/algorithms/star.md) |
+| 5 | `ALG_LEVEL1_NHR` | `"NHR"` | [NHR](/HCCL-HCOMM/reference/algorithms/nhr.md) |
+| 6 | `ALG_LEVEL1_NHR_V1` | `"NHR_V1"` | [NHR](/HCCL-HCOMM/reference/algorithms/nhr.md)（逐步停用） |
+| 7 | `ALG_LEVEL1_NB` | `"NB"` | [NB](/HCCL-HCOMM/reference/algorithms/nb.md) |
+| 8 | `ALG_LEVEL1_AHC` | `"AHC"` | [AHC](/HCCL-HCOMM/reference/algorithms/ahc.md) |
+| 9 | `ALG_LEVEL1_AHC_BROKE` | `"AHC_BROKE"` | [AHC](/HCCL-HCOMM/reference/algorithms/ahc.md) |
 
 ### 5.2 默认选择规则（`GetDefaultAlgoLevel1V1`）
 
@@ -242,7 +242,7 @@ flowchart TB
 - `hcomm/docs/zh/rfcs/0001-topology-based-ccl-monitor.md`：RoCE 无损集群的分层分域探测（L1 链路 / L2 路径指标）
 - `hccl/src/common/alg_type.h:52-64`：`AlgTypeLevel1` 枚举与名称映射
 - `hccl/src/ops/scatter/scatter.cc`：`GetDefaultAlgoLevel1V1`、`:652` Scatter 白名单
-- [04_昇腾集群组网总览.md](/HCCL-HCOMM/reference/overview/cluster-networking-overview.md)：RankGraph 模型与配置映射
-- [server_internal.md](/HCCL-HCOMM/reference/topology/intra-node.md)：L0 层；[ub_superpod.md](/HCCL-HCOMM/reference/topology/ub-supernode.md)：UB 协议的 L1/L2
-- [../03_L0L1L2分级通信实现原理.md](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md)：L1 的语义/引擎/原语实现
+- [集群组网总览](/HCCL-HCOMM/reference/overview/cluster-networking-overview.md)：RankGraph 模型与配置映射
+- [单机内部](/HCCL-HCOMM/reference/topology/intra-node.md)：L0 层；[UB 超节点](/HCCL-HCOMM/reference/topology/ub-supernode.md)：UB 协议的 L1/L2
+- [L0/L1/L2 分级原理](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md)：L1 的语义/引擎/原语实现
 

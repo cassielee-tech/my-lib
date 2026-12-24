@@ -205,5 +205,5 @@ g.replay()                            # 多次执行
 - cann/runtime 仓：`include/external/acl/acl_rt.h`（API 签名）、`docs/zh/dev_guide/04_ACL-Graph.md`、`docs/zh/dev_guide/04-02_cross_stream_capture.md`（跨流捕获）、`example/2_advanced_features/model_ri/`（4 个示例）、`src/runtime/feature/ACL-Graph图捕获.md/`（实现）
 - cann/runtime 仓：`docs/zh/dev_guide/03-05_event_management.md`、`03-06_notify_management.md`（Event/Notify API）
 - torch_npu（Ascend/pytorch）：`NPUGraph.cpp`、`Graph.cpp`、`ProcessGroupHCCL.cpp`
-- 关联：[README.md](/HCCL-HCOMM/reference/execution-modes/)（执行模式总览）、[../engine/aicpu_ts.md](/HCCL-HCOMM/reference/engines/aicpu_ts.md)（图模式并发图 ≤6 约束）、[../reference/约束.md](/HCCL-HCOMM/reference/runtime-constraints/constraints.md)（ACL Graph 约束）
+- 关联：[执行模式](/HCCL-HCOMM/reference/execution-modes/)（执行模式总览）、[AICPU_TS](/HCCL-HCOMM/reference/engines/aicpu_ts.md)（图模式并发图 ≤6 约束）、[约束](/HCCL-HCOMM/reference/runtime-constraints/constraints.md)（ACL Graph 约束）
 

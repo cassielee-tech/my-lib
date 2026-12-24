@@ -69,7 +69,7 @@ AICPU_TS 与 CPU_TS 共用同一套 L3-prim 数据面原语（`hcomm/include/hco
 | **批处理模式** | `HcommBatchModeStart/End`、`HcommAcquireComm`/`HcommReleaseComm` | 批量下发窗口，降低下发开销 |
 | **Task Cache** | `HcommAicpuTsTaskCacheLookup/Start/End/Execute/Clear` | 复用首次展开结果，省展开开销 |
 
-> 原语的完整分类与三层（L0/L1/L2）用法见 [../03_L0L1L2分级通信实现原理.md §3](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md)。
+> 原语的完整分类与三层（L0/L1/L2）用法见 [L0/L1/L2 分级原理 §3](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md)。
 
 ---
 
@@ -141,7 +141,7 @@ AICPU_TS 算子的 Profiling 分为**下发**与**执行**两段——静态开�
 
 ![通信算子执行](../../../public/images/cann/hccl/wiki/hierarchical/comm_op_execution.png)
 
-> 图源：`hccl/docs/zh/user_guide/perf_analysis/figures/comm_op_dispatch.png`、`comm_op_execution.png`。这正是 AICPU Task Cache 与 `AICPU_CacheDisable` 开关存在的原因。端到端 Profiling 任务对应见 [../03_L0L1L2分级通信实现原理.md §5](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md)。
+> 图源：`hccl/docs/zh/user_guide/perf_analysis/figures/comm_op_dispatch.png`、`comm_op_execution.png`。这正是 AICPU Task Cache 与 `AICPU_CacheDisable` 开关存在的原因。端到端 Profiling 任务对应见 [L0/L1/L2 分级原理 §5](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md)。
 
 ---
 
@@ -151,7 +151,7 @@ AICPU_TS 算子的 Profiling 分为**下发**与**执行**两段——静态开�
 
 > 图源：`hcomm/docs/zh/comm_op_dev_guide/aicpu_comm_op_dev/figures/algo_select_new.png`
 
-AICPU_TS 承载**全部 13 个算子**，是 L1/L2 的默认引擎。各算子的分级编排与可选算法名见 [../operators/](/HCCL-HCOMM/reference/operators/) 与 [../algorithms/分层矩阵.md](/HCCL-HCOMM/reference/algorithms/hierarchical-matrix.md)。
+AICPU_TS 承载**全部 13 个算子**，是 L1/L2 的默认引擎。各算子的分级编排与可选算法名见 [算子参考](/HCCL-HCOMM/reference/operators/) 与 [分层矩阵](/HCCL-HCOMM/reference/algorithms/hierarchical-matrix.md)。
 
 ---
 
@@ -163,7 +163,7 @@ AICPU_TS 承载**全部 13 个算子**，是 L1/L2 的默认引擎。各算子�
 | **通信域粒度** | `HcclCommConfig.hcclOpExpansionMode` 优先于环境变量 |
 | **图模式约束** | 图模式（Ascend IR）/ 图捕获（aclgraph）下，AI CPU 模式单卡并发图数量 **≤ 6**，否则 AICPU 核被占满导致通信阻塞 |
 | **安全风险** | A3 的 AI_CPU 模式依赖开放 AI CPU 用户态下发调度任务，需用户自行确保自定义算子安全可靠 |
-| **确定性计算** | `DETERMINISTIC_STRICT` 模式下 CCU_MS/CCU_SCHED 回退到 AICPU（见 [../algorithms/algo_selector.md §3](/HCCL-HCOMM/reference/algorithms/algo_selector.md)） |
+| **确定性计算** | `DETERMINISTIC_STRICT` 模式下 CCU_MS/CCU_SCHED 回退到 AICPU（见 [selector §3](/HCCL-HCOMM/reference/algorithms/algo_selector.md)） |
 | **借轨通信** | L2 借轨（`backup_device_ip`）仅 `HCCL_OP_EXPANSION_MODE=AI_CPU` + 开启重执行时生效 |
 
 ---
@@ -188,5 +188,5 @@ AICPU_TS 承载**全部 13 个算子**，是 L1/L2 的默认引擎。各算子�
 - `hcomm/docs/zh/api_ref/comm_opdev/data_plane_api/cpu-cpu_ts-aicpu_ts/`：数据面原语 API（communication_operations / local_operations / others）
 - `hccl/docs/zh/user_guide/hccl_env/HCCL_OP_EXPANSION_MODE.md`：展开模式与约束
 - `hccl/docs/zh/user_guide/perf_analysis/typical_op_behavior.md`：Profiling 任务对应
-- 关联：[README.md](/HCCL-HCOMM/reference/engines/)（引擎总览）、[ccu.md](/HCCL-HCOMM/reference/engines/ccu.md)、[aiv.md](/HCCL-HCOMM/reference/engines/aiv.md)、[../comm/roce_rdma.md](/HCCL-HCOMM/reference/protocols/roce_rdma.md)、[../comm/UB网络.md](/HCCL-HCOMM/reference/protocols/ub-network.md)
+- 关联：[通信引擎](/HCCL-HCOMM/reference/engines/)（引擎总览）、[CCU](/HCCL-HCOMM/reference/engines/ccu.md)、[AIV](/HCCL-HCOMM/reference/engines/aiv.md)、[RoCE/RDMA](/HCCL-HCOMM/reference/protocols/roce_rdma.md)、[UB 网络](/HCCL-HCOMM/reference/protocols/ub-network.md)
 

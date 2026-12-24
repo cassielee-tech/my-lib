@@ -48,7 +48,7 @@ export HCCL_TEST_PROFILING_PATH=/home/profiling
 
 采集到全量 Profiling 数据后，用 msprof 命令解析、查询与导出（《性能调优工具用户指南》"使用 msprof 命令解析、查询与导出性能数据"章节），再用 **MindStudio Insight** 工具分析。
 
-> 要显示具体通信任务编排信息（notify 同步任务 + memcpy 拷贝任务），需至少采集 **level 1** 级别的 Profiling 数据（见 [README.md §2](/HCCL-HCOMM/reference/performance/)）。
+> 要显示具体通信任务编排信息（notify 同步任务 + memcpy 拷贝任务），需至少采集 **level 1** 级别的 Profiling 数据（见 [性能分析 §2](/HCCL-HCOMM/reference/performance/)）。
 
 ---
 
@@ -65,7 +65,7 @@ flowchart LR
 | 瓶颈层 | 现象 | 优化方向 |
 | --- | --- | --- |
 | **下发层** | device 等待下发、出现空泡、利用率下降 | CPU 绑核（防切核损耗）；切 AIV 模式（`HCCL_OP_EXPANSION_MODE=AIV`，注意支持场景有限、多通信域并发会抢核死锁） |
-| **执行层** | notify wait 过长、带宽不足 | 见 [slowfast_congestion.md](/HCCL-HCOMM/reference/performance/slow-fast-and-congestion.md)（快慢卡、交换机拥塞） |
+| **执行层** | notify wait 过长、带宽不足 | 见 [慢快与拥塞](/HCCL-HCOMM/reference/performance/slow-fast-and-congestion.md)（快慢卡、交换机拥塞） |
 
 > 更多性能调优案例参考《性能问题通用定位指南》的"TopN 性能问题的解决方案 > 通信问题优化方案"章节。
 
@@ -77,5 +77,5 @@ flowchart LR
 - `hccl/docs/zh/user_guide/perf_analysis/analysis_flow.md`：分析流程
 - `hccl/docs/zh/user_guide/perf_analysis/profiling_op_behavior.md`：通信算子下发/执行、同步/数据通信任务
 - 《性能调优工具用户指南》、《MindStudio Insight 工具用户指南》、《HCCL 性能测试工具用户指南》
-- 关联：[README.md](/HCCL-HCOMM/reference/performance/)、[slowfast_congestion.md](/HCCL-HCOMM/reference/performance/slow-fast-and-congestion.md)、[../engine/aiv.md](/HCCL-HCOMM/reference/engines/aiv.md)（AIV 模式）
+- 关联：[性能分析](/HCCL-HCOMM/reference/performance/)、[慢快与拥塞](/HCCL-HCOMM/reference/performance/slow-fast-and-congestion.md)、[AIV](/HCCL-HCOMM/reference/engines/aiv.md)（AIV 模式）
 

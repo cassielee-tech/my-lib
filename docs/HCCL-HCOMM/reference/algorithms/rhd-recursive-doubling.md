@@ -61,7 +61,7 @@ flowchart LR
 | **时延** | 相对**低** |
 | **代价** | **非 2 次幂节点规模下会引入额外的通信量** |
 | **拓扑适配** | 同样适用于"星型"或"胖树"拓扑互联 |
-| **已知缺陷** | 每个通信阶段的对象在变化 → 通信链路也变化 → 大流量场景可能引起**交换机流量冲突**，导致带宽下降（NHR 的诞生动机，见 [nhr.md](/HCCL-HCOMM/reference/algorithms/nhr.md)） |
+| **已知缺陷** | 每个通信阶段的对象在变化 → 通信链路也变化 → 大流量场景可能引起**交换机流量冲突**，导致带宽下降（NHR 的诞生动机，见 [NHR](/HCCL-HCOMM/reference/algorithms/nhr.md)） |
 
 ## 3. 耗时计算（α–β 模型）
 
@@ -140,6 +140,6 @@ export HCCL_ALGO="allreduce=level0:NA;level1:H-D"
 - `hccl/docs/zh/user_guide/coll_algo_intro/algo_intro.md`：适用场景
 - `hccl/docs/zh/user_guide/coll_algo_intro/NHR.md`：RHD 缺陷（链路变化引起交换机流量冲突）与 NHR 改进动机
 - `hccl/docs/zh/user_guide/hccl_env/HCCL_ALGO.md`、`inter_server_algo_support.md`、`inter_superpod_algo_support.md`
-- [nhr.md](/HCCL-HCOMM/reference/algorithms/nhr.md)、[nb.md](/HCCL-HCOMM/reference/algorithms/nb.md)：同为对数复杂度的改进算法
-- [algo_level_matrix.md](/HCCL-HCOMM/reference/algorithms/hierarchical-matrix.md)：L1/L2 默认选择规则
+- [NHR](/HCCL-HCOMM/reference/algorithms/nhr.md)、[NB](/HCCL-HCOMM/reference/algorithms/nb.md)：同为对数复杂度的改进算法
+- [分层矩阵](/HCCL-HCOMM/reference/algorithms/hierarchical-matrix.md)：L1/L2 默认选择规则
 

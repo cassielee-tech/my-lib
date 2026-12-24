@@ -1,5 +1,7 @@
 # 资料问题定位（配置资料 / 集群信息）
 
+> **深度参考** · 前置阅读：[实战复盘（真实需求案例）](/reviews/)。本篇为参考手册体例，检索导向；事实基线见文首引用块。
+
 > **问题类型**：通信域**配置资料**类问题——rank table 文件、环境变量、集群信息（协商/校验）等"资料"配置错误或不一致，导致通信域初始化失败。报错日志含 `topoinfo`、`ranktable` 关键字，属**初始化阶段**（InitGroupStage）。
 >
 > 事实来源：`hccl/docs/zh/user_guide/fault_diagnosis/`（`rank_table_load_fail_troubleshooting.md`、`rank_table_file_read_fail_EI0004.md`、`rank_table_field_config_error_EI0004.md`、`rank_table_device_ip_field_validation_fail_EI0014.md`、`super_device_id_duplicate_EI0014.md`、`env_config_error_EI0001_troubleshooting.md`、`cluster_info_nego_troubleshooting.md`、`cluster_info_verify_fail_troubleshooting.md`、`tls_info_config_inconsistent_EI0016.md`、`ip_family_check_inconsistent_EI0001.md`）、`hccl/docs/zh/user_guide/cluster_info_config/`。
@@ -55,7 +57,7 @@ flowchart TB
     Q1 -->|"InitGroupStage][RanktableDetect"| D["集群信息探测失败 EI0015<br/>→ 查网卡/端口/防火墙"]
 ```
 
-> 多级检索关键字详见 [../README.md §3](/HCCL-HCOMM/reference/troubleshooting/)。集群信息协商流程见下图：
+> 多级检索关键字详见 [排障手册 §3](/HCCL-HCOMM/reference/troubleshooting/)。集群信息协商流程见下图：
 
 ![集群信息协商流程](../../../../../public/images/cann/hccl/wiki/debug/cluster_info_nego_flow.png)
 
@@ -74,7 +76,7 @@ flowchart TB
 | **A3 多超节点** | 同一超节点内 AI Server 信息须配置在一起，不支持交叉配置 |
 | **net_layer 升序** | `net_layer` 须从 0 开始升序排列 |
 
-> rank table 字段 ↔ RankGraph 概念映射、五套版本对比详见 [../../04_昇腾集群组网总览.md §4](/HCCL-HCOMM/reference/overview/cluster-networking-overview.md)。
+> rank table 字段 ↔ RankGraph 概念映射、五套版本对比详见 [集群组网总览 §4](/HCCL-HCOMM/reference/overview/cluster-networking-overview.md)。
 
 ---
 
@@ -106,5 +108,5 @@ flowchart TB
 
 - `hccl/docs/zh/user_guide/fault_diagnosis/`：`rank_table_load_fail_troubleshooting.md`、`env_config_error_EI0001_troubleshooting.md`、`cluster_info_nego_troubleshooting.md`、`cluster_info_verify_fail_troubleshooting.md`、各 `*_EI00xx.md`
 - `hccl/docs/zh/user_guide/cluster_info_config/`：rank table 配置（A2/A3/A5/910/300I Duo）
-- 关联：[README.md](/HCCL-HCOMM/reference/troubleshooting/cases/)、[link](/HCCL-HCOMM/reference/troubleshooting/cases/connection/)（建链阶段一致性校验）、[../EI错误码全表.md](/HCCL-HCOMM/reference/troubleshooting/ei-error-codes.md)、[../../communicator/创建方式.md](/HCCL-HCOMM/reference/comm-domain/creation-methods.md)（通信域创建）、[../../04_昇腾集群组网总览.md](/HCCL-HCOMM/reference/overview/cluster-networking-overview.md)（rank table 配置）
+- 关联：[排障案例](/HCCL-HCOMM/reference/troubleshooting/cases/)、[建链](/HCCL-HCOMM/reference/troubleshooting/cases/connection/)（建链阶段一致性校验）、[EI 错误码全表](/HCCL-HCOMM/reference/troubleshooting/ei-error-codes.md)、[创建方式](/HCCL-HCOMM/reference/comm-domain/creation-methods.md)（通信域创建）、[集群组网总览](/HCCL-HCOMM/reference/overview/cluster-networking-overview.md)（rank table 配置）
 

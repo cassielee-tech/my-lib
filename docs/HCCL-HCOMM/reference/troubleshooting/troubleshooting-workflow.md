@@ -4,7 +4,7 @@
 
 > 本文是 debug 篇的**定位流程主干**：按 HCCL 业务三阶段（通信域初始化 / 参数面建链 / 任务下发执行）展开排障流程，并详解两大根因定位机制（**建链根节点定位**、**集群心跳**）与 **task exception 机制**。
 >
-> 按**问题类型**分类的定位案例见 [cases/](/HCCL-HCOMM/reference/troubleshooting/cases/)（精度 / coredump / AIC / AIV / 资料 / 拦截 / 整网 / 建链）；错误码全表见 [error_codes.md](/HCCL-HCOMM/reference/troubleshooting/ei-error-codes.md)；排障总览与检索关键字见 [README.md](/HCCL-HCOMM/reference/troubleshooting/)。
+> 按**问题类型**分类的定位案例见 [案例目录](/HCCL-HCOMM/reference/troubleshooting/cases/)（精度 / coredump / AIC / AIV / 资料 / 拦截 / 整网 / 建链）；错误码全表见 [EI 错误码全表](/HCCL-HCOMM/reference/troubleshooting/ei-error-codes.md)；排障总览与检索关键字见 [排障手册](/HCCL-HCOMM/reference/troubleshooting/)。
 >
 > 事实来源：`hccl/docs/zh/user_guide/fault_diagnosis/`（`comm_domain_init_flow.md`、`cluster_info_nego_troubleshooting.md`、`param_link_stage_troubleshooting.md`、`cluster_heartbeat_mechanism_troubleshooting.md`、`task_exception_mechanism_troubleshooting.md`、`typical_multi_node_comm_init_fail_EI0015.md`、`process_hang_or_peer_heartbeat_loss_example.md`）。
 
@@ -167,5 +167,5 @@ HCCL 基于已有通信域信息与邻近 rank 建立**独立维测链路**，�
 
 - `hccl/docs/zh/user_guide/fault_diagnosis/`：`comm_domain_init_flow.md`、`comm_domain_init_stage.md`、`cluster_info_nego_troubleshooting.md`、`cluster_info_verify_fail_troubleshooting.md`、`rank_table_load_fail_troubleshooting.md`、`param_link_stage_troubleshooting.md`、`task_exec_stage_troubleshooting.md`、`cluster_heartbeat_mechanism_troubleshooting.md`、`task_exception_mechanism_troubleshooting.md`、`typical_multi_node_comm_init_fail_EI0015.md`、`process_hang_or_peer_heartbeat_loss_example.md`
 - `hccl/docs/zh/user_guide/hccl_env/`：`HCCL_DIAGNOSE_ENABLE.md`、`HCCL_ENTRY_LOG_ENABLE.md`、`HCCL_CONNECT_TIMEOUT.md`、`HCCL_EXEC_TIMEOUT.md`
-- 关联：[README.md](/HCCL-HCOMM/reference/troubleshooting/)（排障总览）、[error_codes.md](/HCCL-HCOMM/reference/troubleshooting/ei-error-codes.md)（错误码全表）、[cases/](/HCCL-HCOMM/reference/troubleshooting/cases/)（按问题类型分类的定位案例）、[../communicator/创建方式.md](/HCCL-HCOMM/reference/comm-domain/creation-methods.md)（通信域创建）、[../reference/可靠性与安全.md](/HCCL-HCOMM/reference/runtime-constraints/reliability-and-security.md)（心跳/重执行可靠性机制）
+- 关联：[排障手册](/HCCL-HCOMM/reference/troubleshooting/)（排障总览）、[EI 错误码全表](/HCCL-HCOMM/reference/troubleshooting/ei-error-codes.md)（错误码全表）、[案例目录](/HCCL-HCOMM/reference/troubleshooting/cases/)（按问题类型分类的定位案例）、[创建方式](/HCCL-HCOMM/reference/comm-domain/creation-methods.md)（通信域创建）、[可靠性与安全](/HCCL-HCOMM/reference/runtime-constraints/reliability-and-security.md)（心跳/重执行可靠性机制）
 

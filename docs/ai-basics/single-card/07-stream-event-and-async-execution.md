@@ -29,7 +29,7 @@
 
 ## 这一课在整条路线中的位置
 
-第 6 章结束在"图执行内部的任务调度"——本章就是那扇门后的世界。第 1 章的"谁在等待"、第 4 章的 Kernel 内流水，在这里扩展成**任务级**的并发；《模型全景》第 2 章、《训练与推理系统》第 1 章预告过的"通信与计算重叠"在本章拿到完整机制。下一课（数据类型、布局与融合）回到单算子内部，完成本专栏闭环。
+第 6 章结束在"图执行内部的任务调度"——本章就是那扇门后的世界。第 1 章的"谁在等待"、第 4 章的 Kernel 内流水，在这里扩展成**任务级**的并发；《模型全景》第 2 章预告过的"通信与计算重叠"在本章拿到完整机制。下一课（数据类型、布局与融合）回到单算子内部，完成本专栏闭环。
 
 ## 07-1｜异步执行：Host 跑得比 Device 快
 
@@ -110,7 +110,7 @@ print(b.mean())      # ← 隐式同步点：必须等前面全部完成
 | 搬运流 | H2D/D2H 数据传输 | 数据加载、结果回传 |
 | 通信流 | 集合通信 | DDP 梯度同步（《模型全景》第 2 章的重叠，靠的就是它） |
 
-torch_npu/PyTorch 提供 `torch.npu.Stream` 等接口；CANN Runtime 的 Stream 管理正是这些 API 的底层（回扣 [《昇腾与 HCCL》的 01-2](/ascend-ecosystem/platform/00-intro-to-ascend-and-cann.md#_0-1-cann-软件栈与模型执行路径) Runtime 七大管理）。
+torch_npu/PyTorch 提供 `torch.npu.Stream` 等接口；CANN Runtime 的 Stream 管理正是这些 API 的底层（回扣 [《昇腾平台》的 01-2](/ascend-ecosystem/platform/00-intro-to-ascend-and-cann.md#_0-1-cann-软件栈与模型执行路径) Runtime 七大管理）。
 
 #### 4. 多流的收益与代价
 
@@ -207,7 +207,7 @@ DDP 的标准操作（《模型全景》第 2 章 《模型全景》02-4 预告�
 
 **模式 C：多任务流水（多段接力）**
 
-Prefill 与 Decode 分流、多个 micro-batch 接力、独立子图各占一条流——把"大任务内部的空闲"填满。具体形态在《训练与推理系统》的推理系统两章（待写）和《昇腾与 HCCL》展开。
+Prefill 与 Decode 分流、多个 micro-batch 接力、独立子图各占一条流——把"大任务内部的空闲"填满。具体形态在《训练与推理系统》的推理三章（第 3/5/6 章）和《昇腾平台》展开。
 
 #### 7.2 重叠的两个敌人
 
@@ -232,7 +232,7 @@ Prefill 与 Decode 分流、多个 micro-batch 接力、独立子图各占一条
 
 ## 本章总结
 
-> 返回：[第 7 章首页](#)
+> 返回：[模块目录](../index.md)
 
 ### 把本章串成一条主线
 
@@ -294,7 +294,7 @@ for x, y in loader:
 
 - [PyTorch：CUDA Semantics（异步与流）](https://docs.pytorch.org/docs/stable/notes/cuda.html)
 - [PyTorch NPU：Stream 与 Event](https://www.hiascend.com/document/detail/zh/Pytorch/60RC3/configandinstg/instg/insg_0002.html)
-- [《昇腾与 HCCL》的 01-2：Runtime 的 Stream/Event/Notify 管理](/ascend-ecosystem/platform/00-intro-to-ascend-and-cann.md#_0-1-cann-软件栈与模型执行路径)
+- [《昇腾平台》的 01-2：Runtime 的 Stream/Event/Notify 管理](/ascend-ecosystem/platform/00-intro-to-ascend-and-cann.md#_0-1-cann-软件栈与模型执行路径)
 - [HCCL 源码 3：通信原语与同步机制](/HCCL-HCOMM/source-study/03-data-plane-primitives-and-resources.md)
 - [CANN 常用命令速查：异步排障与 msprof](/tools/cann-commands.md)
 
@@ -302,4 +302,3 @@ for x, y in loader:
 
 ---
 
-<!-- chapter-navigation -->

@@ -322,7 +322,7 @@ Block Table：            B7      B2       B9
 
 在 Context Parallel 中，每个 Rank 只持有一段 Token，但某段 Query 若要执行全局 Attention，就必须获得其他 Rank 的 K/V，或通过 Ring 让 K/V 分块依次流过各 Rank。
 
-问题于是从“一张卡怎样少读 HBM”，扩展为“多张卡怎样交换 K/V，并让通信与 Attention 计算重叠”。这可能涉及 AllGather、Alltoall 或 P2P Ring，具体代价会在 AI Infra 课程中展开。
+问题于是从“一张卡怎样少读 HBM”，扩展为“多张卡怎样交换 K/V，并让通信与 Attention 计算重叠”。这可能涉及 AllGather、Alltoall 或 P2P Ring，具体代价会在《单卡执行系统》与《集合通信》中展开。
 
 ## 02-4｜把模型优化映射到算子与通信
 
@@ -360,7 +360,7 @@ Block Table：            B7      B2       B9
 
 ## 本章总结
 
-> 返回：[第 2 章首页](#)
+> 返回：[模块目录](../index.md)
 
 ::: tip 本章核心结论
 1. GQA/MQA 共享 K/V Head，主要减少 KV Cache 和 Decode 搬运，不是减少 Q Head。
@@ -416,8 +416,7 @@ Block Table：            B7      B2       B9
 - [FlashAttention](https://arxiv.org/abs/2205.14135)
 - [PagedAttention](https://arxiv.org/abs/2309.06180)
 
-下一课将进行大模型基础综合实战：选取一个现代 Decoder-only LLM，估算参数量、训练与推理 FLOPs、权重和 KV Cache 显存，并把数据流映射到算子与通信。
+下一课将进行模型视角综合实战：选取一个现代 Decoder-only LLM，估算参数量、训练与推理 FLOPs、权重和 KV Cache 显存，并把数据流映射到算子与通信。
 
 ---
 
-<!-- chapter-navigation -->

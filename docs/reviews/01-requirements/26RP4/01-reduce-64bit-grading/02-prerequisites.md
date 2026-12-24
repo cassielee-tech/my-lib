@@ -2,7 +2,7 @@
 
 > **面向读者**：新入职开发——懂 C++ 和基本并行概念，不要求有集合通信或昇腾硬件背景。
 > **阅读约定**：术语首次出现时给大白话解释；标〔代码事实〕的内容可在仓内按文件:行号核对；标〔打比方〕的内容仅为帮助理解，不是严谨定义。
-> **配套文档**：同目录《reverse-walkthrough-64bit分级算子.md》（反串讲，进阶版）。
+> **配套文档**：同目录《reverse-walkthrough-64bit分级算子.md》（反串讲，进阶版，未随博客发布）。
 
 ---
 
@@ -325,4 +325,4 @@ flowchart TD
 | `docs/zh/user_guide/coll_algo_intro/hierarchical_comm_principle.md` | 分级通信原理（官方图解） |
 | `docs/zh/architecture/architecture-brief.md` | HCCL 软件分层、通信引擎、架构约束 |
 | `docs/zh/user_guide/hccl_env/HCCL_ALGO.md` | HCCL_ALGO 环境变量：手动指定算法的方法 |
-| 同目录《reverse-walkthrough-64bit分级算子.md》 | 本需求反串讲（论断核实与风险清单） |
+| 同目录《reverse-walkthrough-64bit分级算子.md》（未随博客发布） | 本需求反串讲（论断核实与风险清单） |

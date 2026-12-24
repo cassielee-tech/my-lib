@@ -1,10 +1,10 @@
-# operators：通信算子解析
+# 算子参考：通信算子解析
 
 > **深度参考** · 前置阅读：[《集合通信》第 1 章（语义）与第 4 章（AG/RS/AlltoAll）](/collective-comm/01-collective-semantics-and-cost-model.md)。本篇为参考手册体例，检索导向；事实基线见文首引用块。
 
 > **算子做什么**（语义层）。本目录逐一解析 HCCL 的 13 个通信算子：准确的功能描述与函数原型、产品支持与数据类型、约束说明、分级通信编排、差异化实现流程、实测文件清单、可选算法名。
 >
-> 算子是通信能力的**对外语义入口**（L1，`hccl.h`），向下经 [../algorithms/](/HCCL-HCOMM/reference/algorithms/) 选择算法、由 [../engine/](/HCCL-HCOMM/reference/engines/) 执行、经 [../comm/](/HCCL-HCOMM/reference/protocols/) 搬运。算子全景对比见 [../02_HCCL算子与算法总览.md](/HCCL-HCOMM/reference/overview/operators-and-algorithms-overview.md)。
+> 算子是通信能力的**对外语义入口**（L1，`hccl.h`），向下经 [算法参考](/HCCL-HCOMM/reference/algorithms/) 选择算法、由 [通信引擎](/HCCL-HCOMM/reference/engines/) 执行、经 [协议与传输](/HCCL-HCOMM/reference/protocols/) 搬运。算子全景对比见 [算子与算法总览](/HCCL-HCOMM/reference/overview/operators-and-algorithms-overview.md)。
 >
 > 事实来源（可信度：代码 > 仓内文档 > 社区资料）：
 > `hccl/include/hccl.h`（算子 API）、`hccl/src/ops/<op>/`（13 个算子的 selector/executor/template/op_graph 实测）、`hccl/docs/zh/api_ref/comm_op_interface/`（16 个 API 文档 + 官方语义图）、`hccl/docs/zh/user_guide/api_comm_impl.md`（集合/点对点通信语义）。
@@ -55,29 +55,29 @@ flowchart TB
 
 | 文档 | 算子 | 要点 |
 | --- | --- | --- |
-| [all_reduce.md](/HCCL-HCOMM/reference/operators/all_reduce.md) | **AllReduce** | 11 执行器 / **38 算法名**（全算子最多）；梯度同步主力；三阶段（L0 RS → L1 AR → L0 AG） |
-| [reduce.md](/HCCL-HCOMM/reference/operators/reduce.md) | **Reduce** | ★ 唯一 **3D OmniPipe** 编排；结果仅发 root |
-| [reduce_scatter.md](/HCCL-HCOMM/reference/operators/reduce_scatter.md) | **ReduceScatter** | 12 AICPU 模板 / hifloat8 / 保序；先层间后层内保证数据块连续 |
-| [reduce_scatter_v.md](/HCCL-HCOMM/reference/operators/reduce_scatter_v.md) | **ReduceScatterV** | 变长（各 rank 不同数据量）；仅 Sole 编排 |
+| [AllReduce](/HCCL-HCOMM/reference/operators/all_reduce.md) | **AllReduce** | 11 执行器 / **38 算法名**（全算子最多）；梯度同步主力；三阶段（L0 RS → L1 AR → L0 AG） |
+| [Reduce](/HCCL-HCOMM/reference/operators/reduce.md) | **Reduce** | ★ 唯一 **3D OmniPipe** 编排；结果仅发 root |
+| [ReduceScatter](/HCCL-HCOMM/reference/operators/reduce_scatter.md) | **ReduceScatter** | 12 AICPU 模板 / hifloat8 / 保序；先层间后层内保证数据块连续 |
+| [ReduceScatterV](/HCCL-HCOMM/reference/operators/reduce_scatter_v.md) | **ReduceScatterV** | 变长（各 rank 不同数据量）；仅 Sole 编排 |
 
 ### 3.2 聚合/分发类
 
 | 文档 | 算子 | 要点 |
 | --- | --- | --- |
-| [all_gather.md](/HCCL-HCOMM/reference/operators/all_gather.md) | **AllGather** | **27 算法名**；先层内后层间保证数据块连续 |
-| [all_gather_v.md](/HCCL-HCOMM/reference/operators/all_gather_v.md) | **AllGatherV** | 变长；仅 Sole 编排 |
-| [broadcast.md](/HCCL-HCOMM/reference/operators/broadcast.md) | **Broadcast** | 单一 `buf` **原地语义**；三阶段（root 先 Server 内散开 → 跨机广播 → 机内聚合） |
-| [scatter.md](/HCCL-HCOMM/reference/operators/scatter.md) | **Scatter** | ★ 两套执行器体系并存 / L1 算法白名单（仅 Ring/NHR/NB）/ 无 op_graph |
+| [AllGather](/HCCL-HCOMM/reference/operators/all_gather.md) | **AllGather** | **27 算法名**；先层内后层间保证数据块连续 |
+| [AllGatherV](/HCCL-HCOMM/reference/operators/all_gather_v.md) | **AllGatherV** | 变长；仅 Sole 编排 |
+| [Broadcast](/HCCL-HCOMM/reference/operators/broadcast.md) | **Broadcast** | 单一 `buf` **原地语义**；三阶段（root 先 Server 内散开 → 跨机广播 → 机内聚合） |
+| [Scatter](/HCCL-HCOMM/reference/operators/scatter.md) | **Scatter** | ★ 两套执行器体系并存 / L1 算法白名单（仅 Ring/NHR/NB）/ 无 op_graph |
 
 ### 3.3 交换/点对点类
 
 | 文档 | 算子 | 要点 |
 | --- | --- | --- |
-| [all_to_all_v.md](/HCCL-HCOMM/reference/operators/all_to_all_v.md) | **AlltoAll / V / VC** | 一目录三 API 三 selector / ★ `hier/` 分级阶段注册表 / Pairwise / 分组 Full Mesh |
-| [send.md](/HCCL-HCOMM/reference/operators/send.md) | **Send** | ★ 按 Endpoint 位置动态选算法 / `host_nic/`；与 Recv 配对保序 |
-| [recv.md](/HCCL-HCOMM/reference/operators/recv.md) | **Recv** | 与 Send 对称 |
-| [batch_send_recv.md](/HCCL-HCOMM/reference/operators/batch_send_recv.md) | **BatchSendRecv** | 异步批量 / 内部重排收发顺序 / 双工并发 |
-| [barrier.md](/HCCL-HCOMM/reference/operators/barrier.md) | **Barrier** | ★ 纯同步零数据 / API 文档在 hcomm 仓 / 300I Duo 不支持 |
+| [AlltoAll/V/VC](/HCCL-HCOMM/reference/operators/all_to_all_v.md) | **AlltoAll / V / VC** | 一目录三 API 三 selector / ★ `hier/` 分级阶段注册表 / Pairwise / 分组 Full Mesh |
+| [Send](/HCCL-HCOMM/reference/operators/send.md) | **Send** | ★ 按 Endpoint 位置动态选算法 / `host_nic/`；与 Recv 配对保序 |
+| [Recv](/HCCL-HCOMM/reference/operators/recv.md) | **Recv** | 与 Send 对称 |
+| [BatchSendRecv](/HCCL-HCOMM/reference/operators/batch_send_recv.md) | **BatchSendRecv** | 异步批量 / 内部重排收发顺序 / 双工并发 |
+| [Barrier](/HCCL-HCOMM/reference/operators/barrier.md) | **Barrier** | ★ 纯同步零数据 / API 文档在 hcomm 仓 / 300I Duo 不支持 |
 
 ---
 
@@ -93,7 +93,7 @@ flowchart TB
 | AllGather | **27** | AllGatherV / ReduceScatterV | 2 |
 | Reduce | 20 | BatchSendRecv / Barrier | 2 |
 
-> 算法名 = **引擎前缀 + 编排 + 拓扑**（如 `CcuSchedAllReduceParallelMeshNHR`），详见 [../algorithms/algo_selector.md](/HCCL-HCOMM/reference/algorithms/algo_selector.md)。
+> 算法名 = **引擎前缀 + 编排 + 拓扑**（如 `CcuSchedAllReduceParallelMeshNHR`），详见 [selector](/HCCL-HCOMM/reference/algorithms/algo_selector.md)。
 
 ---
 
@@ -118,6 +118,6 @@ flowchart TB
 - `hccl/docs/zh/user_guide/api_comm_impl.md`：集合通信与点对点通信语义
 - `hccl/include/hccl.h`：算子 API 原型
 - `hccl/src/ops/<op>/`：13 个算子的 selector/executor/template/op_graph 实测
-- `hccl/docs/zh/user_guide/comm_ops_support_list/`：各产品算子支持度（见 [../reference/支持与构建.md](/HCCL-HCOMM/reference/runtime-constraints/support-and-build.md)）
-- 关联：[../02_HCCL算子与算法总览.md](/HCCL-HCOMM/reference/overview/operators-and-algorithms-overview.md)（算子全景对比）、[../algorithms/](/HCCL-HCOMM/reference/algorithms/)（算法编排）、[../engine/](/HCCL-HCOMM/reference/engines/)（引擎执行）、[../communicator/](/HCCL-HCOMM/reference/comm-domain/)（通信域）
+- `hccl/docs/zh/user_guide/comm_ops_support_list/`：各产品算子支持度（见 [支持与构建](/HCCL-HCOMM/reference/runtime-constraints/support-and-build.md)）
+- 关联：[算子与算法总览](/HCCL-HCOMM/reference/overview/operators-and-algorithms-overview.md)（算子全景对比）、[算法参考](/HCCL-HCOMM/reference/algorithms/)（算法编排）、[通信引擎](/HCCL-HCOMM/reference/engines/)（引擎执行）、[通信域](/HCCL-HCOMM/reference/comm-domain/)（通信域）
 

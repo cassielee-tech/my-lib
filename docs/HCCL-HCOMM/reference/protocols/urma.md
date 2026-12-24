@@ -59,7 +59,7 @@ URMA 的核心是 **WQ（Work Queue）** 与 **CQ（Completion Queue）**。设�
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| `jettyId` | u32 | UB Jetty ID（见 [ub_network.md](/HCCL-HCOMM/reference/protocols/ub-network.md)） |
+| `jettyId` | u32 | UB Jetty ID（见 [UB 网络](/HCCL-HCOMM/reference/protocols/ub-network.md)） |
 | `sqVA` | u64 | Send Queue 虚拟地址 |
 | `wqeSize` | u32 | WQE 大小（`WQE_SIZE = 64`） |
 | `sqDepth` | u32 | SQ 深度 |
@@ -155,13 +155,13 @@ CCU 的数据搬运能力（本地内存↔CcuBuffer↔远端内存）底层即 
 
 ![CCU 数据搬运](../../../public/images/cann/hccl/wiki/engine/ccu_datacopy.png)
 
-> 图源：`hcomm/docs/zh/comm_op_dev_guide/prog_models_concepts/figures/ccu_datacopy.png`。CCU 的 Jetty 模式为 `HrtJettyMode::CCU_CCUM_CACHE`，JFC 模式为 `HrtUbJfcMode::CCU_POLL`（`ccu_jetty.cpp:32-34`），详见 [../engine/ccu.md §13](/HCCL-HCOMM/reference/engines/ccu.md)。
+> 图源：`hcomm/docs/zh/comm_op_dev_guide/prog_models_concepts/figures/ccu_datacopy.png`。CCU 的 Jetty 模式为 `HrtJettyMode::CCU_CCUM_CACHE`，JFC 模式为 `HrtUbJfcMode::CCU_POLL`（`ccu_jetty.cpp:32-34`），详见 [CCU §13](/HCCL-HCOMM/reference/engines/ccu.md)。
 
 ---
 
 ## 8. URMA 与对称内存
 
-URMA 是对称内存（[symmetric_mem.md](/HCCL-HCOMM/reference/protocols/symmetric-memory.md)）的关键支撑通路。`hccl_sym_win.h:36`：
+URMA 是对称内存（[对称内存](/HCCL-HCOMM/reference/protocols/symmetric-memory.md)）的关键支撑通路。`hccl_sym_win.h:36`：
 
 ```c
 // Get remote symmetric memory pointer (for URMA).
@@ -199,5 +199,5 @@ extern HcclResult HcclSymWinGetRemoteAddr(HcclCommSymWindow winHandle, size_t of
 - `hcomm/docs/zh/comm_op_dev_guide/prog_models_concepts/CCU_models_concepts.md`：CCU 数据搬运能力
 - `hcomm/docs/zh/api_ref/comm_mgr_c/HcclCommSymWinRegister.md`：URMA 对称内存场景
 - `shmem/docs/glossary.md`：URMA / UBMEM / SDMA / UDMA / RDMA 术语
-- 关联：[README.md](/HCCL-HCOMM/reference/protocols/)（通信方式总览）、[ub_mem.md](/HCCL-HCOMM/reference/protocols/ub_mem.md)、[ub_network.md](/HCCL-HCOMM/reference/protocols/ub-network.md)（Jetty/JFC）、[symmetric_mem.md](/HCCL-HCOMM/reference/protocols/symmetric-memory.md)、[../engine/ccu.md](/HCCL-HCOMM/reference/engines/ccu.md)、[../engine/aiv.md](/HCCL-HCOMM/reference/engines/aiv.md)
+- 关联：[协议与传输](/HCCL-HCOMM/reference/protocols/)（通信方式总览）、[UB_MEM](/HCCL-HCOMM/reference/protocols/ub_mem.md)、[UB 网络](/HCCL-HCOMM/reference/protocols/ub-network.md)（Jetty/JFC）、[对称内存](/HCCL-HCOMM/reference/protocols/symmetric-memory.md)、[CCU](/HCCL-HCOMM/reference/engines/ccu.md)、[AIV](/HCCL-HCOMM/reference/engines/aiv.md)
 

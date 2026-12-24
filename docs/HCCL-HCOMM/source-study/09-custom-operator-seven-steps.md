@@ -98,6 +98,11 @@ HcommChannelNotifyRecord/Wait...    → 步骤⑥ 编排：握手与搬运
 - [AI CPU 算子开发：任务编排（hcomm 仓）](https://gitcode.com/cann/hcomm/blob/master/docs/zh/comm_op_dev_guide/aicpu_comm_op_dev/task_sched.md)
 - [快速上手：AI CPU 点对点算子（hcomm 仓）](https://gitcode.com/cann/hcomm/blob/master/docs/zh/comm_op_dev_guide/aicpu_quick_start.md)
 
+## 深度参考
+
+- [扩展机制｜算法插件](/HCCL-HCOMM/reference/extensions/algorithm-plugins.md)
+- [扩展机制｜MC2 与 RFC](/HCCL-HCOMM/reference/extensions/mc2_and_rfc.md)
+
 ---
 
 下一单元进入 **[10｜MC2 自定义算子框架与官方样例](10-mc2-framework-and-official-examples.md)**。

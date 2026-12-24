@@ -1,5 +1,7 @@
 # 算子支持度、API 参考与构建编译
 
+> **深度参考** · 前置阅读：[HCCL 源码 1](/HCCL-HCOMM/source-study/01-software-architecture-and-six-api-families.md) · [CANN 常用命令速查](/tools/cann-commands.md)。本篇为参考手册体例，检索导向；事实基线见文首引用块。
+
 > 三部分参考：**① 算子支持度清单**（产品 × 算子 × 数据类型矩阵）、**② API 参考**（六级 API 分层）、**③ 构建编译**（build.sh/CMake/dlsym 解耦）。
 >
 > 事实来源：`hccl/docs/zh/user_guide/comm_ops_support_list/`（五套支持度清单）、`hccl/docs/zh/api_ref/`、`hcomm/docs/zh/api_ref/`、`hccl/docs/zh/architecture/architecture-brief.md` §3.3（API 分层）、`hccl/docs/zh/build/build.md`、`hccl/AGENTS.md`、`hcomm/AGENTS.md`。
@@ -24,9 +26,9 @@
 
 | 维度 | 说明 |
 | --- | --- |
-| **单算子零拷贝** | 直接对业务传入内存操作，降低内存拷贝开销（见 [../comm/对称内存.md](/HCCL-HCOMM/reference/protocols/symmetric-memory.md)） |
-| **确定性计算** | 归约类算子相同硬件+输入 → 相同输出（见 [reliability_security.md §2](/HCCL-HCOMM/reference/runtime-constraints/reliability-and-security.md)） |
-| **重执行** | 网络闪断时重新执行算子（仅 A3，见 [reliability_security.md §1.1](/HCCL-HCOMM/reference/runtime-constraints/reliability-and-security.md)） |
+| **单算子零拷贝** | 直接对业务传入内存操作，降低内存拷贝开销（见 [对称内存](/HCCL-HCOMM/reference/protocols/symmetric-memory.md)） |
+| **确定性计算** | 归约类算子相同硬件+输入 → 相同输出（见 [可靠性与安全 §2](/HCCL-HCOMM/reference/runtime-constraints/reliability-and-security.md)） |
+| **重执行** | 网络闪断时重新执行算子（仅 A3，见 [可靠性与安全 §1.1](/HCCL-HCOMM/reference/runtime-constraints/reliability-and-security.md)） |
 | **节点内通信** | L0（Server 内） |
 | **超节点内通信** | L1（超节点内 Server 间） |
 | **超节点间通信** | L2（超节点间） |
@@ -61,20 +63,20 @@ flowchart TB
 | 层次 | 头文件 | 面向 | 职责 |
 | --- | --- | --- | --- |
 | **L1 算子** | `hccl/include/hccl.h` | AI 框架适配层 | AllReduce/Broadcast/AllGather/ReduceScatter/AlltoAll/Send/Recv 等标准集合通信算子入口 |
-| **MC2** | `hccl/include/hccl_mc2.h` | 自定义通信算子开发者 | KfcOpArgs/OpResCtx（见 [../extension/mc2_and_rfc.md](/HCCL-HCOMM/reference/extensions/mc2_and_rfc.md)） |
-| **L2-comm** | `hcomm/include/hccl/hccl_comm.h` | 框架适配层 | 通信域创建（见 [../communicator/](/HCCL-HCOMM/reference/comm-domain/)） |
+| **MC2** | `hccl/include/hccl_mc2.h` | 自定义通信算子开发者 | KfcOpArgs/OpResCtx（见 [MC2 与 RFC](/HCCL-HCOMM/reference/extensions/mc2_and_rfc.md)） |
+| **L2-comm** | `hcomm/include/hccl/hccl_comm.h` | 框架适配层 | 通信域创建（见 [通信域](/HCCL-HCOMM/reference/comm-domain/)） |
 | **L2-res-rank_graph** | `hccl_res.h`/`hccl_channel.h`/`hccl_rank_graph.h` | 算子开发者 | 拓扑查询、资源（Thread/Channel）获取 |
 | **L3-prim** | `hcomm/include/hcomm_primitives.h` | 算子/通信库开发者 | 数据搬运（Write/Read/Reduce）+ 同步（Notify） |
 | **L3-res** | `hcomm_res.h`/`hcomm_channel.h` | 通信库开发者 | 通信设备/通道/内存资源 |
-| **CCU** | `hcomm/include/ccu/` | CCU 算子开发者 | CCU 资源对象封装与 Kernel Launch（见 [../engine/ccu.md](/HCCL-HCOMM/reference/engines/ccu.md)） |
+| **CCU** | `hcomm/include/ccu/` | CCU 算子开发者 | CCU 资源对象封装与 Kernel Launch（见 [CCU](/HCCL-HCOMM/reference/engines/ccu.md)） |
 
 ### 2.1 通信算子接口（16 个）
 
-`hccl/docs/zh/api_ref/comm_op_interface/`：`HcclAllReduce`、`HcclBroadcast`、`HcclAllGather`、`HcclAllGatherV`、`HcclReduce`、`HcclReduceScatter`、`HcclReduceScatterV`、`HcclScatter`、`HcclAlltoAll`、`HcclAlltoAllV`、`HcclAlltoAllVC`、`HcclSend`、`HcclRecv`、`HcclBatchSendRecv` 等。各算子语义详见 [../operators/](/HCCL-HCOMM/reference/operators/)。
+`hccl/docs/zh/api_ref/comm_op_interface/`：`HcclAllReduce`、`HcclBroadcast`、`HcclAllGather`、`HcclAllGatherV`、`HcclReduce`、`HcclReduceScatter`、`HcclReduceScatterV`、`HcclScatter`、`HcclAlltoAll`、`HcclAlltoAllV`、`HcclAlltoAllVC`、`HcclSend`、`HcclRecv`、`HcclBatchSendRecv` 等。各算子语义详见 [算子参考](/HCCL-HCOMM/reference/operators/)。
 
 ### 2.2 通信域管理接口
 
-`hcomm/docs/zh/api_ref/comm_mgr_c/`（C）与 `comm_mgr_python/`（Python）：通信域创建/销毁/挂起恢复、Team、对称内存窗口等，详见 [../communicator/](/HCCL-HCOMM/reference/comm-domain/)。
+`hcomm/docs/zh/api_ref/comm_mgr_c/`（C）与 `comm_mgr_python/`（Python）：通信域创建/销毁/挂起恢复、Team、对称内存窗口等，详见 [通信域](/HCCL-HCOMM/reference/comm-domain/)。
 
 ---
 
@@ -149,5 +151,5 @@ flowchart LR
 - `hcomm/docs/zh/api_ref/`：`hcomm_header_and_lib.md`、`comm_mgr_c/`、`comm_mgr_python/`、`comm_opdev/`
 - `hccl/docs/zh/architecture/architecture-brief.md` §3.3：对外 API 分层关系
 - `hccl/docs/zh/build/build.md`、`hccl/AGENTS.md`、`hcomm/AGENTS.md`：构建命令与架构约束
-- 关联：[README.md](/HCCL-HCOMM/reference/runtime-constraints/)、[../communicator/](/HCCL-HCOMM/reference/comm-domain/)（通信域管理 API）、[../operators/](/HCCL-HCOMM/reference/operators/)（算子语义）、[../extension/mc2_and_rfc.md](/HCCL-HCOMM/reference/extensions/mc2_and_rfc.md)（MC2 框架）、[../01_HCCL集合通信概述.md](/HCCL-HCOMM/reference/overview/hccl-overview.md)（API 分层与架构约束）
+- 关联：[运行与约束](/HCCL-HCOMM/reference/runtime-constraints/)、[通信域](/HCCL-HCOMM/reference/comm-domain/)（通信域管理 API）、[算子参考](/HCCL-HCOMM/reference/operators/)（算子语义）、[MC2 与 RFC](/HCCL-HCOMM/reference/extensions/mc2_and_rfc.md)（MC2 框架）、[HCCL 概述](/HCCL-HCOMM/reference/overview/hccl-overview.md)（API 分层与架构约束）
 

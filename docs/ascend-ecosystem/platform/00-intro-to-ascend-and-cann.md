@@ -20,15 +20,15 @@
 ## 这一章在整条路线中的位置
 
 ```text
-大模型基础：模型要计算什么
+AI基础：模型全景 → 单卡执行系统 → 训练与推理系统 → 并行策略（1-3 章）
           ↓
-AI Infra：计算系统有哪些通用层次
+集合通信：Collective 语义、算法与代价模型
           ↓
-第 0 章（昇腾）：这些层次在昇腾上分别是什么
+并行策略（4-9 章）：分布式基础与系统视角深化
           ↓
-Ascend C：怎样为 AI Core 编写算子
+昇腾平台第 0 章：平台机制、Runtime 与框架调用链 ← 你在这里
           ↓
-HCCL：多个 NPU 怎样协作完成集合通信
+HCCL & HCOMM 源码学习：读懂内置算子、写出自定义算子
 ```
 
 ---
@@ -168,7 +168,7 @@ Scalar 发出搬运、Vector/Cube 计算和同步指令后，不同执行单元�
 
 ---
 
-下一单元将进入 **01-2：CANN 软件栈与模型执行路径**。
+下一单元将进入 **0-1：CANN 软件栈与模型执行路径**。
 
 ## 0-1｜CANN 软件栈与模型执行路径
 
@@ -192,7 +192,7 @@ Scalar 发出搬运、Vector/Cube 计算和同步指令后，不同执行单元�
 | **调度员** | 优化计算顺序、融合算子、分配内存、调度多核并行 |
 | **工具箱** | 提供预置算子库、通信库、编译器与调试调优工具 |
 
-从全栈视角看，昇腾平台从上到下分为：**应用层**（大模型、推荐、CV）→ **框架层**（PyTorch、MindSpore）→ **CANN** → **硬件层**（昇腾 AI 处理器）。CANN 是**承上启下的枢纽**——这正是《昇腾与 HCCL》首页那张全景图的出处：
+从全栈视角看，昇腾平台从上到下分为：**应用层**（大模型、推荐、CV）→ **框架层**（PyTorch、MindSpore）→ **CANN** → **硬件层**（昇腾 AI 处理器）。CANN 是**承上启下的枢纽**——这正是 [《集合通信》专栏首页](/collective-comm/) 那张全景图的出处：
 
 ![模型计算与分布式通信在 CANN 中的概念路径](../../public/images/cann/cann-learning-map.svg)
 
@@ -343,7 +343,7 @@ Python 代码 → torch_npu → 算子映射 → GE 优化 → 毕昇编译 → 
 
 ---
 
-下一单元将进入 **01-3：版本、驱动、固件与开发环境**。
+下一单元将进入 **0-2：版本、驱动、固件与开发环境**。
 
 ## 0-2｜版本、驱动、固件与开发环境
 
@@ -483,16 +483,16 @@ print(torch_npu.__version__)
 Runtime            分配 Device 内存、创建 Stream、下发 Kernel
                           │
 Driver             指令直达硬件，设备全生命周期管理
-                          ↓  ───────── 以上：软件栈（01-2）
+                          ↓  ───────── 以上：软件栈（0-1）
 设备内数据流        Global Memory → DMA/MTE 搬入 → UB / L1 → L0A / L0B
                           │
 计算单元            Cube 算矩阵 · Vector 算向量 · Scalar 控制与发射
                           │
 写回                L0C → FixPipe → Global Memory
-                          ↓  ───────── 以下：硬件数据流（01-1）
+                          ↓  ───────── 以下：硬件数据流（0-0）
 ```
 
-支撑这张图运行的环境链（01-3）：
+支撑这张图运行的环境链（0-2）：
 
 ```text
 驱动 + 固件 ──► CANN Toolkit ──► Python venv ──► torch + torch_npu
@@ -503,17 +503,17 @@ Driver             指令直达硬件，设备全生命周期管理
 
 | 概念 | 一句话 | 出处 |
 | --- | --- | --- |
-| NPU vs AI Core | 设备 vs 设备内的核心计算资源 | 01-1 |
-| Cube / Vector / Scalar | 矩阵计算 / 向量计算 / 控制与指令发射 | 01-1 |
-| 存储层次 | 数据要从 Global Memory 搬进 Local Memory（UB/L1/L0）才能高效计算 | 01-1 |
-| 流水重叠 | 搬入、计算、搬出重叠执行——Queue、Double Buffer 的硬件根源 | 01-1 |
-| CANN 定位 | 框架与硬件之间的软件栈：翻译官 + 调度员 + 工具箱 | 01-2 |
-| 分层组件 | torch_npu / 算子库 / HCCL / GE / Ascend C / 毕昇 / Runtime / Driver | 01-2 |
-| 两条执行路径 | Eager 逐算子下发 vs 图模式整网编译下沉 | 01-2 |
-| 一行代码旅程 | 搬数据 → 算子映射 → 图优化 → 编译 → 调度 → 下发 → 执行 → 写回 | 01-2 |
-| 版本链 | 驱动/固件 → CANN → torch_npu → torch，环环配套 | 01-3 |
-| `source set_env.sh` | 每个 Shell 使用 CANN 的前提 | 01-3 |
-| 分层排障 | `npu-smi` → `ASCEND_HOME_PATH` → `is_available()` 逐层缩小范围 | 01-3 |
+| NPU vs AI Core | 设备 vs 设备内的核心计算资源 | 0-0 |
+| Cube / Vector / Scalar | 矩阵计算 / 向量计算 / 控制与指令发射 | 0-0 |
+| 存储层次 | 数据要从 Global Memory 搬进 Local Memory（UB/L1/L0）才能高效计算 | 0-0 |
+| 流水重叠 | 搬入、计算、搬出重叠执行——Queue、Double Buffer 的硬件根源 | 0-0 |
+| CANN 定位 | 框架与硬件之间的软件栈：翻译官 + 调度员 + 工具箱 | 0-1 |
+| 分层组件 | torch_npu / 算子库 / HCCL / GE / Ascend C / 毕昇 / Runtime / Driver | 0-1 |
+| 两条执行路径 | Eager 逐算子下发 vs 图模式整网编译下沉 | 0-1 |
+| 一行代码旅程 | 搬数据 → 算子映射 → 图优化 → 编译 → 调度 → 下发 → 执行 → 写回 | 0-1 |
+| 版本链 | 驱动/固件 → CANN → torch_npu → torch，环环配套 | 0-2 |
+| `source set_env.sh` | 每个 Shell 使用 CANN 的前提 | 0-2 |
+| 分层排障 | `npu-smi` → `ASCEND_HOME_PATH` → `is_available()` 逐层缩小范围 | 0-2 |
 
 ### 章节自检清单
 
@@ -528,10 +528,10 @@ Driver             指令直达硬件，设备全生命周期管理
 
 本章多次按下不表的概念——**Stream、Event、Memory、任务下发与同步**——正是第 1 章「Runtime 与任务执行」的主角：
 
-- 02-1：Host、Device 与异构计算；
-- 02-2：设备内存、数据搬运与生命周期；
-- 02-3：Stream、Event、Task 与异步执行；
-- 02-4：一次算子调用怎样被下发和完成。
+- 1-0：Host、Device 与异构计算；
+- 1-1：设备内存、数据搬运与生命周期；
+- 1-2：Stream、Event、Task 与异步执行；
+- 1-3：一次算子调用怎样被下发和完成。
 
 这些概念也是 HCCL 中"通信任务与计算任务协同"的基础。
 
@@ -542,3 +542,11 @@ Driver             指令直达硬件，设备全生命周期管理
 - [Ascend C 算子开发指南：硬件架构](https://www.hiascend.com/document/detail/en/CANNCommunityEdition/900/programug/Ascendcopdevg/atlas_ascendc_10_0018.html)
 - [CANN 9.0 软件安装与环境配置](https://www.hiascend.com/document/detail/en/CANNCommunityEdition/900/softwareinst/instg/instg_0054.html)
 - [CANN 常用命令速查](/tools/cann-commands.md)
+
+---
+
+## 深度参考
+
+- [HCCL 参考手册｜HCCL 概述](/HCCL-HCOMM/reference/overview/hccl-overview.md)
+- [HCCL 参考手册｜集群组网总览](/HCCL-HCOMM/reference/overview/cluster-networking-overview.md)
+- [昇腾组网心智模型](../ascend-network-mental-model.md)

@@ -339,7 +339,7 @@ MoE 是理解 Alltoall 最典型的模型场景之一。阅读相关实现时，
 
 ## 本章总结
 
-> 返回：[第 1 章首页](#)
+> 返回：[模块目录](../index.md)
 
 ::: tip 本章核心结论
 1. MoE 保存多套 Expert FFN，但每个 Token 只激活 Top-k 个，因此总参数大而单 Token 计算仍稀疏。
@@ -398,4 +398,3 @@ MoE 是理解 Alltoall 最典型的模型场景之一。阅读相关实现时，
 
 ---
 
-<!-- chapter-navigation -->

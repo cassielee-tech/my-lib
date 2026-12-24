@@ -1,5 +1,7 @@
 # 拦截问题定位
 
+> **深度参考** · 前置阅读：[实战复盘（真实需求案例）](/reviews/)。本篇为参考手册体例，检索导向；事实基线见文首引用块。
+
 > **问题类型**：HCCL 对不支持/非法的配置或场景**主动拦截**——表现为直接报错（硬拦截）或自动回退/重定向（软拦截，配置不生效）。常见于展开模式、算子入参、一致性校验、确定性计算等场景。
 >
 > 事实来源：`hccl/docs/zh/user_guide/hccl_env/HCCL_OP_EXPANSION_MODE.md`（展开模式拦截/回退）、`hccl/docs/zh/user_guide/约束.md`（约束拦截）、`hccl/src/ops/*/selector/*_auto_selector.cc`（引擎回退/算法重定向）、`hccl/docs/zh/user_guide/fault_diagnosis/param_consistency_check_EI0005.md`（一致性校验拦截）。
@@ -49,7 +51,7 @@ flowchart TB
 | **Scatter L1 算法重定向** | Scatter 的 Server 间算法非 Ring/NHR/NB | 重定向为 **Ring** |
 | **确定性优先级** | 同时设 `HCCL_DETERMINISTIC` 与 AIV 展开 | 确定性优先，AIV 展开可能不生效 |
 
-> 引擎回退规则（9 条）详见 [../../algorithms/algo_selector.md §3](/HCCL-HCOMM/reference/algorithms/algo_selector.md)。
+> 引擎回退规则（9 条）详见 [selector §3](/HCCL-HCOMM/reference/algorithms/algo_selector.md)。
 
 ---
 
@@ -75,10 +77,10 @@ flowchart TB
 | **EI0003** | 集合通信算子入参校验失败 |
 | **EI0005** | 参数一致性校验失败（`CMD information ... check fail`） |
 | **EI0008** | HCCL 版本不一致（VersionConflict） |
-| `InitChannelStage][ParameterConflict` | 参数一致性校验失败关键字 |
-| `InitChannelStage][VersionConflict` | 版本不一致关键字 |
-| `TaskExecStage][InvalidArgument` | 算子入参校验失败关键字 |
-| `TaskExecStage][Not Supported` | 不支持场景关键字 |
+| `[InitChannelStage][ParameterConflict]` | 参数一致性校验失败关键字 |
+| `[InitChannelStage][VersionConflict]` | 版本不一致关键字 |
+| `[TaskExecStage][InvalidArgument]` | 算子入参校验失败关键字 |
+| `[TaskExecStage][Not Supported]` | 不支持场景关键字 |
 
 ---
 
@@ -86,7 +88,7 @@ flowchart TB
 
 | 处置 | 说明 |
 | --- | --- |
-| **核对配置合法性** | 对照 [../../reference/约束.md](/HCCL-HCOMM/reference/runtime-constraints/constraints.md) 与 [../../engine/README.md](/HCCL-HCOMM/reference/engines/) 检查展开模式/算子/产品支持度 |
+| **核对配置合法性** | 对照 [约束](/HCCL-HCOMM/reference/runtime-constraints/constraints.md) 与 [通信引擎](/HCCL-HCOMM/reference/engines/) 检查展开模式/算子/产品支持度 |
 | **保证一致性** | 各 rank 算子入参、HCCL 版本、TLS 配置一致 |
 | **预期回退** | 理解确定性/资源/数据量触发的回退是保护机制；如需强制某引擎用 `AIV_ONLY`（不满足则报错而非回退） |
 | **标卡避免 CCU_MS** | 标卡环境勿配 CCU_MS（硬拦截） |
@@ -99,5 +101,5 @@ flowchart TB
 - `hccl/docs/zh/user_guide/约束.md`：系统约束（虚拟化/多进程/CCU 规格/并发图）
 - `hccl/docs/zh/user_guide/fault_diagnosis/param_consistency_check_EI0005.md`：参数一致性校验
 - `hccl/src/ops/*/selector/*_auto_selector.cc`：引擎回退与算法重定向
-- 关联：[README.md](/HCCL-HCOMM/reference/troubleshooting/cases/)、[config_data](/HCCL-HCOMM/reference/troubleshooting/cases/data-config/)（资料/一致性）、[../../algorithms/algo_selector.md](/HCCL-HCOMM/reference/algorithms/algo_selector.md)（引擎回退规则）、[../../reference/约束.md](/HCCL-HCOMM/reference/runtime-constraints/constraints.md)（约束）、[../../engine/README.md](/HCCL-HCOMM/reference/engines/)（展开模式）
+- 关联：[排障案例](/HCCL-HCOMM/reference/troubleshooting/cases/)、[资料配置](/HCCL-HCOMM/reference/troubleshooting/cases/data-config/)（资料/一致性）、[selector](/HCCL-HCOMM/reference/algorithms/algo_selector.md)（引擎回退规则）、[约束](/HCCL-HCOMM/reference/runtime-constraints/constraints.md)（约束）、[通信引擎](/HCCL-HCOMM/reference/engines/)（展开模式）
 

@@ -1,5 +1,7 @@
 # 整网问题定位
 
+> **深度参考** · 前置阅读：[实战复盘（真实需求案例）](/reviews/)。本篇为参考手册体例，检索导向；事实基线见文首引用块。
+
 > **问题类型**：集群级（整网）协同异常——无清晰首报错的全局卡住/超时、集群行为不一致、整网性能劣化。集合通信是通信域内**全局协同行为**，某节点异常往往表现为其他节点等待超时，需收集**全量 rank 日志**找根节点。
 >
 > 事实来源：`hccl/docs/zh/user_guide/fault_diagnosis/cluster_heartbeat_mechanism_troubleshooting.md`（集群心跳）、`process_hang_or_peer_heartbeat_loss_example.md`、`param_link_stage_troubleshooting.md`（行为一致性）、`debug_thinking.md`、`hccl/docs/zh/user_guide/perf_analysis/`（快慢卡/拥塞）、`hccl/docs/zh/user_guide/hccl_env/comm_retry_perf_impact.md`（重执行对整网性能）。
@@ -33,7 +35,7 @@ flowchart TB
 
 ## 3. 集群心跳机制（单点故障定位）
 
-HCCL 与邻近 rank 建立独立维测链路，提供集群**单点故障广播扩散**能力，使任意 rank 的 plog 均含故障根节点信息（机制详见 [../定位流程.md §3.1](/HCCL-HCOMM/reference/troubleshooting/troubleshooting-workflow.md)）：
+HCCL 与邻近 rank 建立独立维测链路，提供集群**单点故障广播扩散**能力，使任意 rank 的 plog 均含故障根节点信息（机制详见 [定位流程 §3.1](/HCCL-HCOMM/reference/troubleshooting/troubleshooting-workflow.md)）：
 
 | 优先级 | 异常类型 | status | 判断标准 |
 | --- | --- | --- | --- |
@@ -84,12 +86,12 @@ flowchart LR
 
 ## 5. 整网性能劣化
 
-整网性能问题（非报错，但通信变慢）详见 [../../profiling/](/HCCL-HCOMM/reference/performance/)：
+整网性能问题（非报错，但通信变慢）详见 [性能分析](/HCCL-HCOMM/reference/performance/)：
 
 | 问题 | 现象 | 定位 | 文档 |
 | --- | --- | --- | --- |
-| **快慢卡** | notify wait 被计入算子耗时 | 分析前置计算波动/下发瓶颈 | [../../profiling/慢快与拥塞.md](/HCCL-HCOMM/reference/performance/slow-fast-and-congestion.md) |
-| **交换机拥塞丢包** | ~4s 的 notify wait 任务 | `hccn_tool -stat -g` 查 `roce_new_pkt_rty_num` | [../../profiling/慢快与拥塞.md](/HCCL-HCOMM/reference/performance/slow-fast-and-congestion.md) |
+| **快慢卡** | notify wait 被计入算子耗时 | 分析前置计算波动/下发瓶颈 | [慢快与拥塞](/HCCL-HCOMM/reference/performance/slow-fast-and-congestion.md) |
+| **交换机拥塞丢包** | ~4s 的 notify wait 任务 | `hccn_tool -stat -g` 查 `roce_new_pkt_rty_num` | [慢快与拥塞](/HCCL-HCOMM/reference/performance/slow-fast-and-congestion.md) |
 | **重执行性能影响** | 开启重执行后整网性能变化 | 评估重执行对整网性能影响 | `comm_retry_perf_impact.md` |
 
 ---
@@ -115,7 +117,7 @@ flowchart LR
 | **心跳定根节点** | 检索 `HeartbeatAbnormal` 的 crimer rank 定位故障源 |
 | **行为一致性比对** | 开启 `HCCL_ENTRY_LOG_ENABLE`，比对各 rank tag/算子行为 |
 | **超时配置** | `HCCL_CONNECT_TIMEOUT` < `HCCL_EXEC_TIMEOUT`，正确上报首报错、区分本端/远端 |
-| **性能问题** | 采集全量 Profiling，见 [../../profiling/](/HCCL-HCOMM/reference/performance/) |
+| **性能问题** | 采集全量 Profiling，见 [性能分析](/HCCL-HCOMM/reference/performance/) |
 
 ---
 
@@ -126,5 +128,5 @@ flowchart LR
 - `hccl/docs/zh/user_guide/fault_diagnosis/param_link_stage_troubleshooting.md`：行为一致性、tag 推算
 - `hccl/docs/zh/user_guide/fault_diagnosis/debug_thinking.md`：全量日志收集、超时配置
 - `hccl/docs/zh/user_guide/hccl_env/comm_retry_perf_impact.md`：重执行对整网性能影响
-- 关联：[README.md](/HCCL-HCOMM/reference/troubleshooting/cases/)、[coredump](/HCCL-HCOMM/reference/troubleshooting/cases/coredump/)（进程崩溃）、[link](/HCCL-HCOMM/reference/troubleshooting/cases/connection/)（建链）、[../../profiling/](/HCCL-HCOMM/reference/performance/)（性能分析）、[../定位流程.md](/HCCL-HCOMM/reference/troubleshooting/troubleshooting-workflow.md)（心跳机制）
+- 关联：[排障案例](/HCCL-HCOMM/reference/troubleshooting/cases/)、[coredump](/HCCL-HCOMM/reference/troubleshooting/cases/coredump/)（进程崩溃）、[建链](/HCCL-HCOMM/reference/troubleshooting/cases/connection/)（建链）、[性能分析](/HCCL-HCOMM/reference/performance/)（性能分析）、[定位流程](/HCCL-HCOMM/reference/troubleshooting/troubleshooting-workflow.md)（心跳机制）
 

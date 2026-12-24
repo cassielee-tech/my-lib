@@ -1,5 +1,7 @@
 # A5（950/960）AllGather 算子流程：到底在哪、什么时候走哪
 
+> 返回：[研究合集](index.md) · [实战复盘](/reviews/)
+
 > 范围：A5（950/960）AllGather 在 hccl 与 hcomm 两仓的入口、分流与算法归属。所有结论均附代码证据。
 > 代码基线：`cann/hccl` 分支 `sym_costmodel_adapt_v2`（HEAD `8b70b688`）；`cann/hcomm` 分支 `master`（HEAD `7e1e47baf`）。
 > 证据形式：所有结论均附 `file:line`，算法名取自代码注册/返回字符串。

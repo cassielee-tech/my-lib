@@ -57,7 +57,7 @@ flowchart LR
 | AllGather | $(p-1)\alpha+\frac{p-1}{p}n\beta$ |
 | **AllReduce** | ReduceScatter + AllGather：$2(p-1)\alpha+2\frac{p-1}{p}n\beta+\frac{p-1}{p}n\gamma$ |
 
-> 变量定义见 [../03_L0L1L2分级通信实现原理.md §8](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md)。
+> 变量定义见 [L0/L1/L2 分级原理 §8](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md)。
 
 ## 4. 适用场景（官方口径）
 
@@ -98,7 +98,7 @@ L1 默认选择规则（`GetDefaultAlgoLevel1V1`）：Server 数**非 2 的整�
 | `hccl/src/common/alg_type.h:38-73` | `ALG_LEVEL0/1/2_*_RING` 枚举与名称映射（`HCCL_ALGO_LEVEL0_NAME_MAP` 中映射为 `"ring"`） |
 | `hccl/src/ops/scatter/scatter.cc` | `GetDefaultAlgoLevel0Module` / `GetDefaultAlgoLevel1V1` 默认选择逻辑 |
 
-> **两条实现路径**：910/A2/A3 走 `hcomm/src/legacy/ascend910/algorithm/`（算法模板齐全，Ring/Mesh/RHD/NHR/NB/AHC/Pipeline/Pairwise 全在此）；950/A5 走 `hccl/src/ops/*/algorithm/`（以 Mesh1D + NHR 为主，靠执行器编排组合）。详见 [../02_HCCL算子与算法总览.md](/HCCL-HCOMM/reference/overview/operators-and-algorithms-overview.md)。
+> **两条实现路径**：910/A2/A3 走 `hcomm/src/legacy/ascend910/algorithm/`（算法模板齐全，Ring/Mesh/RHD/NHR/NB/AHC/Pipeline/Pairwise 全在此）；950/A5 走 `hccl/src/ops/*/algorithm/`（以 Mesh1D + NHR 为主，靠执行器编排组合）。详见 [算子与算法总览](/HCCL-HCOMM/reference/overview/operators-and-algorithms-overview.md)。
 
 ## 7. 配置
 
@@ -108,7 +108,7 @@ export HCCL_ALGO="level0:NA;level1:ring"
 export HCCL_ALGO="allreduce=level0:NA;level1:ring"   # 按算子配置
 ```
 
-显式指定后自适应选择失效（见 [algo_selector.md](/HCCL-HCOMM/reference/algorithms/algo_selector.md)）。
+显式指定后自适应选择失效（见 [selector](/HCCL-HCOMM/reference/algorithms/algo_selector.md)）。
 
 ## 8. 参考资料
 
@@ -116,6 +116,6 @@ export HCCL_ALGO="allreduce=level0:NA;level1:ring"   # 按算子配置
 - `hccl/docs/zh/user_guide/coll_algo_intro/algo_intro.md`：适用场景与分级通信
 - `hccl/docs/zh/user_guide/hccl_env/HCCL_ALGO.md`、`inter_server_algo_support.md`：配置语法与产品支持度
 - `hccl/src/common/alg_type.h`：层级 Ring 枚举
-- [algo_level_matrix.md](/HCCL-HCOMM/reference/algorithms/hierarchical-matrix.md)：各算子 L0/L1/L2 选择矩阵
-- [combination.md](/HCCL-HCOMM/reference/algorithms/algorithm-combinations.md)：执行器编排 × 算法类型 × 层级
+- [分层矩阵](/HCCL-HCOMM/reference/algorithms/hierarchical-matrix.md)：各算子 L0/L1/L2 选择矩阵
+- [算法组合](/HCCL-HCOMM/reference/algorithms/algorithm-combinations.md)：执行器编排 × 算法类型 × 层级
 

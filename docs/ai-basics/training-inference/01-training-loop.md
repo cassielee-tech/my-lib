@@ -279,7 +279,7 @@ $$
 
 ## 本章总结
 
-> 返回：[第 1 章首页](#)
+> 返回：[模块目录](../index.md)
 
 ::: tip 本章核心结论
 1. 一个训练 Step 是数据、前向、Loss、反向、梯度同步和参数更新的闭环。
@@ -343,8 +343,7 @@ $$
 - [PyTorch：clip_grad_norm_](https://docs.pytorch.org/docs/stable/generated/torch.nn.utils.clip_grad_norm_.html)
 - [Decoupled Weight Decay Regularization](https://arxiv.org/abs/1711.05101)
 
-下一课将进入自回归推理，拆解 Prefill、Decode、KV Cache 和采样如何协作生成一个 Token。
+下一课进入训练显存与计算优化（第 2 章），把显存四个大件和三种省钱工具算成一笔完整账本。
 
 ---
 
-<!-- chapter-navigation -->

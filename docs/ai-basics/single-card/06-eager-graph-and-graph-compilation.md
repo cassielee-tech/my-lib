@@ -155,7 +155,7 @@ FX 计算图
 
 #### 6. 昇腾上的图模式：GE
 
-《昇腾与 HCCL》的 01-2 介绍过 GE 图引擎，本章把它接回主线。`torch_npu` 上 `torch.compile` 可选用 NPU 图后端（如 `npugraph_ex`），进入 GE 的编译执行体系：
+《昇腾平台》的 01-2 介绍过 GE 图引擎，本章把它接回主线。`torch_npu` 上 `torch.compile` 可选用 NPU 图后端（如 `npugraph_ex`），进入 GE 的编译执行体系：
 
 | GE 能力 | 对应本章概念 |
 | --- | --- |
@@ -217,7 +217,7 @@ Eager：    Python → 分发 → Launch → 算子1 → Launch → 算子2 → 
 
 ## 本章总结
 
-> 返回：[第 6 章首页](#)
+> 返回：[模块目录](../index.md)
 
 ### 把本章串成一条主线
 
@@ -268,7 +268,7 @@ Eager：一行代码五段旅程，三层开销（06-1）
 
 - [PyTorch：torch.compile 教程](https://docs.pytorch.org/docs/stable/generated/torch.compile.html)
 - [PyTorch：TorchDynamo 深度解读](https://pytorch.org/docs/stable/dynamo/index.html)
-- [《昇腾与 HCCL》的 01-2：CANN 软件栈与模型执行路径](/ascend-ecosystem/platform/00-intro-to-ascend-and-cann.md#_0-1-cann-软件栈与模型执行路径)
+- [《昇腾平台》的 01-2：CANN 软件栈与模型执行路径](/ascend-ecosystem/platform/00-intro-to-ascend-and-cann.md#_0-1-cann-软件栈与模型执行路径)
 - [昇腾社区：GE 图引擎](https://www.hiascend.com/cann/graph-engine)
 - [CANN Learning Hub：什么是 CANN（图模式体验小节）](https://gitcode.com/cann/cann-learning-hub/blob/master/quick_start/cann_basics/03_what_is_cann.ipynb)
 
@@ -276,4 +276,3 @@ Eager：一行代码五段旅程，三层开销（06-1）
 
 ---
 
-<!-- chapter-navigation -->

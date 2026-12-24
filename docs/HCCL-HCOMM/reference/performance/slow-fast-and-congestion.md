@@ -36,7 +36,7 @@ flowchart TB
 | 原因 | 说明 | 排查方向 |
 | --- | --- | --- |
 | **前置计算算子性能波动** | 慢卡的前置计算算子耗时波动，导致到达通信算子的时间晚 | 分析前置计算算子的 Profiling，找波动源 |
-| **通信算子下发瓶颈** | host 侧其他行为导致慢卡的通信算子没能及时下发 | 分析下发层（CANN 层），CPU 绑核 / 切 AIV 模式（见 [collect_analyze.md §4](/HCCL-HCOMM/reference/performance/collection-and-analysis.md)） |
+| **通信算子下发瓶颈** | host 侧其他行为导致慢卡的通信算子没能及时下发 | 分析下发层（CANN 层），CPU 绑核 / 切 AIV 模式（见 [采集与分析 §4](/HCCL-HCOMM/reference/performance/collection-and-analysis.md)） |
 
 > **定位关键**：快慢卡的本质是 **notify wait 时间被误认为通信耗时**。需进一步排查卡间算子执行为何有快慢——是计算波动还是下发瓶颈。
 
@@ -87,5 +87,5 @@ flowchart LR
 - `hccl/docs/zh/user_guide/perf_analysis/slow_fast_card_analysis.md`：快慢卡问题分析（本文 §1 来源）
 - `hccl/docs/zh/user_guide/perf_analysis/switch_congestion_loss.md`：交换机流量拥塞反压或丢包重传（本文 §2 来源）
 - `hccl/docs/zh/user_guide/perf_analysis/profiling_op_behavior.md`：notify wait / RDMASend 任务识别
-- 关联：[README.md](/HCCL-HCOMM/reference/performance/)、[collect_analyze.md](/HCCL-HCOMM/reference/performance/collection-and-analysis.md)、[../debug/定位流程.md](/HCCL-HCOMM/reference/troubleshooting/troubleshooting-workflow.md)（notify wait 超时 EI0002 的故障诊断）、[../networking/RoCE集群.md](/HCCL-HCOMM/reference/topology/roce-cluster.md)（RoCE 调优）
+- 关联：[性能分析](/HCCL-HCOMM/reference/performance/)、[采集与分析](/HCCL-HCOMM/reference/performance/collection-and-analysis.md)、[定位流程](/HCCL-HCOMM/reference/troubleshooting/troubleshooting-workflow.md)（notify wait 超时 EI0002 的故障诊断）、[RoCE 集群](/HCCL-HCOMM/reference/topology/roce-cluster.md)（RoCE 调优）
 

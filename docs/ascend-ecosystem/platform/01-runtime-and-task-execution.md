@@ -21,13 +21,17 @@
 ## 这一章在整条路线中的位置
 
 ```text
-第 0 章（昇腾）：软件栈全景（Runtime 第一次露面）
+AI基础：模型全景 → 单卡执行系统（第 7 章 Stream/Event）→ 训练与推理系统 → 并行策略 1-3
           ↓
-《单卡执行系统》第 7 章：Stream、Event 与异步执行的通用原理
+集合通信：算法与代价模型
           ↓
-第 1 章（昇腾）：这些原理在昇腾上的 API 与执行模型 ← 你在这里
+并行策略 4-9：分布式基础与系统视角深化
           ↓
-第 2 章：torch_npu → HCCL 的调用链（主线）
+昇腾平台第 0 章：软件栈全景（Runtime 第一次露面）
+          ↓
+昇腾平台第 1 章：这些原理在昇腾上的 API 与执行模型 ← 你在这里
+          ↓
+昇腾平台第 2 章：torch_npu → HCCL 的调用链
           ↓
 HCCL 源码：通信任务与计算任务在 Stream 上的交汇
 ```
@@ -61,11 +65,11 @@ HCCL 源码：通信任务与计算任务在 Stream 上的交汇
 | **Host** | CPU + 主机内存 | 控制流、逻辑、调度 | 解析模型、准备输入、下发算子任务、等待结果 |
 | **Device** | NPU + HBM | 大规模数据并行 | 矩阵乘、向量运算、集合通信 |
 
-**异构的代价**：两边内存独立、时钟独立——于是有了本章剩下三个单元的主题：数据怎么搬（02-2）、任务怎么排（02-3）、一次调用怎么走完（02-4）。
+**异构的代价**：两边内存独立、时钟独立——于是有了本章剩下三个单元的主题：数据怎么搬（1-1）、任务怎么排（1-2）、一次调用怎么走完（1-3）。
 
 ### 2. Runtime 在栈中的位置
 
-回扣 01-2 的分层图：Runtime 位于算子库/GE 之下、Driver 之上，是 **CANN 的"设备管家"**：
+回扣 0-1 的分层图：Runtime 位于算子库/GE 之下、Driver 之上，是 **CANN 的"设备管家"**：
 
 | Runtime 管什么 | 对应 API（本章后续单元逐一展开） |
 | --- | --- |
@@ -74,7 +78,7 @@ HCCL 源码：通信任务与计算任务在 Stream 上的交汇
 | Memory（Host/Device 内存） | `aclrtMalloc` / `aclrtFree` / `aclrtMallocHost` / `aclrtMemcpy` |
 | Stream（任务队列） | `aclrtCreateStream` / `aclrtSynchronizeStream` |
 | Event（同步信号） | `aclrtCreateEvent` / `aclrtRecordEvent` / `aclrtStreamWaitEvent` |
-| Kernel/算子（任务下发） | aclnn 两段式（02-4 展开） |
+| Kernel/算子（任务下发） | aclnn 两段式（1-3 展开） |
 
 用过 CUDA 的话，概念完全对齐：
 
@@ -102,7 +106,7 @@ int main() {
     ret = aclrtSetDevice(0);
 
     // 3. —— 在这里干活：建 Stream、分内存、拷数据、下发算子 ——
-    //    （02-2 ~ 02-4 的全部内容）
+    //    （1-1 ~ 1-3 的全部内容）
 
     // 4. 释放设备资源（Stream/内存必须在此之前释放）
     ret = aclrtResetDevice(0);
@@ -153,7 +157,7 @@ int main() {
 
 ---
 
-下一单元将进入 **02-2：设备内存、数据搬运与生命周期**。
+下一单元将进入 **1-1：设备内存、数据搬运与生命周期**。
 
 ## 1-1｜设备内存、数据搬运与生命周期
 
@@ -214,7 +218,7 @@ void *devPtr = nullptr;
 aclrtMalloc(&devPtr, size, ACL_MEM_MALLOC_HUGE_FIRST);   // 申请
 // ……干活……
 aclrtFree(devPtr);                                        // 释放
-// 且 aclrtFree 必须发生在 aclrtResetDevice 之前（02-1 铁律）
+// 且 aclrtFree 必须发生在 aclrtResetDevice 之前（1-0 铁律）
 ```
 
 Device 显存不是进程一退出就必然归还——训练挂掉后显存不释放，先查有没有残留进程（`npu-smi info` 看占用，配合 [常用命令速查](/tools/cann-commands.md)第 4/7 节）。
@@ -240,7 +244,7 @@ aclrtMemcpyAsync(devPtr, size, hostPtr, size, ACL_MEMCPY_HOST_TO_DEVICE, stream)
 回扣 [《单卡执行系统》第 7 章](/ai-basics/single-card/07-stream-event-and-async-execution.md)的核心命题——**Host 跑得比 Device 快**：异步拷贝省下的 Host 时间是真实的，但"数据何时就绪"的责任转移给了你。两条安全线：
 
 1. **同 Stream 保序**：依赖 `devPtr` 的算子下发到**同一条 Stream**，天然排在拷贝之后；
-2. **显式同步**：跨 Stream 依赖时，用 Event 或 `aclrtSynchronizeStream` 兜底（02-3 展开）。
+2. **显式同步**：跨 Stream 依赖时，用 Event 或 `aclrtSynchronizeStream` 兜底（1-2 展开）。
 
 ### 5. 与 PyTorch 的关系
 
@@ -269,7 +273,7 @@ z = y.cpu()    # 背后：aclrtMemcpyAsync(D2H) + 同步当前 stream
 
 ---
 
-下一单元将进入 **02-3：Stream、Event、Task 与异步执行**。
+下一单元将进入 **1-2：Stream、Event、Task 与异步执行**。
 
 ## 1-2｜Stream、Event、Task 与异步执行
 
@@ -289,7 +293,7 @@ z = y.cpu()    # 背后：aclrtMemcpyAsync(D2H) + 同步当前 stream
 
 | 任务类型 | 例子 | 下发接口 |
 | --- | --- | --- |
-| 计算任务 | 算子 Kernel | aclnn 两段式（02-4） |
+| 计算任务 | 算子 Kernel | aclnn 两段式（1-3） |
 | 搬运任务 | H2D/D2H/D2D 拷贝 | `aclrtMemcpyAsync` |
 | 通信任务 | HCCL 集合通信 | HCCL 接口（挂到通信 Stream） |
 
@@ -304,7 +308,7 @@ aclrtCreateStream(&stream);   // 创建
 aclrtDestroyStream(stream);   // 销毁（之前必须保证任务都已完成）
 ```
 
-- **同 Stream 保序**：先下发的搬运，一定在后面的算子之前完成——02-2 的"安全线一"；
+- **同 Stream 保序**：先下发的搬运，一定在后面的算子之前完成——1-1 的"安全线一"；
 - **跨 Stream 不保序**：Stream A 的任务与 Stream B 的任务可能乱序完成；
 - **默认 Stream**：不传 Stream（或 NULL）时任务进默认流——单流程序够用，但**没有重叠可言**；性能场景显式建流。
 
@@ -367,7 +371,7 @@ copyStream：    [等event1]              [拷 batch2 数据 H2D][record event2]
 
 ---
 
-下一单元将进入 **02-4：一次算子调用怎样被下发和完成**。
+下一单元将进入 **1-3：一次算子调用怎样被下发和完成**。
 
 ## 1-3｜一次算子调用怎样被下发和完成
 
@@ -426,13 +430,13 @@ aclnnAdd(ws, wsSize, executor, stream);                        // ③ 入队执�
 
 ### 2. 双时间线全景
 
-把 02-1 ~ 02-3 的所有零件装上，一次"上卡 → 计算 → 取回"的完整旅程：
+把 1-0 ~ 1-2 的所有零件装上，一次"上卡 → 计算 → 取回"的完整旅程：
 
 ```text
 Host 时间线
- ├ aclInit / aclrtSetDevice（02-1）
- ├ aclrtCreateStream（02-3）
- ├ aclrtMallocHost / aclrtMalloc（02-2）
+ ├ aclInit / aclrtSetDevice（1-0）
+ ├ aclrtCreateStream（1-2）
+ ├ aclrtMallocHost / aclrtMalloc（1-1）
  ├ aclrtMemcpyAsync(H2D, stream) ──────────┐ 立即返回
  ├ aclnnAddGetWorkspaceSize ──┐ 纯 Host 计算│
  ├ aclrtMalloc(workspace)      │             │
@@ -450,13 +454,13 @@ Device 时间线（stream 队列，FIFO）
 
 1. **气泡**：Host 准备慢（如 `GetWorkspaceSize` 串联执行太多），Device 队列空转——Eager 模式 Host 开销的来源（回扣 [《单卡执行系统》第 6 章](/ai-basics/single-card/06-eager-graph-and-graph-compilation.md)：图模式下沉正是为了消灭它）；
 2. **等待**：`aclrtSynchronizeStream` 之后 Host 才能安全读 D2H 的结果——同步点是两条时间线的交汇；
-3. **重叠**：H2D（第 N+1 批）与 Kernel（第 N 批）若在同一条 Stream 上天然流水；跨 Stream 才需要 Event 编排（02-3）。
+3. **重叠**：H2D（第 N+1 批）与 Kernel（第 N 批）若在同一条 Stream 上天然流水；跨 Stream 才需要 Event 编排（1-2）。
 
 ### 3. 闭环检查清单
 
 一次正确的算子调用，按顺序核对：
 
-- [ ] `aclInit` → `aclrtSetDevice` 已完成（02-1）；
+- [ ] `aclInit` → `aclrtSetDevice` 已完成（1-0）；
 - [ ] 输入数据已 H2D，且依赖它的算子在**同一条 Stream**（或已用 Event 对齐）；
 - [ ] 准备段成功、workspace 已申请（大小 > 0 才需要）；
 - [ ] 执行段挂上了正确的 Stream；
@@ -525,19 +529,19 @@ Device 时间线（干活，stream 队列 FIFO）
 
 | 概念 | 一句话 | 出处 |
 | --- | --- | --- |
-| Host / Device | 指挥（CPU/控制流）与乐队（NPU/数据并行） | 02-1 |
-| Runtime 样板 | Init → SetDevice → 干活 → ResetDevice → Finalize | 02-1 |
-| Context | "当前线程操作哪台设备"的隐式凭据 | 02-1 |
-| 两个地址空间 | Host/Device 指针不能混用，Memcpy 是唯一的桥 | 02-2 |
-| 三种拷贝方向 | H2D / D2H / D2D，方向写反必炸 | 02-2 |
-| 锁页内存 | `aclrtMallocHost`：DMA 可直达的 Host 内存 | 02-2 |
-| Stream | Device 侧 FIFO 队列：同流保序、跨流不保序 | 02-3 |
-| Event 闭环 | Record 打点 + StreamWait 等待 + SyncEvent | 02-3 |
-| 同步四层次 | Stream / Device / Event / 无同步 | 02-3 |
-| 下发 ≠ 执行 | launch 只是入队，Host 立即返回 | 02-3/02-4 |
-| aclnn 两段式 | 准备段（无副作用）+ 执行段（入队） | 02-4 |
-| workspace | 算子的设备侧临时空间，准备段算大小 | 02-4 |
-| 双时间线 | Host/Device 各走各的，同步点是交汇 | 02-4 |
+| Host / Device | 指挥（CPU/控制流）与乐队（NPU/数据并行） | 1-0 |
+| Runtime 样板 | Init → SetDevice → 干活 → ResetDevice → Finalize | 1-0 |
+| Context | "当前线程操作哪台设备"的隐式凭据 | 1-0 |
+| 两个地址空间 | Host/Device 指针不能混用，Memcpy 是唯一的桥 | 1-1 |
+| 三种拷贝方向 | H2D / D2H / D2D，方向写反必炸 | 1-1 |
+| 锁页内存 | `aclrtMallocHost`：DMA 可直达的 Host 内存 | 1-1 |
+| Stream | Device 侧 FIFO 队列：同流保序、跨流不保序 | 1-2 |
+| Event 闭环 | Record 打点 + StreamWait 等待 + SyncEvent | 1-2 |
+| 同步四层次 | Stream / Device / Event / 无同步 | 1-2 |
+| 下发 ≠ 执行 | launch 只是入队，Host 立即返回 | 1-2/1-3 |
+| aclnn 两段式 | 准备段（无副作用）+ 执行段（入队） | 1-3 |
+| workspace | 算子的设备侧临时空间，准备段算大小 | 1-3 |
+| 双时间线 | Host/Device 各走各的，同步点是交汇 | 1-3 |
 
 ### 章节自检清单
 
@@ -573,3 +577,11 @@ Device 时间线（干活，stream 队列 FIFO）
 - [《单卡执行系统》第 7 章：Stream、Event 与异步执行](/ai-basics/single-card/07-stream-event-and-async-execution.md)
 - [HCCL 源码 3：通信原语与同步机制](../../HCCL-HCOMM/source-study/03-data-plane-primitives-and-resources.md)
 - [CANN 常用命令速查](/tools/cann-commands.md)
+
+---
+
+## 深度参考
+
+- [HCCL 参考手册｜框架集成](/HCCL-HCOMM/reference/execution-modes/framework-integration.md)
+- [HCCL 参考手册｜通信域](/HCCL-HCOMM/reference/comm-domain/)
+- [HCCL 源码 4：通信引擎与三引擎编排](../../HCCL-HCOMM/source-study/04-comm-engines-and-three-engine-orchestration.md)

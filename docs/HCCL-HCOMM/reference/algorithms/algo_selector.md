@@ -11,20 +11,20 @@
 | 值 | 枚举 | 含义 | 详见 |
 | --- | --- | --- | --- |
 | 0 | `HCCL_ALGO_TYPE_DEFAULT` | **默认算法**，配置为此时使用 HCCL 内藏算法选择逻辑 | 本文 §3 |
-| 1 | `HCCL_ALGO_TYPE_RING` | 环算法 | [ring.md](/HCCL-HCOMM/reference/algorithms/ring.md) |
-| 2 | `HCCL_ALGO_TYPE_PIPELINE` | 分级流水算法 | [pipeline.md](/HCCL-HCOMM/reference/algorithms/pipeline.md) |
-| 3 | `HCCL_ALGO_TYPE_FULLMESH` | 全互联 Mesh | [fullmesh.md](/HCCL-HCOMM/reference/algorithms/fullmesh.md) |
-| 4 | `HCCL_ALGO_TYPE_HDR` | 递归二分-倍增（官方文档称 RHD，配置串 `H-D`） | [hdr.md](/HCCL-HCOMM/reference/algorithms/rhd-recursive-doubling.md) |
-| 5 | `HCCL_ALGO_TYPE_PAIRWISE` | 逐对通信（仅 AlltoAll 族） | [pairwise.md](/HCCL-HCOMM/reference/algorithms/pairwise.md) |
-| 6 | `HCCL_ALGO_TYPE_NHR` | 非均衡层次环（自研） | [nhr.md](/HCCL-HCOMM/reference/algorithms/nhr.md) |
-| 7 | `HCCL_ALGO_TYPE_NHR_V1` | NHR 上一代（逐步停用） | [nhr.md](/HCCL-HCOMM/reference/algorithms/nhr.md) |
-| 8 | `HCCL_ALGO_TYPE_NB` | 非均匀 Bruck（自研） | [nb.md](/HCCL-HCOMM/reference/algorithms/nb.md) |
+| 1 | `HCCL_ALGO_TYPE_RING` | 环算法 | [Ring](/HCCL-HCOMM/reference/algorithms/ring.md) |
+| 2 | `HCCL_ALGO_TYPE_PIPELINE` | 分级流水算法 | [Pipeline](/HCCL-HCOMM/reference/algorithms/pipeline.md) |
+| 3 | `HCCL_ALGO_TYPE_FULLMESH` | 全互联 Mesh | [Mesh/FullMesh](/HCCL-HCOMM/reference/algorithms/fullmesh.md) |
+| 4 | `HCCL_ALGO_TYPE_HDR` | 递归二分-倍增（官方文档称 RHD，配置串 `H-D`） | [RHD（递归倍增）](/HCCL-HCOMM/reference/algorithms/rhd-recursive-doubling.md) |
+| 5 | `HCCL_ALGO_TYPE_PAIRWISE` | 逐对通信（仅 AlltoAll 族） | [Pairwise](/HCCL-HCOMM/reference/algorithms/pairwise.md) |
+| 6 | `HCCL_ALGO_TYPE_NHR` | 非均衡层次环（自研） | [NHR](/HCCL-HCOMM/reference/algorithms/nhr.md) |
+| 7 | `HCCL_ALGO_TYPE_NHR_V1` | NHR 上一代（逐步停用） | [NHR](/HCCL-HCOMM/reference/algorithms/nhr.md) |
+| 8 | `HCCL_ALGO_TYPE_NB` | 非均匀 Bruck（自研） | [NB](/HCCL-HCOMM/reference/algorithms/nb.md) |
 | 9 | `HCCL_ALGO_TYPE_NULL` | 空算法（名称映射 `"null"`，对应 `*_RESERVED`） | — |
 | 10 | `HCCL_ALGO_TYPE_NA` | 不适用（L0 仅支持配置 NA） | — |
-| 11 | `HCCL_ALGO_TYPE_AHC` | 非对称层次化拼接（仅 RS/AG/AR，仅 A3） | [ahc.md](/HCCL-HCOMM/reference/algorithms/ahc.md) |
-| 12 | `HCCL_ALGO_TYPE_AHC_BROKE` | AHC 断链变体 | [ahc.md](/HCCL-HCOMM/reference/algorithms/ahc.md) |
+| 11 | `HCCL_ALGO_TYPE_AHC` | 非对称层次化拼接（仅 RS/AG/AR，仅 A3） | [AHC](/HCCL-HCOMM/reference/algorithms/ahc.md) |
+| 12 | `HCCL_ALGO_TYPE_AHC_BROKE` | AHC 断链变体 | [AHC](/HCCL-HCOMM/reference/algorithms/ahc.md) |
 
-> **Star 不在此枚举中**——它只以层级拓扑枚举 `ALG_LEVEL0_NP_STAR` / `ALG_LEVEL1_STAR` 形式存在，见 [star.md](/HCCL-HCOMM/reference/algorithms/star.md)。
+> **Star 不在此枚举中**——它只以层级拓扑枚举 `ALG_LEVEL0_NP_STAR` / `ALG_LEVEL1_STAR` 形式存在，见 [Star](/HCCL-HCOMM/reference/algorithms/star.md)。
 
 ## 2. 算法方案 = 三维组合
 
@@ -38,9 +38,9 @@ flowchart TD
 
 | 维度 | 权威文档 |
 | --- | --- |
-| 算法分类（执行器编排） | [combination.md](/HCCL-HCOMM/reference/algorithms/algorithm-combinations.md) |
-| 算法类型（拓扑算法） | 各算法篇（[ring](/HCCL-HCOMM/reference/algorithms/ring.md) / [fullmesh](/HCCL-HCOMM/reference/algorithms/fullmesh.md) / [hdr](/HCCL-HCOMM/reference/algorithms/rhd-recursive-doubling.md) / [star](/HCCL-HCOMM/reference/algorithms/star.md) / [nhr](/HCCL-HCOMM/reference/algorithms/nhr.md) / [nb](/HCCL-HCOMM/reference/algorithms/nb.md) / [ahc](/HCCL-HCOMM/reference/algorithms/ahc.md) / [pipeline](/HCCL-HCOMM/reference/algorithms/pipeline.md) / [pairwise](/HCCL-HCOMM/reference/algorithms/pairwise.md)） |
-| 层级（L0/L1/L2） | [algo_level_matrix.md](/HCCL-HCOMM/reference/algorithms/hierarchical-matrix.md)、[../03_L0L1L2分级通信实现原理.md](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md) |
+| 算法分类（执行器编排） | [算法组合](/HCCL-HCOMM/reference/algorithms/algorithm-combinations.md) |
+| 算法类型（拓扑算法） | 各算法篇（[Ring](/HCCL-HCOMM/reference/algorithms/ring.md) / [Mesh/FullMesh](/HCCL-HCOMM/reference/algorithms/fullmesh.md) / [RHD（递归倍增）](/HCCL-HCOMM/reference/algorithms/rhd-recursive-doubling.md) / [Star](/HCCL-HCOMM/reference/algorithms/star.md) / [NHR](/HCCL-HCOMM/reference/algorithms/nhr.md) / [NB](/HCCL-HCOMM/reference/algorithms/nb.md) / [AHC](/HCCL-HCOMM/reference/algorithms/ahc.md) / [Pipeline](/HCCL-HCOMM/reference/algorithms/pipeline.md) / [Pairwise](/HCCL-HCOMM/reference/algorithms/pairwise.md)） |
+| 层级（L0/L1/L2） | [分层矩阵](/HCCL-HCOMM/reference/algorithms/hierarchical-matrix.md)、[L0/L1/L2 分级原理](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md) |
 
 ## 3. 选择机制全流程
 
@@ -203,7 +203,7 @@ CcuSched AllReduce Parallel Mesh NHR
 - `hccl/docs/zh/rfcs/0002-HCCL-ALGO-Plugin.md`：算法插件机制与拓扑感知选择
 - `hccl/docs/zh/rfcs/0003-executor-template-refactor.md`：执行器编排与算法树重构
 - `hccl/docs/zh/architecture/architecture-brief.md`：算法/协议/执行模式总览
-- [combination.md](/HCCL-HCOMM/reference/algorithms/algorithm-combinations.md)：执行器编排详解
-- [algo_level_matrix.md](/HCCL-HCOMM/reference/algorithms/hierarchical-matrix.md)：L0/L1/L2 分层选择矩阵
-- [../03_L0L1L2分级通信实现原理.md](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md)：层级实现原理与引擎/协议映射
+- [算法组合](/HCCL-HCOMM/reference/algorithms/algorithm-combinations.md)：执行器编排详解
+- [分层矩阵](/HCCL-HCOMM/reference/algorithms/hierarchical-matrix.md)：L0/L1/L2 分层选择矩阵
+- [L0/L1/L2 分级原理](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md)：层级实现原理与引擎/协议映射
 

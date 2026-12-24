@@ -27,7 +27,7 @@
         ↓
 本章：混跑干扰 → Chunked Prefill → PD 分离（终局）
         ↓
-推理通信：与训练通信互补的另一半场景（回扣《集合通信》《昇腾与 HCCL》）
+推理通信：与训练通信互补的另一半场景（回扣《集合通信》《昇腾平台》）
 ```
 
 ---
@@ -143,7 +143,7 @@ $$
 一个 32K 上下文的请求 ≈ **16 GB 的点对点搬运**。传输要足够快（不能吃掉分离带来的收益），通常走**机内/机间高速链路的大块 P2P**，或落到 GPU/NPU 直连存储（分层卸载）。
 
 ::: tip 通信视角的转折点
-PD 分离把推理通信从"每层小消息集合通信"（TP/EP 推理）扩展出**第二类形态：大块 KV 点对点传输**——延迟要求不敏感（可与新请求 Prefill 并行），但带宽要求高。这正是 [《昇腾与 HCCL》01 章](/ascend-ecosystem/platform/00-intro-to-ascend-and-cann.md#_0-1-cann-软件栈与模型执行路径)提过的 **HIXL（单边通信）**与 RDG 类链路的用武之地——训练与推理两类流量，构成通信库的完整版图。
+PD 分离把推理通信从"每层小消息集合通信"（TP/EP 推理）扩展出**第二类形态：大块 KV 点对点传输**——延迟要求不敏感（可与新请求 Prefill 并行），但带宽要求高。这正是 [《昇腾平台》第 0 章](/ascend-ecosystem/platform/00-intro-to-ascend-and-cann.md#_0-1-cann-软件栈与模型执行路径)提过的 **HIXL（单边通信）**与 RDG 类链路的用武之地——训练与推理两类流量，构成通信库的完整版图。
 :::
 
 **什么时候值得分离**：负载 TTFT/TPOT 要求都高（同时长 Prefill 与严格 TPOT SLO）、集群规模够大（两个池都养得起）——小集群单池 + Chunked Prefill 通常更省。
@@ -188,7 +188,7 @@ PD 分离把推理通信从"每层小消息集合通信"（TP/EP 推理）扩展
 
 ## 本章总结
 
-> 返回：[第 6 章首页](#)
+> 返回：[模块目录](../index.md)
 
 ### 把本章串成一条主线
 
@@ -240,6 +240,7 @@ Decode 步长 20 ms，混入一个 32K Prefill（约 400 ms）。计算该请求
 - [《单卡执行系统》05 章：Roofline](/ai-basics/single-card/05-flops-bandwidth-and-roofline.md#_05-2-roofline-模型-一条线看清瓶颈)
 - [《集合通信》05 章：分层与重叠](/collective-comm/05-topology-hierarchy-and-overlap.md#_05-2-分层算法-先内后外)
 
+下一专栏进入 **《并行策略》**：从 MoE 与 Expert Parallel 开始，把“切张量 → 产生什么通信”逐条推导出来。
+
 ---
 
-<!-- chapter-navigation -->

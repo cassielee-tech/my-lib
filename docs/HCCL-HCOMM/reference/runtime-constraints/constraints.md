@@ -1,5 +1,7 @@
 # 系统约束与限制
 
+> **深度参考** · 前置阅读：[《集合通信》第 1 章](/collective-comm/01-collective-semantics-and-cost-model.md) · [CANN 常用命令速查](/tools/cann-commands.md)。本篇为参考手册体例，检索导向；事实基线见文首引用块。
+
 > HCCL 的公共约束与各产品（950/A3/A2/910/300I Duo）专属约束。涉及虚拟化、ACL Graph、单卡多进程、CCU 资源规格、图模式并发图数、卡数等。
 >
 > 事实来源：`hccl/docs/zh/user_guide/约束.md`（系统约束权威）、`hccl/docs/zh/user_guide/hccl_env/HCCL_OP_EXPANSION_MODE.md`（展开模式约束）。
@@ -46,7 +48,7 @@ CCU 硬件资源规格（调度模式）：
 | Loop | 个 | **68** |
 | CCU Buffer | KB | **2048** |
 
-> CCU 配置：① 环境变量 `HCCL_OP_EXPANSION_MODE`（资源不足回退 AI CPU）；② 通信域粒度 `HcclCommInitClusterInfoConfig`（CCU 通信域独立管理，按需规划 CCU 资源）。详见 [../engine/ccu.md](/HCCL-HCOMM/reference/engines/ccu.md)。
+> CCU 配置：① 环境变量 `HCCL_OP_EXPANSION_MODE`（资源不足回退 AI CPU）；② 通信域粒度 `HcclCommInitClusterInfoConfig`（CCU 通信域独立管理，按需规划 CCU 资源）。详见 [CCU](/HCCL-HCOMM/reference/engines/ccu.md)。
 
 ### 2.2 Atlas A3 系列
 
@@ -90,7 +92,7 @@ CCU 硬件资源规格（调度模式）：
 | **910** | — | 不支持多进程 | — |
 | **300I Duo** | HOST | 不支持多进程 | — |
 
-> 多进程会对资源开销、通信性能产生一定影响；同一 NPU 上进程过多可能因资源不足导致业务运行失败。单卡多进程须配置端口避免冲突（见 [../communicator/创建方式.md §5](/HCCL-HCOMM/reference/comm-domain/creation-methods.md)）。
+> 多进程会对资源开销、通信性能产生一定影响；同一 NPU 上进程过多可能因资源不足导致业务运行失败。单卡多进程须配置端口避免冲突（见 [创建方式 §5](/HCCL-HCOMM/reference/comm-domain/creation-methods.md)）。
 
 ---
 
@@ -99,5 +101,5 @@ CCU 硬件资源规格（调度模式）：
 - `hccl/docs/zh/user_guide/约束.md`：系统约束与限制（本文主要来源）
 - `hccl/docs/zh/user_guide/hccl_env/HCCL_OP_EXPANSION_MODE.md`：各产品展开模式与约束
 - `hccl/docs/zh/user_guide/recommended_config.md`：推荐业务配置（A3/A2）
-- 关联：[README.md](/HCCL-HCOMM/reference/runtime-constraints/)、[../engine/ccu.md](/HCCL-HCOMM/reference/engines/ccu.md)（CCU 资源）、[../execution/ACL-Graph图捕获.md](/HCCL-HCOMM/reference/execution-modes/acl-graph-capture.md)（ACL Graph 约束）、[../communicator/创建方式.md](/HCCL-HCOMM/reference/comm-domain/creation-methods.md)（单卡多进程端口）
+- 关联：[运行与约束](/HCCL-HCOMM/reference/runtime-constraints/)、[CCU](/HCCL-HCOMM/reference/engines/ccu.md)（CCU 资源）、[ACL Graph 图捕获](/HCCL-HCOMM/reference/execution-modes/acl-graph-capture.md)（ACL Graph 约束）、[创建方式](/HCCL-HCOMM/reference/comm-domain/creation-methods.md)（单卡多进程端口）
 

@@ -299,7 +299,7 @@ AICPU 成熟、CCU 刚在 1.3.0 落地（`hccl-ccu-best-practice` 正文 59 行�
 
 ## 相关链接
 
-- [网页版调研报告（单页 HTML）](/files/hccl-aie/cann-collective-comm-ai-engineering-status.html) · 含状态机图与覆盖率图示，适合投屏分享
+- [网页版调研报告（单页 HTML）](../../public/files/hccl-aie/cann-collective-comm-ai-engineering-status.html) · 含状态机图与覆盖率图示，适合投屏分享
 - [cannbot](https://gitcode.com/cann/cannbot) · 应用仓与插件清单
 - [cannbot-skills](https://gitcode.com/cann/cannbot-skills) · 技能仓
 - [cannbot-knowledge](https://gitcode.com/cann/cannbot-knowledge) · 知识库
@@ -307,3 +307,7 @@ AICPU 成熟、CCU 刚在 1.3.0 落地（`hccl-ccu-best-practice` 正文 59 行�
 - [cannbot-sentry](https://gitcode.com/cann/cannbot-sentry) · 观测与审计
 - [hccl](https://gitcode.com/cann/hccl) · 集合通信库
 - [hcomm](https://gitcode.com/cann/hcomm) · 通信基础库（含 HCCL-VM）
+
+---
+
+[← 返回 AIE 导览](index.md) · [进入 1｜HCCL 技能包 →](01-hccl-skills-quickstart.md) · [返回 HCCL & HCOMM →](../index.md)

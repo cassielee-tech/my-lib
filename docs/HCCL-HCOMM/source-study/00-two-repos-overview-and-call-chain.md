@@ -254,6 +254,11 @@ HcclAllReduce()                          ← include/hccl.h（框架调用）
 - [源码构建（官方文档）](https://gitcode.com/cann/hccl/blob/master/docs/zh/build/build.md)
 - [快速入门：AllReduce 样例](https://gitcode.com/cann/hccl/blob/master/docs/zh/user_guide/quick_start.md)
 
+## 深度参考
+
+- [HCCL 参考手册｜总览](/HCCL-HCOMM/reference/overview/hccl-overview.md)
+- [HCCL 算子与算法总览](/HCCL-HCOMM/reference/overview/operators-and-algorithms-overview.md)
+
 ---
 
 下一单元进入 **[1｜软件架构：分层、五层 API 与两仓边界](01-software-architecture-and-six-api-families.md)**。

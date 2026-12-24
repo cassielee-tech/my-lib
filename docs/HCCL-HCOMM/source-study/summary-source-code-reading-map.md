@@ -37,18 +37,18 @@ HCOMM 基础层    base_comm：primitives + resource      │  dlsym 解耦（�
 
 | 单元 | 主题 | 精读对象 |
 | ---: | --- | --- |
-| 0 | 双仓全景与调用链旅程 | 两仓目录地图、调用链总览 |
-| 1 | 软件架构与六族 API | `include/hccl.h`（262 行） |
+| 0 | 双仓全景与一次 AllReduce 的旅程 | 两仓目录地图、调用链总览 |
+| 1 | 软件架构：分层、六族 API 与两仓边界 | `include/hccl.h`（262 行） |
 | 2 | 控制面：通信域的一生 | hcomm 仓建域流水线（api_c_adpt → rank_graph → resource_mgr） |
 | 3 | 数据面：原语与资源 | `hcomm_primitives.h`（30 个数据面动词） |
-| 4 | 通信引擎与三引擎编排 | `comm_engine_utils.h` + `template/{aicpu,aiv,ccu}` + `ccu/*.hpp` |
-| 5 | 集合算法与 selector | `op_common/selector/` + `all_reduce/selector/`（728 行） |
+| 4 | 通信引擎：模型、瀑布与三引擎编排 | `comm_engine_utils.h` + `template/{aicpu,aiv,ccu}` + `ccu/*.hpp` |
+| 5 | 集合通信算法与 selector 选择器 | `op_common/selector/` + `all_reduce/selector/`（728 行） |
 | 6 | AllReduce 调用链走读 | `all_reduce_op.cc`（281 行） |
-| 7 | executor 与 template | executor 注册表 + 13 个执行器 + Mesh RS 模板 |
-| 8 | 资源地基与 dlsym | `op_common.cc` 资源链 + `topo_host.cc`（1132 行）+ `hcomm_dlsym/`（29 个文件） |
-| 9 | 自定义算子七步流程 | 官方七步时序 + EngineCtx/TaskCache 复用机制 |
-| 10 | MC2 框架与官方样例 | `hccl_mc2.h` + `examples/04、05`（五步法 ↔ 七步对照） |
-| 11 | 实战与第一个算子 | 建域三式 + ACL Graph + 五步起步路线图 |
+| 7 | executor 与 template：执行机制 | executor 注册表 + 13 个执行器 + Mesh RS 模板 |
+| 8 | 资源地基与 dlsym 解耦 | `op_common.cc` 资源链 + `topo_host.cc`（1132 行）+ `hcomm_dlsym/`（29 个文件） |
+| 9 | 自定义算子开发：AI CPU 七步流程 | 官方七步时序 + EngineCtx/TaskCache 复用机制 |
+| 10 | MC2 自定义算子框架与官方样例 | `hccl_mc2.h` + `examples/04、05`（五步法 ↔ 七步对照） |
+| 11 | 实战：examples 与第一个自定义算子 | 建域三式 + ACL Graph + 五步起步路线图 |
 
 ## 必须带走的概念清单
 

@@ -379,7 +379,7 @@ Token 越多：
 
 ## 本章总结
 
-> 返回：[第 3 章首页](#)
+> 返回：[模块目录](../index.md)
 
 ::: tip 本章核心结论
 1. Tokenizer 把文本切成 Token 并映射为离散 Token ID。
@@ -503,6 +503,20 @@ HCCL实现AllReduce集合通信
 
 观察中文、英文、缩写和混合文本怎样被切分。不要把访问令牌或内部文本放入公开在线工具。
 
+### 12. 自检题
+
+先合上正文作答，再展开下面的参考答案：
+
+1. Token、Token ID、Embedding 三者有什么区别？
+2. 为什么 Tokenizer 必须与模型权重配套？
+3. 为什么 `[B,S]` 经过 Embedding 后变成 `[B,S,H]`？
+4. Padding Mask 和 Causal Mask 分别屏蔽什么？
+5. 长度为 S、包含 BOS 和 EOS 的序列能产生多少个目标？
+6. logits `[B,S,V]` 的三个维度分别表示什么？
+7. 为什么 CrossEntropyLoss 直接接收 logits？
+8. 增大 vocabulary size 会影响什么？
+9. 为什么训练吞吐更适合用 tokens/s？
+
 ### 13. 参考答案
 
 ::: details 1. Token、Token ID、Embedding 三者有什么区别？
@@ -587,4 +601,3 @@ Embedding 的每一行在训练时已经绑定到固定 Token。如果换了 Tok
 
 ---
 
-<!-- chapter-navigation -->

@@ -41,7 +41,7 @@
 | **机间**（跨机） | PCIe 网卡 / RoCE / InfiniBand | 几十 GB/s 级（每卡） | 交换网络（多跳、共享） |
 
 - 机内/机间**差近一个量级**，而且机内是"专线"、机间是"共用公路"；
-- 关于 AI Server 内部的完整叙事见 [大模型基础：AI Server](/ai-basics/model-overview/01-from-model-to-collective-comm.md#_01-2-并行策略为什么产生通信) 与 [算力厂商加速卡专题](/ai-basics/single-card/mainstream-ai-accelerators.md)；HCCL 如何探测这两层拓扑，见 [HCCL 源码 4：通信引擎与任务执行](/HCCL-HCOMM/source-study/04-comm-engines-and-three-engine-orchestration.md)。
+- 关于 AI Server 内部的完整叙事见 [昇腾组网心智模型](/ascend-ecosystem/ascend-network-mental-model.md) 与 [算力厂商加速卡专题](/ai-basics/single-card/mainstream-ai-accelerators.md)；HCCL 如何探测这两层拓扑，见 [HCCL 源码 4：通信引擎与任务执行](/HCCL-HCOMM/source-study/04-comm-engines-and-three-engine-orchestration.md)。
 
 #### 1.1 第 2 章的伏笔：逻辑环 ≠ 物理连线
 
@@ -112,7 +112,7 @@
 
 ```text
 《集合通信》算法栈至此合龙：
-语义（18）→ 算法（19/20）→ 原语场景（21）→ 拓扑与分层（22）
+语义（第 1 章）→ 算法（第 2/3 章）→ 原语场景（第 4 章）→ 拓扑与分层（第 5 章）
 ```
 
 ## 05-3｜Chunk 与 Channel：拆小、铺满
@@ -196,18 +196,18 @@ FSDP 的经典操作（模型侧叙事见 [《训练与推理系统》第 1 章]
 #### 8.1 《集合通信》合龙：一条完整的因果链
 
 ```text
-语义（18）：要什么结果？最小够用的原语是哪个？
-算法（19/20）：α 主导选 log 轮次，β 主导选 Ring；分界点算得出
-场景（21）：AG/RS/A2A 各挂 TP/SP/FSDP/MoE 的哪一步
-拓扑（《并行策略》02-1/2）：贵链路少搬字节——拓扑感知 + 分层
-兑现（《并行策略》02-3/4）：chunk 铺流水、channel 铺并行、重叠藏进计算
+语义（第 1 章）：要什么结果？最小够用的原语是哪个？
+算法（第 2/3 章）：α 主导选 log 轮次，β 主导选 Ring；分界点算得出
+场景（第 4 章）：AG/RS/A2A 各挂 TP/SP/FSDP/MoE 的哪一步
+拓扑（本章 05-1/2）：贵链路少搬字节——拓扑感知 + 分层
+兑现（本章 05-3/4）：chunk 铺流水、channel 铺并行、重叠藏进计算
 ```
 
 从"想要一个全组求和"到"在真实集群上把带宽跑满"——这条链就是集合通信的全部故事。下一专栏（[《昇腾平台》](/ascend-ecosystem/platform/)）：把这条链逐条落到昇腾硬件与 HCCL 源码上。
 
 ## 本章总结
 
-> 返回：[第 5 章首页](#)
+> 返回：[模块目录](../index.md)
 
 ### 把本章串成一条主线
 
@@ -252,7 +252,7 @@ Chunk/Channel（05-3）：拆小铺流水（单路利用率）· 多路并行（
 - [ ] 能解释分层为什么快、chunk/channel 各自的甜点与代价（本章）
 - [ ] 能判断一段通信"该优化算法、拓扑还是重叠"（回到 [第 1 章选型](01-collective-semantics-and-cost-model.md#_01-4-从语义到选型)）
 
-下一专栏进入 **《昇腾与 HCCL》**——建议从 [HCCL 与 HCOMM 源码学习](/HCCL-HCOMM/source-study/index.md)开始，把本章世界观逐条对到源码；《昇腾与 HCCL》第 2 章（Runtime 与任务执行）写就后再补平台侧落地。
+下一专栏进入 **[《昇腾生态｜昇腾平台》](/ascend-ecosystem/platform/)**（第 0、1、2 章）——先把平台机制、Runtime 与 PyTorch 调用链补齐，再进入 [HCCL 与 HCOMM 源码学习](/HCCL-HCOMM/source-study/index.md)，把本章世界观逐条对到源码。
 
 ### 参考资料
 
@@ -265,7 +265,6 @@ Chunk/Channel（05-3）：拆小铺流水（单路利用率）· 多路并行（
 
 ---
 
-<!-- chapter-navigation -->
 
 ## 深度参考
 

@@ -129,5 +129,5 @@ Atlas A3 / A2 系列（`debug_thinking.md`）：
 - `hcomm/docs/zh/EI错误码全表.md/`：EI0001~EI0020 完整定义（`EI00xx-<英文名>.md`，含现象/可能原因/解决方法）
 - `hccl/docs/zh/user_guide/fault_diagnosis/debug_thinking.md`：950 与 A3/A2 故障码表、多级检索关键字
 - `hccl/docs/zh/user_guide/fault_diagnosis/`：各 `*_EI00xx.md` 场景化定位文档
-- 关联：[README.md](/HCCL-HCOMM/reference/troubleshooting/)（排障总览）、[localization_flow.md](/HCCL-HCOMM/reference/troubleshooting/troubleshooting-workflow.md)（三阶段诊断详解）
+- 关联：[排障手册](/HCCL-HCOMM/reference/troubleshooting/)（排障总览）、[定位流程](/HCCL-HCOMM/reference/troubleshooting/troubleshooting-workflow.md)（三阶段诊断详解）
 

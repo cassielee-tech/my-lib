@@ -1,4 +1,4 @@
-# execution：执行模式与框架集成
+# 执行模式与框架集成
 
 > **深度参考** · 前置阅读：[源码课程单元 11｜实战与第一个算子](/HCCL-HCOMM/source-study/11-hands-on-first-operator.md)。本篇为参考手册体例，检索导向；事实基线见文首引用块。
 
@@ -40,7 +40,7 @@ flowchart TB
     HCCL --> ENG["加速引擎<br/>AICPU_TS / CCU / AIV"]
 ```
 
-> **关键约束**：同一个通信域内**不支持图模式通信与单算子通信混合执行**（见 [../communicator/README.md §6](/HCCL-HCOMM/reference/comm-domain/)）。
+> **关键约束**：同一个通信域内**不支持图模式通信与单算子通信混合执行**（见 [通信域 §6](/HCCL-HCOMM/reference/comm-domain/)）。
 
 ---
 
@@ -63,13 +63,13 @@ flowchart TB
 | **MindSpore** | 集成到 **MindSpore 框架代码** | 指定 HCCL 为分布式后端，用框架原生通信 API |
 | **TensorFlow** | 经 **TF Adapter** 适配插件对接 | 详见《TensorFlow 模型迁移指南》 |
 
-> 针对 PyTorch/MindSpore，HCCL 调用已集成到框架代码中，开发者**无需直接调用 HCCL API**，指定 HCCL 后端即可。详见 [framework_integration.md](/HCCL-HCOMM/reference/execution-modes/framework-integration.md)。
+> 针对 PyTorch/MindSpore，HCCL 调用已集成到框架代码中，开发者**无需直接调用 HCCL API**，指定 HCCL 后端即可。详见 [框架集成](/HCCL-HCOMM/reference/execution-modes/framework-integration.md)。
 
 ---
 
 ## 5. 图捕获模式（aclgraph）要点
 
-aclgraph 是 CANN Runtime 提供的"**捕获—重放**"机制（对应 CUDA Graph），把"一次下发一次执行"变为"一次捕获多次重放"，摊销 Host 调度开销。详见 [aclgraph.md](/HCCL-HCOMM/reference/execution-modes/acl-graph-capture.md)。
+aclgraph 是 CANN Runtime 提供的"**捕获—重放**"机制（对应 CUDA Graph），把"一次下发一次执行"变为"一次捕获多次重放"，摊销 Host 调度开销。详见 [ACL Graph 图捕获](/HCCL-HCOMM/reference/execution-modes/acl-graph-capture.md)。
 
 ```mermaid
 flowchart LR
@@ -87,8 +87,8 @@ flowchart LR
 
 | 文档 | 内容 |
 | --- | --- |
-| [aclgraph.md](/HCCL-HCOMM/reference/execution-modes/acl-graph-capture.md) | **ACL Graph 图捕获**：捕获生命周期、HCCL 协同约束（跨流捕获/同步原语/销毁顺序）、任务更新（原地/重捕获）、**多 stream 拓扑**（model_ri 只含控制面 3 层）、已知失败模式 |
-| [framework_integration.md](/HCCL-HCOMM/reference/execution-modes/framework-integration.md) | **框架集成**：PyTorch(TorchNPU)/MindSpore/TensorFlow(TF Adapter) 对接方式、GE 图模式下发、示例代码 |
+| [ACL Graph 图捕获](/HCCL-HCOMM/reference/execution-modes/acl-graph-capture.md) | **ACL Graph 图捕获**：捕获生命周期、HCCL 协同约束（跨流捕获/同步原语/销毁顺序）、任务更新（原地/重捕获）、**多 stream 拓扑**（model_ri 只含控制面 3 层）、已知失败模式 |
+| [框架集成](/HCCL-HCOMM/reference/execution-modes/framework-integration.md) | **框架集成**：PyTorch(TorchNPU)/MindSpore/TensorFlow(TF Adapter) 对接方式、GE 图模式下发、示例代码 |
 
 ---
 
@@ -100,5 +100,5 @@ flowchart LR
 - `hccl/src/ops/interface_graph_mode/`：图模式资源计算（`calc_resource_graph_mode.cc`）
 - `hccl/src/common/framework/tf_plugin/`：TensorFlow 适配插件
 - cann/runtime 仓：`docs/zh/dev_guide/04_ACL-Graph.md`、`example/2_advanced_features/model_ri/`（ACL Graph 实现与示例）
-- 关联：[README.md](/HCCL-HCOMM/reference/execution-modes/)、[../communicator/](/HCCL-HCOMM/reference/comm-domain/)（通信域管理）、[../engine/aicpu_ts.md](/HCCL-HCOMM/reference/engines/aicpu_ts.md)（图模式并发图 ≤6 约束）
+- 关联：[执行模式](/HCCL-HCOMM/reference/execution-modes/)、[通信域](/HCCL-HCOMM/reference/comm-domain/)（通信域管理）、[AICPU_TS](/HCCL-HCOMM/reference/engines/aicpu_ts.md)（图模式并发图 ≤6 约束）
 

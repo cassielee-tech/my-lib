@@ -144,6 +144,6 @@ all_gather_v/
 - `hccl/docs/zh/user_guide/hccl_env/inter_server_algo_support.md`：AGV 的 L1 算法支持度
 - `hccl/src/ops/all_gather_v/`：950/A5 路径实现
 - `hcomm/src/legacy/ascend910/algorithm/base/alg_template/temp_all_gather/all_gather_v_pipeline.cc`、`all_gather_v_graph_pipeline.cc`：A2 的 AGV Pipeline
-- [all_gather.md](/HCCL-HCOMM/reference/operators/all_gather.md)：定长版本（实现丰富得多）；[reduce_scatter_v.md](/HCCL-HCOMM/reference/operators/reduce_scatter_v.md)：变长归约散布
-- 算法详解：[../algorithms/](/HCCL-HCOMM/reference/algorithms/)；层级原理：[../03_L0L1L2分级通信实现原理.md](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md)
+- [AllGather](/HCCL-HCOMM/reference/operators/all_gather.md)：定长版本（实现丰富得多）；[ReduceScatterV](/HCCL-HCOMM/reference/operators/reduce_scatter_v.md)：变长归约散布
+- 算法详解：[算法参考](/HCCL-HCOMM/reference/algorithms/)；层级原理：[L0/L1/L2 分级原理](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md)
 

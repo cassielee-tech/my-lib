@@ -76,7 +76,7 @@ flowchart LR
     S4 --> OUT["user output"]
 ```
 
-端到端数据流与 Profiling 任务对应详见 [../03_L0L1L2分级通信实现原理.md §5](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md)。
+端到端数据流与 Profiling 任务对应详见 [L0/L1/L2 分级原理 §5](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md)。
 
 ## 5. 实现流程图（真实代码路径）
 
@@ -215,6 +215,6 @@ MC2 通算融合算子在 GE 图模式中消费 AllReduce 能力：
 - `hccl/docs/zh/user_guide/perf_analysis/typical_op_behavior.md`：AllReduce Profiling 任务对应
 - `hccl/src/ops/all_reduce/`：950/A5 路径实现
 - `hcomm/src/legacy/ascend910/algorithm/base/alg_template/temp_all_reduce/`：910/A2/A3 路径 21 个模板
-- 算法详解：[../algorithms/](/HCCL-HCOMM/reference/algorithms/)；层级原理：[../03_L0L1L2分级通信实现原理.md](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md)
+- 算法详解：[算法参考](/HCCL-HCOMM/reference/algorithms/)；层级原理：[L0/L1/L2 分级原理](/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles.md)
 - 上层消费方：../../mc2/、../../ep/
 

@@ -18,29 +18,31 @@
 
 ## 需求迭代
 
-按迭代组织的需求交付物。复盘是"讲给同行听的故事"，交付物是"当时的原始工程记录"——同一个需求的两面，同居一个目录：复盘文（`index.md`）旁边就是它的前置知识、SE 设计、SRS/SD 全文、STC 用例台账与评审记录。
+按迭代组织的需求交付物。复盘是"讲给同行听的故事"，交付物是"当时的原始工程记录"——同一个需求的两面，同居一个目录：复盘文（`index.md`）旁边就是它的前置知识、SE 设计、SRS/SD 全文、STC 用例台账与评审记录。迭代说明与需求总览见 [需求迭代总览](01-requirements/index.md)。
 
 ### 26RP4/01｜Reduce-64bit 与特殊规约分级算法（[复盘文](01-requirements/26RP4/01-reduce-64bit-grading/index.md)）
 
 需求 AR20260930049502（hccl 仓 `feature/reduce-64bit-prod-2level-hier`，PR #3755 已合入）。读完带走：Reduce 语义与 RS+AG 分级账本、selector/attrs/cost 选路链、64bit/PROD 执行分流 + 死锁排除法、计价同口径教训。
 
-交付物（同目录）：[02-前置知识](01-requirements/26RP4/01-reduce-64bit-grading/02-prerequisites.md) · [03-SE设计](01-requirements/26RP4/01-reduce-64bit-grading/03-se-design.md) · [04-SRS_SD](01-requirements/26RP4/01-reduce-64bit-grading/04-SRS_SD.md) · [08-问题对齐](01-requirements/26RP4/01-reduce-64bit-grading/08-issue-alignment-dpu-reduce-non-root-output-buffer.md) · [09-经验总结](01-requirements/26RP4/01-reduce-64bit-grading/09-lessons-learned.md)，另有 STC / SRS_SD 评审 / PR3755 代码评审三份 xlsx 台账与 `scripts/` 一键脚本。
+交付物（同目录）：[02-前置知识](01-requirements/26RP4/01-reduce-64bit-grading/02-prerequisites.md) · [03-SE设计](01-requirements/26RP4/01-reduce-64bit-grading/03-se-design.md) · [04-SRS_SD](01-requirements/26RP4/01-reduce-64bit-grading/04-SRS_SD.md) · [08-问题对齐](01-requirements/26RP4/01-reduce-64bit-grading/08-issue-alignment-dpu-reduce-non-root-output-buffer.md) · [09-经验总结](01-requirements/26RP4/01-reduce-64bit-grading/09-lessons-learned.md) · [脚本说明](01-requirements/26RP4/01-reduce-64bit-grading/scripts/README.md)，另有 STC / SRS_SD 评审 / PR3755 代码评审三份 xlsx 台账与 `scripts/` 一键脚本。
 
 ### 26RP4/02｜AllGatherV 与 Reduce 零拷贝模式（[复盘文](01-requirements/26RP4/02-allgatherv-reduce-zero-copy/index.md)）
 
 需求 AR20261029516478（hccl 仓 `feature/zero-copy-agv-reduce`）。读完带走：对称内存窗口与注册契约、五步接入链路与四层门禁、数据面四环节可替换性判定 + 三则排障、六条工程教训。
 
-交付物（同目录）：[01-预调研](01-requirements/26RP4/02-allgatherv-reduce-zero-copy/01-preliminary-research.md) · [02-前置知识](01-requirements/26RP4/02-allgatherv-reduce-zero-copy/02-prerequisites.md) · [03-SE设计](01-requirements/26RP4/02-allgatherv-reduce-zero-copy/03-se-design.md) · [04-SRS_SD](01-requirements/26RP4/02-allgatherv-reduce-zero-copy/04-SRS_SD.md) · [09-经验总结](01-requirements/26RP4/02-allgatherv-reduce-zero-copy/09-lessons-learned.md)，另有评审/代码评审 xlsx 台账与 `scripts/run_agv_reduce_npu_test.sh` 真机一键脚本。
+交付物（同目录）：[01-预调研](01-requirements/26RP4/02-allgatherv-reduce-zero-copy/01-preliminary-research.md) · [02-前置知识](01-requirements/26RP4/02-allgatherv-reduce-zero-copy/02-prerequisites.md) · [03-SE设计](01-requirements/26RP4/02-allgatherv-reduce-zero-copy/03-se-design.md) · [04-SRS_SD](01-requirements/26RP4/02-allgatherv-reduce-zero-copy/04-SRS_SD.md) · [09-经验总结](01-requirements/26RP4/02-allgatherv-reduce-zero-copy/09-lessons-learned.md)，另有评审/代码评审 xlsx 台账与 [脚本说明](01-requirements/26RP4/02-allgatherv-reduce-zero-copy/scripts/README.md)（`run_agv_reduce_npu_test.sh` 真机一键脚本等）。
+
+实验报告：[AGV + AIV 对称内存真机复现（12-07）](01-requirements/26RP4/02-allgatherv-reduce-zero-copy/reports/exp-report-agv-aiv-on-device-repro_20261207.md) · [Reduce 15P 对称内存真机复现（12-07）](01-requirements/26RP4/02-allgatherv-reduce-zero-copy/reports/exp-report-reduce-symmetric-memory-15p-on-device-repro_20261207.md) · [Reduce 16P root=7 对称内存复现（12-07）](01-requirements/26RP4/02-allgatherv-reduce-zero-copy/reports/exp-report-reduce16p-root7-symmetric-memory-repro_20261207.md) · [Reduce 16P root=7 enable 日志验证（12-09）](01-requirements/26RP4/02-allgatherv-reduce-zero-copy/reports/exp-report-reduce16p-root7-enable-log-verify_20261209.md)
 
 ## 问题修复
 
-Issue 驱动的修复实战——从问题暴露、根因定位到合入的完整链路：
+Issue 驱动的修复实战——从问题暴露、根因定位到合入的完整链路（[问题修复总览](02-issue-fixes/index.md)）：
 
 | 篇 | 主题 | 读完能够带走 |
 | ---: | --- | --- |
 | 1 | [UBOE/UB_RTP 建链端口注入：从 Issue 到合入](02-issue-fixes/01-uboe-ub-rtp-port-injection-in-practice.md) | channel 建链知识链路（RA socket 模型 / 状态机 / hccpTag wire 契约）+ 影响面矩阵、分层验证、检视闭环方法论 |
-| 2 | [HCCL aclgraph 模式零拷贝方案](02-issue-fixes/02-hccl-aclgraph-zero-copy/03-se-design.md)（进行中） | SE 设计：aclgraph 图模式下的零拷贝接入方案 |
-| 3 | [AICPU 对称内存 costmodel 适配：savedB 与零拷贝验证](<02-issue-fixes/03-aicpu-symmetric-memory-costmodel/aicpu-symmetric-memory-costmodel-analysis.md>) | 对称内存门禁与 cost model 的 savedB 扣减、CheckerL2/真机验证与遗留风险 |
+| 2 | [HCCL aclgraph 模式零拷贝方案](02-issue-fixes/02-hccl-aclgraph-zero-copy/)（进行中） | SE 设计：aclgraph 图模式下的零拷贝接入方案 |
+| 3 | [AICPU 对称内存 costmodel 适配：savedB 与零拷贝验证](02-issue-fixes/03-aicpu-symmetric-memory-costmodel/)（含 [验证报告](02-issue-fixes/03-aicpu-symmetric-memory-costmodel/verification-report.md)、[Checker 复现结论](02-issue-fixes/03-aicpu-symmetric-memory-costmodel/00031-checker-repro-conclusion-20261210.md) 与 [各算子开启条件](02-issue-fixes/03-aicpu-symmetric-memory-costmodel/per-operator-symmetric-memory-conditions.md)） | 对称内存门禁与 cost model 的 savedB 扣减、CheckerL2/真机验证与遗留风险 |
 | 4 | [从 Reduce 讲起：一次「root 单独切读」把 8 卡环读死了](02-issue-fixes/04-reduce-symmetric-memory-zero-copy-protocol-mismatch.md) | Reduce → RS/AG → 框内 NHR 环 → 读/写协议 → 混协议死锁的完整科普；含 2/3 级同构、两种现象与修复方向 |
 
 ## 研讨笔记
@@ -53,6 +55,8 @@ Issue 驱动的修复实战——从问题暴露、根因定位到合入的完�
 | --- | --- |
 | [AllGather 选算法：从阈值树到代价模型](03-research-notes/allgather-selector-strategy/index.md) | 合集版：决策树、代价模型、util 阶梯、7 组 corner case、10 分钟分享稿、16 张图与交互式计算器 |
 | [A5（950/960）AllGather 算子流程：归属与调用路径](03-research-notes/allgather-selector-strategy/a5-operator-flow-ownership-and-call-path.md) | A5 AllGather 在 hccl/hcomm 两仓的入口、分流与算法归属，结论均附 file:line 代码证据 |
+| [AllGather 分级通信：机型与算法适配](03-research-notes/allgather-selector-strategy/allgather-hierarchical-comm-machine-and-algorithm-adaptation.md) | 各代机型的分级拓扑、算法白名单与适配结论 |
+| [tuner 与 costmodel：为什么必须用代价模型选算法](03-research-notes/allgather-selector-strategy/tuner-and-costmodel.md) | 组合空间爆炸下的选路成本，以及 tuner / costmodel 的分工与边界 |
 
 ## 阅读提示
 
