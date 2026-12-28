@@ -57,8 +57,8 @@ $$
 | **SP 前向** | Norm/Attention 前的序列维拼装 | 序列并行把序列切段，算子要全序列时先 AG |
 | **FSDP** | forward/backward 取参数前 | 参数平时分片存着，用时 AG 展开成完整副本 |
 
-::: tip TP+SP 的"一半魔法"
-Megatron 的 TP+SP 组合里，前向用 **AG**、反向用 **RS**（下一单元）——恰好把 AllReduce 拆成两半分别挂在前后向，通信量减半。这正是第 1 章恒等式在工程里的变现（详见 [《模型全景》第 1 章：并行通信总览](/ai-basics/model-overview/01-from-model-to-collective-comm.md#_01-2-并行策略为什么产生通信)）。
+::: tip TP+SP 要把两次通信合起来算
+以一个张量并行计算区间为例，入口用 AllGather 拼回序列，出口用 ReduceScatter 留下本地序列分片。两者的发送量各是同尺寸 Ring AllReduce 的一半，合计与一次 AllReduce 相同。这样做能让区间外的部分激活保持分片，见[并行策略第 6 章](../ai-basics/parallelism/06-tensor-parallel.md#_06-4-tp-sp-与工程要点)。
 :::
 
 ## 04-2｜ReduceScatter：规约后分着拿
@@ -189,7 +189,7 @@ A2A：定向搬运  ← MoE dispatch/combine / 布局互转（难在动态失衡
 
 ## 本章总结
 
-> 返回：[模块目录](../index.md)
+> 返回：[模块目录](index.md)
 
 ### 把本章串成一条主线
 
@@ -215,7 +215,11 @@ MoE 失衡（04-4）：路由动态 → 流量不均 → 木桶效应
 
 #### 练习 2：TP+SP 的前后向通信
 
-Megatron TP+SP 组合中，前向用 AG、反向用 RS。设每层激活 512 MB、8 卡：写出一层前向+反向的总通信量，并与"前向反向各做一次 AllReduce"的朴素方案对比，算出节省比例。
+设完整激活为 512 MiB，8 卡等分。只看一个前向计算区间，比较一次 Ring AllReduce 和一次 Ring AllGather 加一次 Ring ReduceScatter 的单卡发送量。若后续只需要分片，省掉 AllGather 又能少发多少？
+
+::: details 参考答案
+单次 AG 或 RS 发送 512 × 7/8 = 448 MiB。两者合计 896 MiB，与一次 Ring AllReduce 相同。若只需 RS，且后面也不必补 AG，才真正少发 448 MiB。
+:::
 
 #### 练习 3：诊断 MoE 瓶颈
 

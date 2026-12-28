@@ -10,7 +10,7 @@
 | ---: | --- | --- | --- |
 | 0 | [认识昇腾与 CANN](00-intro-to-ascend-and-cann.md) | NPU/达芬奇架构、CANN 软件栈、版本与环境链？ | ✅ |
 | 1 | [Runtime 与任务执行](01-runtime-and-task-execution.md) | Host/Device 分工、内存搬运、Stream/Event、aclnn 两段式与双时间线？ | ✅ |
-| 2 | [从 PyTorch 走向 HCCL](02-from-pytorch-to-hccl.md) | torch_npu 三件注册、ProcessGroup 门面、Stream 缝合与 AllReduce 六站旅程？ | ✅ 主线收官 |
+| 2 | [从 PyTorch 走向 HCCL](02-from-pytorch-to-hccl.md) | torch_npu 三件注册、ProcessGroup 门面、Stream 缝合与 AllReduce 六站旅程？ | ✅ 平台收官 |
 
 工具与参考：
 
@@ -27,4 +27,4 @@ CANN 的组件、接口和源码结构会随版本变化。学概念可用最新
 
 ---
 
-[← 返回《集合通信》](/collective-comm/) · [进入 HCCL & HCOMM 源码学习 →](/HCCL-HCOMM/source-study/)
+[← 上一阶段 · 并行策略](/ai-basics/parallelism/09-zero-fsdp-and-hybrid-parallel.md) · [进入 HCCL & HCOMM 源码学习 →](/HCCL-HCOMM/source-study/)

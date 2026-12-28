@@ -29,7 +29,7 @@
 
 ## 这一课在整条路线中的位置
 
-第 6 章结束在"图执行内部的任务调度"——本章就是那扇门后的世界。第 1 章的"谁在等待"、第 4 章的 Kernel 内流水，在这里扩展成**任务级**的并发；《模型全景》第 2 章预告过的"通信与计算重叠"在本章拿到完整机制。下一课（数据类型、布局与融合）回到单算子内部，完成本专栏闭环。
+第 1 章问“谁在等待”，第 5 章估算了单个任务的耗时。这一章把两个任务放到同一条时间轴上，判断哪些计算可以和梯度通信同时进行。
 
 ## 07-1｜异步执行：Host 跑得比 Device 快
 
@@ -203,7 +203,7 @@ Event：    计算 N 用到 batch N+1 前必须等 H2D 完成
 计算流：  [backward layer-31] [backward layer-30] [layer-29] …
 ```
 
-DDP 的标准操作（《模型全景》第 2 章 《模型全景》02-4 预告过）：反向传播**从后往前**逐层产出梯度，后层梯度装 Bucket 先发走，通信与剩余层的反向同时进行。**前提**：梯度聚合必须在 `optimizer.step()` 之前全部完成——一个跨流的 Event 收尾。
+DDP 的标准操作（《模型全景》02-4 预告过）：反向传播**从后往前**逐层产出梯度，后层梯度装 Bucket 先发走，通信与剩余层的反向同时进行。**前提**：梯度聚合必须在 `optimizer.step()` 之前全部完成——一个跨流的 Event 收尾。
 
 **模式 C：多任务流水（多段接力）**
 
@@ -228,11 +228,15 @@ Prefill 与 Decode 分流、多个 micro-batch 接力、独立子图各占一条
    ↓ 设备按序执行，时间线上看空隙与重叠（第 1 章 01-2）
 ```
 
-下一课回到算子内部，补齐本专栏最后一块拼图：**数据类型、布局与融合**——它们直接改写第 5 章账本里的每一个数字。
+**主线练习 · 两条流要等几次？** 计算流写出当前梯度桶，通信流在原缓冲区做 AllReduce，随后计算流读取结果并更新参数。需要在哪两处建立跨流依赖？
+
+::: details 在时间线上画出两条箭头
+第一条从计算流写完该桶指向通信流开始读取。第二条从通信流完成结果写回指向计算流读取结果。两条箭头之间，计算流可以继续生成其他桶的梯度。只看到 Host 调用返回，还不能把缓冲区交给下一个写入者。
+:::
 
 ## 本章总结
 
-> 返回：[模块目录](../index.md)
+> 返回：[模块目录](index.md)
 
 ### 把本章串成一条主线
 
@@ -294,11 +298,11 @@ for x, y in loader:
 
 - [PyTorch：CUDA Semantics（异步与流）](https://docs.pytorch.org/docs/stable/notes/cuda.html)
 - [PyTorch NPU：Stream 与 Event](https://www.hiascend.com/document/detail/zh/Pytorch/60RC3/configandinstg/instg/insg_0002.html)
-- [《昇腾平台》的 01-2：Runtime 的 Stream/Event/Notify 管理](/ascend-ecosystem/platform/00-intro-to-ascend-and-cann.md#_0-1-cann-软件栈与模型执行路径)
+- [《昇腾平台》1-2 · Stream 与 Event](/ascend-ecosystem/platform/01-runtime-and-task-execution.md#_1-2-stream、event、task-与异步执行)
 - [HCCL 源码 3：通信原语与同步机制](/HCCL-HCOMM/source-study/03-data-plane-primitives-and-resources.md)
 - [CANN 常用命令速查：异步排障与 msprof](/tools/cann-commands.md)
 
-下一课补齐本专栏最后一块拼图：**数据类型、布局与算子融合**——BF16/FP16/FP8、Layout 和 Fusion 怎样影响精度与性能。
+主线进入 [训练循环](../training-inference/01-training-loop.md)，找到这两条依赖在一次训练迭代里的位置。精度、布局和融合见选修 [第 8 章](08-data-types-layout-and-fusion.md)。
 
 ---
 

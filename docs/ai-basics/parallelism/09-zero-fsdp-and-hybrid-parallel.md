@@ -234,7 +234,7 @@ ZeRO-2/3（+ Offload）× DP —— 一行 wrap，云上弹性伸缩
 
 ## 本章总结
 
-> 返回：[模块目录](../index.md)
+> 返回：[模块目录](index.md)
 
 ### 把本章串成一条主线
 
@@ -294,4 +294,4 @@ FSDP（09-2）：Z3 的工程化身 —— 逐层"用时拼、用完还"
 
 ---
 
-[← 返回《并行策略》模块目录](index.md) · [进入《集合通信》 →](/collective-comm/) · [进入《昇腾生态》 →](/ascend-ecosystem/)
+[← 返回并行策略目录](index.md) · [复习集合通信](/collective-comm/) · [主线下一课 · 认识昇腾与 CANN →](../../ascend-ecosystem/platform/00-intro-to-ascend-and-cann.md)

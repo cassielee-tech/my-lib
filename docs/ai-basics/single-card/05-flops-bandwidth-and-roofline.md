@@ -229,7 +229,7 @@ $$
 
 ## 本章总结
 
-> 返回：[模块目录](../index.md)
+> 返回：[模块目录](index.md)
 
 ### 把本章串成一条主线
 
@@ -285,7 +285,7 @@ $$
 
 对照《单卡执行系统》上半程的产出自检：
 
-下一课进入本专栏下半程：**Eager、计算图与图编译**——从单算子视角上升到整网视角，看 Python 的一行代码怎样变成可执行计算图。
+主线进入 [第 7 章 Stream、Event 与异步执行](07-stream-event-and-async-execution.md)，研究计算与搬运能重叠多久。想了解 Python 代码怎样变成计算图，可选读 [第 6 章 Eager 与图编译](06-eager-graph-and-graph-compilation.md)。
 
 ### 参考资料
 

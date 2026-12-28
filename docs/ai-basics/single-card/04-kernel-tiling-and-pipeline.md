@@ -233,7 +233,7 @@ for (t = begin; t < end; t += tile_size):
 
 ## 本章总结
 
-> 返回：[模块目录](../index.md)
+> 返回：[模块目录](index.md)
 
 ### 把本章串成一条主线
 

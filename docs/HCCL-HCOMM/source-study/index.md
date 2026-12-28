@@ -4,6 +4,8 @@
 
 > 课程目标：从"会用 HCCL 跑分布式训练"进入"能读懂内置算子、并能基于 HCOMM 写出扩展通信算子"。围绕 [hccl](https://gitcode.com/cann/hccl) 与 [hcomm](https://gitcode.com/cann/hcomm) 两个开源仓，概念地图（官方文档导读）与逐段精读（源码行级走读）**双轨融合**，建立 **全景 → 架构 → 底座 → 算法与调用链 → 支撑系统 → 扩展** 的完整认知，最终能独立走读一个通信算子的实现、写出第一个自定义通信算子。
 
+[从单元 0 开始](00-two-repos-overview-and-call-chain.md) · [只追一次 AllReduce 的五个单元](../../learning-path.md#source) · [结课实战](../../reviews/allreduce-workshop.md)
+
 ## 为什么要做这个课程
 
 前面的路线已经回答了两个问题：大模型为什么需要集合通信（《模型全景》第 1 章），以及 Collective 在通用系统里怎样被组织（《集合通信》专栏）。但只要还在调用层面，就永远绕不开四个问号：

@@ -360,7 +360,7 @@ Block Table：            B7      B2       B9
 
 ## 本章总结
 
-> 返回：[模块目录](../index.md)
+> 返回：[模块目录](index.md)
 
 ::: tip 本章核心结论
 1. GQA/MQA 共享 K/V Head，主要减少 KV Cache 和 Decode 搬运，不是减少 Q Head。

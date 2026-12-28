@@ -366,7 +366,7 @@ AllReduce / ReduceScatter：合成后续需要的结果
 
 ## 本章总结
 
-> 返回：[模块目录](../index.md)
+> 返回：[模块目录](index.md)
 
 ::: tip 本章核心结论
 1. Attention 在 Token 之间混合信息，SwiGLU FFN 在每个 Token 内部混合特征。
@@ -538,7 +538,9 @@ RMSNorm、残差相加、SiLU 和逐元素门控等操作每读取一个元素�
 - [PyTorch：RMSNorm](https://docs.pytorch.org/docs/stable/generated/torch.nn.RMSNorm.html)
 - [PyTorch：Tensor Parallel 教程](https://docs.pytorch.org/tutorials/intermediate/TP_tutorial.html)
 
-下一课会解释 RoPE：位置信息如何进入 Q/K，旋转怎样让 Attention 分数感知相对距离，以及长上下文扩展为什么困难。
+**主线下一课** · [单卡执行与性能分析](../single-card/01-overview-and-performance-analysis.md)。一个 Block 拆成了许多算子，怎样判断时间花在计算还是搬运上？
+
+**选修** · [第 6 章 RoPE 与长上下文](06-rope-and-long-context.md) 解释位置信息如何进入 Q/K。
 
 ---
 

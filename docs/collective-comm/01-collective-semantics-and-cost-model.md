@@ -100,7 +100,7 @@ AllReduce = Reduce           + Broadcast     （先汇总到 root，再广播）
 AllReduce = ReduceScatter    + AllGather     （先分头规约，再拼完整）
 ```
 
-第二种是重点：它把"人人要全量"拆成两段**每人只经手 1/N 的中间态**——Ring 算法（第 2 章）正是它的直接实现。记住这张拆解图，后面所有算法都是在"怎么高效实现 RS + AG"上做文章。
+第二种是重点：它把"人人要全量"拆成两段**每人只保留 1/N 归约结果的中间态**——Ring 算法（第 2 章）正是它的直接实现。记住这张拆解图，后面还会比较直接交换部分和的算法。
 
 #### 4. 语义之间的对偶
 
@@ -119,14 +119,16 @@ AllReduce = ReduceScatter    + AllGather     （先分头规约，再拼完整�
 ### 5. 一条公式三本账
 
 $$
-T \approx \alpha \times R + \beta \times \frac{Bytes}{BW_{eff}} + \gamma \times C
+T \approx \alpha R + \beta V + \gamma C, \qquad \beta = 1/BW_{\mathrm{eff}}
 $$
 
-| 项 | 含义 | 什么时候主导 |
+| 项 | 怎么算 | 单位 |
 | --- | --- | --- |
-| **α（延迟项）** | 每轮通信的固定成本：启动、握手、同步 | **小消息、轮次多的算法** |
-| **β（带宽项）** | 真正的字节搬运时间 | **大消息** |
-| **γ（计算项）** | 本地规约/打包计算 | Reduce 类操作、压缩打包 |
+| 启动 $\alpha R$ | 每轮固定开销 × 通信轮数 | 秒/轮 × 轮 |
+| 传输 $\beta V$ | 每字节传输时间 × 关键路径传输字节数 | 秒/字节 × 字节 |
+| 计算 $\gamma C$ | 每元素归约开销 × 参与本地归约的元素数 | 秒/元素 × 元素 |
+
+先用三项相加估算串行开销。$\beta V$ 就是 $V / BW_{\mathrm{eff}}$，带宽只除一次。若传输和本地计算重叠，需要结合时间线扣掉重叠部分。
 
 #### 5.1 两个直觉例子
 
@@ -135,23 +137,24 @@ $$
 
 **这就是"小消息和大消息选不同算法"的全部原理**（第 3 章展开）。
 
-#### 6. 给每个原语记账：每 rank 经手多少字节
+#### 6. 给每个原语记账
 
-设 N 个 rank、消息总量 S（每人 S/N 块），理想实现下**每 rank 经手的字节数**：
+先约定 S 的含义。对 AllReduce 和 ReduceScatter，S 是每卡完整输入大小。对 AllGather，S 是拼完后每卡的输出大小。令每份等分块为 S/N，表中按跨 Rank 的有效载荷计数，不算本地拷贝和协议头。
 
-| 原语 | 每 rank 发送 | 每 rank 接收 |
+| 原语与假设 | 每 Rank 发送 | 每 Rank 接收 |
 | --- | --- | --- |
-| Broadcast | S（root）/ 0（其他） | S |
-| Reduce | S | S（root） |
-| AllReduce | ≈ 2·S·(N−1)/N | ≈ 2·S·(N−1)/N |
-| AllGather | S·(N−1)/N | S·(N−1)/N |
-| ReduceScatter | S·(N−1)/N | S·(N−1)/N |
-| AlltoAll | ≤ S·(N−1)/N（按路由） | 同左 |
+| Broadcast，root 直接发给其他卡 | root 发 (N−1)S，其余 0 | root 为 0，其余各 S |
+| Reduce，其他卡直接发给 root | root 为 0，其余各 S | root 收 (N−1)S，其余 0 |
+| Ring AllReduce | 2S(N−1)/N | 2S(N−1)/N |
+| Ring AllGather | S(N−1)/N | S(N−1)/N |
+| Ring ReduceScatter | S(N−1)/N | S(N−1)/N |
+| 等分 AlltoAll，每卡输入 S，保留本地一块 | S(N−1)/N | S(N−1)/N |
 
-两个要点：
+Broadcast 和 Reduce 在这里采用最简单的直接收发。换成树形转发，中间节点的收发量也会变化。**原语规定结果，算法决定传多少、谁来传。**
 
-1. **AllReduce 的账最重**（约 2 倍）：因为它语义上等于 RS + AG 两段——恒等式在账本上显形；
-2. 账本算的是**理想下界**；真实实现还有 chunk 头、打包、同步开销——实测永远比账本差一点，**差距本身就是调优空间**。
+::: details 主线练习 · 四卡同步 16 MiB，每卡会发送 16 MiB 吗？
+按 Ring 表格计算，每卡发送 2 × 16 × 3/4 = **24 MiB**，同时接收 24 MiB。下一章将逐轮验证。若全双工链路能并行收发，使用单向带宽估算传输时长时取 24 MiB。
+:::
 
 ::: tip 与《单卡执行系统》第 5 章 Roofline 的关系
 Roofline 是"单算子三本账"（FLOPs/Bytes/峰值），本模型是"通信三本账"（轮次/字节/带宽）。两者在"通信计算重叠"时合流（第 5 章）：总时间 = max(计算, 通信) 的区间才谈得上被隐藏。
@@ -179,7 +182,7 @@ Roofline 是"单算子三本账"（FLOPs/Bytes/峰值），本模型是"通信�
 | 只发一份给全员 | Broadcast | 参数初始化、指令 |
 
 ::: warning 常见误用：用错原语
-- 用 **AllGather + 本地相加** 实现 AllReduce：多传了 N 倍字节（每人收全量 N 份）；
+- 用 **AllGather + 本地相加** 实现 AllReduce：若每卡输入均为 S，Ring AllGather 每卡要接收 (N−1)S，是 Ring AllReduce 接收量的 N/2 倍；
 - 用 **AllReduce 实现 Reduce**：白白让所有 rank 等待并接收不需要的数据；
 - 该 **ReduceScatter** 的地方用 AllReduce：多付一倍带宽，还给下游留了切分成本。
 
@@ -200,7 +203,7 @@ Roofline 是"单算子三本账"（FLOPs/Bytes/峰值），本模型是"通信�
 
 ## 本章总结
 
-> 返回：[模块目录](../index.md)
+> 返回：[模块目录](index.md)
 
 ### 把本章串成一条主线
 
@@ -212,7 +215,7 @@ Roofline 是"单算子三本账"（FLOPs/Bytes/峰值），本模型是"通信�
 六大原语（01-2）：开始谁有什么 → 结束谁有什么
    黄金恒等式：AllReduce = Reduce+Broadcast = ReduceScatter+AllGather
         ↓
-代价模型（01-3）：T ≈ α×轮次 + β×字节/BW + γ×计算
+代价模型（01-3）：T ≈ α×轮次 + β×字节 + γ×计算
    小消息 α 主导 · 大消息 β 主导 · AllReduce 的账 ≈ 2 倍
         ↓
 选型两层（01-4）：选原语（语义，不能错）→ 选算法（大小×N×拓扑）

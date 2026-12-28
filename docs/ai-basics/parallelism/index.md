@@ -2,12 +2,12 @@
 
 > 返回：[AI基础](../index.md) · [首页](../../index.md)
 
-**模块目标**：回答“模型为什么要通信”。每一种并行策略都从张量如何切分出发推导通信原语，而不是背结论：DP 为什么是 AllReduce，TP 为什么产生 AllGather/ReduceScatter，PP 为什么是点对点，CP/EP 又为什么是 AlltoAll。
+**模块目标**。从张量如何切分出发，推导下一步需要的数据布局。DP 需要合并梯度，TP 要组合局部结果，PP 在相邻阶段间传递激活与梯度，CP 需要交换 K/V，EP 要分发 Token。
 
 **时间紧？** 先看 [⚡ 并行策略速通](00-quickstart.md)（9 章）。
 
 ::: warning 分段读法
-本模块分两段：**第 1-3 章**是模型视角速览，可在 AI基础 阶段连续读完；**第 4-9 章**大量用到《集合通信》的 Ring/AG/RS、AlltoAll、拓扑与重叠，建议先读完 [集合通信](/collective-comm/)，再回来从第 4 章继续。
+先读第 1、3 章，第 2 章选修。接着读 [集合通信五章](../../collective-comm/01-collective-semantics-and-cost-model.md)。能手推四卡 Ring 后，回到 [第 4 章](04-distributed-basics.md)，读到第 9 章再进入 [昇腾平台](../../ascend-ecosystem/platform/00-intro-to-ascend-and-cann.md)。
 :::
 
 ## 章节（第 1-9 章）

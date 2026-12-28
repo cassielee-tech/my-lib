@@ -307,6 +307,16 @@ if (forceLog || GetExternalInputHcclEnableEntryLog()) {   // 环境变量开关
 **③ 谁在等待？**
 三层同步（单元 3/4）：Thread 内算子顺序依赖；引擎内 Thread 间 ThreadNotify；跨 rank 的 ChannelNotify。宿主侧则是 `aclrtSynchronizeStream` 等 Stream 完成。追踪点：executor 代码中 Notify 的 Record/Wait 配对。
 
+## 主线练习 · 为什么没走到 Selector？
+
+双仓版本与设备都满足本章新版入口条件。四个 Rank 同步同一份 16 MiB 梯度，第一次看到了 `Selector()`，第二次没有。能据此判断第二次没有执行通信吗？
+
+::: details 按本章快照逐项排除
+不能。先确认两次调用的通信域、执行模式和采集范围一致。四个 Rank 排除了单卡路径，8,388,608 个 BF16 元素排除了零长度返回。接着检查引擎和快速路径，尤其是 CCU 快发或 AIV 缓存重放的条件。
+
+若命中复用路径，记录复用的是哪份执行计划，再查设备任务和结果。若走常规路径，到[单元 7](07-executor-template.md) 将算法名与注册的执行器和模板对应起来。缺少某条日志本身不足以证明走了哪条路径。
+:::
+
 ## 本单元小结
 
 - **使用侧**：建域（HCOMM）→ 算子（HCCL L1）→ 销毁；异步 Stream 语义是重叠的根源；

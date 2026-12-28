@@ -27,8 +27,8 @@
 - [集合通信](/collective-comm/)：进入昇腾平台前的算法与代价模型准备；
 - [HCCL & HCOMM](/HCCL-HCOMM/)：平台之下的双仓源码课程与 HCCL 参考手册。
 
-**建议顺序**：先完成 [集合通信](/collective-comm/) 的 5 章，再读昇腾平台的 0、1、2 章，最后进入 [HCCL 与 HCOMM 源码学习](/HCCL-HCOMM/source-study/)。产品全景与组网心智模型不要求按顺序通读——组网心智模型建议在集合通信第 5 章或源码单元 2 之前查阅。
+**主线顺序** · 在 [集合通信](/collective-comm/) 之后，先用 [并行策略第 4～9 章](../ai-basics/parallelism/04-distributed-basics.md) 练习给 Rank 分组，再读昇腾平台第 0～2 章。能追踪一次 AllReduce 后，进入 [HCCL 与 HCOMM 源码学习](/HCCL-HCOMM/source-study/)。产品全景和组网图留到需要时再查。
 
 ---
 
-[← 返回《集合通信》](/collective-comm/) · [进入《昇腾平台》 →](platform/) · [进入 HCCL & HCOMM →](/HCCL-HCOMM/) · [学习路线 →](/learning-path)
+[← 上一阶段 · 并行策略](/ai-basics/parallelism/09-zero-fsdp-and-hybrid-parallel.md) · [进入《昇腾平台》 →](platform/) · [进入 HCCL & HCOMM →](/HCCL-HCOMM/) · [学习路线 →](/learning-path)

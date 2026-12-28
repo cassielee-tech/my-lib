@@ -379,7 +379,7 @@ Token 越多：
 
 ## 本章总结
 
-> 返回：[模块目录](../index.md)
+> 返回：[模块目录](index.md)
 
 ::: tip 本章核心结论
 1. Tokenizer 把文本切成 Token 并映射为离散 Token ID。

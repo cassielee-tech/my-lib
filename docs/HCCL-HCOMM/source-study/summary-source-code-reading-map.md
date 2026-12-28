@@ -96,6 +96,10 @@ HCOMM 基础层    base_comm：primitives + resource      │  dlsym 解耦（�
 - [ ] **排障能力**：dfx 五件套入口（单元 2）+ 错误码文档（`docs/zh/EI错误码全表.md`，EI0001-EI0020）+ [CANN 常用命令速查](/tools/cann-commands.md)；
 - [ ] **跟进社区方向**：仓库 `docs/zh/rfcs/`（0001 topology-based-ccl-monitor、0002 host-nic-plugin）——开源社区的演进路标。
 
+## 把源码读法用在一次排查里
+
+带上你标出的入口、快速路径和执行器注册点，完成 [结课实战 · 四卡 AllReduce 为什么变慢了？](../../reviews/allreduce-workshop.md)。先根据两组时间线算出等待增加了多少，再写下还需要哪些运行证据。检查时，给每个推断标明依据来自源码、运行记录还是待验证的假设。
+
 ## 继续深入的六条路线
 
 官方 `docs/zh` 还藏着几条现成的进阶路线，按目标选择：

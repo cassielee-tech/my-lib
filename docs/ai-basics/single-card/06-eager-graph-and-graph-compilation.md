@@ -217,7 +217,7 @@ Eager：    Python → 分发 → Launch → 算子1 → Launch → 算子2 → 
 
 ## 本章总结
 
-> 返回：[模块目录](../index.md)
+> 返回：[模块目录](index.md)
 
 ### 把本章串成一条主线
 

@@ -165,7 +165,7 @@ ProcessGroupHCCL::allreduce(t, opts)        # C++ 后端实现
   ├─ 检查：dtype/contiguous/设备一致
   ├─ 取流：当前 npu 流（或 PG 管理的通信流）
   ↓
-HcclAllReduce(dst, src, count, dtype, op, comm, stream)   # HCCL 入口
+HcclAllReduce(sendBuf, recvBuf, count, dtype, op, comm, stream)   # HCCL 入口
   ↓（进入通信库内部——HCCL 源码 6 的领域）
 ```
 
@@ -255,12 +255,12 @@ DDP 的选择是后者：反向 hook 触发时把桶的 AllReduce 发到通信�
 ## 2-3｜一次 AllReduce 的完整旅程
 
 ::: info 本单元目标
-读完后，你能够**独立追踪 `dist.all_reduce` 从 DDP 的 backward hook 到 HCCL 入口的每一步**，说出每层职责与源码地图，为 HCCL 源码 6 的下潜做好准备。
+读完后，你能够**独立追踪一个梯度桶从 DDP 的 backward hook 到 HCCL 入口的路径**，说出每层职责与源码地图，为 HCCL 源码 6 的下潜做好准备。
 :::
 
 ### 先记住 3 个结论
 
-1. **旅程六站**：DDP hook 触发 → `dist.all_reduce` → ProcessGroupHCCL（检查+取流）→ `HcclAllReduce` 入口 → HCCL 内部（选算法→编排→传输）→ 任务挂流异步返回。
+1. **旅程六站**：DDP hook 触发 → Reducer 按桶发起归约 → ProcessGroupHCCL（检查+取流）→ `HcclAllReduce` 入口 → HCCL 内部（选算法→编排→传输）→ 任务挂流异步返回。
 2. **每层只做自己的事**：框架管时机与对象、门面管检查与取流、HCCL 管执行——追踪调用链的过程就是反复问"这一步是谁的职责"。
 3. **本章止步于入口**：入口之后的 selector/executor/template/Transport 下潜，全部属于 [HCCL 与 HCOMM 源码学习](../../HCCL-HCOMM/source-study/index.md)（单元 5/6）。
 
@@ -269,14 +269,14 @@ DDP 的选择是后者：反向 hook 触发时把桶的 AllReduce 发到通信�
 以 DDP 训练一步中的一桶梯度为例（回扣 [《并行策略》05-3](/ai-basics/parallelism/05-data-parallel-and-ddp.md#_05-3-bucket-分桶的艺术)）：
 
 ```text
-① DDP backward hook：某桶梯度就绪 → 触发该桶通信
+① DDP backward hook：记录参数梯度就绪
         ↓
-② dist.all_reduce(bucket, op=SUM)          # Python（c10d）
+② Reducer 按桶顺序调用进程组的 allreduce
         ↓
 ③ ProcessGroupHCCL::allreduce              # 检查 dtype/contiguous/设备
    取流：当前流或通信流（2-2 的缝合线）
         ↓
-④ HcclAllReduce(dst, src, count, dtype,    # HCCL 入口：comm + stream
+④ HcclAllReduce(sendBuf, recvBuf, count, dtype,    # HCCL 入口：comm + stream
                 op, comm, stream)
         ↓
 ⑤ HCCL 内部（黑盒预览）：                    #
@@ -288,6 +288,16 @@ DDP 的选择是后者：反向 hook 触发时把桶的 AllReduce 发到通信�
 ```
 
 追踪的技巧：**每一站问三个问题**——数据从哪来（参数）、交给谁（下一站）、挂在哪条时间线上（流）。
+
+显式调用 Python 的 `dist.all_reduce` 和 DDP 自动同步梯度都可以走到进程组。读 DDP 源码时，从 [Reducer 的分桶逻辑](https://docs.pytorch.org/docs/stable/notes/ddp) 追踪即可，无需假设一定经过 Python 的同名函数。
+
+**主线练习 · 把 16 MiB 梯度桶写成接口参数。** 四卡同步一份 `[2048, 4096]` 的 BF16 梯度，要求按元素求和。哪些信息随调用传入？哪一步才能确认设备执行完成？
+
+::: details 从参数追到结果
+[HcclAllReduce](https://www.hiascend.com/doc_center/source/zh/canncommercial/80RC2/apiref/hcclapiref/hcclcpp_07_0016.html) 的前两项依次是输入、输出缓冲区。count 填 **8,388,608 个元素**，类型为 BF16，规约操作为 SUM。通信域决定四个参与者，stream 决定任务提交到哪条流。
+
+API 返回时间和设备结果可用时间要分别记录。查看设备时间线上的完成事件，或在独立验证程序中对相关流同步并检查结果。训练中还要确认缩放只做了一次。
+:::
 
 ### 2. 源码阅读地图
 
@@ -338,7 +348,7 @@ DDP 的选择是后者：反向 hook 触发时把桶的 AllReduce 发到通信�
                     （第 1 章）             → transport → 引擎（HCCL 源码 4-7）
 ```
 
-上半段（计算路径）由 2-0 铺设，下半段（通信路径）由 2-1/2-2 铺设，2-3 把两段在**同一条 Stream 时间线**上缝合——这就是"计算与集合通信的交汇点"的准确含义。
+2-0 讲框架怎样提交计算任务，2-1 和 2-2 讲进程组与流，2-3 把一次通信放回时间线。同一条流上的任务按序执行，分到不同流的任务需要通过依赖关系确定先后。
 
 ### 必须带走的概念清单
 
@@ -352,7 +362,7 @@ DDP 的选择是后者：反向 hook 触发时把桶的 AllReduce 发到通信�
 | 职责分界线 | 框架管"何时/对谁/哪条流"，HCCL 管"怎么跑" | 2-1 |
 | 流的缝合线 | torch.npu.Stream = aclrtStream = stream 参数 | 2-2 |
 | Event vs Notify | 框架层流间依赖 vs 库内跨设备握手 | 2-2 |
-| 六站时序 | hook → dist → PGHCCL → 入口 → 库内 → 挂流返回 | 2-3 |
+| 六站时序 | hook → Reducer → PGHCCL → 入口 → 库内 → 挂流返回 | 2-3 |
 
 ### 章节自检清单
 

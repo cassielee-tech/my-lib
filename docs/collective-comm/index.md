@@ -6,6 +6,8 @@
 
 **时间紧？** 先看 [⚡ 集合通信速通](00-quickstart.md)：5 章各压成约 5 分钟的主干。
 
+> **交互实验室（新增）**：想一步一步看每个原语谁读谁写、数据怎么变？打开 [集合通信原语实验室](../public/tools/collective-primitives-lab.html)（可离线打开；覆盖 Broadcast / Scatter / Gather / Reduce / AllReduce / AllGather / ReduceScatter / AlltoAll / V 家族（含 VC）/ AlltoAllW / Send-Recv / BatchSendRecv / Barrier，每一步带读写账本与需求模板）。
+
 ![模型计算与分布式通信在 CANN 中的概念路径](../public/images/cann/cann-learning-map.svg)
 
 ## 章节（第 1-5 章，岗位核心）
@@ -26,6 +28,6 @@
 
 ---
 
-**下一步**：把通用算法落到平台上——进入 [昇腾生态｜昇腾平台](/ascend-ecosystem/platform/)，或直接进入 [HCCL & HCOMM](/HCCL-HCOMM/) 读源码与查手册。
+**主线下一步** · 回到 [并行策略第 4 章](../ai-basics/parallelism/04-distributed-basics.md)，把算法放进 DP、TP、PP、CP 和 ZeRO/FSDP 的时间线。熟悉并行分组的读者可直接去 [昇腾平台](../ascend-ecosystem/platform/)。
 
 [查看完整学习路线 →](/learning-path) · [返回首页 →](../index.md)

@@ -29,7 +29,7 @@
 
 ## 这一课在整条路线中的位置
 
-第 2 章解释了计算单元怎样组织（Warp、Cube/Vector），本章解释这些单元的数据从哪里来。第 1 章埋下的伏笔——算术强度 $AI=FLOPs/Bytes$——在本章得到物理解释：分母里的每个 Byte 都要真实地经过存储层次。下一课的 Tiling 与流水线，本质就是把本章的"复用"思想工程化。
+第 1 章提出了算术强度 $AI=FLOPs/Bytes$。这一章先看分母里的每个字节要经过哪些存储层次，第 5 章再用它判断瓶颈。想把数据复用写进 Kernel，可以穿插阅读第 4 章。
 
 ## 03-1｜存储金字塔：容量、延迟与带宽
 
@@ -271,7 +271,7 @@ GEMM 分块是局部性的教科书案例。设片上 Buffer 能装下 $[T_m, T_
 
 ## 本章总结
 
-> 返回：[模块目录](../index.md)
+> 返回：[模块目录](index.md)
 
 ### 把本章串成一条主线
 
@@ -327,7 +327,7 @@ FP16 数据，两个 $4096 \times 4096$ 的输入矩阵：
 - [昇腾官方文档：AI Core 硬件架构](https://www.hiascend.com/document/detail/en/canncommercial/800/opdevg/Ascendcopdevg/atlas_ascendc_10_0008.html)
 - [2026 主流 AI 加速卡全景](mainstream-ai-accelerators.md)
 
-下一课将进入 **Kernel、Tiling 与流水线**：一个大算子怎样被切成 Tile，搬运和计算怎样形成流水——把本章的复用账本变成可执行的代码结构。
+主线进入 [第 5 章 FLOPs、带宽与 Roofline](05-flops-bandwidth-and-roofline.md)，用搬运量估算运行时间。想看如何分块和安排流水线，可先读 [第 4 章 Kernel 与 Tiling](04-kernel-tiling-and-pipeline.md)。
 
 ---
 

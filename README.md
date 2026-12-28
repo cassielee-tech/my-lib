@@ -5,7 +5,9 @@
 
 **在线阅读**：[cassielee-tech.github.io/my-lib](https://cassielee-tech.github.io/my-lib/)
 
-**从哪开始**：[学习路线](docs/learning-path.md)——阶段、前置关系、按背景选起点与里程碑验收。
+**从哪开始**　[学习路线](docs/learning-path.md) · [第一课](docs/ai-basics/model-overview/01-from-model-to-collective-comm.md) · [四卡 AllReduce 结课实战](docs/reviews/allreduce-workshop.md)
+
+主线跟踪四卡训练中的一个 16 MiB 梯度桶。按「模型全景 → 单卡执行 → 训练系统 → 并行策略第 1、3 章 → 集合通信 → 并行策略第 4～9 章 → 昇腾平台 → 双仓源码 → 结课实战」阅读。网站的学习路线和正文页底都能勾选完成状态，进度保存在当前浏览器。
 
 ## 仓库结构
 
@@ -38,6 +40,7 @@ my-lib/
 │   └── public/                      # 站点静态资源（图片等）
 ├── .github/workflows/               # GitHub Pages 自动部署
 ├── docs/.vitepress/config.ts        # VitePress 配置（导航与侧栏）
+├── docs/.vitepress/course.ts        # 课程顺序、阶段目标与选修标记
 └── package.json                     # VitePress 站点工程
 ```
 

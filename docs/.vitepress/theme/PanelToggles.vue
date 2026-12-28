@@ -42,12 +42,17 @@ const sidebarCollapsed = ref(false)
 const asideCollapsed = ref(false)
 
 if (typeof window !== 'undefined') {
-  sidebarCollapsed.value = localStorage.getItem(SIDEBAR_KEY) === '1'
-  asideCollapsed.value = localStorage.getItem(ASIDE_KEY) === '1'
-  applyClasses()
+  // head 脚本已经恢复了布局。禁用存储时也要允许课程页正常挂载。
+  sidebarCollapsed.value = document.documentElement.classList.contains('sidebar-collapsed')
+  asideCollapsed.value = document.documentElement.classList.contains('aside-collapsed')
 }
 
-function applyClasses() {
+function applyClasses(key: string, collapsed: boolean) {
+  try {
+    localStorage.setItem(key, collapsed ? '1' : '0')
+  } catch {
+    // 本次切换仍然生效。
+  }
   const el = document.documentElement
   el.classList.toggle('sidebar-collapsed', sidebarCollapsed.value)
   el.classList.toggle('aside-collapsed', asideCollapsed.value)
@@ -55,14 +60,12 @@ function applyClasses() {
 
 function toggleSidebar() {
   sidebarCollapsed.value = !sidebarCollapsed.value
-  localStorage.setItem(SIDEBAR_KEY, sidebarCollapsed.value ? '1' : '0')
-  applyClasses()
+  applyClasses(SIDEBAR_KEY, sidebarCollapsed.value)
 }
 
 function toggleAside() {
   asideCollapsed.value = !asideCollapsed.value
-  localStorage.setItem(ASIDE_KEY, asideCollapsed.value ? '1' : '0')
-  applyClasses()
+  applyClasses(ASIDE_KEY, asideCollapsed.value)
 }
 </script>
 

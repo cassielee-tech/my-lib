@@ -1,6 +1,6 @@
 # 第 3 章｜综合实战：拆解一个现代 LLM
 
-> 本章目标：把模型与训练基础（《模型全景》6 章 + 《训练与推理系统》6 章）以及本模块前两章连成一条完整主线。面对一份模型配置，能够估算参数量、权重与 KV Cache 显存、训练与推理计算量，并把模型数据流映射到算子和集合通信。
+> 本章目标是从一份模型配置估算参数量、显存与计算量，再把模型数据流映射到算子和通信。主线优先读参数、训练显存与切分。KV Cache 和 GQA 可结合[推理基础](../training-inference/03-inference-and-kv-cache.md)与[效率设计](02-efficiency-design.md)选读。
 
 ## 本章导学
 
@@ -449,7 +449,7 @@ $\alpha$ 代表启动与同步延迟，$\beta$ 代表每字节传输成本。实
 
 ## 本章总结
 
-> 返回：[模块目录](../index.md)
+> 返回：[模块目录](index.md)
 
 ::: tip 本章核心结论
 1. 模型资源账本从配置开始：先算参数，再乘精度，最后加入激活、KV Cache 和运行时开销。
@@ -510,7 +510,13 @@ $\alpha$ 代表启动与同步延迟，$\beta$ 代表每字节传输成本。实
 - [Megatron-LM](https://arxiv.org/abs/2104.04473)
 - [ZeRO](https://arxiv.org/abs/1910.02054)
 
-模型视角速览至此完成（第 1-3 章）。从第 4 章起进入 **系统视角**：分布式基础 → 数据并行与 DDP → Tensor Parallel → Pipeline Parallel → Sequence/Context Parallel → ZeRO/FSDP 与混合并行，把“模型怎样切分”逐条推导成“通信原语与通信量”。
+**主线练习 · 两种跨卡交换能用同一个原语吗？** 一个场景是四份相同形状的梯度要按位置求和，另一个场景是 Router 把不同 Token 分配给不同卡上的专家。先画出每张卡需要拿到的结果。
+
+::: details 对照结果布局
+同步梯度时，所有卡需要相同的归约结果，适合 AllReduce。专家分发时，每个目的 Rank 只接收分给本地专家的 Token，适合 AlltoAll 一类的定向交换。每对 Rank 的数量不等时还要考虑变长或填充。
+:::
+
+**先读 [集合通信第 1～5 章](../../collective-comm/01-collective-semantics-and-cost-model.md)**。学会手推算法、估算通信量，再回到 [并行策略第 4 章](04-distributed-basics.md) 给 Rank 分组。
 
 > **先停一下**：第 4-9 章会反复用到 [《集合通信》](/collective-comm/) 的 Ring/AG/RS、AlltoAll、拓扑与重叠。建议先读完集合通信的 5 章，再回来从 [第 4 章](04-distributed-basics.md) 继续。
 

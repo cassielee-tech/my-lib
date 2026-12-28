@@ -339,7 +339,7 @@ MoE 是理解 Alltoall 最典型的模型场景之一。阅读相关实现时，
 
 ## 本章总结
 
-> 返回：[模块目录](../index.md)
+> 返回：[模块目录](index.md)
 
 ::: tip 本章核心结论
 1. MoE 保存多套 Expert FFN，但每个 Token 只激活 Top-k 个，因此总参数大而单 Token 计算仍稀疏。
@@ -394,7 +394,7 @@ MoE 是理解 Alltoall 最典型的模型场景之一。阅读相关实现时，
 - [Megatron Core：Mixture of Experts](https://docs.nvidia.com/megatron-core/developer-guide/latest/user-guide/features/moe.html)
 - [Megatron Core：Parallelism Strategies](https://docs.nvidia.com/megatron-core/developer-guide/latest/user-guide/parallelism-guide.html)
 
-下一课将学习现代模型的效率设计，比较 MHA、MQA、GQA，理解量化如何减少权重和 KV Cache 的存储与搬运，并回顾长上下文优化。
+主线进入 [第 3 章 拆解一个现代 LLM](03-llm-system-analysis.md)。想补充 MHA、MQA、GQA 和量化的差别，可选读 [第 2 章 效率设计](02-efficiency-design.md)。
 
 ---
 

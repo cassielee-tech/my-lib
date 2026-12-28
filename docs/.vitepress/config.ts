@@ -1,6 +1,10 @@
 import { posix } from 'node:path'
 import { defineConfig } from 'vitepress'
 import { withMermaid } from 'vitepress-plugin-mermaid'
+import {
+  model, device, training, partition, collectives, parallel, ascend, source, practice,
+  mainline, stages
+} from './course'
 
 /**
  * 正文图片和文件链接使用相对路径（如 `../../public/images/foo.svg`），这样
@@ -31,7 +35,15 @@ function rewritePublicAssets(md: any) {
     md.renderer.rules.link_open = (tokens: any[], idx: number, options: any, env: any, self: any) => {
       const token = tokens[idx]
       const href = token.attrGet('href')
-      if (href) token.attrSet('href', toPublicPath(href, env))
+      if (href) {
+        const url = toPublicPath(href, env)
+        token.attrSet('href', url)
+        // 独立实验工具是静态 HTML，让浏览器直接打开，避免被文档路由接管。
+        if (/^\/tools\/.*\.html(?:[?#]|$)/.test(url)) {
+          token.attrSet('target', '_blank')
+          token.attrSet('rel', 'noopener')
+        }
+      }
       return renderLink(tokens, idx, options, env, self)
     }
   }
@@ -40,10 +52,24 @@ function rewritePublicAssets(md: any) {
 export default withMermaid(defineConfig({
   lang: 'zh-CN',
   title: 'Cassie’s Stack',
-  description: '记录 HCCL 开发主线课程、后端、效率工具与个人思考',
+  description: 'HCCL 算子开发课程、双仓源码、集合通信实战与个人笔记',
   base: '/my-lib/',
   cleanUrls: true,
   lastUpdated: true,
+  // 默认翻页由侧栏顺序决定，但主线要跨专栏并跳过选修和参考资料。
+  transformPageData({ relativePath, frontmatter }) {
+    const index = mainline.findIndex(lesson => lesson.link + '.md' === '/' + relativePath)
+    if (index < 0) return
+    frontmatter.courseIndex = index
+    const neighbor = (i: number) => {
+      const { link, text, stage } = mainline[i]
+      return { link, text: stage === mainline[index].stage ? text : stages[stage].title + ' · ' + text }
+    }
+    frontmatter.prev ??= index ? neighbor(index - 1) : { text: '学习路线', link: '/learning-path' }
+    frontmatter.next ??= index + 1 < mainline.length
+      ? neighbor(index + 1)
+      : { text: '更多实战复盘', link: '/reviews/' }
+  },
   // 不把非站点内容渲染成页面：public/ 内的源文件、本地草稿与未发布需求预调研
   srcExclude: [
     'public/**',
@@ -126,12 +152,7 @@ export default withMermaid(defineConfig({
               items: [
                 { text: '导读', link: '/ai-basics/model-overview/' },
                 { text: '⚡ 速通版｜模型全景', link: '/ai-basics/model-overview/00-quickstart' },
-                { text: '第 1 章｜从模型到集合通信', link: '/ai-basics/model-overview/01-from-model-to-collective-comm' },
-                { text: '第 2 章｜张量、计算图与反向传播', link: '/ai-basics/model-overview/02-tensors-computation-graph-and-backprop' },
-                { text: '第 3 章｜模型输入', link: '/ai-basics/model-overview/03-model-input' },
-                { text: '第 4 章｜Self-Attention', link: '/ai-basics/model-overview/04-self-attention' },
-                { text: '第 5 章｜完整 Decoder Block', link: '/ai-basics/model-overview/05-full-decoder-block' },
-                { text: '第 6 章｜RoPE 与长上下文（选修）', link: '/ai-basics/model-overview/06-rope-and-long-context' }
+                ...model.items,
               ]
             },
             {
@@ -139,14 +160,7 @@ export default withMermaid(defineConfig({
               items: [
                 { text: '导读', link: '/ai-basics/single-card/' },
                 { text: '⚡ 速通版｜单卡执行', link: '/ai-basics/single-card/00-quickstart' },
-                { text: '第 1 章｜全景与性能分析', link: '/ai-basics/single-card/01-overview-and-performance-analysis' },
-                { text: '第 2 章｜GPU/NPU 执行模型', link: '/ai-basics/single-card/02-gpu-and-npu-execution-model' },
-                { text: '第 3 章｜存储层次与数据搬运', link: '/ai-basics/single-card/03-memory-hierarchy-and-data-movement' },
-                { text: '第 4 章｜Kernel、Tiling 与流水线', link: '/ai-basics/single-card/04-kernel-tiling-and-pipeline' },
-                { text: '第 5 章｜FLOPs、带宽与 Roofline', link: '/ai-basics/single-card/05-flops-bandwidth-and-roofline' },
-                { text: '第 6 章｜Eager、计算图与图编译', link: '/ai-basics/single-card/06-eager-graph-and-graph-compilation' },
-                { text: '第 7 章｜Stream、Event 与异步执行', link: '/ai-basics/single-card/07-stream-event-and-async-execution' },
-                { text: '第 8 章｜数据类型、布局与融合', link: '/ai-basics/single-card/08-data-types-layout-and-fusion' },
+                ...device.items,
                 { text: '专题｜2026 主流 AI 加速卡全景（选修）', link: '/ai-basics/single-card/mainstream-ai-accelerators' }
               ]
             },
@@ -155,12 +169,7 @@ export default withMermaid(defineConfig({
               items: [
                 { text: '导读', link: '/ai-basics/training-inference/' },
                 { text: '⚡ 速通版｜训练与推理', link: '/ai-basics/training-inference/00-quickstart' },
-                { text: '第 1 章｜训练循环', link: '/ai-basics/training-inference/01-training-loop' },
-                { text: '第 2 章｜训练显存与计算优化', link: '/ai-basics/training-inference/02-training-memory-and-compute-optimization' },
-                { text: '第 3 章｜推理与 KV Cache（选修）', link: '/ai-basics/training-inference/03-inference-and-kv-cache' },
-                { text: '第 4 章｜后训练与对齐（选修）', link: '/ai-basics/training-inference/04-post-training-and-alignment' },
-                { text: '第 5 章｜推理引擎与 KV Cache（选修）', link: '/ai-basics/training-inference/05-inference-engine-and-kv-cache' },
-                { text: '第 6 章｜PD 调度与推理指标（选修）', link: '/ai-basics/training-inference/06-pd-scheduling-and-inference-metrics' }
+                ...training.items,
               ]
             },
             {
@@ -168,17 +177,10 @@ export default withMermaid(defineConfig({
               items: [
                 { text: '导读', link: '/ai-basics/parallelism/' },
                 { text: '⚡ 速通版｜并行策略', link: '/ai-basics/parallelism/00-quickstart' },
-                { text: '第 1 章｜MoE 与 Expert Parallel', link: '/ai-basics/parallelism/01-moe-expert-parallel' },
-                { text: '第 2 章｜效率设计（选修）', link: '/ai-basics/parallelism/02-efficiency-design' },
-                { text: '第 3 章｜系统分析', link: '/ai-basics/parallelism/03-llm-system-analysis' },
-                { text: '先读｜集合通信 →', link: '/collective-comm/' },
-                { text: '第 4 章｜分布式基础', link: '/ai-basics/parallelism/04-distributed-basics' },
-                { text: '第 5 章｜数据并行与 DDP', link: '/ai-basics/parallelism/05-data-parallel-and-ddp' },
-                { text: '第 6 章｜Tensor Parallel', link: '/ai-basics/parallelism/06-tensor-parallel' },
-                { text: '第 7 章｜Pipeline Parallel', link: '/ai-basics/parallelism/07-pipeline-parallel' },
-                { text: '第 8 章｜Sequence/Context Parallel', link: '/ai-basics/parallelism/08-context-parallel' },
-                { text: '第 9 章｜ZeRO、FSDP 与混合并行', link: '/ai-basics/parallelism/09-zero-fsdp-and-hybrid-parallel' },
-                { text: '下一步｜昇腾生态 →', link: '/ascend-ecosystem/' }
+                ...partition.items,
+                { text: '第 3 章后先读集合通信 →', link: collectives.required[0].link },
+                ...parallel.items,
+                { text: '下一步｜昇腾平台 →', link: ascend.required[0].link }
               ]
             }
           ]
@@ -190,12 +192,9 @@ export default withMermaid(defineConfig({
           items: [
             { text: '专栏目录', link: '/collective-comm/' },
             { text: '⚡ 速通版｜集合通信', link: '/collective-comm/00-quickstart' },
-            { text: '第 1 章｜Collective 语义与代价模型', link: '/collective-comm/01-collective-semantics-and-cost-model' },
-            { text: '第 2 章｜Ring AllReduce 推导', link: '/collective-comm/02-ring-allreduce-derivation' },
-            { text: '第 3 章｜Tree、RD 与算法选择', link: '/collective-comm/03-tree-rd-and-algorithm-selection' },
-            { text: '第 4 章｜AG、RS 与 AlltoAll', link: '/collective-comm/04-gather-scatter-alltoall' },
-            { text: '第 5 章｜拓扑、分层与重叠', link: '/collective-comm/05-topology-hierarchy-and-overlap' },
-            { text: '下一步｜昇腾平台 →', link: '/ascend-ecosystem/platform/' },
+            ...collectives.items,
+            { text: '🧪 原语交互实验室', link: '/tools/collective-primitives-lab.html', target: '_blank', rel: 'noopener' },
+            { text: '下一步｜并行策略第 4 章 →', link: parallel.required[0].link },
             { text: 'HCCL & HCOMM →', link: '/HCCL-HCOMM/' }
           ]
         }
@@ -209,9 +208,7 @@ export default withMermaid(defineConfig({
               text: '课程｜昇腾平台', collapsed: false,
               items: [
                 { text: '导读', link: '/ascend-ecosystem/platform/' },
-                { text: '第 0 章｜认识昇腾与 CANN', link: '/ascend-ecosystem/platform/00-intro-to-ascend-and-cann' },
-                { text: '第 1 章｜Runtime 与任务执行', link: '/ascend-ecosystem/platform/01-runtime-and-task-execution' },
-                { text: '第 2 章｜从 PyTorch 走向 HCCL', link: '/ascend-ecosystem/platform/02-from-pytorch-to-hccl' }
+                ...ascend.items,
               ]
             },
             {
@@ -253,19 +250,8 @@ export default withMermaid(defineConfig({
           text: 'HCCL 与 HCOMM 源码学习',
           items: [
             { text: '导读', link: '/HCCL-HCOMM/source-study/' },
-            { text: '0｜双仓全景与一次 AllReduce 的旅程', link: '/HCCL-HCOMM/source-study/00-two-repos-overview-and-call-chain' },
-            { text: '1｜软件架构：分层、六族 API 与两仓边界', link: '/HCCL-HCOMM/source-study/01-software-architecture-and-six-api-families' },
-            { text: '2｜控制面：通信域的一生', link: '/HCCL-HCOMM/source-study/02-control-plane-life-of-comm-domain' },
-            { text: '3｜数据面：原语与资源', link: '/HCCL-HCOMM/source-study/03-data-plane-primitives-and-resources' },
-            { text: '4｜通信引擎：模型、瀑布与三引擎编排', link: '/HCCL-HCOMM/source-study/04-comm-engines-and-three-engine-orchestration' },
-            { text: '5｜集合通信算法与 selector 选择器', link: '/HCCL-HCOMM/source-study/05-algorithms-and-selector' },
-            { text: '6｜AllReduce 调用链走读', link: '/HCCL-HCOMM/source-study/06-allreduce-call-chain-walkthrough' },
-            { text: '7｜executor 与 template：执行机制', link: '/HCCL-HCOMM/source-study/07-executor-template' },
-            { text: '8｜资源地基与 dlsym 解耦', link: '/HCCL-HCOMM/source-study/08-resource-foundation-and-dlsym' },
-            { text: '9｜自定义算子开发：AI CPU 七步流程', link: '/HCCL-HCOMM/source-study/09-custom-operator-seven-steps' },
-            { text: '10｜MC2 自定义算子框架与官方样例', link: '/HCCL-HCOMM/source-study/10-mc2-framework-and-official-examples' },
-            { text: '11｜实战：examples 与第一个自定义算子', link: '/HCCL-HCOMM/source-study/11-hands-on-first-operator' },
-            { text: '课程总结｜HCCL 与 HCOMM 源码阅读地图', link: '/HCCL-HCOMM/source-study/summary-source-code-reading-map' },
+            ...source.items,
+            { text: '下一步｜结课实战 →', link: practice.required[0].link },
             { text: 'HCCL 参考手册 →', link: '/HCCL-HCOMM/reference/' }
           ]
         }
@@ -422,6 +408,7 @@ export default withMermaid(defineConfig({
           text: '实战复盘',
           items: [
             { text: '专栏目录', link: '/reviews/' },
+            ...practice.items,
             {
               text: '模板与方法论', collapsed: true,
               items: [

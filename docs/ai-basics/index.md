@@ -1,24 +1,20 @@
-# AI基础
+# AI 基础
 
-> 返回：[首页](../index.md)
+[学习路线与进度](../learning-path.md#course) · [从第一课开始](model-overview/01-from-model-to-collective-comm.md)
 
-AI 基础由四门课组成，按“模型全景 → 单卡执行系统 → 训练与推理系统 → 并行策略”的顺序推进：前三门回答“模型在算什么、单卡怎样跑得快、训练怎样运转”，最后一门回答“并行为什么必然产生通信”。
+先跟着一份梯度走。它和哪个参数形状相同？在设备上占多少字节？什么时候可以交给通信流？等这些问题都有了答案，再研究不同切分方式需要哪些通信。
 
-```text
-模型全景 → 单卡执行系统 → 训练与推理系统 → 并行策略 → 集合通信
-```
+## 第一遍读哪些章
 
-| 模块 | 回答的问题 | 入口 |
+| 阶段 | 主线章节 | 读完试着做一件事 |
 | --- | --- | --- |
-| 模型全景 | 模型在算什么？并行从哪里来？为什么必然产生集合通信？ | [进入](model-overview/) |
-| 单卡执行系统 | 算子怎样铺到硬件？瓶颈怎样判断？任务怎样异步并发？ | [进入](single-card/) |
-| 训练与推理系统 | 一次训练 Step 发生什么？显存花在哪？推理怎样运转？ | [进入](training-inference/) |
-| 并行策略 | DP/TP/PP/CP/EP 怎样切张量？每种切法产生什么通信？ | [进入](parallelism/) |
+| 1 · [模型全景](model-overview/) | [第 1～5 章](model-overview/01-from-model-to-collective-comm.md) | 画一个 Decoder Block，标出一个权重和对应的梯度。 |
+| 2 · [单卡执行系统](single-card/) | [1](single-card/01-overview-and-performance-analysis.md) → [3](single-card/03-memory-hierarchy-and-data-movement.md) → [5](single-card/05-flops-bandwidth-and-roofline.md) → [7](single-card/07-stream-event-and-async-execution.md) | 标出梯度写完、通信开始和结果可用的先后关系。 |
+| 3 · [训练与推理系统](training-inference/) | [1](training-inference/01-training-loop.md) → [2](training-inference/02-training-memory-and-compute-optimization.md) | 分开计算训练状态的显存占用和梯度同步的数据量。 |
+| 4 · [并行策略 · 模型切分](parallelism/) | [1](parallelism/01-moe-expert-parallel.md) → [3](parallelism/03-llm-system-analysis.md) | 比较分发 Token 和同步梯度，各自需要哪些卡拿到什么数据？ |
 
-**学习建议**：先按上表顺序走主线；每门课都有速通版，时间紧时先看速通再回补章节。完成四门后进入 [集合通信](/collective-comm/)，把“并行为什么产生通信”落到具体算法与代价模型。
+## 接下来先学集合通信
 
-> **并行策略的分段读法**：第 1-3 章是模型视角速览，可在本阶段连续读完；第 4-9 章会反复用到《集合通信》的 Ring/AG/RS/拓扑/重叠，建议读完 [集合通信](/collective-comm/) 再回来读，或先读第 4 章建立分布式基础、再边读边查手册。
+从 [集合通信第 1 章](../collective-comm/01-collective-semantics-and-cost-model.md) 读到第 5 章。先弄清原语会改变什么，再推导算法要花多少时间。读完后回到 [并行策略第 4 章](parallelism/04-distributed-basics.md)，一路读到第 9 章，最后进入 [昇腾平台](../ascend-ecosystem/platform/)。
 
----
-
-[进入《模型全景》 →](model-overview/) · [进入《集合通信》 →](/collective-comm/) · [查看完整学习路线 →](/learning-path) · [返回首页 →](../index.md)
+选修可以按问题回补。想知道长序列如何影响模型，读 [RoPE](model-overview/06-rope-and-long-context.md) 和 [GQA](parallelism/02-efficiency-design.md)。关心推理服务的显存和吞吐，从 [KV Cache](training-inference/03-inference-and-kv-cache.md) 开始。

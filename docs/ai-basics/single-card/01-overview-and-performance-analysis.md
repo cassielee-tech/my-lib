@@ -471,7 +471,7 @@ Runtime 课程分析任务依赖，推理课程分析调度排队，分布式课
 
 ## 本章总结
 
-> 返回：[模块目录](../index.md)
+> 返回：[模块目录](index.md)
 
 ### 把本章串成一条主线
 
@@ -517,7 +517,7 @@ Runtime 课程分析任务依赖，推理课程分析调度排队，分布式课
 - [NVIDIA Nsight Systems User Guide](https://docs.nvidia.com/nsight-systems/UserGuide/)
 - [昇腾社区文档](https://www.hiascend.com/document)
 
-下一课将进入硬件基础：比较 CPU、GPU 和 NPU 的执行方式，并理解昇腾 AI Core 中矩阵与向量计算单元各自承担什么工作。
+主线进入 [第 3 章 存储层次与数据搬运](03-memory-hierarchy-and-data-movement.md)，算一遍梯度读写的字节数。想先了解算力来自哪里，可选读 [第 2 章 GPU/NPU 执行模型](02-gpu-and-npu-execution-model.md)。
 
 ---
 
