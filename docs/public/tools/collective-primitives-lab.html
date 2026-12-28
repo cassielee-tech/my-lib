@@ -839,10 +839,8 @@
   .rank-card.is-sender { border-color: #b9ccff; box-shadow: 0 0 0 2px rgba(47, 91, 234, .08); }
   .rank-card.is-receiver { border-color: #a7ead5; box-shadow: 0 0 0 2px rgba(11, 155, 109, .08); }
   .rank-card.is-both { border-color: #d3c4ff; box-shadow: 0 0 0 2px rgba(122, 75, 232, .08); }
-  .rank-card.is-waiting { border-color: #f1d39f; box-shadow: 0 0 0 2px rgba(199, 118, 8, .07); }
   .rank-card.is-idle { opacity: .65; }
   .rank-card.is-root { background: linear-gradient(180deg, #fffdf7, #fff); }
-  .rank-card.is-hover { border-color: #e8b567; box-shadow: 0 0 0 3px rgba(232, 181, 103, .18); }
   .rank-card.is-changed { animation: cardFlash .55s ease; }
   @keyframes cardFlash { 0% { box-shadow: 0 0 0 0 rgba(47,91,234,.18); } 100% { box-shadow: 0 0 0 6px rgba(47,91,234,0); } }
   .rank-head { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; min-height: 24px; }
@@ -1037,30 +1035,7 @@
   .rank-foot b { color: var(--ink-2); }
 
   /* barrier cards */
-  .barrier-card { text-align: center; padding: 16px 12px 14px; }
-  .barrier-card .rank-head { justify-content: center; margin-bottom: 10px; }
-  .barrier-state {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 6px 12px;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 700;
-    border: 1px solid var(--line);
-    background: #f8fafc;
-    color: var(--muted);
-  }
-  .barrier-state.waiting { background: var(--amber-soft); border-color: #f1d39f; color: #935706; }
-  .barrier-state.running { background: #f2f4f7; border-color: var(--line-strong); color: var(--ink-2); }
-  .barrier-state.arrived { background: var(--green-soft); border-color: #b7ebd9; color: #087a57; }
-  .barrier-state.released { background: var(--blue-soft); border-color: #c7d5ff; color: var(--blue-deep); }
-  .barrier-state .pulse {
-    width: 7px; height: 7px; border-radius: 50%; background: currentColor;
-  }
-  .barrier-card .barrier-note { font-size: 10px; color: var(--muted); margin-top: 8px; }
-
-  /* transfer cards */
+  /* 单条读写路径 */
   .transfer-panel {
     padding: 11px 14px 13px;
     border-top: 1px solid var(--line);
@@ -1071,27 +1046,6 @@
     margin-bottom: 8px;
   }
   .transfer-head h4 { margin: 0; font-size: 12px; font-weight: 750; color: var(--ink-2); letter-spacing: .01em; }
-  .transfer-head .count { font-size: 10.5px; color: var(--muted); font-family: var(--mono); }
-  .transfer-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
-    gap: 7px;
-    max-height: 235px;
-    overflow: auto;
-    padding-right: 2px;
-  }
-  .xfer-card {
-    border: 1px solid var(--line);
-    border-radius: 9px;
-    padding: 7px 9px;
-    background: #fbfcfe;
-    transition: border-color .15s, background .15s;
-  }
-  .xfer-card:hover { border-color: #c7d2fe; background: #f8faff; }
-  .xfer-card.kind-accumulate { background: #fcfaff; border-color: #e7dfff; }
-  .xfer-card.kind-local { background: #fffdf8; border-color: #f4e3c8; }
-  .xfer-card.kind-sync { background: #fffdf8; border-color: #f4e3c8; }
-  .xfer-line1 { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; font-size: 11px; font-weight: 700; }
   .rank-chip {
     display: inline-flex; align-items: center; justify-content: center;
     min-width: 24px; height: 19px; padding: 0 5px;
@@ -1104,20 +1058,6 @@
   .rank-chip.dst { background: var(--green); }
   .rank-chip.both { background: var(--purple); }
   .xfer-arrow { color: #98a2b3; font-size: 13px; }
-  .xfer-payload {
-    margin-left: auto;
-    font-family: var(--mono);
-    font-size: 9.5px;
-    font-weight: 600;
-    color: var(--ink-2);
-    background: #fff;
-    border: 1px solid var(--line);
-    border-radius: 5px;
-    padding: 1px 5px;
-    white-space: nowrap;
-  }
-  .xfer-line2 { margin-top: 4px; font-size: 10px; color: var(--muted); line-height: 1.55; display: flex; flex-wrap: wrap; gap: 3px 7px; align-items: center; }
-  .xfer-line2 code { font-size: 9.5px; padding: 0 4px; }
   .tag {
     display: inline-flex; align-items: center;
     font-family: var(--mono);
@@ -1138,12 +1078,6 @@
   .tag.inflight { color: #935706; background: var(--amber-soft); border-color: #f1d39f; }
 
   /* ---------- inspector ---------- */
-  .inspector-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.55fr) minmax(270px, .85fr);
-    gap: 14px;
-    align-items: start;
-  }
   .panel {
     background: var(--surface);
     border: 1px solid var(--line);
@@ -1213,61 +1147,6 @@
     line-height: 1.7;
   }
   .ledger-empty b { color: var(--ink-2); }
-
-  .side-stack { display: grid; gap: 12px; }
-  .req-panel { background: linear-gradient(155deg, #fffdf8, #fff); border-color: #efe3cd; }
-  .req-panel h3, .pitfall-panel h3 { font-size: 13px; display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
-  .req-panel h3 .ico, .pitfall-panel h3 .ico {
-    width: 20px; height: 20px; border-radius: 6px; display: grid; place-items: center;
-    background: #fff3dc; color: #935706; font-size: 11px;
-  }
-  .pitfall-panel h3 .ico { background: var(--red-soft); color: var(--red); }
-  .req-text {
-    margin: 0 0 10px;
-    font-size: 12.5px;
-    line-height: 1.78;
-    color: var(--ink-2);
-    background: rgba(255, 255, 255, .75);
-    border: 1px dashed #e7d6b9;
-    border-radius: 9px;
-    padding: 10px 11px;
-  }
-  .req-text code { font-size: 10.5px; white-space: normal; word-break: break-word; }
-  .req-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-  .copy-feedback { font-size: 10.5px; color: var(--green); font-weight: 650; }
-  .pitfall-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; }
-  .pitfall-list li {
-    position: relative;
-    padding-left: 15px;
-    font-size: 12px;
-    color: var(--ink-2);
-    line-height: 1.65;
-  }
-  .pitfall-list li::before {
-    content: "";
-    position: absolute;
-    left: 2px; top: 7px;
-    width: 5px; height: 5px;
-    border-radius: 50%;
-    background: #f0a3a3;
-  }
-  .pitfall-list code { font-size: 10px; white-space: normal; }
-  .scenario-list { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
-  .scenario-chip {
-    font-size: 10.5px; font-weight: 600; color: var(--muted);
-    background: #f7f8fa; border: 1px solid var(--line); border-radius: 999px; padding: 2px 8px;
-  }
-  .inplace-note {
-    margin-top: 10px;
-    padding: 8px 10px;
-    border-radius: 8px;
-    background: #f8fafc;
-    border: 1px solid var(--line);
-    font-size: 11px;
-    color: var(--muted);
-    line-height: 1.65;
-  }
-  .inplace-note b { color: var(--ink-2); }
 
   /* ---------- cheatsheet ---------- */
   .filter-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; align-items: center; }
@@ -1430,33 +1309,17 @@
   .footer-links a { color: var(--muted); font-weight: 600; }
   .footer-links a:hover { color: var(--blue-deep); }
 
-  /* ---------- toast ---------- */
+  /* ---------- accessibility ---------- */
   .sr-only {
     position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
     overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
   }
-  .toast {
-    position: fixed;
-    left: 50%; bottom: 26px;
-    transform: translate(-50%, 16px);
-    background: #101828; color: #fff;
-    font-size: 12.5px; font-weight: 600;
-    padding: 9px 15px; border-radius: 9px;
-    box-shadow: 0 12px 30px rgba(0,0,0,.22);
-    opacity: 0; pointer-events: none;
-    transition: opacity .2s, transform .2s;
-    z-index: 100;
-  }
-  .toast.show { opacity: 1; transform: translate(-50%, 0); }
-
   /* ---------- responsive ---------- */
   @media (max-width: 1160px) {
     .decoder-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .three-q { grid-template-columns: 1fr; }
     .parallel-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .rank-grid.n4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .inspector-grid { grid-template-columns: 1fr; }
-    .side-stack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 1160px) {
     .rank-grid.n8 { grid-template-columns: 1fr; }
@@ -1502,7 +1365,6 @@
     .cell.is-var { flex: 1 0 calc(46px * var(--w)); min-width: calc(46px * var(--w)); }
     .topology-wrap { overflow-x: auto; contain: inline-size; width: 100%; max-width: 100%; }
     .topology-wrap svg { min-width: 560px; height: 190px; }
-    .side-stack { grid-template-columns: 1fr; }
     .controls { padding: 9px; gap: 8px; }
     .ctrl-group + .ctrl-group { padding-left: 0; border-left: 0; }
     .kbd-hint { width: 100%; margin-left: 0; }
@@ -1510,7 +1372,6 @@
     .decoder-grid { grid-template-columns: 1fr; }
     .parallel-grid { grid-template-columns: 1fr; }
     .topology-wrap svg { height: 170px; }
-    .transfer-grid { max-height: 300px; }
     .panel { padding: 13px; }
     .ledger-wrap { max-height: none; }
     .ledger { min-width: 0; }
@@ -1656,16 +1517,9 @@
   .transfer-panel { padding: 14px 17px 16px; }
   .transfer-head { margin-bottom: 10px; }
   .transfer-head h4 { font-size: 13px; }
-  .transfer-head .count { font-size: 11.5px; }
-  .transfer-grid { gap: 9px; max-height: 280px; }
-  .xfer-card { padding: 9px 11px; border-radius: 10px; }
-  .xfer-line1 { font-size: 12px; gap: 6px; }
-  .xfer-payload { font-size: 10.5px; padding: 2px 6px; }
-  .xfer-line2 { font-size: 11px; margin-top: 5px; gap: 4px 8px; }
   .rank-chip { min-width: 26px; height: 21px; font-size: 10.5px; }
   .tag { font-size: 9px; padding: 2px 5px; }
 
-  .inspector-grid { gap: 18px; }
   .panel { padding: 20px 21px; border-radius: 16px; }
   .panel-kicker { font-size: 11.5px; margin-bottom: 7px; }
   .panel h3 { font-size: 19px; margin-bottom: 9px; }
@@ -1679,13 +1533,6 @@
   .ledger code { font-size: 11px; }
   .ledger .sub { font-size: 11px; margin-top: 3px; }
   .ledger-empty { font-size: 13px; padding: 22px 16px; }
-  .side-stack { gap: 14px; }
-  .req-panel h3, .pitfall-panel h3 { font-size: 14px; margin-bottom: 10px; }
-  .req-text { font-size: 13.5px; line-height: 1.85; padding: 12px 13px; }
-  .pitfall-list { gap: 9px; }
-  .pitfall-list li { font-size: 13px; line-height: 1.72; }
-  .inplace-note { font-size: 12px; padding: 10px 12px; line-height: 1.72; }
-  .scenario-chip { font-size: 11.5px; padding: 3px 9px; }
 
   .filter-row { gap: 8px; margin-bottom: 16px; }
   .filter-chip { font-size: 13px; padding: 7px 13px; }
@@ -1839,36 +1686,73 @@
   .detail-txt small { font-size: 10px; font-weight: 600; color: var(--muted-2); }
   .detail-btn.active .detail-txt small { color: var(--blue); }
 
-  /* 基础：只保留原理与步骤 */
-  .lab-shell[data-detail="basic"] .sem-decode,
-  .lab-shell[data-detail="basic"] .sem-meta,
-  .lab-shell[data-detail="basic"] .detail-mid,
-  .lab-shell[data-detail="basic"] .transfer-panel,
-  .lab-shell[data-detail="basic"] .behavior-bar,
-  .lab-shell[data-detail="basic"] .side-stack,
-  .lab-shell[data-detail="basic"] .detail-full { display: none !important; }
-  .lab-shell[data-detail="basic"] .inspector-grid { grid-template-columns: 1fr; }
-  .lab-shell[data-detail="basic"] .stage { box-shadow: var(--shadow-sm); }
-
-  /* 进阶：展开读写细节，但完整账本与坑仍收起 */
-  .lab-shell[data-detail="mid"] .detail-full { display: none !important; }
-  .lab-shell[data-detail="mid"] .side-stack { grid-template-columns: 1fr; }
-  .lab-shell[data-detail="mid"] .detail-basic-only,
-  .lab-shell[data-detail="full"] .detail-basic-only { display: none !important; }
-
-  .detail-basic-hint {
-    margin-top: 4px;
-    padding: 9px 12px;
-    border: 1px dashed #cfdaf5;
-    border-radius: 10px;
-    background: #f7f9ff;
-    color: var(--muted);
-    font-size: 12.5px;
-    line-height: 1.65;
+  /* 先看结果，再跟踪读写，最后核对布局和算法。 */
+  .lab-shell[data-detail="basic"] :is(.sem-api, .sem-decode, .sem-en, .sem-one, .shape-flow, .detail-mid),
+  .lab-shell:not([data-detail="full"]) :is(.sem-meta, .detail-full),
+  .lab-shell:not([data-detail="basic"]) .detail-basic-only,
+  .lab-shell:not([data-detail="mid"]) .mid-task,
+  #inspector:empty { display: none; }
+  .lab-body { grid-template-columns: minmax(0, 1fr); }
+  .study-task { border-left: 3px solid var(--blue); background: var(--blue-soft); color: var(--ink-2);
+    font-size: 14px; line-height: 1.75; padding: 10px 14px; margin-bottom: 14px; border-radius: 0 9px 9px 0; }
+  .study-task b { color: var(--blue-deep); margin-right: 8px; }
+  .study-task.detail-full { background: var(--green-soft); border-color: var(--green); }
+  .study-task.detail-full b { color: var(--green); }
+  .topo-edge-active.is-muted { opacity: .2; }
+  .topo-edge-active.is-traced { stroke-width: 3.5; }
+  .rank-card.is-traced { outline: 2px solid var(--blue); outline-offset: 1px; }
+  .ledger tr.is-traced td { background-color: var(--blue-soft); }
+  .meta-chip { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+  .lesson-flow, .trace-route { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .lesson-flow > div, .trace-route > div {
+    --accent: var(--blue-deep); --tint: var(--blue-soft);
+    padding: 12px 14px; border-radius: 10px; overflow-wrap: anywhere; background: var(--tint);
   }
-  .detail-basic-hint b { color: var(--blue-deep); font-weight: 700; }
-  .lab-shell[data-detail="mid"] .detail-basic-hint,
-  .lab-shell[data-detail="full"] .detail-basic-hint { display: none; }
+  :is(.lesson-flow, .trace-route) > div:nth-child(2) { --accent: var(--purple); --tint: var(--purple-soft); }
+  :is(.lesson-flow, .trace-route) > div:last-child { --accent: var(--green); --tint: var(--green-soft); }
+  :is(.lesson-flow, .trace-route) small { display: block; font-size: 12px; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+  .lesson-flow strong { font-size: 15px; line-height: 1.55; font-weight: 650; }
+  .check-answer { margin-top: 14px; font-size: 14px; line-height: 1.7; }
+  .check-answer summary { color: var(--ink-2); cursor: pointer; }
+  .check-answer summary b { color: var(--blue-deep); margin-right: 10px; }
+  .check-answer p, .trace-body p { font-size: 14px; line-height: 1.75; color: var(--ink-2); margin: 8px 0 0; }
+  .compare-link { border: 0; background: none; color: var(--blue-deep); padding: 2px 4px; font-weight: 650; }
+  .compare-link:hover { text-decoration: underline; }
+  .step-focus { padding: 12px 18px 0; font-size: 15px; line-height: 1.7; color: var(--ink-2); font-weight: 600; }
+  .trace-route code { color: var(--ink); font-size: 13px; padding: 0; border: 0; background: transparent; white-space: normal; }
+  .trace-route span { display: block; color: var(--ink-2); font-size: 13px; margin-top: 5px; }
+  .transfer-head { flex-wrap: wrap; }
+  .transfer-head select { max-width: 100%; }
+  .result-block { padding: 14px 17px 18px; font-size: 14px; border-top: 1px solid var(--line); }
+  .result-block small { display: block; color: var(--muted); font-size: 12px; margin-top: 4px; }
+  .result-strip { margin-top: 10px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .result-strip > div { padding: 10px 12px; background: var(--surface-soft); border-radius: 9px; overflow-wrap: anywhere; }
+  .result-strip b { color: var(--blue-deep); display: block; font: 700 13px var(--mono); margin-bottom: 4px; }
+  .result-strip span { font-size: 13px; color: var(--ink-2); line-height: 1.5; }
+  .round-note { color: var(--ink-2); margin: 12px 0; line-height: 1.7; font-size: 14px; }
+  .round-note b { color: var(--blue-deep); }
+  .step-panel .sem-meta { margin: 12px 0; }
+  .step-panel .layout-note { margin: 10px 0; }
+  .ledger td, .ledger .sub { overflow-wrap: anywhere; }
+  .ledger code { white-space: normal; overflow-wrap: anywhere; }
+  .trace-route, .result-strip, .step-focus, .check-answer { text-align: left; }
+  @media (max-width: 760px) {
+    .sem-title-row h2 { overflow-wrap: anywhere; min-width: 0; }
+    .timeline-top { flex-wrap: wrap; }
+    .tl-phase { max-width: 100%; }
+    .tl-dots { flex-wrap: wrap; }
+    .lesson-flow, .trace-route { grid-template-columns: 1fr; gap: 6px; }
+    .lesson-flow > div, .trace-route > div { padding: 9px 11px; }
+    .lesson-flow > div { display: grid; grid-template-columns: 80px minmax(0, 1fr); align-items: baseline; gap: 8px; }
+    .lesson-flow small { margin: 0; }
+    .lesson-flow strong { font-size: 14px; }
+    .result-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .result-block, .step-focus { padding-left: 12px; padding-right: 12px; }
+    .step-focus { font-size: 14px; }
+    .ctrl-group, .ctrl-label { min-width: 0; max-width: 100%; }
+    .ctrl-group select { min-width: 0; max-width: min(170px, 100%); }
+  }
+
 
   @media (max-width: 760px) {
     .lab-body { gap: 14px; }
@@ -1914,10 +1798,9 @@
     <div class="hero-inner">
       <div>
         <div class="hero-eyebrow"><span class="dot"></span>Collective Communication · Interactive Lab</div>
-        <h1>把每个通信原语<br><span class="grad">拆成一步一步的读写。</span></h1>
+        <h1>看懂通信原语，<br><span class="grad">从一块数据开始。</span></h1>
         <p class="hero-lead">
-          不再死记缩写。点开任意原语，看每一轮<strong>谁读哪个 buffer、把哪一块发给谁、对方是覆盖写还是累加</strong>。
-          学完你看到 <code style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.16);color:#dbe4ff">AllGather</code>、<code style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.16);color:#dbe4ff">ReduceScatter</code> 这样的名字，就能立刻说出要做什么、怎么读写、该怎么写需求。
+          四张卡分别交出 1、2、3、4。为什么 <strong>AllGather</strong> 让每张卡拿到 [1, 2, 3, 4]，而 <strong>AllReduce（SUM）</strong> 让每张卡拿到 10？从结果开始，沿着箭头追踪一次读写，再回到整轮通信验证你的判断。
         </p>
         <div class="hero-chips">
           <span class="hero-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h10"/></svg>16 个原语逐步拆解</span>
@@ -1925,7 +1808,7 @@
           <span class="hero-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2.5"/></svg>4 / 8 rank 自由切换</span>
         </div>
         <div class="hero-actions">
-          <a class="btn-hero" href="#controls">开始一步步看 →</a>
+          <a class="btn-hero" href="#lab">从基础开始 →</a>
           <a class="btn-hero ghost" href="#cheatsheet">先看名字速查表</a>
         </div>
       </div>
@@ -1985,18 +1868,18 @@
       <div class="three-q">
         <div class="three-q-item">
           <span class="three-q-num">1</span>
-          <div><b>谁出数据？</b><span>只有 root 是数据源（Broadcast / Scatter），还是每个 rank 都有输入（Gather / Reduce / All* / AlltoAll / Send-Recv）？</span></div>
+          <div><b>谁出数据？</b><span>Broadcast 由根节点提供，Reduce 由各卡共同提供，Send 只由指定的发送方提供。</span></div>
         </div>
         <div class="three-q-item">
           <span class="three-q-num">2</span>
-          <div><b>谁收结果？</b><span>只有 root / 全员拿到同一份 / 全员各拿不同一段 / 定向某个 peer（Send / Recv）？</span></div>
+          <div><b>谁收结果？</b><span>Reduce 只给根节点，AllReduce 给每张卡相同结果，ReduceScatter 让每张卡各拿一段。</span></div>
         </div>
         <div class="three-q-item">
           <span class="three-q-num">3</span>
-          <div><b>有没有计算？</b><span>纯复制拼装 / 逐元素 op（SUM、MAX、MIN、PROD）/ 长度固定还是变长（V / W）？</span></div>
+          <div><b>有没有计算？</b><span>Gather 保留原值并拼接。Reduce 把对应位置的数相加、相乘，或取最大值、最小值。</span></div>
         </div>
       </div>
-      <div class="three-q-foot"><b>写需求再加四问：</b>是否允许原地复用（in-place）？变长时 counts / displs 的布局是什么？是否需要确定性 / 保序？buffer 生命周期与 stream 完成怎么约定？</div>
+      <div class="three-q-foot"><b>读图先认三个符号</b>　每张卡代表一个通信参与者（rank），R0 是编号 0 的卡。root 是指定的根节点。A、B、C 代表不同数据块。</div>
       <div class="decoder-grid">
         <div class="decode-card">
           <div class="decode-term"><b>Broadcast</b><span>broad + cast</span></div>
@@ -2010,7 +1893,7 @@
         </div>
         <div class="decode-card">
           <div class="decode-term"><b>All-</b><span>结果全员都有</span></div>
-          <p>前缀 <code>All</code> 表示最终结果复制到每一个 rank，而不仅仅给 root。</p>
+          <p><code>AllGather</code> 和 <code>AllReduce</code> 让每张卡拿到相同结果。<code>AlltoAll</code> 则让各卡收到各自的块。</p>
           <span class="ex">例：<code>AllGather</code> / <code>AllReduce</code> / <code>AlltoAll</code></span>
         </div>
         <div class="decode-card">
@@ -2046,33 +1929,33 @@
       <div class="section-head">
         <div class="section-kicker">02 · 一步一步看</div>
         <h2>原语实验室</h2>
-        <p>默认以原理与步骤为主。想深入时，用实验室顶部的「细节层级」逐级展开读写细节、写需求模板、传输卡和完整账本。</p>
+        <p>选一个原语，先猜各卡最后拿到什么，再沿箭头追一条数据，最后对照整轮账本。切换阶段时保留当前参数和步骤。</p>
       </div>
       <div class="lab-shell" id="labShell" data-detail="basic">
         <aside class="catalog" id="catalog" aria-label="原语目录"></aside>
         <div class="lab-main">
-          <div class="detail-bar" id="detailBar" role="region" aria-label="细节层级">
+          <div class="detail-bar" id="detailBar" role="region" aria-label="学习阶段">
             <div class="detail-bar-copy">
-              <span class="detail-kicker">细节层级 · 按需展开</span>
+              <span class="detail-kicker">学习阶段</span>
               <span class="detail-current" id="detailCurrent"></span>
             </div>
-            <div class="detail-levels" role="group" aria-label="选择细节层级">
-              <button type="button" class="detail-btn active" data-detail="basic" aria-pressed="true" aria-label="基础层级：原理与步骤">
+            <div class="detail-levels" role="group" aria-label="选择学习阶段">
+              <button type="button" class="detail-btn active" data-detail="basic" aria-pressed="true" aria-label="基础，判断输入和结果">
                 <span class="detail-num">1</span>
-                <span class="detail-txt"><b>基础</b><small>原理与步骤</small></span>
+                <span class="detail-txt"><b>基础</b><small>判断结果</small></span>
               </button>
-              <button type="button" class="detail-btn" data-detail="mid" aria-pressed="false" aria-label="进阶层级：读写细节与需求模板">
+              <button type="button" class="detail-btn" data-detail="mid" aria-pressed="false" aria-label="进阶，跟踪单条读写路径">
                 <span class="detail-num">2</span>
-                <span class="detail-txt"><b>进阶</b><small>读写与需求</small></span>
+                <span class="detail-txt"><b>进阶</b><small>跟踪读写</small></span>
               </button>
-              <button type="button" class="detail-btn" data-detail="full" aria-pressed="false" aria-label="完整层级：账本与坑">
+              <button type="button" class="detail-btn" data-detail="full" aria-pressed="false" aria-label="完整，核对整轮通信">
                 <span class="detail-num">3</span>
-                <span class="detail-txt"><b>完整</b><small>账本与坑</small></span>
+                <span class="detail-txt"><b>完整</b><small>核对整轮</small></span>
               </button>
             </div>
           </div>
           <div class="lab-body">
-            <div id="semantic"></div>
+            <div id="semantic" class="semantic"></div>
             <div id="controls" class="controls"></div>
             <div id="timeline"></div>
             <div id="stage" class="stage"></div>
@@ -2087,7 +1970,7 @@
       <div class="section-head">
         <div class="section-kicker">03 · 名字 → 行为</div>
         <h2>语义速查表</h2>
-        <p>交流 / 写需求前扫一眼：开始谁有什么、结束谁有什么、是否计算、谁拿结果。点击任意一行可以跳回实验室看步骤。（表中示例按 N=4 写；实验室里可切到 N=8 动态生成。）</p>
+        <p>比较各原语的输入、计算和结果去向。表中以四张卡为例，点击任意一行回到实验室，也可以切换到八张卡再试一次。</p>
       </div>
       <div class="filter-row" id="cheatFilters" aria-label="筛选原语"></div>
       <div class="table-wrap">
@@ -2116,10 +1999,10 @@
       <div class="comp-grid">
         <div class="comp-card">
           <div class="comp-formula"><span class="hl purple">AllReduce</span> <span class="op">=</span> <span class="hl green">ReduceScatter</span> <span class="op">+</span> <span class="hl">AllGather</span></div>
-          <p><b>黄金恒等式：</b>先分头归约，每人只经手 1/N；再互相补齐。中间状态每人只有一段完整结果，这是 Ring 带宽最优的根源。注意它是<b>语义恒等式</b>：Ring 直接照此实现，但 Tree / RD / Mesh 等实现不必真的分两段。</p>
+          <p><b>黄金恒等式：</b>以等长分块的 Ring 为例，归约结束时每张卡保留结果的 1/N。随后沿环转发，每张卡补齐其余各段。Tree 和递归倍增也能得到同样的结果，走的路径不同。</p>
           <div class="comp-flow">
             <span class="comp-step">每 rank 有全长输入 S</span><span>→</span>
-            <span class="comp-step">RS：每人得 1/N 段全和</span><span>→</span>
+            <span class="comp-step">RS：各自保留一段归约结果</span><span>→</span>
             <span class="comp-step good">AG：每人集齐 N 段</span>
           </div>
           <div class="comp-actions"><button class="btn soft" data-jump="allreduce" data-algo="ring">看 Ring AllReduce →</button></div>
@@ -2181,7 +2064,7 @@
       <div class="section-head">
         <div class="section-kicker">05 · 检验一下</div>
         <h2>13 道题，看名字说行为</h2>
-        <p>从需求翻译、参数约束到读写判断，检验你是否真的能“一看到名字就明白要做什么”。</p>
+        <p>从结果选原语，再试着判断接收端如何写入、变长数据放在哪里。</p>
       </div>
       <div class="quiz-bar">
         <span class="quiz-score" aria-live="polite">得分 <b id="quizScore">0</b> / <span id="quizTotal">13</span></span>
@@ -2207,7 +2090,6 @@
   </div>
 </footer>
 
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="sr-only" id="srStatus" aria-live="polite"></div>
 
 <script>
@@ -2231,7 +2113,7 @@
       note: '不计算，只把源块搬到目标槽；发送端 buffer 不变，接收端目标槽被覆盖写。'
     },
     accumulate: {
-      label: '累加 ACCUMULATE',
+      label: '归约 ACCUMULATE',
       short: 'accumulate',
       note: '接收端先读目标槽、再读收到的块，用 op 合并后写回；发送端 buffer 不变，接收端是读-改-写（RMW）。'
     },
@@ -2517,7 +2399,7 @@
     return defs.map(d => ({ key: d.key, label: d.label, hint: d.hint, tone: d.tone || d.key }));
   }
   const ROW_SEND = { key: 'send', label: 'sendbuf', hint: '只读输入', tone: 'send' };
-  const ROW_WORK = { key: 'work', label: 'work', hint: '累加 / 暂存', tone: 'work' };
+  const ROW_WORK = { key: 'work', label: 'work', hint: '归约 / 暂存', tone: 'work' };
   const ROW_RECV = { key: 'recv', label: 'recvbuf', hint: '输出 · 覆盖写', tone: 'recv' };
 
   function stepMeta(scenario, step, index) {
@@ -2935,8 +2817,8 @@
           phaseLabel: 'Tree Reduce',
           title: `第 ${tree.levels.length - lv} 层：${pairs}${finalStep ? ' + root 本地落位' : ''}`,
           desc: finalStep
-            ? `root 收到最后一批部分和，work 中所有块都变成完整 ${OP_NAMES[op]}；随后把 work 拷贝到 recvbuf（不通信）。非 root 的 work 只是中间累加器，最终输出无效。`
-            : `子节点把自己的累加向量发给父节点；父节点对每个块做读-改-写：work[c] ← work[c] ${OP_SYMBOL[op]} 收到[c]。所有 rank 的贡献最终汇聚到 root。`,
+            ? `root 收到最后一批部分归约结果，work 中所有块都变成完整 ${OP_NAMES[op]}；随后把 work 拷贝到 recvbuf（不通信）。非 root 的 work 只是中间累加器，最终输出无效。`
+            : `子节点把自己的中间结果发给父节点；父节点对每个块做读-改-写：work[c] ← work[c] ${OP_SYMBOL[op]} 收到[c]。所有 rank 的贡献最终汇聚到 root。`,
           behavior: 'accumulate', transfers, snapshot: snap(state)
         });
       }
@@ -2968,8 +2850,8 @@
           phaseLabel: 'Chain Reduce',
           title: `第 ${order.length - i} 棒：R${child} → R${parent}${finalStep ? ' + root 本地落位' : ''}`,
           desc: finalStep
-            ? `链尾的部分和终于到达 root；root 的 work 变成完整 ${OP_NAMES[op]}，再本地拷贝到 recvbuf。`
-            : `链式归约：R${child} 把当前累加向量交给 R${parent}，R${parent} 读-改-写自己的 work；下一棒继续往 root 传。`,
+            ? `链尾的部分归约结果终于到达 root；root 的 work 变成完整 ${OP_NAMES[op]}，再本地拷贝到 recvbuf。`
+            : `链式归约：R${child} 把当前的中间结果交给 R${parent}，R${parent} 读-改-写自己的 work；下一棒继续往 root 传。`,
           behavior: 'accumulate', transfers, snapshot: snap(state)
         });
       }
@@ -3144,9 +3026,9 @@
       steps.push({
         phase: 'RS',
         phaseLabel: 'Ring ReduceScatter',
-        title: `第 ${k} 轮：每 rank 向右邻传一段并累加${finalStep ? ' + 本地落位' : ''}`,
+        title: `第 ${k} 轮：每 rank 向右邻传一段并归约${finalStep ? ' + 本地落位' : ''}`,
         desc: finalStep
-          ? `最后一轮：每个 rank 恰好集齐自己负责的那一段的全和，再把它本地拷贝到 recvbuf。其余段只是中间累加器，结果被丢弃。`
+          ? `最后一轮：每个 rank 恰好集齐自己负责的那一段的归约结果，再把它本地拷贝到 recvbuf。其余段只是中间累加器，结果被丢弃。`
           : `每个 rank 把当前段发给右邻；右邻读自己的 work 槽 + 收到段，做 ${OP_NAMES[op]} 后写回 work（读-改-写）。每轮所有 rank 同时传一段，${N - 1} 轮后每段都吸收全部 ${N} 个 rank 的贡献。`,
         behavior: 'accumulate', transfers, snapshot: snap(state)
       });
@@ -3160,7 +3042,7 @@
         { k: '网络总量', v: `S·(N−1) = ${N - 1}S` },
         { k: '输出', v: '每 rank 1 段：rank r 得段 r' }
       ],
-      initialNote: `每个 rank 的 sendbuf 都有全部 ${N} 段（每段是本地贡献）；work 初始化为 sendbuf 拷贝；最终 rank r 只保留第 r 段的全和，其余 work 中间值置灰丢弃。`
+      initialNote: `每个 rank 的 sendbuf 都有全部 ${N} 段（每段是本地贡献）；work 初始化为 sendbuf 拷贝；最终 rank r 只保留第 r 段的归约结果，其余 work 中间值置灰丢弃。`
     };
   }
 
@@ -3221,10 +3103,10 @@
         steps.push({
           phase: 'RS',
           phaseLabel: 'RS · ReduceScatter',
-          title: `RS 第 ${k} 轮：向右邻传一段并累加${finalRs ? ' + 本地落位' : ''}`,
+          title: `RS 第 ${k} 轮：向右邻传一段并归约${finalRs ? ' + 本地落位' : ''}`,
           desc: finalRs
             ? `RS 完成：每个 rank 的 work 中只剩自己负责的完整段，把它写入 recvbuf 的对应槽位。接下来进入 AG 阶段，把完整段传遍全环。`
-            : `ReduceScatter 阶段：每 rank 把一段发给右邻，右邻做 ${OP_NAMES[op]} 读-改-写。每轮每人发一段、收一段；${N - 1} 轮后每 rank 恰好拥有一段全和。`,
+            : `ReduceScatter 阶段：每 rank 把一段发给右邻，右邻做 ${OP_NAMES[op]} 读-改-写。每轮每人发一段、收一段；${N - 1} 轮后每 rank 恰好拥有一段归约结果。`,
           behavior: 'accumulate', transfers, snapshot: snap(state)
         });
       }
@@ -3313,7 +3195,7 @@
           title: `Reduce 第 ${tree.levels.length - lv} 层：${pairs}${finalReduce ? ' + root 本地落位' : ''}`,
           desc: finalReduce
             ? `上行归约完成：root（R0）的 work 集齐全部 ${N} 份贡献，拷贝到 recvbuf。接下来从 root 开始向下广播完整结果。`
-            : `Tree Reduce：子节点把累加向量交给父节点，父节点对每个块做 ${OP_NAMES[op]} 读-改-写。所有贡献向树根 R0 汇聚。`,
+            : `Tree Reduce：子节点把中间结果交给父节点，父节点对每个块做 ${OP_NAMES[op]} 读-改-写。所有贡献向树根 R0 汇聚。`,
           behavior: 'accumulate', transfers, snapshot: snap(state)
         });
       }
@@ -3405,10 +3287,10 @@
         steps.push({
           phase: 'RD',
           phaseLabel: 'RD · Recursive Doubling',
-          title: `第 ${k + 1} 轮：与距离 ${d} 的伙伴交换整向量并累加${finalStep ? ' + 本地落位' : ''}`,
+          title: `第 ${k + 1} 轮：与距离 ${d} 的伙伴交换整向量并做归约${finalStep ? ' + 本地落位' : ''}`,
           desc: finalStep
-            ? `最后一轮：每个 rank 和 r XOR ${d} 交换整向量并累加，此时每人 work 都包含全部 ${N} 个 rank 的贡献；拷贝到 recvbuf。`
-            : `递归倍增：每个 rank 和 r XOR ${d} 的伙伴交换“当前全部工作向量”，各自做 ${OP_NAMES[op]} 累加。每轮贡献数翻倍，log₂N 轮后全员拿到完整结果。`,
+            ? `最后一轮：每个 rank 和 r XOR ${d} 交换整向量并做归约，此时每人 work 都包含全部 ${N} 个 rank 的贡献；拷贝到 recvbuf。`
+            : `递归倍增：每个 rank 和 r XOR ${d} 的伙伴交换“当前全部工作向量”，各自做 ${OP_NAMES[op]} 归约。每轮贡献数翻倍，log₂N 轮后全员拿到完整结果。`,
           behavior: 'accumulate', transfers, snapshot: snap(state)
         });
       }
@@ -3420,7 +3302,7 @@
       ];
     }
 
-    let initNote = `每个 rank 的 sendbuf 都有全部 ${N} 块的本地贡献；work 初始化为 sendbuf 拷贝；recvbuf 初始为空。本页把输入 / 累加器 / 输出分开画，方便看清读-改-写。`;
+    let initNote = `每个 rank 的 sendbuf 都有全部 ${N} 块的本地贡献；work 初始化为 sendbuf 拷贝；recvbuf 初始为空。本页把输入、归约工作区和输出分开画，方便看清读-改-写。`;
     if (algo === 'ring') initNote += ' RS 结束后只保留自己负责的完整段，其余 work 中间值置灰丢弃。';
     if (algo === 'tree') initNote += ' Tree 以 R0 为结构性树根（仅影响路径，不影响“全员结果一致”的语义）。';
     if (algo === 'rd') initNote += ' RD 要求 N 是 2 的幂；每轮与距离 2^k 的伙伴交换整向量。';
@@ -3571,7 +3453,7 @@
       steps.push({
         phase: 'RS',
         phaseLabel: 'Ring ReduceScatterV',
-        title: `第 ${k} 轮：向右邻传一段变长数据并累加${finalStep ? ' + 本地落位' : ''}`,
+        title: `第 ${k} 轮：向右邻传一段变长数据并归约${finalStep ? ' + 本地落位' : ''}`,
         desc: finalStep
           ? `最后一轮：每个 rank 集齐自己负责的那一段（长度 counts[r]），拷贝到 recvbuf。注意跨 rank 的“同一段编号”必须等长，不同段可以不等长。`
           : `每个 rank 把当前段发给右邻，右邻按同一段偏移在 work 中做 ${OP_NAMES[op]} 读-改-写。段的长度由 sendCounts[段号] 决定；同一段在所有 rank 上长度一致，才能逐元素归约。`,
@@ -3588,7 +3470,7 @@
       ],
       layout: {
         title: '变长布局：同一段跨 rank 等长，段与段可不同',
-        note: 'sendBuf 按段号切分；sendCounts[i] 是“第 i 段”的长度，sendDispls[i] 是它在 sendBuf 中的起始偏移。所有 rank 的第 i 段长度必须一致，否则无法逐元素归约。rank i 最终拿到第 i 段的全和。',
+        note: 'sendBuf 按段号切分；sendCounts[i] 是“第 i 段”的长度，sendDispls[i] 是它在 sendBuf 中的起始偏移。所有 rank 的第 i 段长度必须一致，否则无法逐元素归约。rank i 最终拿到第 i 段的归约结果。',
         table: {
           head: ['段号', '归属 rank', '段长', 'sendDispls', 'recvCount'],
           rows: range(N).map(i => [chunkName(i), `R${i}`, counts[i], displs[i], counts[i]])
@@ -3720,7 +3602,7 @@
       key: 'alltoallv', N, C, sendOff, recvOff, sendTotal, recvTotal, state: snap(state), steps, rows: rowsDef, topology,
       summary: [
         { k: '轮次', v: `${N - 1} 轮` },
-        { k: '每 rank 发送', v: `Σ_j C[r][j] = ${sendTotal[0]}` },
+        { k: '每卡跨卡发送', v: `${sendTotal[0]} − ${C[0][0]} = ${sendTotal[0] - C[0][0]} 个元素` },
         { k: '数据守恒', v: `本示例每 rank 收 = 发 = ${recvTotal[0]}；一般 V 全局守恒` },
         { k: '注意', v: '按目的地计数，不是按块序号等宽' }
       ],
@@ -3821,8 +3703,8 @@
       key: 'alltoallw', N, C, T, sendOff, recvOff, sendBytes, recvBytes, state: snap(state), steps, rows: rowsDef, topology,
       summary: [
         { k: '轮次', v: `${N - 1} 轮` },
-        { k: '每 rank 发送', v: `${Math.min(...sendBytes)}–${Math.max(...sendBytes)} B（含 ${N - 1} 个 4B 空洞）` },
-        { k: '每 rank 接收', v: `${Math.min(...recvBytes)}–${Math.max(...recvBytes)} B` },
+        { k: '发送区大小', v: `${Math.min(...sendBytes)}–${Math.max(...sendBytes)} B（含 ${N - 1} 个 4B 空洞）` },
+        { k: '接收区大小', v: `${Math.min(...recvBytes)}–${Math.max(...recvBytes)} B` },
         { k: '定位', v: 'MPI 进阶；HCCL 无独立 API' }
       ],
       layout: {
@@ -4095,17 +3977,7 @@
       decode: [{ t: 'Broad', d: '广泛' }, { t: 'cast', d: '撒播' }],
       startShape: 'root: buf = [X]', startSub: '其他 rank: buf 为空',
       endShape: '所有 rank: buf = [X]', endSub: 'root 原地不变；非 root 覆写',
-      props: ['无归约 · 纯复制', '每 rank 1 份', '唯一 root'],
-      build: buildBroadcast, hasRoot: true, hasOp: false,
-      req: c => `在通信域 comm（N=${c.N}）内执行 Broadcast：指定唯一 root=R${c.root}，把 root 的 buf[0..count) 共 count 个 dtype 元素复制到所有 rank 的同一 buf 位置。root 的 buf 只读且原地保留，非 root 的 buf 被覆盖写；不做归约。所有 rank 的 count、dtype、root 必须一致。`,
-      pitfalls: [
-        'root 只能有一个；所有 rank 的 <code>count</code>、<code>dtype</code>、<code>root</code> 必须一致。',
-        'HCCL <code>Broadcast</code> 只有一个 <code>buf</code>（原地语义）：root 不变，非 root 原内容被覆盖。',
-        '别和 Scatter 混：Broadcast 给所有人同一份；Scatter 给每人不同的一片。',
-        '非 root 的初始 buf 内容不会被读取，不要指望它参与合并。'
-      ],
-      scenarios: ['权重 / 配置下发', '参数初始化', 'root 结果群发'],
-      inplace: '<b>HCCL 接口：</b>只有一个 <code>buf</code>，天然原地——root 的 buf 是源，非 root 的 buf 是目的。MPI_Bcast 同样只有一个 buffer（root 可用 MPI_IN_PLACE），语义一致。'
+      build: buildBroadcast, hasRoot: true, hasOp: false
     },
     scatter: {
       key: 'scatter', name: 'Scatter', api: 'Scatter · HcclScatter',
@@ -4114,18 +3986,7 @@
       decode: [{ t: 'Scatter', d: '切分 + 分发' }, { t: 'root', d: '唯一发送中心' }],
       startShape: 'root sendbuf = [→0|→1|→2|→3]', startSub: '非 root recvbuf 为空；root 自己的片初始落位',
       endShape: 'rank r recvbuf = [→r]', endSub: 'root 自己的片本地落位；数据总量守恒',
-      props: ['无归约 · 切片复制', '每 rank 1 片', '唯一 root'],
-      build: buildScatter, hasRoot: true, hasOp: false,
-      req: c => `在通信域 comm（N=${c.N}）内执行 Scatter：指定 root=R${c.root}，root 的 sendbuf 按 rank 顺序切成 N 份，第 r 份发往 rank r，写入其 recvbuf[0..recvCount)。root 自己的那份本地落位；所有 rank 的 recvCount、dtype、root 必须一致，root 的 sendBuf 不能为空，非 root 的 sendBuf 可为空。`,
-      pitfalls: [
-        '所有 rank 的 <code>recvCount</code> 相同（固定长度版）；root 的 <code>sendBuf</code> 不能为空，非 root 的 <code>sendBuf</code> 可为空。',
-        'root 自己的片通常本地拷贝 / 原地保留，不占一次网络传输。',
-        '别和 Broadcast 混：Broadcast 是同一份复制 N 次；Scatter 是 N 份不同切片。',
-        '树形 Scatter 的中间节点需要暂存（stage/work）转发子树包，不能只留自己那片。',
-        'MPI 还有变长版 <code>Scatterv</code>（各 rank 收到不同长度）；HCCL 没有独立 Scatterv API。'
-      ],
-      scenarios: ['参数分片下发', '初始化分片权重', 'root 切分任务 / 数据'],
-      inplace: 'root 自己的片可原地保留或本地拷贝；非 root 只写 <code>recvbuf</code>。HCCL 中非 root 的 <code>sendBuf</code> 可为空，root 的 <code>sendBuf</code> 不能为空。'
+      build: buildScatter, hasRoot: true, hasOp: false
     },
     gather: {
       key: 'gather', name: 'Gather', api: 'Gather（MPI / PyTorch；HCCL 无独立公开算子）',
@@ -4134,18 +3995,7 @@
       decode: [{ t: 'Gather', d: '收集 + 拼装' }, { t: 'root', d: '唯一接收中心' }],
       startShape: 'rank r sendbuf = [A_r]', startSub: 'root recvbuf 初始只有自己的槽位；每 rank 1 片',
       endShape: 'root recvbuf = [A|B|C|D]', endSub: '非 root 无最终输出；root 自己的片也拼进去',
-      props: ['无归约 · 收集拼装', '只有 root 输出', 'root 收 N 份'],
-      build: buildGather, hasRoot: true, hasOp: false,
-      req: c => `在通信域 comm（N=${c.N}）内执行 Gather：指定 root=R${c.root}，每个 rank 把自己的 sendbuf[0..sendCount) 发往 root，root 按 rank 升序写入 recvbuf[r * sendCount .. (r+1) * sendCount)。root 自己的片本地落位；只有 root 的 recvbuf 有效，非 root 的 recvbuf 不写。`,
-      pitfalls: [
-        '只有 root 拿到完整结果；非 root 的 <code>recvbuf</code> 没有意义。',
-        'root 的 <code>recvbuf</code> 按 rank 顺序拼装，自己的片也在对应槽位（通常是本地拷贝）。',
-        '别和 AllGather 混：Gather 只给 root；AllGather 给所有 rank。',
-        'HCCL 公开的 13 个算子里没有独立 <code>Gather</code>；它作为内部阶段出现在 Reduce（最后一步 Gather 到 root）等算子里；MPI / PyTorch 有独立 Gather。',
-        'MPI 还有变长版 <code>Gatherv</code>（各 rank 贡献不同长度）；HCCL 没有独立 Gatherv API。'
-      ],
-      scenarios: ['收集指标 / loss 到 root', '汇总日志', 'root 聚合结果'],
-      inplace: 'root 的 <code>recvbuf</code> 通常包含自己的片（本地放置）；非 root 的 <code>recvbuf</code> 不被写入。树形实现中中间节点把子树包暂存在 work，再继续向上交。'
+      build: buildGather, hasRoot: true, hasOp: false
     },
     reduce: {
       key: 'reduce', name: 'Reduce', api: 'Reduce · HcclReduce',
@@ -4154,17 +4004,7 @@
       decode: [{ t: 'Reduce', d: '合并 + 计算' }, { t: 'root', d: '唯一结果去向' }],
       startShape: 'rank r sendbuf = [A_r|B_r|C_r|D_r]', startSub: '每块都是本地贡献',
       endShape: 'root recvbuf = [A*|B*|C*|D*]', endSub: '非 root 无最终输出；* = 全部 N 份 op 结果',
-      props: ['归约 · 有计算', '只有 root 输出', 'op 可配'],
-      build: buildReduce, hasRoot: true, hasOp: true,
-      req: c => `在通信域 comm（N=${c.N}）内执行 Reduce：指定 root=R${c.root}，对每个 rank 的 sendbuf[0..count) 逐元素做 ${OP_NAMES[c.op]}，最终把结果写入 root 的 recvbuf[0..count)。非 root 不输出最终结果；所有 rank 的 count、dtype、op 必须一致。若要求确定性 / 可复现，需约定浮点累加顺序（HCCL Reduce 没有 order_preserved 保证，具体以接口/算法为准）。`,
-      pitfalls: [
-        '只有 root 拿到结果；如果所有 rank 都要，用 <code>AllReduce</code>。',
-        'op 是逐元素合并：<code>SUM</code> / <code>MAX</code> / <code>MIN</code> / <code>PROD</code>；所有 rank 的 op 和 dtype 必须一致。',
-        '非 root 的 <code>recvbuf</code> 不保证有效；中间节点只持有部分和（work/temp）。',
-        '树形 Reduce 的 root 接收多个子树包，但每个边只传一次整向量；链式轮次多、root 负载轻，树形轮次少、root 更热。'
-      ],
-      scenarios: ['root 汇总 loss / 指标', '参数服务器聚合', 'Reduce + Broadcast 组合'],
-      inplace: 'root 可把 <code>recvbuf</code> 与 <code>sendbuf</code> 同址（in-place）省内存；非 root 的 <code>sendbuf</code> 只读，中间累加需要 work/temp。HCCL 具体 in-place 约束以接口文档为准。'
+      build: buildReduce, hasRoot: true, hasOp: true
     },
     allreduce: {
       key: 'allreduce', name: 'AllReduce', api: 'AllReduce · HcclAllReduce',
@@ -4173,19 +4013,7 @@
       decode: [{ t: 'All-', d: '结果全员都有' }, { t: 'Reduce', d: '逐元素合并计算' }],
       startShape: 'rank r sendbuf = [A_r|B_r|C_r|D_r]', startSub: '每块都是本地贡献',
       endShape: '所有 rank recvbuf = [A*|B*|C*|D*]', endSub: '全员一致；* = 全部 N 份 op 结果',
-      props: ['归约 · 有计算', '全员输出', 'op 可配', '最常用'],
-      build: buildAllReduce, hasRoot: false, hasOp: true,
-      req: c => `在通信域 comm（N=${c.N}）内执行 AllReduce：对每个 rank 的 sendbuf[0..count) 逐元素做 ${OP_NAMES[c.op]}，把相同结果写入每个 rank 的 recvbuf[0..count)。所有 rank 的 count、dtype、op 必须一致；out-of-place 时 sendbuf 只读，in-place 时 sendbuf/recvbuf 同址。`,
-      pitfalls: [
-        '全员都要结果 → <code>AllReduce</code>；只有 root 要 → <code>Reduce</code>。',
-        '别用 <code>AllGather</code> + 本地求和模拟 AllReduce：每 rank 要收约 (N−1)S，而 AllReduce 每 rank 只经手约 2S；N=8 时约 4 倍，N 越大差距越大。',
-        '大消息常用 Ring（带宽最优）；小消息常用 Tree / RD（轮次少）；RD 要求 N 是 2 的幂。',
-        'in-place 时实现必须避免覆盖尚未读完的数据；不同算法 / 引擎的 in-place 支持不同，以接口约束为准。',
-        '浮点 SUM 的累加顺序可能影响精度 / 可复现性；HCCL 的 AllReduce 有 StrictOrdered / 保序执行器，但具体算法 / 引擎仍以接口文档为准。',
-        '对称内存下部分实现可能原地读改写 <code>sendBuf</code>；不要把“发送端 buffer 绝对不变”当成跨算法保证，按接口约束核对。'
-      ],
-      scenarios: ['DDP 梯度同步', '数据并行', '优化器状态同步', '需要全员一致的结果'],
-      inplace: 'out-of-place：<code>sendbuf</code> 只读、<code>recvbuf</code> 写；in-place：两者同址，实现必须在覆盖前读完仍需的数据。HCCL/NCCL 通常支持 in-place，但具体算法约束以接口文档和算法白名单为准。'
+      build: buildAllReduce, hasRoot: false, hasOp: true
     },
     allgather: {
       key: 'allgather', name: 'AllGather', api: 'AllGather · HcclAllGather',
@@ -4194,18 +4022,7 @@
       decode: [{ t: 'All-', d: '结果全员都有' }, { t: 'Gather', d: '收集 + 按 rank 拼装' }],
       startShape: 'rank r sendbuf = [A_r]', startSub: '每 rank 1 片；共 N 片',
       endShape: '所有 rank recvbuf = [A|B|C|D]', endSub: '按 rank 升序拼接；每 rank 都有完整一份',
-      props: ['无归约 · 复制拼装', '每 rank 输出 = N × 自己输入', '全员拿全量'],
-      build: buildAllGather, hasRoot: false, hasOp: false,
-      req: c => `在通信域 comm（N=${c.N}）内执行 AllGather：每个 rank 把 sendbuf[0..sendCount) 的 sendCount 个 dtype 元素贡献出来；所有 rank 的 recvbuf 按 rank 升序拼接，recvbuf[r * sendCount .. (r+1) * sendCount) = rank r 的 sendbuf。每 rank 输出总长 N × sendCount（固定长度版）；不做归约；sendbuf 只读，recvbuf 覆盖写。`,
-      pitfalls: [
-        '固定长度版每 rank 输出 = N × 自己的输入；全局看，每份输入被复制 N 次。',
-        '<code>AllGather</code> 不求和；要全员求和用 <code>AllReduce</code>。若每 rank 输入为 S，用 AllGather 收齐再本地 sum 要收约 (N−1)S，而 AllReduce 每 rank 只经手约 2S；N=8 时约 4 倍，N 越大差距越大。',
-        '拼接顺序固定按 rank 升序；不要按到达顺序理解。',
-        'in-place 时自己的片要放在正确槽位，且不能覆盖尚未发出的数据。',
-        '每 rank 贡献长度不同时用 <code>AllGatherV</code>，不要硬塞固定 count。'
-      ],
-      scenarios: ['TP 前向拼激活', 'SP 拼序列', 'FSDP 展开参数', '收集所有 rank 结果'],
-      inplace: '<code>recvbuf</code> 可与 <code>sendbuf</code> 重叠（原地 AllGather）：先把自己的片放到正确槽位，再通信。本页用分离 buffer + 初始本地落位来演示读写。变长时用 <code>AllGatherV</code>。'
+      build: buildAllGather, hasRoot: false, hasOp: false
     },
     reducescatter: {
       key: 'reducescatter', name: 'ReduceScatter', api: 'ReduceScatter · HcclReduceScatter',
@@ -4213,21 +4030,8 @@
       oneLiner: '先对所有 rank 的输入做归约，再按 rank 把结果切成 N 段，每 rank 只拿自己那段。',
       decode: [{ t: 'Reduce', d: '全员逐元素归约' }, { t: 'Scatter', d: '结果按段分给各 rank' }],
       startShape: 'rank r sendbuf = [A_r|B_r|C_r|D_r]', startSub: '每段都是本地贡献；输入全长 S',
-      endShape: 'rank r recvbuf = [段 r 全和]', endSub: 'rank0=A*，rank1=B*，…；每 rank 只拿 1/N',
-      props: ['归约 · 有计算', '每 rank 1 段', '输出 S/N'],
-      build: buildReduceScatter, hasRoot: false, hasOp: true,
-      req: c => `在通信域 comm（N=${c.N}）内执行 ReduceScatter：每个 rank 的 sendbuf[0..S) 切成 N 个等长段；对所有 rank 的对应段逐元素做 ${OP_NAMES[c.op]}，把第 r 段的全和写入 rank r 的 recvbuf[0..S/N)。每 rank 只保留自己那一段；所有 rank 的 S、op、dtype 必须一致。`,
-      pitfalls: [
-        '每个 rank 拿到的是不同的一段；不是所有 rank 都拿完整结果。',
-        '不要用 <code>Reduce</code> + <code>Scatter</code> 代替：数据先挤到 root 再发出去，root 成瓶颈；ReduceScatter 把归约和分发合并。',
-        '固定长度版每段等长；段长不同时用 <code>ReduceScatterV</code>（且同段跨 rank 必须等长）。',
-        'Ring 的完整块会顺时针轮转；接口层通过分片映射让 rank r 拿到第 r 段，本页已按接口语义对齐。',
-        'in-place 时别让中间累加覆盖尚未发送的段。',
-        '本页用 Ring 展示“边传边加”；另有递归减半（RD 风格）等变体，输出段映射与轮次不同。',
-        '浮点归约受累加顺序影响；HCCL 的 ReduceScatter 有保序执行器；对称内存下部分实现可能原地读改写 <code>sendBuf</code>，按接口约束核对。'
-      ],
-      scenarios: ['FSDP 梯度归约', 'TP / SP 反向', 'ZeRO 分片梯度'],
-      inplace: '<code>recvbuf</code> 只保存自己那段，可与 <code>sendbuf</code> 对应段重叠（in-place）；ring 中间累加需要 work/temp，注意覆盖顺序。'
+      endShape: 'rank r recvbuf = [段 r 归约结果]', endSub: 'rank0=A*，rank1=B*，…；每 rank 只拿 1/N',
+      build: buildReduceScatter, hasRoot: false, hasOp: true
     },
     alltoall: {
       key: 'alltoall', name: 'AlltoAll', api: 'AlltoAll · HcclAlltoAll',
@@ -4236,19 +4040,7 @@
       decode: [{ t: 'AlltoAll', d: '人人给人人寄一块' }, { t: '按目的地', d: '不是按来源复制' }],
       startShape: 'rank r sendbuf = [→0|→1|→2|→3]', startSub: '第 j 块发给 rank j',
       endShape: 'rank r recvbuf = [←0|←1|←2|←3]', endSub: '第 i 格来自 rank i；总量守恒',
-      props: ['无归约 · 定向重排', '数据总量守恒', '每人发 N−1 块'],
-      build: buildAlltoAll, hasRoot: false, hasOp: false,
-      req: c => `在通信域 comm（N=${c.N}）内执行 AlltoAll：每个 rank 的 sendbuf 按目的 rank 切成 N 个等长块，第 j 块发给 rank j；每个 rank 的 recvbuf 按来源 rank 留 N 个等长槽位，第 i 格写入来自 rank i 的块。总量守恒，不复制不归约；对角线块是本地拷贝。`,
-      pitfalls: [
-        '<code>AlltoAll</code> 不是广播也不是 AllGather：每 rank 收到的是来自不同 rank 的专属块，全局数据守恒；固定长度版每块等长，V 版才允许不等长。',
-        '布局按“目的地 / 来源”索引：sendbuf[j] 发给 rank j；recvbuf[i] 来自 rank i。',
-        '固定长度版每块等长；各方向长度不同时用 <code>AlltoAllV</code> / <code>AlltoAllVC</code>。',
-        'MoE 里各方向流量动态不均，同步 AlltoAll 会被最慢方向拖住（木桶效应）。',
-        '对角线（发给自己）是本地拷贝；别把它算成一次网络传输。',
-        '本页用 HCCL Pairwise（偏移轮转，每步 1 发 1 收）展示过程；HCCL 还有分组 Full Mesh（一步并发所有 peer），但可能带来“一打多”端口竞争，需要按拓扑选型。'
-      ],
-      scenarios: ['MoE dispatch / combine', 'TP ↔ SP 布局转置', '专家并行 token 路由'],
-      inplace: '建议分离 <code>sendbuf</code>/<code>recvbuf</code>；in-place 时源块可能在写出前被覆盖，需要按算法 / 偏移谨慎处理。对角线是本地拷贝。'
+      build: buildAlltoAll, hasRoot: false, hasOp: false
     },
     allgatherv: {
       key: 'allgatherv', name: 'AllGatherV', api: 'AllGatherV · HcclAllGatherV',
@@ -4257,18 +4049,7 @@
       decode: [{ t: 'AllGather', d: '全员拿到拼好的全量' }, { t: 'V', d: 'variable：各段长度可不同' }],
       startShape: 'rank r sendbuf = [A_r] 长度 c_r', startSub: 'c_r 可不同；总长 S = Σc_i',
       endShape: '所有 rank recvbuf = [A|B|C|D]', endSub: '按 recvDispls 拼接；所有 rank 布局一致',
-      props: ['无归约 · 变长拼装', '输出总长 S', '每 rank 都拿全量'],
-      build: buildAllGatherV, hasRoot: false, hasOp: false,
-      req: c => `在通信域 comm（N=${c.N}）内执行 AllGatherV：rank i 贡献 sendbuf[0..sendCount_i) 共 sendCount_i 个元素；每个 rank 的 recvbuf 按 recvDispls[i] 偏移写入 rank i 的数据，共 recvCounts[i] 个元素，总长 S = ΣrecvCounts[i]。recvCounts[i] 必须等于 rank i 的实际 sendCount；recvDispls 不得重叠且不越界；所有 rank 的 recvbuf 布局一致。`,
-      pitfalls: [
-        '<code>recvCounts[i]</code> 必须等于 rank i 实际发送的元素数；<code>recvDispls[i]</code> 是起始偏移，不能重叠或越界。',
-        'HCCL 的 <code>AllGatherV</code> 通常只有 Sole 编排（不是 Ring/Tree 自选）；本页 Ring 只是教学演示，数据行为一致。所有 rank 的 <code>recvCounts[]</code> / <code>recvDispls[]</code> 布局必须一致。',
-        '<code>recvBuf</code> 总大小是 <code>Σ recvCounts</code>，不是 N × 某个固定 count。',
-        '拼接顺序按 rank；不要按“到达顺序”理解。',
-        '变长布局下每个 rank 的发送量不同，最慢的块 / 链路决定整体时间。'
-      ],
-      scenarios: ['变长序列 / embedding 收集', '不同 rank 产出不同数量样本', 'MoE token 收集'],
-      inplace: '<code>recvbuf</code> 与 <code>sendbuf</code> 重叠时，要保证自己的块落在正确区间且不被后续写入覆盖；偏移由 <code>recvDispls</code> 决定。'
+      build: buildAllGatherV, hasRoot: false, hasOp: false
     },
     reducescatterv: {
       key: 'reducescatterv', name: 'ReduceScatterV', api: 'ReduceScatterV · HcclReduceScatterV',
@@ -4276,22 +4057,8 @@
       oneLiner: 'ReduceScatter 的变长版：各段长度可不同，但同一段在所有 rank 上必须等长，归约后 rank r 拿第 r 段。',
       decode: [{ t: 'ReduceScatter', d: '归约后各拿一段' }, { t: 'V', d: '段长可不同；同段跨 rank 等长' }],
       startShape: 'rank r sendbuf = [A_r(2)|B_r(1)|C_r(3)|D_r(2)]', startSub: '段长可不同；同段跨 rank 必须等长',
-      endShape: 'rank r recvbuf = [段 r 全和]', endSub: '长度 counts[r]；每 rank 只拿自己段',
-      props: ['归约 · 变长', '每 rank 1 段', '同段跨 rank 等长'],
-      build: buildReduceScatterV, hasRoot: false, hasOp: true,
-      req: c => `在通信域 comm（N=${c.N}）内执行 ReduceScatterV：每个 rank 的 sendbuf 按 sendCounts[]/sendDispls[] 切成 N 段；同一段号 i 在所有 rank 上长度必须相同；对所有 rank 的第 i 段逐元素做 ${OP_NAMES[c.op]}，把第 r 段的全和写入 rank r 的 recvbuf[0..recvCount)（recvCount = sendCounts[r]）。不同段长度可以不同。`,
-      pitfalls: [
-        '<b>关键约束：</b>同一段号 i 在所有 rank 上必须等长，否则无法逐元素归约；不同段 i/j 可以不等长。',
-        'HCCL 还要求所有 rank 的 <code>sendCounts[]</code> 与 <code>sendDispls[]</code> 数组本身一致；<code>recvCount</code> 等于自己负责段的长度。',
-        '<code>sendCounts[i]</code> / <code>sendDispls[i]</code> 描述本 rank 输入的第 i 段；<code>recvCount</code> 必须等于自己负责段的长度。',
-        '不要用 <code>Reduce</code> + <code>Scatter</code> 代替：root 瓶颈 + 多一轮。',
-        'in-place 时注意各段偏移，避免覆盖尚未发送的段。',
-        '浮点归约同样受确定性与累加顺序影响。HCCL 的 <code>ReduceScatterV</code> 通常只有 Sole 编排；本页 Ring 只是教学演示，数据行为一致。',
-        'MPI 没有名为 ReduceScatterV 的标准接口：固定等长对应 <code>MPI_Reduce_scatter_block</code>，变长对应 <code>MPI_Reduce_scatter</code>（传 recvcounts 数组）。',
-        '对称内存下部分实现可能原地读改写 <code>sendBuf</code>；不要把“发送端 buffer 绝对不变”当成跨算法保证。'
-      ],
-      scenarios: ['FSDP 变长参数分片', 'MoE 专家梯度变长', '负载不均的归约'],
-      inplace: '<code>recvbuf</code> 只保存自己那段；可与 <code>sendbuf</code> 对应段重叠（in-place），但 ring 中间累加需要 work/temp，注意覆盖顺序。'
+      endShape: 'rank r recvbuf = [段 r 归约结果]', endSub: '长度 counts[r]；每 rank 只拿自己段',
+      build: buildReduceScatterV, hasRoot: false, hasOp: true
     },
     alltoallv: {
       key: 'alltoallv', name: 'AlltoAllV', api: 'AlltoAllV / AlltoAllVC · HcclAlltoAllV / HcclAlltoAllVC',
@@ -4300,21 +4067,7 @@
       decode: [{ t: 'AlltoAll', d: '人人互寄' }, { t: 'V', d: '每对 peer 的块长可不同' }],
       startShape: 'rank r sendbuf = [→0 (c₀)|→1 (c₁)|…]', startSub: '按目的地切块；每段长度可不同',
       endShape: 'rank r recvbuf = [←0|←1|…]', endSub: '按来源拼接；总量守恒',
-      props: ['无归约 · 变长重排', '数据总量守恒', 'counts / displs 数组'],
-      build: buildAlltoAllV, hasRoot: false, hasOp: false,
-      req: c => `在通信域 comm（N=${c.N}）内执行 AlltoAllV：rank r 的 sendbuf 按 sendCounts[j] / sdispls[j] 切块发给 rank j；rank r 的 recvbuf 按 recvCounts[i] / rdispls[i] 接收来自 rank i 的块。sdispls/rdispls 以元素计；sendType / recvType 可以不同（以接口支持为准）；发送总量与接收总量可以因 rank 而异，但全局数据守恒；不做归约。AlltoAllVC 用 sendCountMatrix 一次给出全 rank 的发送计数矩阵，数据行为与 AlltoAllV 相同。`,
-      pitfalls: [
-        '<code>sendCounts[j]</code> 是发给目的 rank j 的元素数；<code>recvCounts[i]</code> 是来自来源 rank i 的元素数，下标含义不同。',
-        '<code>sdispls</code> / <code>rdispls</code> 是元素偏移，不是字节偏移；要保证不重叠、不越界。',
-        '<code>AlltoAllV</code> 全局数据守恒（每个发出的元素恰好被收一次）；但一般 V 的单 rank 发送总量与接收总量可以不同，本页示例特意取了对称矩阵。',
-        '<code>AlltoAllV</code> 不是复制拼装；<code>AllGatherV</code> 才是复制，别混。',
-        '<code>AlltoAllVC</code> 只是参数传递方式不同（全局 <code>sendCountMatrix</code>，行列方向以目标版本接口文档为准），数据行为与 V 完全一致。',
-        'MoE 中动态路由导致各方向流量不均：同步 A2A 会被最慢方向拖住；工程上常用 padding、多小块流水、多 channel 缓解。',
-        'HCCL 的 <code>sendType</code> 与 <code>recvType</code> 可以不同（是否转换以接口/实现为准）；大数据量注意 <code>HCCL_BUFFSIZE</code>。',
-        'HCCL 的 AlltoAllV / VC 除 Pairwise 外还可能有分组 Full Mesh（A3）或 CP 算法（A2 单算子模式，不支持时回退 Pairwise）；具体以 selector / 产品文档为准。'
-      ],
-      scenarios: ['MoE dispatch / combine', '变长 token 路由', '变长样本交换'],
-      inplace: '建议分离 <code>sendbuf</code>/<code>recvbuf</code>；in-place 时源块可能在写出前被覆盖，需按偏移和算法谨慎处理。对角线块（发给自己）是本地拷贝。'
+      build: buildAlltoAllV, hasRoot: false, hasOp: false
     },
     alltoallvc: {
       key: 'alltoallvc', name: 'AlltoAllVC', api: 'AlltoAllVC · HcclAlltoAllVC',
@@ -4323,7 +4076,6 @@
       decode: [{ t: 'AlltoAllV', d: '变长定向交换' }, { t: 'C', d: 'Count matrix：全局计数矩阵' }],
       startShape: 'rank r sendbuf = [→0 (c₀)|→1 (c₁)|…]', startSub: '全局 sendCountMatrix 描述所有 rank 的发送计数',
       endShape: 'rank r recvbuf = [←0|←1|…]', endSub: '按来源拼接；数据行为与 AlltoAllV 相同',
-      props: ['无归约 · 变长重排', '全局 sendCountMatrix', '数据行为 = AlltoAllV'],
       build: ctx => {
         const sc = buildAlltoAllV({ ...ctx, vc: true });
         sc.key = 'alltoallvc';
@@ -4334,16 +4086,7 @@
         }
         return sc;
       },
-      hasRoot: false, hasOp: false,
-      req: c => `在通信域 comm（N=${c.N}）内执行 AlltoAllVC：通过 rankSize × rankSize 的 sendCountMatrix 一次给出所有 rank 的发送计数关系（行列方向以接口文档为准）；每个 rank 按矩阵中本 rank 对应的发送计数切分 sendbuf，发给对应 peer；recvbuf 按来源接收。数据行为与 AlltoAllV 相同：变长、定向重排、全局数据守恒、不做归约。`,
-      pitfalls: [
-        '<code>AlltoAllVC</code> 的数据行为与 <code>AlltoAllV</code> 完全相同；区别只是参数形式：V 每个 rank 传自己的 <code>sendCounts/sdispls/recvCounts/rdispls</code>，VC 传全局 <code>sendCountMatrix</code>。',
-        '<code>sendCountMatrix</code> 是“发送计数矩阵”，不是发送 + 接收两张矩阵；接收计数与偏移由库推导。行列方向（谁是行、谁是列）以目标版本接口文档为准。',
-        '变长场景下各方向流量可以不同；全局数据守恒，但单 rank 收发总量不一定相等。',
-        'HCCL 提供 <code>AlltoAllVC</code>；MPI 没有 AlltoAllVC。MPI 变长用 <code>MPI_Alltoallv</code>，任意类型 / 位移用 <code>MPI_Alltoallw</code>。'
-      ],
-      scenarios: ['MoE / 专家并行', '全局计数矩阵已知的变长交换', 'HCCL AlltoAll 家族'],
-      inplace: '建议分离 <code>sendbuf</code>/<code>recvbuf</code>；in-place 时源块可能在写出前被覆盖，需按偏移和算法谨慎处理。对角线块是本地拷贝。'
+      hasRoot: false, hasOp: false
     },
     sendrecv: {
       key: 'sendrecv', name: 'Send / Recv', api: 'Send / Recv · HcclSend / HcclRecv',
@@ -4352,18 +4095,7 @@
       decode: [{ t: 'Send', d: '从 sendbuf 发出' }, { t: 'Recv', d: '写入 recvbuf' }],
       startShape: 'src sendbuf = [M]', startSub: 'dst recvbuf 为空；其他 rank 不参与',
       endShape: 'dst recvbuf = [M]', endSub: 'src sendbuf 不变；只有这一对 rank 参与',
-      props: ['点对点 · 非集合', '无计算', '按 src / dst 匹配（MPI 另有 tag）'],
-      build: buildSendRecv, hasRoot: false, hasOp: false, hasP2P: true,
-      req: c => `点对点通信：rank ${c.p2pSrc} 调用 Send，把 sendbuf[0..count) 的 count 个 dtype 元素发给 rank ${c.p2pDst}；rank ${c.p2pDst} 调用 Recv，把消息写入 recvbuf[0..count)。双方使用相同的通信域、src/dst、count 与 dtype；其他 rank 不参与。Send 只读发送 buffer，Recv 覆盖写接收 buffer。HCCL Send/Recv 没有 tag，必须严格保序配对；MPI 用 tag 区分同源同目的的多条消息。`,
-      pitfalls: [
-        'Send / Recv 必须匹配：comm、src、dst、count、dtype 任一不一致都可能挂死或截断；MPI 还需 tag 匹配。',
-        '这是点对点，不是集合通信：只有 src 和 dst 调用；其他 rank 继续执行自己的代码。HCCL 的 Send/Recv 是同步调用，必须严格配对、保序下发。',
-        '阻塞 Send/Recv 顺序不对可能死锁（例如双方都先阻塞 Send 大消息）；可用非阻塞 / 异步或 BatchSendRecv。',
-        '发送 buffer 在 Send 完成前不能改写；接收 buffer 在 Recv 完成前不要读。',
-        '多对收发要保证匹配顺序 / tag；HCCL 的 <code>BatchSendRecv</code> 适合批量并发收发。'
-      ],
-      scenarios: ['Pipeline 阶段交接', '参数服务器', 'KV / 激活点对点传输'],
-      inplace: '<code>sendbuf</code> 与 <code>recvbuf</code> 分属两个 rank。MPI 可用非阻塞 / 并发收发；HCCL 的 <code>Send</code> / <code>Recv</code> 是同步调用，必须严格配对、保序下发。本页把 Send 读与 Recv 写拆成两步，是为了看清读写；真实执行中发送与接收可以重叠。'
+      build: buildSendRecv, hasRoot: false, hasOp: false, hasP2P: true
     },
     batchsendrecv: {
       key: 'batchsendrecv', name: 'BatchSendRecv', api: 'BatchSendRecv · HcclBatchSendRecv',
@@ -4372,18 +4104,7 @@
       decode: [{ t: 'Batch', d: '批量提交多条 P2P 条目' }, { t: 'SendRecv', d: '每条是 SEND 或 RECV' }],
       startShape: 'rank r: 多条 SEND/RECV 条目', startSub: '每条含 remoteRank / buf / count / dtype',
       endShape: '对应 peer 收到 / 发出各自消息', endSub: '批内所有条目完成后结束；可并发多对',
-      props: ['点对点 · 批量', '可并发多对', 'HCCL API'],
-      build: buildBatchSendRecv, hasRoot: false, hasOp: false,
-      req: c => `在通信域 comm（N=${c.N}）内执行 BatchSendRecv：每个 rank 提交一个 HcclSendRecvItem 数组，每项包含 sendRecvType（SEND / RECV）、remoteRank、buf、count、dataType。库内部可能重排收发顺序并按 remoteRank 匹配；每个 rank 的 SEND / RECV 条目数必须与对端匹配，同一对 rank 的同一方向最多一条消息；批内所有 buffer 生命周期需覆盖整个调用。`,
-      pitfalls: [
-        '<code>BatchSendRecv</code> 是点对点批处理，不是集合通信；未参与某个 peer 的 rank 不需要为那条消息调用。',
-        '每个 rank 的 SEND / RECV 条目数必须与对端匹配；同一对 rank 的同一方向最多一条消息，且 <code>remoteRank / count / dataType</code> 要对齐。',
-        '库内部可能重排收发顺序，不要假设“提交顺序 = 完成顺序”；要按 remoteRank / 类型匹配理解。',
-        '大 rankSize 下并发条目数可能受限（如 A2 ranksize &gt; 500 时并发 ≤ 3）；具体产品约束与错误码以接口文档为准。',
-        '批量内 buffer 生命周期要覆盖整个调用；批完成前不要改写发送 buffer 或读取接收 buffer。'
-      ],
-      scenarios: ['Pipeline 多阶段并发交接', '双工 P2P 批量收发', '批量参数 / 激活交换'],
-      inplace: '每条消息的 <code>sendbuf</code> 与 <code>recvbuf</code> 分属两个 rank；同一 rank 可同时作为发送方和接收方。批内 buffer 生命周期覆盖整个调用；具体并发与 in-place 约束以 HCCL 接口文档为准。'
+      build: buildBatchSendRecv, hasRoot: false, hasOp: false
     },
     barrier: {
       key: 'barrier', name: 'Barrier', api: 'Barrier · HcclBarrier',
@@ -4392,17 +4113,7 @@
       decode: [{ t: 'Barrier', d: '栅栏 / 集合点' }, { t: '无 payload', d: '只同步，不通信数据' }],
       startShape: '所有 rank 各自到达 barrier 前', startSub: '无 sendbuf / recvbuf',
       endShape: '所有 rank 到齐后一起继续', endSub: '0 字节数据；最慢 rank 决定等待时间',
-      props: ['同步 · 无数据', '0 字节 payload', '木桶效应'],
-      build: buildBarrier, hasRoot: false, hasOp: false,
-      req: c => `在通信域 comm（N=${c.N}）内执行 Barrier：每个 rank 调用后阻塞，直到所有 N 个 rank 都到达才一起放行。无 sendbuf / recvbuf，无数据搬运，无归约；只保证“到齐才继续”的同步顺序。耗时由最慢 rank 和同步开销决定。`,
-      pitfalls: [
-        '<code>Barrier</code> 不搬任何数据；不要指望它把 rank A 的 buffer 变成 rank B 可见（数据可见性要靠通信完成 / 内存序）。',
-        '它是集体操作：通信域内所有 rank 都必须调用，否则挂死。',
-        '最慢 rank 决定整体等待时间；不要在主循环里滥用 Barrier，会放大 straggler。',
-        'HCCL 中 Barrier 是零数据同步；产品支持度以接口文档为准（例如 300I Duo 不支持）。'
-      ],
-      scenarios: ['阶段边界同步', '计时 / 调试定位 straggler', '初始化 / 清理同步'],
-      inplace: '没有 buffer，也就没有 in-place 问题；但要分清“同步完成”不等于“数据自动可见”，跨 rank 数据可见性需要配合内存序 / 通信完成语义。'
+      build: buildBarrier, hasRoot: false, hasOp: false
     },
     alltoallw: {
       key: 'alltoallw', name: 'AlltoAllW', api: 'AlltoAllW（MPI 进阶；HCCL 无独立 API）',
@@ -4411,17 +4122,7 @@
       decode: [{ t: 'AlltoAll', d: '人人互寄' }, { t: 'W', d: '任意 count / displacement / datatype' }],
       startShape: 'rank r sendbuf = 任意字节布局', startSub: '每段独立 count / type / offset；可有空洞',
       endShape: 'rank r recvbuf = 按来源拼接', endSub: '类型签名逐对匹配；数据守恒',
-      props: ['MPI 进阶 · 任意布局', 'HCCL 无独立 API', '逐 peer 类型'],
-      build: buildAlltoAllW, hasRoot: false, hasOp: false,
-      req: c => `MPI_Alltoallw：rank r 对每个目的 s 用 sendcounts[s]、sdispls[s]（字节）、sendtypes[s] 描述发送块；对每个来源 i 用 recvcounts[i]、rdispls[i]（字节）、recvtypes[i] 描述接收块。每对 (src→dst) 的发送/接收类型签名必须匹配；不同 peer 可不同 count/type/offset，布局可带空洞。数据总量守恒，不做归约。HCCL 无独立 AlltoAllW，变长场景用 AlltoAllV / AlltoAllVC。`,
-      pitfalls: [
-        '<code>AlltoAllW</code> 是 MPI 接口；HCCL 的公开算子族是 <code>AlltoAll</code> / <code>AlltoAllV</code> / <code>AlltoAllVC</code>。',
-        '<code>sdispls</code> / <code>rdispls</code> 以字节计（与 AlltoAllV 的元素偏移不同）；段间可留空洞，但不要重叠越界。',
-        '每对 peer 的发送类型与接收类型签名必须匹配；不同 peer 可以不同。',
-        '如果只是“每段长度不同、布局连续”，<code>AlltoAllV</code> 就够了；W 解决的是类型 / 位移都自定义。'
-      ],
-      scenarios: ['MPI 异构数据类型交换', '非连续布局直接收发', '理解 AlltoAll 家族边界'],
-      inplace: 'MPI_Alltoallw 没有标准 <code>MPI_IN_PLACE</code>（不同于 Alltoall / Alltoallv）；建议分离 sendbuf/recvbuf，并确保字节区间不重叠；具体实现扩展以文档为准。'
+      build: buildAlltoAllW, hasRoot: false, hasOp: false
     }
   };
 
@@ -4449,14 +4150,15 @@
     timer: null,
     speed: 1,
     detail: 'basic',
+    transfer: 0,
     scenario: null,
     cheatFilter: 'all'
   };
 
   const DETAIL_INFO = {
-    basic: { label: '基础', desc: '当前 ① 基础版：以原理与步骤为主。想看读写细节和写需求模板，点「② 进阶」。' },
-    mid: { label: '进阶', desc: '当前 ② 进阶版：已展开读写细节和写需求模板。还想看完整账本和坑，点「③ 完整」。' },
-    full: { label: '完整', desc: '当前 ③ 完整版：所有信息已展开。' }
+    basic: { label: '基础', desc: '谁提供数据？经过什么处理？最后谁拿到结果？' },
+    mid: { label: '进阶', desc: '选一条路径，跟着数据看它从哪里来、如何落位。' },
+    full: { label: '完整', desc: '核对整步操作，再看算法轮次和数据布局。' }
   };
 
   const $ = sel => document.querySelector(sel);
@@ -4491,18 +4193,10 @@
     });
     if (sc.p2pSrc != null) { app.p2pSrc = sc.p2pSrc; app.p2pDst = sc.p2pDst; }
     app.scenario = sc;
+    app.transfer = 0;
     if (resetStep) app.step = 0;
     app.step = Math.max(0, Math.min(app.step, sc.steps.length - 1));
     return sc;
-  }
-
-  function toast(msg) {
-    const el = $('#toast');
-    if (!el) return;
-    el.textContent = msg;
-    el.classList.add('show');
-    clearTimeout(el._t);
-    el._t = setTimeout(() => el.classList.remove('show'), 1800);
   }
 
   // ---------- catalog ----------
@@ -4549,7 +4243,7 @@
     if (sc.key === 'allgather') return 'S = 每 rank 输出全长（固定长度版 S = N × 自己的输入）；字节数 = S × sizeof(dtype)。';
     if (sc.key === 'allgatherv') return 'S = 每 rank 输出全长 = Σ counts[i]（各 rank 贡献之和）；字节数 = S × sizeof(dtype)。';
     if (sc.key === 'broadcast') return 'S = 广播数据块全长（root 的 payload）；字节数 = S × sizeof(dtype)。';
-    return 'S = 每 rank 输入全长（元素数；字节数 = S × sizeof(dtype)）；';
+    return 'S 是每张卡的输入元素总数，乘以每个元素的字节数即可换算为字节。';
   }
 
   function shapeStr(str, N) {
@@ -4564,16 +4258,117 @@
       .replace('[A_r(2)|B_r(1)|C_r(3)|D_r(2)]', `[${letters.map((c, i) => `${c}_r(${counts[i]})`).join('|')}]`);
   }
 
+  // 同一组参数贯穿三阶段。小例子只取一个元素，原图仍展示整块。
+  function lessonFor(sc) {
+    const { N, key, ctx } = sc;
+    const root = `R${ctx.root}`, src = `R${ctx.p2pSrc}`, dst = `R${ctx.p2pDst}`;
+    const inputs = range(N).map(i => i + 1);
+    const value = {
+      sum: inputs.reduce((a, b) => a + b), max: N,
+      min: 1, prod: inputs.reduce((a, b) => a * b)
+    }[ctx.op];
+    const op = OP_NAMES[ctx.op];
+    const calc = { sum: '相加', max: '取最大值', min: '取最小值', prod: '相乘' }[ctx.op];
+    const question = `取 A 段的第一个数，各卡依次给出 ${inputs.join('、')}。按 ${op} 合并后，结果是多少？哪些卡能拿到它？`;
+    const pieces = range(N).map(chunkName).join(' · ');
+    const lesson = (source, action, result, ask, answer, compare) =>
+      ({ source, action, result, ask, answer, compare });
+    switch (key) {
+      case 'broadcast':
+        return lesson(`只有 ${root} 有 X`, '原样复制 X', `${N} 张卡各有一份 X`,
+          '中途转发 X 的卡，能不能把它换成自己的数据？',
+          `不能。转发只改变传递路径，最终每张卡都要拿到 ${root} 最初的 X。Scatter 才会把不同片分别交给各卡。`, 'scatter');
+      case 'scatter':
+        return lesson(`${root} 有 ${N} 片数据`, '按目的卡分发', '每张卡只留自己的那片',
+          `${root} 也要拿一片吗？它的那片要经过网络吗？`,
+          `也要。编号从 0 开始，${root} 留下 →${ctx.root}，其余 ${N - 1} 片交给其他卡。Broadcast 则让所有卡拿同一份。`, 'broadcast');
+      case 'gather':
+        return lesson('每张卡各有一片', '按卡号拼接，保留原值', `只有 ${root} 收齐 ${N} 片`,
+          '最后一片先到，会排在最前面吗？',
+          `不会。${root} 按来源编号拼成 [${pieces}]，与到达顺序无关。换成 AllGather，每张卡都会拿到这份结果。`, 'allgather');
+      case 'reduce':
+        return lesson('每张卡各有一组数', `相同位置${calc}（${op}）`, `只有 ${root} 收到归约结果`,
+          question, `只有 ${root} 的 A 段得到 ${value}。AllReduce 做同样的计算，再让所有卡都拿到结果。`, 'allreduce');
+      case 'allreduce':
+        return lesson('每张卡各有一组数', `相同位置${calc}（${op}）`, '每张卡都拿到全部归约结果',
+          question, `${N} 张卡的 A 段都得到 ${value}。如果每张卡只需自己负责的一段，可以用 ReduceScatter。`, 'reducescatter');
+      case 'allgather':
+        return lesson('每张卡各有一片', '按卡号拼接，保留原值', `每张卡都收齐 ${N} 片`,
+          `各卡分别交出 ${inputs.join('、')}，R1 会收到一个数还是一列数？`,
+          `一列数 [${inputs.join(', ')}]。每个输入都保留。AllReduce 才会把同一位置的数合并成一个。`, 'allreduce');
+      case 'reducescatter':
+      case 'reducescatterv': {
+        const variable = key === 'reducescatterv';
+        return lesson(`每张卡有 ${N} 段，${variable ? '段长可不同' : '每段等长'}`,
+          `对应位置${calc}（${op}）`, 'R0 留 A 段，R1 留 B 段，依此类推',
+          question, `只有 R0 拿到 A 段，其中第一个数为 ${value}。${variable ? '本例 R0 拿 2 个元素，R1 拿 1 个。同一段在各卡上必须等长。' : '每张卡都参与了计算，最后各留整个结果的 1/' + N + '。'}`,
+          variable ? 'reducescatter' : 'allreduce');
+      }
+      case 'allgatherv': {
+        const lengths = sc.state.ranks.map(r => r.buffers.send[0].size);
+        return lesson('每张卡各有一片，长度可不同', '按来源和长度依次拼接', '每张卡都拿到全部原始数据',
+          `本例各片长度为 ${lengths.join('、')}，每张卡最终有几个元素？`,
+          `共 ${lengths.reduce((a,b) => a + b)} 个。R0 占前 ${lengths[0]} 个位置，所以 R1 的片从下标 ${lengths[0]} 开始。`, 'allgather');
+      }
+      case 'alltoall':
+        return lesson(`每张卡有 ${N} 个等长块`, '按目的卡发送，按来源卡排列', '每张卡收齐发给自己的块',
+          'R1 发给 R0 的块，落在 R0 的哪个槽？',
+          '落在下标 1 的槽。发送时按目的 R0 选块，接收时按来源 R1 放置。各卡拿到的内容可以不同。', 'allgather');
+      case 'alltoallv':
+      case 'alltoallvc': {
+        const matrix = key === 'alltoallvc';
+        const count = sc.C[0][1];
+        return lesson('每张卡为各目的卡准备不同长度的块',
+          matrix ? '用全局计数矩阵确定每块长度' : '按各卡的计数和偏移传送',
+          '每张卡按来源收下发给自己的块',
+          matrix ? '本例矩阵以发送方为行。第 0 行第 1 列表示什么？' : `R0 给 R1 发 ${count} 个元素，R1 应为哪个来源预留多长的空间？`,
+          `R0 发给 R1 的块长为 ${count}。R1 要为来源 R0 留 ${count} 个元素的位置。V 逐卡给出布局，VC 用一张表描述全部发送量。`,
+          matrix ? 'alltoallv' : 'alltoallvc');
+      }
+      case 'alltoallw':
+        return lesson('发给不同卡的块可有不同类型', '按字节偏移找到各块', '接收方按约定的类型放置数据',
+          '某块从第 8 字节开始，含 2 个两字节元素。它占用哪段空间？',
+          '占 4 字节，即下标 8 到 11。下标 12 已经在块外。块与块之间留出的空隙不需要传输。', 'alltoallv');
+      case 'sendrecv':
+        return lesson(`${src} 有消息 M`, `只发给 ${dst}`, `${dst} 收到 M，其余卡无需接收`,
+          `${src} 发出 M 的这一刻，${dst} 已经能读到它了吗？`,
+          `本例把收发拆成两步。第 1 步消息在途，第 2 步才写入 ${dst} 的接收区。其余 ${N - 2} 张卡都不参与。`, 'batchsendrecv');
+      case 'batchsendrecv':
+        return lesson(`本例 ${N / 2} 对卡互发消息`, '把多条收发请求合成一批', '每张卡只收到搭档的消息',
+          `${N / 2} 对卡双向交换，每个方向一条，共有几条消息？`,
+          `共 ${N} 条。R0 发给 R1 和 R1 发给 R0 各算一条。打包提交仍要逐条匹配收发双方。`, 'sendrecv');
+      case 'barrier':
+        return lesson('各卡先后到达同步点', '等最后一张卡到达', '所有卡都可以继续',
+          `前 ${N - 1} 张卡已经到达，R${N - 1} 还没到。谁能先通过？`,
+          '都要等。最后一张卡到达后才满足放行条件。这里同步的是进度，没有要分发的数据块。', 'broadcast');
+    }
+  }
+
+  function lessonHtml(sc) {
+    const { source, action, result, ask, answer, compare } = lessonFor(sc);
+    const labels = sc.key === 'barrier' ? ['开始', '等待条件', '结束'] : ['谁提供数据', '怎样处理', '谁拿到什么'];
+    return `<div class="lesson-flow detail-basic-only">${[source, action, result].map((s, i) =>
+      `<div><small>${labels[i]}</small><strong>${esc(s)}</strong></div>`).join('')}</div>
+      <details class="check-answer detail-basic-only"><summary><b>想一想</b>${esc(ask)}</summary>
+        <p>${esc(answer)} <button type="button" class="compare-link" data-jump="${compare}">对比 ${esc(PRIMITIVES[compare].name)} →</button></p>
+      </details>`;
+  }
+
+  function readGuide(sc) {
+    if (sc.key === 'barrier') return '观察最后一张卡到达前后，等待中的卡何时可以继续。';
+    if (sc.key === 'broadcast') return '找到已有 X 的卡，再看接收方的 buf 如何变化。第二轮的发送方还是根节点吗？';
+    if (sc.key === 'sendrecv' || sc.key === 'batchsendrecv') return '把同一条消息的发送和接收连起来看。第一步只读 sendbuf，第二步才写 recvbuf。';
+    if (sc.key.startsWith('alltoall')) return '挑一条箭头，先按目的卡定位发送块，再按来源卡找到接收位置。留意两个下标的区别。';
+    if (sc.def.hasOp) return `看一块数据如何进入工作区 work。找出哪一步要用 ${OP_NAMES[sc.ctx.op]} 合并旧值，哪一步只把结果写进 recvbuf。`;
+    if (sc.key === 'scatter') return '选一条路径，找出接收卡自己的那一片。若还有发往其他卡的块，继续跟踪下一跳。';
+    return '选一块数据，记住它最初的来源。即使它经过中间节点，最终的接收位置仍由来源决定。';
+  }
+
   function renderSemantic() {
     const sc = app.scenario;
     const def = sc.def;
-    const metaTones = ['blue', 'purple', 'green', 'amber'];
-    const summaryHtml = sc.summary.map((s, i) =>
-      `<span class="meta-chip ${metaTones[i % metaTones.length]}"><span class="k">${esc(s.k)}</span> ${esc(s.v)}</span>`
-    ).join('');
-    const propsHtml = def.props.map(p => `<span class="meta-chip">${esc(p)}</span>`).join('');
     const layoutHtml = sc.layout ? `
-      <details class="layout-details">
+      <details class="layout-details detail-full">
         <summary>${esc(sc.layout.title)}</summary>
         <div class="layout-body">
           <table>
@@ -4593,35 +4388,28 @@
         <h2>${esc(def.name)}</h2>
         <span class="sem-en">${esc(def.key)}</span>
       </div>
-      <p class="sem-one">${esc(def.oneLiner)}</p>
+      ${lessonHtml(sc)}
+      <div class="study-task mid-task"><b>跟着读写走</b>${esc(readGuide(sc))}</div>
+      <div class="study-task detail-full"><b>验证方法</b>${esc(reviewNote(sc))}</div>
+      <p class="sem-one detail-mid">${esc(def.oneLiner)}</p>
       <div class="sem-decode">
         ${def.decode.map(d => `<span class="decode-pill"><b>${esc(d.t)}</b> ${esc(d.d)}</span>`).join('')}
       </div>
       <div class="shape-flow">
         <div class="shape-box">
-          <small>开始 · 每 rank</small>
+          <small>初始布局</small>
           <div class="shape-main">${esc(shapeStr(def.startShape, sc.N))}</div>
           <div class="shape-sub">${esc(def.startSub)}</div>
         </div>
         <div class="shape-arrow" aria-hidden="true">→</div>
         <div class="shape-box">
-          <small>结束 · 每 rank</small>
+          <small>输出布局</small>
           <div class="shape-main">${esc(shapeStr(def.endShape, sc.N))}</div>
           <div class="shape-sub">${esc(def.endSub)}</div>
         </div>
       </div>
-      <div class="sem-meta">
-        ${propsHtml}
-        ${summaryHtml}
-      </div>
+      <div class="layout-note detail-mid">${sc.rows.some(row => row.key === 'send') ? '<b>读图</b>　sendbuf 是输入，recvbuf 是输出。' : ''}${sc.rows.some(row => row.key === 'work') ? 'work 或 stage 是演示中的临时区。' : ''}${esc(sc.initialNote)}</div>
       ${layoutHtml}
-      <div class="layout-note detail-basic-only" style="margin-top:10px">
-        <b>读图：</b><code>sendbuf</code> 是输入，<code>recvbuf</code> 是输出，<code>work / stage</code> 是算法临时区（<b>不是 API 参数</b>）；默认画分离 buffer。${esc(sc.initialNote || '')}
-      </div>
-      <div class="layout-note detail-mid" style="margin-top:10px">
-        <b>读图：</b><code>sendbuf</code> 是输入，<code>recvbuf</code> 是输出，<code>work / stage</code> 是算法临时区（<b>不是 API 参数</b>）；默认画分离 buffer，in-place 规则见右侧卡片。HCCL 集合调用在 ACL stream 上异步下发，下面的步骤是逻辑顺序，不代表 API 返回即完成；完成与 buffer 生命周期以 stream 同步 / 依赖为准。${esc(sc.initialNote || '')}
-      </div>
-      ${sc.summary.some(x => /S/.test(x.v)) ? `<div class="layout-note detail-mid" style="margin-top:4px">${esc(sNote(sc))}账本为理想模型，忽略 α/β 与拥塞，用于建立直觉，不代表具体实现耗时。</div>` : ''}
     `;
   }
 
@@ -4729,28 +4517,24 @@
       if (app.p2pSrc >= app.N) app.p2pSrc = 0;
       if (app.p2pDst >= app.N) app.p2pDst = 1;
       if (app.p2pSrc === app.p2pDst) app.p2pDst = mod(app.p2pSrc + 1, app.N);
-      rebuildScenario(true);
       renderAll();
       refocus('selN');
     });
     on('selAlgo', 'change', e => {
       stopPlay();
       app.algo = e.target.value;
-      rebuildScenario(true);
       renderAll();
       refocus('selAlgo');
     });
     on('selRoot', 'change', e => {
       stopPlay();
       app.root = Number(e.target.value) || 0;
-      rebuildScenario(true);
       renderAll();
       refocus('selRoot');
     });
     on('selOp', 'change', e => {
       stopPlay();
       app.op = e.target.value;
-      rebuildScenario(true);
       renderAll();
       refocus('selOp');
     });
@@ -4758,7 +4542,6 @@
       stopPlay();
       app.p2pSrc = Number(e.target.value) || 0;
       if (app.p2pSrc === app.p2pDst) app.p2pDst = mod(app.p2pSrc + 1, app.N);
-      rebuildScenario(true);
       renderAll();
       refocus('selSrc');
     });
@@ -4766,7 +4549,6 @@
       stopPlay();
       app.p2pDst = Number(e.target.value) || 0;
       if (app.p2pSrc === app.p2pDst) app.p2pSrc = mod(app.p2pDst + 1, app.N);
-      rebuildScenario(true);
       renderAll();
       refocus('selDst');
     });
@@ -4786,7 +4568,7 @@
     $('#timeline').innerHTML = `
       <div class="timeline-card">
         <div class="timeline-top">
-          <span class="timeline-label">步骤时间线 · 每一步 = 一轮并行传输</span>
+          <span class="timeline-label">步骤时间线 · 点击数字切换</span>
           <span class="timeline-phase-now">${esc(current.phaseLabel)} · ${app.step + 1}/${sc.steps.length}</span>
         </div>
         <div class="timeline">
@@ -4955,7 +4737,7 @@
         </g>`;
       }).join('');
       const centerLabel = released ? '放行' : arrived === N ? '到齐' : '等待';
-      const descText = range(N).map(r => `R${r}:${sc.state.ranks[r].sync}`).join('；');
+      const descText = range(N).map(r => `R${r} ${SYNC_STATES[snapRanks[r].sync]}`).join('；');
       return `<svg viewBox="0 0 800 216" role="img" aria-label="Barrier 同步拓扑：${arrived}/${N} 个 rank 到达">
         <desc>${esc(descText)}</desc>
         ${markerDefs}
@@ -5017,7 +4799,7 @@
       }
       const kind = t.kind === 'accumulate' ? 'acc' : t.kind === 'send' ? 'send' : t.kind === 'recv' ? 'recv' : 'copy';
       const color = { acc: '#7a4be8', send: '#2f5bea', recv: '#0b9b6d', copy: '#0b9b6d' }[kind];
-      activeArrows.push(`<path d="${path}" class="topo-edge-active" stroke="${color}" marker-end="url(#arr-${kind})"/>`);
+      activeArrows.push(`<path d="${path}" class="topo-edge-active" data-from="${t.from}" data-to="${t.to}" stroke="${color}" marker-end="url(#arr-${kind})"/>`);
       if (active.length <= 4) {
         const lab = shortXferLabel(t);
         if (lab) labels.push({ x: midX, y: midY, text: lab, color });
@@ -5134,16 +4916,6 @@
 
   function renderRankCard(r, sc, step, marks) {
     const def = sc.def;
-    if (sc.key === 'barrier') {
-      const st = (step.snapshot || sc.state).ranks[r].sync;
-      const label = st === 'waiting' ? '已到达 · 等待' : st === 'arrived' ? '已到达 · 到齐' : st === 'released' ? '已放行' : '仍在运行';
-      const note = st === 'waiting' ? '先到者在 barrier 处停住' : st === 'arrived' ? '全部到齐，满足放行条件' : st === 'released' ? '继续执行后面的代码' : '尚未到达 barrier';
-      return `<article class="rank-card barrier-card ${st === 'waiting' ? 'is-waiting' : st === 'arrived' ? 'is-receiver' : st === 'released' ? 'is-sender' : ''}" data-rank="${r}">
-        <div class="rank-head"><span class="rank-id">R${r}</span></div>
-        <div class="barrier-state ${st}"><span class="pulse"></span>${label}</div>
-        <div class="barrier-note">${note}</div>
-      </article>`;
-    }
     const info = rankRoleInfo(r, sc, step, marks);
     const cardCls = ['rank-card'];
     if (info.isRoot) cardCls.push('is-root');
@@ -5189,84 +4961,181 @@
   }
 
   // ---------- stage ----------
-  function renderStage() {
-    const sc = app.scenario;
-    const step = sc.steps[app.step];
-    const marks = computeMarks(step);
-    const svg = renderTopologySvg(sc, step, marks);
-    const cards = range(sc.N).map(r => renderRankCard(r, sc, step, marks)).join('');
-    const transferCards = step.transfers.map((t, i) => {
-      if (t.kind === 'sync') {
-        return `<div class="xfer-card kind-sync">
-          <div class="xfer-line1"><span class="rank-chip both">SYNC</span><span>无数据搬运</span><span class="xfer-payload">0 B</span></div>
-          <div class="xfer-line2"><span class="tag sync">SYNC</span><span>无 READ / 无 WRITE；只同步到达状态</span></div>
-        </div>`;
+  const SYNC_STATES = { running: '未到达', waiting: '等待中', arrived: '已到齐', released: '已放行' };
+
+  // 从这一帧的真实输出槽读取结果，临时累积值不算作最终输出。
+  function resultStrip(sc, step) {
+    const reducing = step.behavior === 'accumulate' && !step.transfers.some(t => t.local);
+    const states = step.snapshot.ranks.map((rank, r) => {
+      let label;
+      if (sc.key === 'barrier') label = SYNC_STATES[rank.sync];
+      else if (reducing) {
+        const block = rank.buffers.work.reduce((best, c) => c.contribs.length > best.contribs.length ? c : best);
+        label = `${block.name} 段 · ${block.contribs.length}/${sc.N} 份贡献`;
+      } else if (['reduce', 'gather'].includes(sc.key) && r !== sc.ctx.root) label = '不接收结果';
+      else if (sc.key === 'sendrecv' && r !== sc.ctx.p2pDst) label = r === sc.ctx.p2pSrc ? '发送方' : '未参与';
+      else {
+        const cells = sc.key === 'broadcast' ? rank.buffers.buf : rank.buffers.recv;
+        const ready = sortCells(cells).filter(c => c.state === 'full');
+        label = ready.map(c => cellMain(c, sc.ctx.op, sc.N)).join(' · ') || '等待结果';
       }
-      const same = t.from === t.to || t.kind === 'local';
-      const fromChip = t.from != null ? `<span class="rank-chip ${same ? 'both' : 'src'}">R${t.from}</span>` : '';
-      const toChip = t.to != null ? `<span class="rank-chip ${same ? 'both' : 'dst'}">R${t.to}</span>` : '';
-      const arrow = t.from != null && t.to != null ? `<span class="xfer-arrow">→</span>` : '';
-      const localBadge = same ? '<span class="mini-badge">本地</span>' : '';
-      const tag = tagForKind(t.kind);
-      const hasRead = !!(t.fromBuf && t.fromKeys && t.fromKeys.length);
-      const hasWrite = !!(t.toBuf && t.toKeys && t.toKeys.length);
-      const readPart = hasRead && t.readCode && !t.readCode.startsWith('—') ? `<span class="tag read">READ</span><code>${esc(t.readCode)}</code>` : '';
-      const writePart = hasWrite && t.writeCode && !t.writeCode.startsWith('—') ? `<span class="tag write">WRITE</span><code>${esc(t.writeCode)}</code>` : '';
-      const tailTag = t.kind === 'send'
-        ? '<span class="tag inflight">在途</span>'
-        : t.kind === 'recv'
-          ? '<span class="tag copy">完成</span>'
-          : `<span class="tag ${tag.cls}">${tag.text}</span>`;
-      return `<div class="xfer-card kind-${t.kind}" data-from="${t.from ?? ''}" data-to="${t.to ?? ''}">
-        <div class="xfer-line1">${fromChip}${arrow}${toChip}${localBadge}<span class="xfer-payload">${esc(t.payload)}</span></div>
-        <div class="xfer-line2">${readPart}${writePart}${tailTag}</div>
-      </div>`;
+      return `<div><b>R${r}</b><span>${esc(label)}</span></div>`;
+    });
+    return `<div class="result-block"><strong>${sc.key === 'barrier' ? '当前状态' : reducing ? '各卡合并进度最快的一段' : '这一步结束后，各卡已拿到的结果'}</strong>
+      ${sc.def.hasOp && !reducing ? `<small>* 表示这一段已合并全部 ${sc.N} 张卡的贡献</small>` : ''}
+      <div class="result-strip">${states.join('')}</div></div>`;
+  }
+
+  function explainStep(sc, step) {
+    if (sc.key === 'barrier') return [
+      `还有 R${sc.N - 1} 没到，先到的 ${sc.N - 1} 张卡在等待。`,
+      `最后一张卡也到了，已满足 ${sc.N} 张卡全部到齐的条件。`,
+      '所有卡都可以继续。整个过程只同步进度，没有交换数据块。'
+    ][app.step];
+    const t = step.transfers.find(t => !t.local) || step.transfers[0];
+    const pair = `R${t.from} → R${t.to}`;
+    const examples = {
+      copy: `看 ${pair}。R${t.to} 收下${t.payload.split(' · ')[0]}，保留原值。`,
+      accumulate: `看 ${pair}。R${t.to} 把收到的数据与自己对应位置的数做 ${OP_NAMES[sc.ctx.op]}，再保留合并结果。`,
+      send: `看 ${pair}。消息已经发出，R${t.to} 还没收到。`,
+      recv: `看 ${pair}。R${t.to} 收到了 R${t.from} 发出的消息。`,
+      local: `R${t.from} 把本地数据放到输出位置，不经过网络。`
+    };
+    let note = examples[t.kind];
+    if (sc.key === 'allreduce' && step.phase === 'RS' && sc.steps[app.step + 1]?.phase === 'AG') {
+      note += ' 现在每张卡各有一段完整结果。下一步只交换这些段。';
+    } else if (app.step === sc.steps.length - 1) {
+      note += ' 这一轮结束了。对照上方的预期，检查每张卡的结果。';
+    }
+    return note;
+  }
+
+  function traceHtml(sc, step, index) {
+    const t = step.transfers[index];
+    if (t.kind === 'sync') {
+      const arrived = step.snapshot.ranks.filter(r => r.sync !== 'running').length;
+      return `<div class="trace-body"><b>已到达 ${arrived} / ${sc.N}</b><p>${esc(explainStep(sc, step))}</p></div>`;
+    }
+    const card = (title, addr, value) => `<div><small>${esc(title)}</small><code>${esc(addr)}</code><span>${esc(value)}</span></div>`;
+    const op = OP_NAMES[sc.ctx.op];
+    const read = t.kind === 'recv'
+      ? card('① 消息来源', `R${t.from} 已发出`, '这一步无需再读发送区')
+      : card(`① R${t.from} 读取`, t.readCode, t.readValue);
+    const write = t.kind === 'send'
+      ? card(`③ R${t.to} 等待接收`, '尚未写入', '下一步查看接收区')
+      : card(`③ R${t.to} ${t.kind === 'accumulate' ? op + ' 后写回' : '写入'}`, t.writeCode, t.writeValue);
+    const mode = t.local ? '本地复制' : t.kind === 'accumulate' ? '传输并归约' : '传输';
+    const why = t.kind === 'accumulate' ? `接收方要读取旧值，与收到的数据逐元素做 ${op} 后写回。`
+      : t.local ? '源和目标在同一张卡上，不增加网络流量。'
+      : t.kind === 'send' ? '发送与接收分两步展示，发出时还不能读接收区。'
+      : '接收方直接写入目标位置，不需要用旧值做计算。';
+    return `<div class="trace-body"><div class="trace-route">${read}${card(`② ${mode}`, t.local ? `R${t.from} 内部` : `R${t.from} → R${t.to}`, t.payload)}${write}</div>
+      <p>${esc(why)}${t.note ? ` ${esc(t.note)}` : ''}</p></div>`;
+  }
+
+  function tracePanel(sc, step) {
+    const sync = step.behavior === 'sync';
+    const options = sync ? '' : step.transfers.map((t, i) => {
+      const direction = t.local ? `R${t.from} 本地` : `R${t.from} → R${t.to}`;
+      return `<option value="${i}"${i === app.transfer ? ' selected' : ''}>${i + 1}. ${direction}</option>`;
     }).join('');
-    const nNet = step.transfers.filter(t => t.kind !== 'sync' && t.kind !== 'local').length;
-    const nLocal = step.transfers.filter(t => t.kind === 'local').length;
-    const allSync = step.transfers.length > 0 && step.transfers.every(t => t.kind === 'sync');
-    const parallelNote = nNet > 1
-      ? `<div class="layout-note" style="margin:0 0 8px"><b>并行提示：</b>本步 ${nNet} 条网络传输同时进行；集合通信要等最慢的那条链路完成才进入下一步，这就是“木桶效应”。${nLocal ? `另有 ${nLocal} 条本地落位，不占网络。` : ''}</div>`
-      : '';
+    return `<div class="transfer-panel">
+      <div class="transfer-head"><h4>${sync ? '观察放行条件' : '跟踪一条读写路径'}</h4>
+      ${step.transfers.length > 1 ? `<label class="ctrl-label">本步 ${step.transfers.length} 项
+        <select id="selTransfer" aria-label="选择本步读写路径">${options}</select></label>` : ''}</div>
+      <div id="trace" aria-live="polite">${traceHtml(sc, step, app.transfer)}</div></div>`;
+  }
+
+  function highlightTransfer(step) {
+    const t = step.transfers[app.transfer];
+    if (t.kind === 'sync') return;
+    $$('#stage .topo-edge-active').forEach(edge => {
+      const selected = Number(edge.dataset.from) === t.from && Number(edge.dataset.to) === t.to;
+      edge.classList.toggle('is-traced', selected);
+      edge.classList.toggle('is-muted', !selected);
+    });
+    $$('#stage .rank-card').forEach(card => {
+      const r = Number(card.dataset.rank);
+      card.classList.toggle('is-traced', r === t.from || r === t.to);
+    });
+    $$('#inspector .ledger tbody tr').forEach((row, i) => row.classList.toggle('is-traced', i === app.transfer));
+  }
+
+  function renderStage() {
+    const sc = app.scenario, step = sc.steps[app.step];
+    const marks = computeMarks(step);
+    const basic = app.detail === 'basic', sync = sc.key === 'barrier';
+    const showCards = !basic && !sync;
+    const legend = showCards ? `<div class="stage-legend">
+      <span class="legend-item"><span class="legend-swatch sw-read"></span>读</span>
+      <span class="legend-item"><span class="legend-swatch sw-write"></span>覆盖写</span>
+      ${sc.def.hasOp ? '<span class="legend-item"><span class="legend-swatch sw-rmw"></span>读、归约、写回</span>' : ''}
+      ${step.transfers.some(t => t.local) ? '<span class="legend-item"><span class="legend-swatch sw-local"></span>本地</span>' : ''}
+    </div>` : '';
     $('#stage').innerHTML = `
-      <div class="stage-top">
-        <div class="stage-title"><span class="live-dot"></span>当前步舞台 <span style="font-weight:500;color:var(--muted)">· 第 ${app.step + 1} / ${sc.steps.length} 步</span></div>
-        <div class="stage-legend">
-          <span class="legend-item"><span class="legend-swatch sw-read"></span>READ 读</span>
-          <span class="legend-item"><span class="legend-swatch sw-write"></span>WRITE 覆盖写</span>
-          <span class="legend-item"><span class="legend-swatch sw-rmw"></span>R/W 读-改-写</span>
-          <span class="legend-item"><span class="legend-swatch sw-local"></span>L 本地</span>
-          ${sc.steps.some(st => st.behavior === 'accumulate') ? '<span class="legend-item">★ A* = 全部 N 份 op 结果</span>' : ''}
-        </div>
-      </div>
-      <div class="topology-wrap">
-        <div class="topology-caption">当前步 · 逻辑通信图（随算法变化）</div>
-        ${svg}
-      </div>
-      <div class="rank-grid n${sc.N}">${cards}</div>
-      <div class="transfer-panel">
-        <div class="transfer-head">
-          <h4>${allSync ? '本步同步 · 无数据搬运' : `本步传输 · ${step.transfers.length} 项`}</h4>
-          <span class="count">${allSync ? '同步信号' : nNet > 1 ? `${nNet} 条网络并行${nLocal ? ` + ${nLocal} 本地` : ''}` : nNet === 1 ? `1 条网络${nLocal ? ` + ${nLocal} 本地` : ''}` : `${nLocal} 条本地`}</span>
-        </div>
-        ${parallelNote}
-        <div class="transfer-grid">${transferCards}</div>
-      </div>
-    `;
+      <div class="stage-top"><div class="stage-title"><span class="live-dot"></span>
+        第 ${app.step + 1} / ${sc.steps.length} 步 · ${esc(step.phaseLabel)}</div>${legend}</div>
+      <div class="step-focus">${esc(basic ? explainStep(sc, step) : step.title)}</div>
+      <div class="topology-wrap">${renderTopologySvg(sc, step, marks)}</div>
+      ${basic ? '' : tracePanel(sc, step)}
+      ${showCards ? `<div class="rank-grid n${sc.N}">${range(sc.N).map(r => renderRankCard(r, sc, step, marks)).join('')}</div>` : resultStrip(sc, step)}`;
+    const selector = $('#selTransfer');
+    if (selector) selector.addEventListener('change', () => {
+      stopPlay();
+      app.transfer = Number(selector.value);
+      $('#trace').innerHTML = traceHtml(sc, step, app.transfer);
+      highlightTransfer(step);
+    });
   }
 
   // ---------- inspector ----------
-  function flowSentence(t) {
-    if (t.kind === 'sync') return '无数据读写，仅同步信号';
-    if (t.kind === 'send') return `R${t.from} READ ${t.readCode} → 网络在途 → R${t.to}（尚未写）`;
-    if (t.kind === 'recv') return `R${t.from}（来自网络）→ R${t.to} WRITE ${t.writeCode}`;
-    if (t.kind === 'local') return `R${t.from} READ ${t.readCode} → 本地 → R${t.to} WRITE ${t.writeCode}`;
-    if (t.kind === 'accumulate') return `R${t.from} READ ${t.readCode} → 网络 → R${t.to} ACCUMULATE ${t.writeCode}`;
-    return `R${t.from} READ ${t.readCode} → 网络 → R${t.to} WRITE ${t.writeCode}`;
+  function reviewNote(sc) {
+    const n = sc.N, size = n - 1;
+    switch (sc.key) {
+      case 'allreduce':
+        return `同样是 ${n} 张卡，Ring 先用 ${size} 轮归约分片，再用 ${size} 轮补齐结果。递归倍增用 ${Math.log2(n)} 轮，每轮都交换整组数据。切换算法，对比每轮发送量和最终结果。轮次不能直接换算为耗时。`;
+      case 'allgather':
+        return `本例 Ring 转发 ${size} 轮，每轮一块。递归倍增交换 ${Math.log2(n)} 轮，每轮发送的块数翻倍。两条路径最后都要按来源顺序放好 ${n} 块。`;
+      case 'broadcast':
+        return `从 R${sc.ctx.root} 出发，树形可以同时向多个子节点复制，链式逐卡转发。两种路径都要让另外 ${size} 张卡各收到一次 X。`;
+      case 'scatter':
+      case 'gather':
+        return `切换 Tree 和 Direct，观察哪些块需要中途暂存。核对最终结果时，按${sc.key === 'gather' ? '来源' : '目的'}卡号找位置，根节点 R${sc.ctx.root} 的那片无需跨卡传送。`;
+      case 'reduce':
+        return `换用链式归约，看看最后把数据交给 R${sc.ctx.root} 的是哪张卡。中间节点可以合并多份贡献，最终只有根节点交付结果。`;
+      case 'reducescatter':
+      case 'reducescatterv':
+        return `核对 R0 的 A 段。第 ${size} 轮结束时，它应当包含 ${n} 张卡对 A 的全部贡献。若此时再让所有卡收齐每一段，就得到完整的 AllReduce 结果。`;
+      case 'allgatherv':
+        return `展开下方布局表。最后一片的起点 ${sc.displs.at(-1)} 加长度 ${sc.counts.at(-1)}，应当等于每张卡的输出长度 ${sc.total}。`;
+      case 'alltoall':
+        return `从 R0 的角度看，自己的块已经在本地。其余 ${size} 张卡各给它一块，最终共有 ${n} 块。每一块的来源和目的都可核对。`;
+      case 'alltoallv':
+      case 'alltoallvc':
+        return `展开本例的布局表，横向读出 R0 发给各卡的数量，纵向核对各卡发给 R0 的数量。对角线是本地块，计算跨卡传输量时要扣掉它。`;
+      case 'alltoallw':
+        return '对照每条记录的元素个数和类型大小计算载荷字节数。发送区还预留了块间空隙，这些空隙不会随数据传输。';
+      case 'sendrecv':
+        return `核对发送端 R${sc.ctx.p2pSrc} 和接收端 R${sc.ctx.p2pDst} 的消息标识。发送区仍为 M，接收完成后目标区也应为 M。`;
+      case 'batchsendrecv':
+        return `按发送方与接收方逐对匹配。${n / 2} 对卡各有两个方向，合计 ${n} 条消息。比较两步账本，检查每次发送是否都有对应的接收。`;
+      case 'barrier':
+        return '依次核对“还差一张卡”“已经到齐”“允许继续”。零字节指用户数据，等待和同步本身仍需要时间。';
+    }
+  }
+
+  function roundSummary(sc, step) {
+    if (step.behavior === 'sync') return '同步只记录到达和放行，不计入数据传输。';
+    if (step.behavior === 'send' || step.behavior === 'recv') {
+      return `本例共 ${step.transfers.length} 条消息。发送和接收分别展示同一批消息的两端，每条消息只传输一次。`;
+    }
+    const remote = step.transfers.filter(t => !t.local).length;
+    const local = step.transfers.length - remote;
+    return `本步有 ${remote} 项跨卡传输和 ${local} 项本地复制。账本每行记录一次操作，一行可以包含多个数据块。`;
   }
 
   function kindSub(t) {
-    if (t.kind === 'accumulate') return '读旧值 + op + 写回（RMW）';
+    if (t.kind === 'accumulate') return '读旧值、归约、写回（RMW）';
     if (t.kind === 'local') return '本 rank 内拷贝';
     if (t.kind === 'send') return '发送端只读，数据在途';
     if (t.kind === 'recv') return '接收端覆盖写';
@@ -5275,21 +5144,22 @@
   }
 
   function renderInspector() {
-    const sc = app.scenario;
-    const def = sc.def;
-    const step = sc.steps[app.step];
-    const beh = BEHAVIOR[step.behavior] || BEHAVIOR.copy;
-    const ctx = sc.ctx;
-    const algoName = (ALGO[app.primitive].find(o => o.id === app.algo) || {}).name || app.algo;
-    const ctxBits = [`N=${sc.N}`];
-    if (def.hasRoot) ctxBits.push(`root=R${ctx.root}`);
-    if (def.hasOp) ctxBits.push(`op=${OP_NAMES[ctx.op]}`);
-    if (def.hasP2P) ctxBits.push(`src=R${ctx.p2pSrc}`, `dst=R${ctx.p2pDst}`);
-    if (ALGO[app.primitive].length > 1) ctxBits.push(`算法=${algoName}`);
-    const reqText = def.req({ ...ctx, N: sc.N, root: ctx.root, op: ctx.op, p2pSrc: ctx.p2pSrc, p2pDst: ctx.p2pDst });
-    const hasData = step.transfers.some(t => t.kind !== 'sync');
-    const flow = step.transfers.slice(0, 2).map(flowSentence).join('；') + (step.transfers.length > 2 ? `；… 共 ${step.transfers.length} 条` : '');
-    const rowsHtml = step.transfers.map(t => {
+    const sc = app.scenario, step = sc.steps[app.step];
+    const inspector = $('#inspector');
+    if (app.detail === 'basic') { inspector.innerHTML = ''; return; }
+    const beh = BEHAVIOR[step.behavior];
+    const guide = `<div class="panel step-panel">
+      <div class="panel-kicker">${esc(sc.def.name)} · ${esc(step.phaseLabel)}</div>
+      <h3>${app.detail === 'mid' ? '这一步为什么这样做？' : '核对本步操作'}</h3>
+      <p class="step-desc">${esc(step.desc)}</p>
+      <div class="behavior-bar"><span class="tag ${tagForKind(step.behavior).cls}">${esc(beh.label)}</span>
+        <span class="behavior-note">${esc(beh.note)}</span></div>`;
+    if (app.detail === 'mid') {
+      inspector.innerHTML = guide + '</div>';
+      return;
+    }
+    const hasData = step.behavior !== 'sync';
+    const rowsHtml = step.transfers.filter(t => t.kind !== 'sync').map(t => {
       const tag = tagForKind(t.kind);
       const dir = t.from == null
         ? '<span style="color:var(--muted)">—</span>'
@@ -5311,90 +5181,33 @@
       </tr>`;
     }).join('');
 
-    $('#inspector').innerHTML = `
-      <div class="inspector-grid">
-        <div class="panel step-panel">
-          <div class="panel-kicker">STEP ${app.step + 1} / ${sc.steps.length} <span class="phase">${esc(step.phaseLabel)}</span></div>
-          <h3>${esc(step.title)}</h3>
-          <p class="step-desc">${esc(step.desc)}</p>
-          <div class="detail-basic-hint">这一步的<b>读写细节、写需求模板、传输卡和账本</b>已收起。点上方「② 进阶」或「③ 完整」可以逐级展开更多信息。</div>
-          <div class="behavior-bar">
-            <span class="tag ${beh.short === 'accumulate' ? 'accumulate' : beh.short === 'local' ? 'local' : beh.short === 'send' ? 'read' : beh.short === 'recv' ? 'write' : beh.short === 'sync' ? 'sync' : 'copy'}">数据行为：${esc(beh.label)}</span>
-            <span class="behavior-note">${esc(beh.note)}</span>
-          </div>
-          <div class="layout-note detail-mid" style="margin:0 0 8px"><b>本步数据流：</b>${esc(flow)}</div>
-          <div class="layout-note detail-full" style="margin:0 0 8px"><b>账本标签：</b><code>READ</code> 读本 rank 内存 · <code>WRITE</code> 覆盖写本 rank 内存 · <code>ACCUMULATE</code> 读旧值 + op + 写回 · <code>LOCAL</code> 本 rank 内拷贝。账本描述内存访问与语义，不是字节统计。</div>
-          ${hasData ? `<div class="ledger-wrap detail-full"><table class="ledger">
-            <thead><tr><th>方向</th><th>读（发送端）</th><th>传输 / 载荷</th><th>写（接收端）</th><th>行为</th></tr></thead>
-            <tbody>${rowsHtml}</tbody>
-          </table></div>` : `<div class="ledger-wrap detail-full"><div class="ledger-empty"><b>本步没有数据读写。</b><br>Barrier 只同步到达状态：没有 payload，也没有 READ / WRITE。</div></div>`}
-        </div>
-        <aside class="side-stack">
-          <div class="panel req-panel">
-            <h3><span class="ico">✎</span>写需求时这样说</h3>
-            <div class="layout-note" style="margin:0 0 7px"><b>当前配置：</b>${esc(ctxBits.join(' · '))}</div>
-            <p class="req-text" id="reqText">${esc(reqText)}</p>
-            <div class="req-actions">
-              <button class="btn soft" id="copyReq" type="button">复制模板</button>
-              <span class="copy-feedback" id="copyFeedback"></span>
-            </div>
-            <div class="inplace-note"><b>原地复用（in-place）：</b>${def.inplace}</div>
-            <details class="layout-details" style="margin-top:10px">
-              <summary>写需求自检清单（点开）</summary>
-              <div class="layout-body">
-                <ul style="margin:0;padding-left:16px;font-size:11.5px;line-height:1.85;color:var(--ink-2)">
-                  <li><b>通信域：</b>comm、N（world size）、rank 与物理卡映射。</li>
-                  <li><b>角色与计算：</b>root 是谁、reduce op、count / dtype、是否允许变长。</li>
-                  <li><b>布局：</b>sendbuf / recvbuf 大小、counts / displs 的单位（元素还是字节）、对角线 / 空洞。</li>
-                  <li><b>in-place：</b>是否允许 sendbuf / recvbuf 同址；谁负责保护未读数据。</li>
-                  <li><b>确定性与顺序：</b>浮点累加顺序、是否需要可复现；P2P 的匹配键与顺序。</li>
-                  <li><b>工程约束：</b>HCCL_BUFFSIZE、产品支持矩阵、并发 / 线程约束、错误码。</li>
-                  <li><b>完成语义：</b>ACL stream 同步 / 依赖；buffer 生命周期覆盖到哪一刻。</li>
-                  <li><b>验收标准：</b>结束时 rank i 的 recvbuf[...] 应等于什么（写具体切片 / 表达式）。</li>
-                </ul>
-              </div>
-            </details>
-            <div class="scenario-list">${def.scenarios.map(s => `<span class="scenario-chip">${esc(s)}</span>`).join('')}</div>
-          </div>
-          <div class="panel pitfall-panel detail-full">
-            <h3><span class="ico">!</span>别踩坑</h3>
-            <ul class="pitfall-list">${def.pitfalls.map(p => `<li>${p}</li>`).join('')}</ul>
-          </div>
-        </aside>
-      </div>
-    `;
-    const copyBtn = document.getElementById('copyReq');
-    if (copyBtn) copyBtn.addEventListener('click', () => copyText(reqText));
-  }
-
-  function copyText(text) {
-    const done = () => {
-      const fb = document.getElementById('copyFeedback');
-      if (fb) { fb.textContent = '已复制 ✓'; setTimeout(() => { if (fb) fb.textContent = ''; }, 1600); }
-      toast('已复制到剪贴板');
-    };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
-    } else {
-      fallbackCopy(text, done);
-    }
-  }
-  function fallbackCopy(text, done) {
-    const ta = document.createElement('textarea');
-    ta.value = text;
-    ta.style.position = 'fixed';
-    ta.style.left = '-9999px';
-    document.body.appendChild(ta);
-    ta.select();
-    try { document.execCommand('copy'); done(); } catch (e) { toast('复制失败，请手动选择文本'); }
-    document.body.removeChild(ta);
+    const summary = sc.summary.map((s, i) =>
+      `<span class="meta-chip ${['blue', 'purple', 'green', 'amber'][i % 4]}"><span class="k">${esc(s.k)}</span> ${esc(s.v)}</span>`
+    ).join('');
+    inspector.innerHTML = `${guide}
+      <p class="round-note">${esc(roundSummary(sc, step))}</p>
+      ${hasData ? `<div class="ledger-wrap"><table class="ledger" aria-label="本步全部读写">
+        <thead><tr><th>方向</th><th>读（发送端）</th><th>传输 / 载荷</th><th>写（接收端）</th><th>行为</th></tr></thead>
+        <tbody>${rowsHtml}</tbody>
+      </table></div>` : ''}
+      <p class="round-note"><b>回看全程</b>　${esc(sc.def.name)} · ${sc.N} 张卡 · ${sc.steps.length} 个演示步骤</p>
+      <div class="sem-meta">${summary}</div>
+      ${sc.summary.some(x => /\bS\b|\dS\b/.test(x.v)) ? `<div class="layout-note">${esc(sNote(sc))}</div>` : ''}
+      <div class="layout-note">本页按逻辑步骤计数。实际耗时还取决于消息大小、链路和并行方式。</div>
+    </div>`;
   }
 
   // ---------- step navigation ----------
-  function renderStep() {
-    renderTimeline();
+  function renderFrame() {
     renderStage();
     renderInspector();
+    if (app.detail !== 'basic') highlightTransfer(app.scenario.steps[app.step]);
+  }
+
+  function renderStep() {
+    app.transfer = 0;
+    renderTimeline();
+    renderFrame();
     updateControlsState();
     announceStep();
   }
@@ -5478,10 +5291,10 @@
     { primitive: 'reduce', name: 'Reduce', api: 'HcclReduce', start: 'rank r: [A_r|B_r|C_r|D_r]', end: 'root: [A*|B*|C*|D*]', op: 'reduce', opLabel: '归约 · op 合并', who: '仅 root，1 份', use: 'root 汇总 loss / 梯度' },
     { primitive: 'allreduce', name: 'AllReduce', api: 'HcclAllReduce', start: 'rank r: 全长输入', end: '全员: 全长归约结果', op: 'reduce', opLabel: '归约 · 全员同结果', who: '全员，结果一致', use: 'DDP 梯度同步、数据并行' },
     { primitive: 'allgather', name: 'AllGather', api: 'HcclAllGather', start: 'rank r: [A_r]', end: '全员: [A|B|C|D]', op: 'copy', opLabel: '复制 · 拼成全量', who: '全员，各 1 份全量', use: 'TP 前向、FSDP 展开参数' },
-    { primitive: 'reducescatter', name: 'ReduceScatter', api: 'HcclReduceScatter', start: 'rank r: 全长输入', end: 'rank r: [段 r 全和]', op: 'reduce', opLabel: '归约 · 各拿一段', who: '每 rank 1 段（共 S/N）', use: 'FSDP 梯度、TP/SP 反向' },
+    { primitive: 'reducescatter', name: 'ReduceScatter', api: 'HcclReduceScatter', start: 'rank r: 全长输入', end: 'rank r: [段 r 归约结果]', op: 'reduce', opLabel: '归约 · 各拿一段', who: '每 rank 1 段（共 S/N）', use: 'FSDP 梯度、TP/SP 反向' },
     { primitive: 'alltoall', name: 'AlltoAll', api: 'HcclAlltoAll', start: 'rank r: [→0|→1|→2|→3]', end: 'rank r: [←0|←1|←2|←3]', op: 'redist', opLabel: '重排 · 定向搬运', who: '每 rank 专属 N 块，总量守恒', use: 'MoE、TP↔SP 布局转置' },
     { primitive: 'allgatherv', name: 'AllGatherV', api: 'HcclAllGatherV', start: 'rank r: 变长 c_r', end: '全员: 变长拼接 S', op: 'copy', opLabel: '变长复制拼装', who: '全员，各 1 份，总长 S', use: '变长序列 / 样本收集', var: true },
-    { primitive: 'reducescatterv', name: 'ReduceScatterV', api: 'HcclReduceScatterV', start: 'rank r: 变长段输入', end: 'rank r: [段 r 全和]', op: 'reduce', opLabel: '变长归约分片', who: '每 rank 1 段，长度 counts[r]', use: '变长参数 / 专家梯度', var: true },
+    { primitive: 'reducescatterv', name: 'ReduceScatterV', api: 'HcclReduceScatterV', start: 'rank r: 变长段输入', end: 'rank r: [段 r 归约结果]', op: 'reduce', opLabel: '变长归约分片', who: '每 rank 1 段，长度 counts[r]', use: '变长参数 / 专家梯度', var: true },
     { primitive: 'alltoallv', name: 'AlltoAllV', api: 'HcclAlltoAllV', start: 'rank r: 变长按目的切块', end: 'rank r: 变长按来源接收', op: 'redist', opLabel: '变长定向重排', who: '每 rank 按 counts 收，全局守恒', use: 'MoE dispatch / combine', var: true },
     { primitive: 'alltoallvc', name: 'AlltoAllVC', api: 'HcclAlltoAllVC', start: 'rank r: 变长发送', end: 'rank r: 变长接收', op: 'redist', opLabel: '变长定向重排（矩阵参数）', who: '同 AlltoAllV；sendCountMatrix 全局给', use: 'MoE / 全局计数矩阵场景', var: true },
     { primitive: 'alltoallw', name: 'AlltoAllW', api: 'MPI_Alltoallw（HCCL 无）', start: '每 peer 独立 count/type/offset', end: '按来源拼装，类型签名匹配', op: 'redist', opLabel: '任意布局重排（MPI）', who: '每 rank 按 recv 布局收，总量守恒', use: 'MPI 异构类型 / 非连续布局', var: true },
@@ -5577,7 +5390,7 @@
       q: 'Ring AllReduce 的 <b>AllGather 阶段</b>，接收方对 recvbuf 中的目标槽位做什么？',
       opts: ['覆盖写（COPY）', '读旧值再累加（RMW）', '只读不写', '清空为 0'],
       answer: 0,
-      exp: 'AG 阶段只是传阅已经归约好的完整块，接收方直接覆盖写入 recvbuf 对应槽位；RS 阶段才是读-改-写累加。',
+      exp: 'AG 阶段只是传阅已经归约好的完整块，接收方直接覆盖写入 recvbuf 对应槽位；RS 阶段才需要读取旧值参与归约。',
       jump: 'allreduce'
     },
     {
@@ -5682,20 +5495,21 @@
   }
   function setDetail(level) {
     if (!DETAIL_INFO[level] || app.detail === level) return;
+    stopPlay();
     app.detail = level;
     applyDetail();
-    // 从完整/进阶收起到更简层级时，内容变短可能把粘性层级条顶出视口；
-    // 此时把当前步说明带回视口，保证层级条和当前步骤仍然可见。
+    renderFrame();
+    // 收起长内容后，把当前步骤带回视口。
     const bar = document.getElementById('detailBar');
     if (bar) {
       const stickyTop = window.matchMedia && window.matchMedia('(max-width: 760px)').matches ? 60 : 74;
       if (bar.getBoundingClientRect().top < stickyTop - 2) {
-        const target = document.getElementById('inspector') || document.getElementById('lab');
+        const target = document.getElementById('stage');
         if (target) target.scrollIntoView({ block: 'start' });
       }
     }
     const status = document.getElementById('srStatus');
-    if (status) status.textContent = `已切换到${DETAIL_INFO[level].label}层级`;
+    if (status) status.textContent = `已切换到${DETAIL_INFO[level].label}阶段，保留在第 ${app.step + 1} 步`;
   }
 
   // ---------- render all ----------
@@ -5705,8 +5519,7 @@
     renderSemantic();
     renderControls();
     renderTimeline();
-    renderStage();
-    renderInspector();
+    renderFrame();
     announceStep();
   }
   function refocus(id) {
@@ -5811,26 +5624,10 @@
     else if (e.key === 'r' || e.key === 'R') { e.preventDefault(); resetPlay(); }
   });
 
-  // hover transfer card -> highlight rank cards
-  document.addEventListener('mouseover', e => {
-    const card = e.target.closest('.xfer-card');
-    if (!card) return;
-    const from = card.dataset.from, to = card.dataset.to;
-    $$('.rank-card').forEach(rc => {
-      const r = rc.dataset.rank;
-      if (r === from || r === to) rc.classList.add('is-hover');
-    });
-  });
-  document.addEventListener('mouseout', e => {
-    const card = e.target.closest('.xfer-card');
-    if (!card) return;
-    $$('.rank-card.is-hover').forEach(rc => rc.classList.remove('is-hover'));
-  });
-
   // ---------- init ----------
   function init() {
     const h = (location.hash || '').replace('#', '');
-    if (PRIMITIVES[h]) app.primitive = h;
+    if (Object.hasOwn(PRIMITIVES, h)) app.primitive = h;
     app.algo = ALGO[app.primitive][0].id;
     applyDetail();
     renderAll();

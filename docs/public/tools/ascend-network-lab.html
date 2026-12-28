@@ -1,0 +1,1313 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>昇腾组网实验室 · HCCL / HCOMM</title>
+<style>
+:root{--ink:#19263e;--sub:#61718a;--hint:#576984;--faint:#8490a5;--blue:#2d5be2;--edge:#dfe5ef;--line:#e9edf4;--soft:#eff4ff;--canvas:#f4f7fb;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--canvas);color:var(--ink);font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;background:none;border-radius:7px;white-space:nowrap;padding:0;transition:background .14s,color .14s}
+button:disabled{cursor:default;opacity:.38}
+button:focus-visible,select:focus-visible,[tabindex]:focus-visible,summary:focus-visible{outline:3px solid #86aeff;outline-offset:2px}
+button:not(:disabled):hover{color:var(--blue);background:#f0f5ff}
+h1,h2,h3,p{margin:0}
+strong,h2,h3{font-weight:620}
+.ico{width:18px;height:18px;display:block;flex:none;pointer-events:none}
+header{background:white;border-bottom:1px solid var(--edge)}
+.wrap{width:95%;max-width:1580px;margin:auto}
+.mast,.brand,.actions,.bar,.row,.scale,.config-top,.label,.legends,.demo,.track,.read-top,.badge,.mode,.info-title{display:flex;align-items:center}
+.mast,.config-top,.bar,.read-top,.label{justify-content:space-between}
+.mast{height:70px}
+.brand{gap:12px}
+h1{font-size:21px;font-weight:670;letter-spacing:.035em}
+.logo{width:36px;height:38px}
+.brand span{font:550 13px var(--mono);letter-spacing:.04em;color:var(--sub);padding:4px 0 4px 19px;border-left:1px solid #d6deeb;margin-left:5px}
+.actions{gap:15px}
+.btn{height:37px;padding:0 13px;font-size:14px;font-weight:510;color:#43516a}
+.primary,.play{color:white;background:var(--blue);box-shadow:0 2px 3px #194ec21a}
+.primary{padding:0 16px}
+button.primary:hover,button.play:hover{background:#214ecb!important;color:white!important}
+main{padding:24px 0 36px}
+.grid{display:grid;grid-template-columns:clamp(286px,22vw,333px) minmax(0,1fr);gap:20px}
+.panel{background:#fff;border:1px solid var(--edge);border-radius:15px;box-shadow:0 2px 5px #21447b05,0 5px 15px #21447b03;min-width:0}
+.config{padding:0 21px 6px;display:flex;flex-direction:column}
+.config-top{min-height:65px;border-bottom:1px solid var(--line)}
+h2{font-size:17px;letter-spacing:.012em}
+.reset{font-size:13px;font-weight:480;color:var(--sub);gap:5px;padding:5px 6px;margin-right:-5px}
+.reset .ico{width:15px}
+.form{flex:1;display:flex;flex-direction:column;justify-content:space-evenly}
+.field{padding:14px 0;display:grid;grid-template-columns:minmax(0,1fr);gap:7px}
+.field+.field{border-top:1px solid var(--line)}
+.label label{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:610}
+.num{display:inline-grid;place-items:center;width:26px;height:22px;border-radius:6px;background:#eaf0ff;color:#345fd6;font:600 12px var(--mono)}
+.info{color:#8594ab;width:24px;height:22px;margin-right:-4px}
+.info .ico{width:16px;height:16px}
+select{width:100%;min-width:0;appearance:none;-webkit-appearance:none;border:1px solid #d6dfeb;border-radius:8px;padding:0 30px 0 12px;height:39px;font-size:14px;font-weight:500;line-height:normal;background:#fff url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%23556987' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 11px center;text-overflow:ellipsis;transition:border-color .12s}
+select:hover{border-color:#8eaaf1}
+select:focus{border-color:var(--blue)}
+.help{color:var(--hint);font-size:12.5px;line-height:1.5;min-height:19px}
+.work{display:flex;flex-direction:column;overflow:hidden}
+.bar{min-height:66px;border-bottom:1px solid var(--line);gap:10px;padding:12px 23px}
+.row{gap:12px;flex-wrap:wrap}
+.row h2{font-size:19px;font-weight:640;white-space:nowrap}
+.badge{padding:3px 9px;border-radius:6px;background:#e7f7f1;color:#08775b;font-size:12px;font-weight:540;white-space:nowrap}
+.badge.warn{color:#985c0b;background:#fff3dc}
+.summary{font-size:13.5px;color:#50617a;border-left:1px solid var(--edge);padding-left:15px;margin-left:3px}
+.scale{color:#52607a;flex:none;gap:2px}
+.scale button,.close{width:31px;height:31px}
+.scale .ico{width:17px}
+.scale #fit{width:50px;font:520 13px var(--mono)}
+.split{width:1px;height:18px;background:var(--edge);margin:0 8px}
+.stage{position:relative;display:flex;flex:1;flex-direction:column;isolation:isolate;background:radial-gradient(#dce3ed .9px,transparent 1px) center center/19px 19px,#fbfcff}
+#viewport{position:relative;overflow:hidden;flex:1;min-height:clamp(390px,32.5vw,537px)}
+#chart{position:absolute;inset:0;display:block;width:100%;height:100%;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+#viewport.drag{cursor:grab;touch-action:none}
+#viewport.dragging{cursor:grabbing}
+#chart [data-node],#chart [data-level]{cursor:pointer;outline:none}
+#chart [data-node]:focus-visible .chip,#chart [data-node]:hover .chip{stroke:#123dbb;stroke-width:3}
+#chart [data-level]:focus-visible .switch,#chart [data-level]:hover .switch{stroke:#243c65;stroke-width:2}
+#chart .active{stroke-dasharray:7 8;animation:flow 1s infinite linear}
+@keyframes flow{to{stroke-dashoffset:-30}}
+.legends{padding:0 20px 17px;gap:6px 14px;flex-wrap:wrap;justify-content:center}
+.key{display:inline-flex;align-items:center;gap:7px;color:#455670;font-size:13px;font-weight:460;padding:4px 8px;line-height:20px;box-shadow:0 0 0 1px transparent;background:#fbfcfff2}
+.key[aria-pressed=true]{color:var(--c);box-shadow:inset 0 0 0 1px var(--c);background:white}
+.swatch{display:block;background:var(--c);height:2px;position:relative;width:23px;border-radius:9px}
+.swatch:before,.swatch:after{content:"";width:6px;height:6px;border-radius:50%;background:var(--c);position:absolute;left:0;top:-2px}
+.swatch:after{left:auto;right:0}
+.key b{color:var(--c);font:600 13px var(--mono)}
+.key em{font-style:normal;color:#8291a8}
+#tip{color:#415371;margin-top:5px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;line-height:1.65}
+#tip .close{color:var(--blue);width:28px;height:28px;background:#edf3ff}
+#tip b{color:var(--blue);font-weight:630}
+.close{color:var(--sub);flex:none}
+.demo{border-top:1px solid var(--edge);gap:16px;padding:19px 24px;min-height:106px}
+.play{height:44px;width:44px;border-radius:50%;flex:none}
+.play .ico{width:21px;height:21px}
+.demo-content{min-width:0;flex:1}
+.track{gap:8px;flex-wrap:wrap}
+.track strong{font-size:15px;margin-right:6px}
+.track .ico{width:16px;height:16px;color:var(--faint)}
+.step{padding:4px 10px;font-size:13px;font-weight:550;gap:7px;background:var(--bg);color:var(--c);border-radius:6px}
+.step[aria-pressed=true]{box-shadow:inset 0 0 0 1.5px var(--c)}
+.track .step:hover{color:var(--c);background:var(--bg);box-shadow:inset 0 0 0 1px var(--c)}
+.step b{font:650 12px var(--mono)}
+#message{color:#52627c;font-size:13.5px;line-height:1.65;margin-top:7px}
+#end{color:var(--blue);font-size:13px;padding:5px}
+.work.wide{position:fixed;inset:10px;z-index:9;box-shadow:0 0 0 20px #edf1f7}
+.wide #viewport{min-height:0}
+body:has(.wide),body:has(dialog[open]){overflow:hidden}
+.read{margin-top:20px;padding:0 24px 21px}
+.read-top{height:62px;gap:12px}
+.read-top button{font-size:13px;color:#536886;gap:6px;padding:6px 0}
+.read-top button .ico{width:16px}
+.explain{display:grid;grid-template-columns:1fr 1fr 1.17fr;border-top:1px solid var(--line);padding-top:18px}
+.explain article{padding:0 22px;min-width:0}
+.explain article:first-child{padding-left:0}
+.explain article+article{border-left:1px solid var(--line)}
+.explain article:last-child{padding-right:0}
+h3{font-size:15px}
+.explain p,dialog p{font-size:13.5px;color:#51627b;line-height:1.8;margin-top:6px;overflow-wrap:anywhere}
+.explain h3{font-size:14px}
+code{font:500 13px/1.65 var(--mono);overflow-wrap:anywhere}
+.explain code{color:#264dba}
+.notice{color:#776038;background:#fff8ec;border:1px solid #f0dfbb;border-radius:8px;margin-top:15px;padding:8px 13px;font-size:13px}
+dialog{border:0;width:min(580px,92vw);background:white;color:var(--ink);border-radius:16px;padding:0;box-shadow:0 20px 90px #12254f38;max-height:84vh;overscroll-behavior:contain}
+dialog::backdrop{background:#18274555;backdrop-filter:blur(3px)}
+.info-title{justify-content:space-between;position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);padding:18px 22px 16px 26px}
+#content{padding:20px 26px 26px}
+#content h3:not(:first-child){margin-top:16px}
+dialog code{background:#f0f4fb;padding:2px 4px;border-radius:4px}
+dialog p+code{display:block;margin-top:6px}
+
+@media(min-width:1500px) and (min-height:920px){.field{padding:17px 0}.demo{min-height:112px}.config{padding-left:24px;padding-right:24px}}
+@media(max-height:830px) and (min-width:961px){.mast{height:60px}main{padding-top:16px}.config-top,.bar{min-height:57px}.field{gap:6px;padding:11px 0}select{height:36px}#viewport{min-height:clamp(360px,50vh,440px)}.demo{min-height:93px;padding:14px 21px}.legends{padding-bottom:12px}.read{margin-top:16px}}
+@media(max-width:1190px){.grid{grid-template-columns:268px minmax(0,1fr);gap:16px}.config{padding:0 16px 5px}.bar,.demo{padding-left:16px;padding-right:16px}.row{gap:7px}.summary{padding-left:10px;font-size:13px}.legends{gap:4px 8px}.key{font-size:12px}.demo{gap:12px}.wrap{width:96%}.help{font-size:12px}}
+@media(max-width:960px){.grid{grid-template-columns:1fr;gap:15px}.form{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.field{grid-column:span 2;min-width:0;display:flex;flex-direction:column;padding:0;gap:5px}.field:nth-child(n+4){grid-column:span 3}.field+.field{border:0}.config{padding-bottom:16px}.config-top{border:0;min-height:53px}.mast{height:60px}.help{font-size:12px}main{padding-top:15px}.bar{min-height:58px}.read{margin-top:15px}.explain{grid-template-columns:1fr;gap:14px}.explain article{padding:0;border:0!important}.demo{min-height:90px}.summary{padding-left:12px}.wrap{width:95%}#viewport{min-height:clamp(350px,49vw,445px)}}
+@media(max-width:680px){.brand span,.actions .btn:not(.primary) span,.field .help{display:none}.mast{height:56px}.brand{gap:6px}.logo{width:28px}h1{font-size:17px}.actions{gap:4px}.actions .btn{font-size:12px;height:33px;padding:0 9px;gap:5px}.grid{gap:12px}main{padding-top:12px}.config{padding:0 13px 13px}.config-top{min-height:46px}h2{font-size:16px}.form{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.form .field{grid-column:span 1}.field:last-child{grid-column:span 2}.label label{font-size:13px;gap:6px}.num{font-size:11px;width:21px;height:19px}select{font-size:13px;height:35px;padding-left:8px;padding-right:21px;background-position:right 5px center}.row{gap:3px 6px}.row h2{font-size:16px}.badge{font-size:11px;padding:2px 5px}.summary{display:block;width:100%;font-size:11.5px;padding:0;margin:0;border:0}.bar{padding:10px 12px;gap:3px}.scale{gap:0}.scale button{width:24px}.scale #fit{width:40px;font-size:12px}.scale .split{margin:0 4px}.legends{padding:0 5px 9px;gap:5px}.key{padding:4px;font-size:11px;gap:4px}.key b{font-size:11px}.swatch{width:14px}.demo{padding:15px 12px;gap:11px;align-items:flex-start}.play{width:35px;height:35px}.play .ico{width:17px}.track{gap:5px}.track strong{font-size:13px;margin:0}.step{font-size:11.5px;padding:4px 5px;gap:4px}.step b{font-size:11px}.track .ico{width:12px}#message{font-size:12.5px}#viewport{min-height:var(--vh,410px)}.read{padding:0 16px 15px}.read-top{height:54px}#tip{font-size:12px;gap:4px}.panel{border-radius:12px}.wide .summary{display:none}.wide #viewport{min-height:0}}
+.work.wide #viewport{min-height:0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.presets{display:flex;align-items:center;gap:15px;padding:13px 19px;margin-bottom:17px;border-radius:13px}
+.presets label{display:flex;gap:8px;align-items:center;font-size:15px;font-weight:620;white-space:nowrap}
+.presets label .ico{color:var(--blue)}
+.selector{display:flex;align-items:center;gap:6px}
+#preset{min-width:236px;width:clamp(236px,19vw,298px);height:36px;color:#214eaf;background-color:#f2f6ff;border-color:#cddcfa;font-weight:550}
+.selector button{width:29px;height:32px;color:#526889}
+.selector button .ico{width:16px}
+#prev .ico{transform:rotate(180deg)}
+#counter{color:#506482;font:12px var(--mono);white-space:nowrap}
+#lesson{flex:1;border-left:1px solid var(--edge);padding-left:16px;color:#50617d;font-size:13px;line-height:1.65}
+#coverage,#related{color:var(--blue);font-size:13px;padding:7px 10px;border:1px solid #cfdbf8}
+#coverage{margin-left:auto}
+select:disabled{color:#63728b;-webkit-text-fill-color:#63728b;opacity:1;background-color:#f5f7fc;border-color:#e2e8f2;background-image:none;cursor:default}
+dialog.catalog{width:min(650px,94vw)}
+.record{width:100%;padding:10px 9px;border-top:1px solid #e9edf3;text-align:left;gap:13px;border-radius:5px;white-space:normal}
+.record b{font-weight:560}
+.record span:first-child{flex:1}
+.record small{display:block;font-weight:400;font-size:12px;color:#637590;line-height:1.65;margin-top:2px}
+.record .ico{color:#7b8da9;width:16px}
+.status{font-size:12px;padding:3px 8px;border-radius:5px;color:#1757b9;background:#e9f1ff}
+.status.spec{background:#eff2f6;color:#53637c}
+.status.build{background:#e1f6f3;color:#0e7d69}
+.catalog h3{padding:6px 9px;background:#f6f8fc}
+.catalog p.overview{margin-top:0}
+@media(max-width:1100px){.presets{gap:9px 14px;flex-wrap:wrap;padding:12px 15px}#lesson{flex-basis:100%;order:4;border:0;padding:0}.selector{flex:1}.selector #preset{width:100%}}
+@media(max-width:680px){.presets{display:grid;grid-template-columns:1fr auto;gap:7px;padding:9px 12px;margin-bottom:12px}.presets label{font-size:14px}.selector,#lesson{grid-column:1/-1}.selector{grid-row:2;gap:2px}.selector #preset{min-width:0;flex:1;font-size:12px}.selector button{width:24px}#lesson{font-size:12px}#coverage{grid-column:2;grid-row:1;border:0;padding:3px 2px;font-size:12px}#counter{font-size:11px}.record{gap:5px;padding:9px 1px}.record .ico{display:none}.record b{font-size:13px}.status{font-size:11px}.catalog #content{padding:15px}.demo:has(#related:not([hidden])){flex-wrap:wrap}.demo:has(#related:not([hidden])) .demo-content{min-width:100%}}
+
+</style>
+</head>
+<body>
+<header>
+<div class="wrap mast">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 40 42" fill="none" aria-hidden="true">
+      <path d="m20 5 14 8v16l-14 8-14-8V13Z" fill="#eaf0ff" stroke="#315fe4" stroke-width="2.8" stroke-linejoin="round"/>
+      <path d="m6 13 14 8 14-8M20 21v16" stroke="#315fe4" stroke-width="2.8"/>
+      <path d="m20 21 14-8v16l-14 8Z" fill="#315fe4"/>
+      <g fill="#315fe4"><circle cx="20" cy="5" r="4"/><circle cx="6" cy="29" r="4"/><circle cx="34" cy="29" r="4"/></g>
+      <circle cx="20" cy="21" r="4.7" fill="#fff" stroke="#315fe4" stroke-width="2.8"/>
+    </svg>
+    <h1>昇腾组网实验室</h1><span>HCCL / HCOMM</span>
+  </div>
+  <div class="actions">
+    <button class="btn" id="guide" aria-label="读图指南"><i data-icon="book"></i><span>读图指南</span></button>
+    <button class="btn primary" id="save"><i data-icon="down"></i>导出 SVG</button>
+  </div>
+</div>
+</header>
+<main class="wrap">
+  <section class="panel presets" aria-label="典型组网预设">
+    <label for="preset"><i data-icon="scenes"></i>典型组网</label>
+    <div class="selector">
+      <select id="preset" aria-describedby="lesson"></select>
+      <button id="prev" title="上一组" aria-label="上一组"><i data-icon="arrow"></i></button>
+      <span id="counter"></span>
+      <button id="next" title="下一组" aria-label="下一组"><i data-icon="arrow"></i></button>
+    </div>
+    <p id="lesson" aria-live="polite"></p>
+    <button id="coverage" title="核对产品、组网与规格范围"><i data-icon="book"></i>机型覆盖 · 22 项</button>
+  </section>
+  <div class="grid">
+    <section class="panel config" aria-label="组网配置">
+      <div class="config-top"><h2>组网配置</h2><button class="reset" id="reset"><i data-icon="reset"></i>重置</button></div>
+      <div class="form" id="form"></div>
+    </section>
+    <section class="work panel" id="work" aria-label="组网拓扑与通信演示">
+      <div class="bar">
+        <div class="row" aria-live="polite"><h2 id="title"></h2><span class="badge" id="sym"></span><span class="summary" id="summary"></span></div>
+        <div class="scale" aria-label="视图控制">
+          <button id="minus" title="缩小" aria-label="缩小"><i data-icon="minus"></i></button>
+          <button id="fit" title="适应画布" aria-label="适应画布">100%</button>
+          <button id="plus" title="放大" aria-label="放大"><i data-icon="plus"></i></button>
+          <span class="split"></span>
+          <button id="wide" title="展开画布" aria-label="展开画布"><i data-icon="expand"></i></button>
+        </div>
+      </div>
+      <div class="stage">
+        <div id="viewport"><svg xmlns="http://www.w3.org/2000/svg" id="chart" role="group" aria-labelledby="charttitle chartdesc"></svg></div>
+        <div class="legends" id="legend" aria-label="点击图例聚焦网络层"></div>
+
+      </div>
+      <div class="demo">
+        <button id="play" class="play" title="播放通信过程" aria-label="播放通信过程"><i data-icon="play"></i></button>
+        <div class="demo-content"><div class="track" id="track"></div><p id="message" aria-live="polite"></p><div id="tip" aria-live="polite" hidden><span id="tiptext"></span><button class="close" id="clear" aria-label="取消聚焦"><i data-icon="x"></i></button></div></div>
+        <button id="related" hidden></button><button id="end" hidden>看全图</button>
+      </div>
+    </section>
+  </div>
+  <section class="panel read">
+    <div class="read-top"><h2>读懂这张图</h2><button id="ref"><i data-icon="code"></i>文档与源码</button></div>
+    <div class="explain" id="explain"></div>
+    <p class="notice" id="notice" hidden></p>
+  </section>
+</main>
+<dialog id="dialog" aria-labelledby="dialog-title"><div class="info-title"><h2 id="dialog-title"></h2><button class="close" id="dismiss" aria-label="关闭"><i data-icon="x"></i></button></div><div id="content"></div></dialog>
+
+<noscript>请在浏览器中启用 JavaScript 以生成组网图。</noscript>
+<script>
+'use strict';
+
+
+const $=id=>document.getElementById(id);
+const icons={
+ scenes:'<path d="m12 3 10 5-10 5L2 8l10-5ZM2 12l10 5 10-5M2 16l10 5 10-5"/>',
+ book:'<path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 0v14"/>',
+ down:'<path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/>',
+ reset:'<path d="M3.6 10a8.5 8.5 0 1 1 1.5 7M3.6 4.5V10h5.5"/>',
+ minus:'<path d="M5 12h14"/>',plus:'<path d="M5 12h14M12 5v14"/>',
+ expand:'<path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/>',
+ collapse:'<path d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5"/>',
+ play:'<path fill="currentColor" d="M7 4.8v14.4a.6.6 0 0 0 .96.52l11.7-7.2a.65.65 0 0 0 0-1.04L7.96 4.28A.6.6 0 0 0 7 4.8Z"/>',
+ pause:'<path d="M8.5 5v14m7-14v14" stroke-width="4"/>',
+ info:'<circle cx="12" cy="12" r="9.2"/><path d="M12 11v5.4m0-9v.2" stroke-width="2.1"/>',
+ code:'<path d="M7 7 2 12l5 5m10-10 5 5-5 5m-3-14-4 18"/>',
+ arrow:'<path d="M3 12h17m-6-6 6 6-6 6"/>',x:'<path d="m6 6 12 12M6 18 18 6"/>'
+};
+const icon=name=>`<svg class="ico" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none">${icons[name]}</svg>`;
+document.querySelectorAll('[data-icon]').forEach(el=>el.outerHTML=icon(el.dataset.icon));
+const sequence=(n,fn=i=>i)=>Array.from({length:n},(_,i)=>fn(i));
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const unique=a=>Array.from(new Set(a));
+const list=a=>`{${a.join(', ')}}`;
+const palette=[
+ {line:'#4b7eed',text:'#2858c9',bg:'#eaf1ff',border:'#b9cffb'},
+ {line:'#12a88e',text:'#087d6a',bg:'#e1f7ef',border:'#86d6c6'},
+ {line:'#8a68df',text:'#6b44bf',bg:'#f1ebff',border:'#cfbdf5'},
+ {line:'#e29b32',text:'#a26010',bg:'#fff2d9',border:'#f2c577'}
+];
+const fields=[['box','盒子'],['level','层级'],['link','线'],['shape','形'],['usage','用法']];
+$('form').innerHTML=fields.map(([key,name],i)=>`<div class="field">
+  <div class="label"><label for="${key}"><span class="num">0${i+1}</span>${name}</label><button class="info" data-help="${key}" aria-label="了解${name}" title="了解${name}">${icon('info')}</button></div>
+  <select id="${key}" aria-describedby="${key}Hint"></select><div class="help" id="${key}Hint"></div></div>`).join('');
+
+// 每项的数量是示例中参与通信的卡数，整机的规模上限另列。
+const products={
+ a2:{name:'Atlas 800T A2',gen:'A2',n:8,level:'four',note:'8 卡训练服务器，每卡配一路 200GE RoCE。默认复现文档的四机 32P 示例。'},
+ a2i:{name:'Atlas 800I A2',gen:'A2',n:8,level:'two',note:'8 卡推理服务器，跨机示例为 8 路 200GE RoCE。'},
+ ax:{name:'A2 · A+X 双模组',gen:'A2',n:8,level:'one',note:'这里用 4+4 或 4+2 卡说明一台服务器内的两个模组。模组内走 HCCS，模组间以 PCIe 相连。'},
+ a3i:{name:'Atlas 800I A3 Server',gen:'A3',n:8,level:'one',note:'一台服务器有 8 张 NPU。每张卡包含两个 die，各自占一个 rank。'},
+ a3:{name:'Atlas 900 A3 SuperPoD',gen:'A3',n:8,level:'pods',pod:true,note:'一个超节点最大 384 张 NPU。图中仅取部分服务器，每台 8 张卡，对应 16 个 rank。'},
+ a3air:{name:'Atlas 800 A3',gen:'A3',n:8,level:'two',pod:true,note:'风冷超节点，单节点 8 张卡，一个超节点最大 384 张 NPU。这里选取其中一部分。'},
+ pr:{name:'Atlas 350 · 950PR',gen:'A5',n:4,level:'one',note:'950PR 加速卡。此处演示 4 卡灵衢互联，卡数按参与通信的 NPU 计。'},
+ e650:{name:'Atlas 650E · 950DT',gen:'A5',n:8,level:'dual',note:'每台 8 张 950DT，双机可组成 16 卡 Full Mesh。这里把这组互联映射为一个逻辑 L0。'},
+ e850:{name:'Atlas 850E · 950DT',gen:'A5',n:8,level:'four',pod:true,note:'风冷超节点有 96 卡或 768 卡配置。图中每个计算节点取 8 张 950DT，展示局部通信域。'},
+ a5:{name:'Atlas 950 SuperPoD',gen:'A5',n:8,level:'pods',pod:true,note:'产品资料列出 64 卡和 1024 卡配置。图中按每组 8 卡抽取局部通信域，网络层以实际拓扑文件为准。'},
+ asym:{name:'抽象实例 · 16P + 4P',gen:'示例',n:16,level:'two',note:'复现文档中 20 个 rank 的 GCD 示例。这里一个 rank 对应一张卡，实例边界不绑定某一款服务器。'}
+};
+
+// 产品总表的 22 项。仓库中的补充机型与抽象示例单独计数。
+const inventory=[
+ ['a2','服务器','Atlas 800T A2','8 卡训练服务器 · 8 × 200GE RoCE'],
+ ['a2i','服务器','Atlas 800I A2','8 卡推理服务器 · 8 × 200GE RoCE'],
+ ['a3i','服务器','Atlas 800I A3 Server','8 卡 · 双 die · 16 个 rank'],
+ ['e650','服务器','Atlas 650E','双机 16 卡 Full Mesh'],
+ ['up','服务器','Atlas 800I A2 2UP','6 FHFL + 2 FHHL · PCIe 5.0'],
+ ['center','服务器','Atlas 800 推理服务器（型号：3000）','最多 8 张 300I Pro 或 300V Pro'],
+ ['edge','服务器','Atlas 500 Pro 智能边缘服务器（型号：3000）','最多 3 张 300I Pro 或 300V Pro'],
+ ['a3','超节点','Atlas 900 A3 SuperPoD','液冷 · 最大 384 张 NPU'],
+ ['a3air','超节点','Atlas 800 A3','风冷 · 最大 384 张 NPU'],
+ ['e850','超节点','Atlas 850E','风冷 · 96 或 768 张 950DT'],
+ ['a5','超节点','Atlas 950 SuperPoD','液冷 · 64 或 1024 张 950DT'],
+ ['pr','加速卡','Atlas 350','950PR · 112 GB HBM · 2 / 4 卡互联'],
+ ['pr150','加速卡','Atlas 150','950PR · 84 GB HBM · 2 / 4 卡互联'],
+ ['duo','加速卡','Atlas 300I Duo','310P · 一张板卡含 2 个 NPU'],
+ ['i300','加速卡','Atlas 300I A2','PCIe 5.0 · 32 / 64 GB HBM'],
+ ['ipro','加速卡','Atlas 300I Pro','PCIe 4.0 ×16 · 24 GB LPDDR4X'],
+ ['vpro','加速卡','Atlas 300V Pro','PCIe 4.0 ×16 · 48 GB LPDDR4X'],
+ ['v300','加速卡','Atlas 300V','视频解码 · 24 GB LPDDR4X'],
+ ['cpr','处理器','Ascend 950PR','灵衢 2.0 · Prefill 与推荐'],
+ ['cdt','处理器','Ascend 950DT','灵衢 2.0 · 训练与复杂推理'],
+ ['mod','模块','Atlas 200I A2','MXM 加速模块 · 边端推理'],
+ ['dev','开发套件','Atlas 200I DK A2','开发板 · 入门与原型验证']
+];
+const capacity={a5:[64,1024],a3:[384],a3air:[384],e850:[96,768]};
+Object.assign(products,{
+ pr150:{gen:'A5',name:'Atlas 150 · 950PR',n:4,level:'pair',note:'950PR 推理卡，84 GB HBM。产品页列出 2 卡和 4 卡灵衢互联，图中按直连关系示意。'},
+ duo:{gen:'310P',name:'Atlas 300I Duo',n:4,level:'one',note:'仅展示单机场景。两张板卡各有 2 个 NPU，按 rank table 示例把 4 个 Device 编为 rank 0～3。'},
+ box16:{gen:'A2',name:'Atlas 200T A2 Box16',n:16,level:'one',note:'单框左右各有 8 张卡。跨模组走 PCIe 时，两边需选择等量且同平面的卡，例如 0 与 8、1 与 9。RoCE 不受此配对条件限制。'},
+ legacy:{gen:'910',name:'Atlas 训练系列 · 910',n:4,level:'one',note:'0～3 号卡与 4～7 号卡分属两个组网。单机选 2 或 4 张时必须在同一组内。这里取前一组，组内按 HCOMM 的 1DMESH 枚举展示。'},
+ podA2:{gen:'A2',name:'Atlas 900 A2 PoD',kind:'规格参考',category:'集群基础单元',spec:'HCCL · A2 训练产品',detail:'API 文档列入 A2 支持范围，未给出该机型的完整卡间接线。',note:'本页不把 PoD 产品名直接当作 L1 网络层。可对照 800T A2 的多机组网。',jump:'a2'},
+ up:{slots:8,short:'800I A2 2UP',port:'PCIe 5.0',detail:'6 个全高全长位置与 2 个全高半长位置。',note:'FHFL / FHHL 描述板卡尺寸。这里只画装配位置，不能据此推断 6 + 2 两个 Mesh 或 8 个 rank。'},
+ center:{slots:8,short:'Atlas 800 · 3000',port:'PCIe 4.0',detail:'2U 中心推理服务器，按最多 8 张加速卡展示。',note:'示例按 300I Pro / 300V Pro 的板卡上限排列。PCIe 扩展位数量与集合通信域大小不能等同。'},
+ edge:{slots:3,short:'Atlas 500 Pro · 3000',port:'板卡装配',detail:'边缘推理服务器，按最多 3 张加速卡展示。',note:'产品资料给出的 10/25GE 与 GE 是整机网络接口，不能直接当作 NPU 的 RoCE 互联。'},
+ i300:{port:'PCIe 5.0',detail:'通用推理卡，HBM 容量有 32 和 64 GB 两档。',note:'HCOMM 算子开发指南列出此卡。仅凭接口和产品名不能确定卡间 Mesh 或 HCCL 支持矩阵。'},
+ ipro:{port:'PCIe 4.0 ×16',detail:'单槽半高半长，低功耗推理。',note:'可用于 3000 型号的推理服务器。当前 HCCL 文档在 Atlas 推理系列下仅列 300I Duo。',jump:'center'},
+ vpro:{port:'PCIe 4.0 ×16',detail:'单槽半高半长，面向高清视频处理。',note:'可查看 3000 型号的装配示意，不能从板卡数量推断多卡集合通信能力。',jump:'edge'},
+ v300:{port:'接口待确认',detail:'面向视频解析的加速卡，24 GB LPDDR4X。',note:'产品总表未给出该卡的具体互联规格。未沿用 300V Pro 的接口与组网参数。'},
+ cpr:{port:'灵衢 2.0',detail:'面向 Prefill 和推荐业务。',note:'芯片规格与出货板卡不同。Atlas 350 和 150 是基于 950PR 的板卡示例。',jump:'pr'},
+ cdt:{port:'灵衢 2.0',detail:'面向训练与复杂推理，侧重内存带宽。',note:'芯片不单独定义服务器边界。可查看 650E 双机直连或 850E、950 SuperPoD 的组网。',jump:'e650'},
+ mod:{port:'8-lane SerDes',detail:'用于边缘智能设备的 MXM 模块。',note:'模块接口说明了外部扩展方式，资料未定义多模块 HCCL 拓扑。'},
+ dev:{port:'HDMI / USB / M.2',detail:'用于开发、原型验证与本地实验。',note:'外设接口不等同于集合通信链路。可以切换至 A2 单机预设学习多卡互联。',jump:'a2'}
+});
+for(const [id,category,title,spec] of inventory){
+ const p=products[id];
+ p.name??=title;p.category=category;p.title=title;p.spec=spec;
+ if(!p.level){p.kind=p.slots?'装配示意':'规格参考';p.port??=spec}
+}
+const extraRefs=[
+ ['t300','Atlas 300T Pro','训练卡','910 · 机内链路选择','训练系列的机内链路配置说明列出了这款训练卡。','HCCL_INTRA_PCIE_ENABLE 和 HCCL_INTRA_ROCE_ENABLE 可以选择 PCIe 或 RoCE。具体卡间接线还要看服务器。','legacy'],
+ ['iBox','A200I A2 Box','异构组件','A2 · 自定义通信算子','HCOMM 自定义通信算子开发指南列出的 A2 异构组件。','指南确认了适用型号，未给出本组件的完整卡间拓扑。请勿套用 200T A2 Box16 的配对规则。','a2i'],
+ ['a3box','A200T A3 Box8','超节点','A3 · 超节点内链路','HCCL_INTRA_ROCE_ENABLE 文档单列了此机型。','在文档限定的 LLM-DataDist 场景下开启该变量，HCCL 和 LLM-DataDist 都采用 RoCE。不能据此推断其他 A3 超节点均如此。','a3air'],
+ ['ubx','UBX · 350L','源码机型','HCCL · 主板标识','alg_param.h 将 UBX 机型标为 350L。','代码按主板标识识别。现有资料不足以把该机型与 Atlas 350 加速卡视为同一产品，未复用其组网。',null]
+];
+for(const [id,name,category,spec,detail,note,jump] of extraRefs){
+ products[id]={name,category,spec,detail,note,jump,kind:'规格参考'};
+}
+const supplements=['box16','legacy','podA2',...extraRefs.map(row=>row[0])];
+const labOnly=['ax','asym'];
+const typeOf=p=>p.kind||'组网演示';
+const scene=(id,name,box,level,link,shape,use,tip)=>({id,name,box,level,link,shape,use,tip});
+const presets=[
+ scene('intro','A2 · 四机 32P 经典组网','a2','four','roce','mesh','rs','从 4 个 8 卡 Mesh 出发，看同号卡如何通过 RoCE 交换数据。'),
+ scene('local','A2 · 单机 8P 全互联','a2','one','roce','mesh','ar','点击任意一张卡，观察它与其余 7 张卡的直连。'),
+ scene('pipe','A2 · 双机 16P 流水通信','a2','two','roce','mesh','pipe','播放 AllReduce，观察机内计算与跨机通信如何重叠。'),
+ scene('ax','A2 · A+X 双模组 4 + 2','ax','one','roce','ax6','rs','两个模组内各自全互联，虚线标出跨模组的 PCIe。'),
+ scene('box16','A2 · Box16 同平面配对','box16','one','pciePair','paired','ar','点 0 号卡寻找 8 号卡，再把链路切到 RoCE 比较配对限制。'),
+ scene('dies','A3 · 单机 8P 双 die','a3i','one','roce','mesh','ar','8 张 NPU 有 16 个 rank。卡内两个 die 通过 SIO 连接。'),
+ scene('pod','A3 · 超节点内双机','a3air','two','pod','mesh','ag','查看同一超节点内两台服务器的 HCCS 互联。'),
+ scene('cross','A3 · 双超节点 64 rank','a3','pods','pod','mesh','rs','两个超节点各取两台服务器，比较框内、框间和超节点间三层。'),
+ scene('pr2','950PR · Atlas 150 双卡','pr150','pair','ub','mesh','ag','先看两张标卡的灵衢直连，再切到四卡比较。'),
+ scene('pr4','950PR · Atlas 350 四卡','pr','one','ub','mesh','ar','观察 4 张卡之间的 6 对直连关系，按教学用 Mesh 展示。'),
+ scene('full','650E · 双机 16P Full Mesh','e650','dual','ub','mesh','ccu','两台物理服务器可以同属一个逻辑直连域。'),
+ scene('mixed','950 · L0 同层混合','a5','one','ub','mixed','con','全域 Clos 与局部 Mesh 同在 L0，比较它与两层组网的区别。'),
+ scene('plain','950 · 双超节点普通互联','a5','pods','ub','mesh','rs','L2 只有一个实例。切到下一例，对照分轨后的同号卡。'),
+ scene('rail','950 · 双超节点 16 轨','a5','pods','ub','split','rs','点击卡片查找另一超节点的同号卡，观察物理三层如何映射为算法两层。'),
+ scene('gcd','非对称 · 16P + 4P','asym','two','ub','mesh','rs','GCD 为 4。点击任意一张卡，查看它属于哪一个 4 卡子组。'),
+ scene('odd','非对称 · 3P + 5P','a2','two','roce','odd','rs','GCD 为 1，比较普通两级匹配与只走外层的示意。'),
+ scene('duo','300I Duo · 单机双板 4 NPU','duo','one','duo','paired','ag','每张板卡含两个 NPU。区分板卡数、NPU 数与 rank 数。'),
+ scene('legacy','910 · 单机同组 4P','legacy','one','legacy','mesh','ar','选用 0～3 号卡。单机 2 卡或 4 卡训练不能跨两个组网。'),
+ ...[['e850',96,'850E'],['e850',768,'850E'],['a3',384,'900 A3'],['a3air',384,'800 A3'],['a5',64,'950'],['a5',1024,'950']].map(([box,n,label])=>
+   scene(box+n,`${label} · ${n}P 规模总览`,box,'size'+n,'scale','scale','scale','按组查看整域规模。切换到局部示例，可展开卡间连线和通信步骤。'))
+];
+
+const layouts={
+ pair:[1,1,'L0 · 双卡直连'],
+ one:[1,1,'L0 · 单机'],dual:[1,2,'L0 · 双机全互联'],two:[2,2,'L0 + L1 · 双机'],four:[2,4,'L0 + L1 · 四机'],
+ pods:[3,4,'L0 – L2 · 双超节点'],zones:[4,8,'L0 – L3 · 跨区域示意']
+};
+const shapes={mesh:'Mesh',clos:'Clos',ring:'Ring',mixed:'Mesh 与 Clos 同层',split:'分轨',uneven:'非对称',odd:'非对称',ax:'双 Mesh',ax6:'双 Mesh'};
+const ops={rs:'ReduceScatter',ag:'AllGather',ar:'AllReduce',pipe:'AllReduce',par:'AllReduce',bc:'Broadcast',ccu:'AllGather',con:'AlltoAll'};
+const linkInfo={
+ HCCS:'HCCS 用内存语义连接设备。',RoCE:'RoCE 在以太网上承载 RDMA。',SIO:'SIO 连接同一卡内的两个 die。',
+ UB_MEM:'UB_MEM 使用灵衢的内存语义。',UB_CTP:'UB_CTP 使用灵衢的无连接传输面。',UBOE:'UBOE 将灵衢承载在以太网上。',UB_RTP:'UB_RTP 使用灵衢的可靠传输面。',
+ PCIe:'PCIe 是两个模组之间的连接，通常不用于 L0 算法通信。'
+};
+function setOptions(id,choices,preferred){
+ const select=$(id),key=preferred??select.value;
+ select.replaceChildren(...choices.map(([v,t])=>new Option(t,v)));
+ select.value=choices.some(([v])=>v===key)?key:choices[0][0];
+}
+
+function setViewMode(key,p,level){
+ const scale=level.startsWith('size'),size=scale?Number(level.slice(4)):0;
+ const kind=scale?'规模总览':p.kind,mode=scale?'scale':p.slots?'slots':'spec';
+ const protocol=scale?(p.gen==='A3'?'HCCS · 超节点内':'灵衢 · 超节点内'):p.port||'物理连线待确认';
+ const arrangement=scale?`${size} 张 NPU · 分组展示`:p.slots?`${p.slots} 个装配位置`:'未指定拓扑';
+ setOptions('link',[[mode,protocol]]);
+ setOptions('shape',[[mode,arrangement]]);
+ setOptions('usage',[[mode,scale?'查看整域规模':p.slots?'查看装配位置':'查看产品规格']]);
+ const npuPerUnit=key==='a5'?64:key==='a3'?32:8;
+ const rankCount=size*(p.gen==='A3'?2:1);
+ return {key,p,kind,mode,level,size,npuPerUnit,rankCount,units:size/npuPerUnit,unit:['a5','a3'].includes(key)?'计算柜':'计算节点',
+    use:mode,shape:mode,link:mode,still:true,protocol,arrangement,depth:0,layers:[]};
+}
+function pairedConfig(key,p,req,fresh){
+ const duo=key==='duo',n=duo?2:8;
+ setOptions('link',duo?[['duo','HCCS + PCIe']]:[['pciePair','模组间 PCIe'],['rocePair','模组间 RoCE']],req.link??(fresh?'pciePair':undefined));
+ const link=$('link').value,paired=link==='pciePair';
+ setOptions('shape',[['paired',duo?'2 张板卡 × 2 个 NPU':'左右模组 · 8 + 8']]);
+ setOptions('usage',[['ar','AllReduce · 全归约'],['ag','AllGather · 全收集'],['rs','ReduceScatter · 归约分散']],req.use??(fresh?'ar':undefined));
+ const use=$('usage').value;
+ const groups=[{id:0,n,start:0},{id:1,n,start:n}];
+ const layers=[{idx:0,scope:duo?'板卡内':'模组内',line:'HCCS',form:duo?'双 NPU':'Mesh',sizes:[n,n]},
+               {idx:1,scope:duo?'板卡间':'模组间',line:link==='rocePair'?'RoCE':'PCIe',form:paired?'同平面配对':'接入示意',sizes:[2*n]}];
+ return {key,p,level:'one',link,shape:'paired',mode:'paired',use,op:ops[use],paired,duo,n,cards:2*n,ranks:2*n,count:1,depth:2,last:1,sym:true,
+    mul:1,groups,layers,instances:[n,n],lines:layers.map(l=>l.line)};
+}
+function pairedPlan(m){
+ const inner=m.duo?'板卡内':'模组内',outer=m.duo?'板卡间':'模组间';
+ const a={ids:[0],name:inner,algo:'HCCS',detail:`高亮${inner}的 HCCS 连接，每组包含 ${m.n} 个 NPU。`};
+ const b={ids:[1],name:outer,algo:m.lines[1],detail:m.paired?'跨模组选择相同平面的卡，例如 0 与 8。绿色连线合并展示跨模组接入。':m.duo?'板卡之间的 PCIe 接入按组简化，具体端点由实际链路查询确定。':'跨模组使用 RoCE 时，无需遵守 PCIe 的同平面配对条件。'};
+ return {engine:'连接范围',exec:'分组示意',names:[a.algo,b.algo],phases:m.use==='ag'?[b,a]:m.use==='ar'?[a,b,a]:[a,b],intro:`${m.op} 按${inner}、${outer}两个范围演示。分组仅用于读图，未指定实际执行算法。`};
+}
+function boxChoices(){
+ const base=inventory.map(([id])=>id).concat(supplements,labOnly);
+ const sorted=base.filter(id=>!products[id].kind).concat(base.filter(id=>products[id].kind));
+ return sorted.map(id=>{
+   const p=products[id];
+   return [id,(p.short||p.name)+(p.kind?' · '+(p.slots?'装配':'规格'):'')];
+ });
+}
+
+setOptions('box',boxChoices(),'a2');
+function configure(change='box',req={}){
+ const key=$('box').value,p=products[key],fresh=change==='box';
+ const levels=p.kind?[]:({asym:['two'],legacy:['one'],duo:['one'],box16:['one'],e650:['dual','one'],ax:['one','two'],pr:['pair','one','two','four'],pr150:['pair','one','two','four']})[key]||
+   ['one','two','four','pods','zones'];
+ const choices=levels.map(k=>[k,key==='asym'?'L0 + L1 · 两个实例':key==='duo'?'单机 · 2 张板卡':key==='box16'?'单框 · 2 个模组':key==='legacy'?'L0 · 同组 4 卡':k==='one'&&['pr','pr150'].includes(key)?'L0 · 四卡互联':!p.pod&&k==='pods'?'L0 – L2 · 跨域示意':layouts[k][2]]);
+ if(p.kind)choices.push(['info',p.category+' · '+p.kind]);
+ for(const n of capacity[key]||[])choices.push(['size'+n,n+'P · 整域规模']);
+ setOptions('level',choices,req.level??(fresh?p.level:undefined));
+ const still=!!p.kind||$('level').value.startsWith('size');
+ $('level').disabled=choices.length===1;
+ for(const id of ['link','shape','usage'])$(id).disabled=still;
+ if(still)return setViewMode(key,p,$('level').value);
+ if(key==='duo'||key==='box16')return pairedConfig(key,p,req,fresh);
+ const level=$('level').value,[depth,count]=layouts[level],last=depth-1,twin=p.gen==='A3',ub=p.gen==='A5'||key==='asym',ax=key==='ax';
+ const local=key==='legacy'?'组内互联':twin?'SIO + HCCS':ax?'HCCS + PCIe':ub?'UB_MEM':'HCCS';
+ const standard=key==='legacy'?'legacy':ub?'ub':p.pod?'pod':'roce';
+ const profiles={legacy:[local],roce:[local,'RoCE','RoCE','RoCE'],pod:[local,'HCCS','RoCE','RoCE'],
+    ub:[local,'UB_CTP','RoCE','RoCE'],eth:[local,'UBOE','RoCE','RoCE'],rtp:[local,'UB_RTP','UBOE','RoCE'],
+    mem:['UB_MEM','UB_CTP','RoCE','RoCE'],pcie:['PCIe','RoCE','RoCE','RoCE']};
+ const keys=key==='legacy'||level==='pair'?[standard]:depth===1?(twin||ax||level==='dual'?[standard]:ub?[standard,'pcie']:['roce','mem','pcie']):ax?['roce']:ub?['ub','eth','rtp','roce']:twin?[standard,standard==='pod'?'roce':'pod']:unique([standard,'roce','mem','pcie']);
+ const proto=k=>profiles[k].slice(0,depth);
+ const lineLabel=k=>{
+   const a=proto(k);if(a.length===1)return a[0]+(k===standard?' · 机内互联':' · 对比示意');
+   if(depth>2)return a[0].replace('SIO + HCCS','SIO/HCCS')+' → '+a.slice(1).join(' / ').replace('RoCE / RoCE','RoCE ×2');
+   return a.join(' → ');
+ };
+ setOptions('link',keys.map(k=>[k,level==='dual'&&k==='ub'?'UB_MEM · 灵衢直连':lineLabel(k)]),req.link??(fresh||change==='level'?standard:undefined));
+ const link=$('link').value,lines=proto(link);
+ let opts=ax?[['ax','双 Mesh · 4 + 4'],['ax6','双 Mesh · 4 + 2']]:[
+    ['mesh',depth===1?'Mesh · 全互联':'Mesh → Clos'+(depth>2?' × '+last:'')],
+    ['clos',depth===1?'Clos · 交换互联':'Clos → Clos'+(depth>2?' × '+last:'')],
+    ['ring',depth===1?'Ring · 逻辑环':'Ring → Clos'+(depth>2?' × '+last:'')],
+    ['mixed','Mesh 与 Clos 同层 · L0']
+ ];
+ if(depth===3)opts.push(['split','Mesh → Clos → 分轨']);
+ if(depth===2&&!ax&&key!=='asym'&&p.n===8)opts.push(['uneven','Mesh → Clos · 8 + 4 卡'],['odd','Mesh → Clos · 3 + 5 卡']);
+ if(['dual','pair'].includes(level)||key==='legacy')opts=opts.slice(0,1);
+ if(link==='pcie')opts=[['clos','PCIe · 交换互联']];
+ setOptions('shape',opts,req.shape??(fresh?'mesh':undefined));
+ const shape=$('shape').value,rail=shape==='split',mixed=shape==='mixed';
+ const mode=['uneven','odd','split'].includes(shape)?'mesh':ax?'ax':shape;
+ const sizes=level==='pair'?[2]:level==='dual'?[16]:key==='asym'?[16,4]:sequence(count,i=>shape==='uneven'?[8,4][i%2]:shape==='odd'?[3,5][i%2]:shape==='ax6'?6:p.n);
+ const mul=twin?2:1,cards=sum(sizes),ranks=cards*mul;
+ const groups=sequence(sizes.length,i=>({id:i,n:sizes[i],start:sum(sizes.slice(0,i))*mul,pod:Math.floor(i/2)}));
+ const instances=ax?sizes.flatMap(n=>[4,n-4]):sizes.map(n=>n*mul);
+ const divisor=instances.reduce(gcd),sym=unique(instances).length===1;
+ const d0=link==='pcie'?1:divisor;
+ const railCount=rail?p.n*2:0;
+ const usage=[['rs','ReduceScatter · 归约分散'],['ag','AllGather · 全收集'],['ar','AllReduce · 全归约'],['bc','Broadcast · 广播']];
+ if(depth===2&&sym&&mode==='mesh'&&link!=='pcie'){
+   usage.push(['pipe','AllReduce · 流水执行']);
+   if(ub&&key!=='asym')usage.push(['par','AllReduce · CCU 并行']);
+ }
+ if(ub&&mode==='mesh'&&depth===1)usage.push(['ccu','AllGather · CCU 执行']);
+ if(ub&&mixed&&depth===1)usage.push(['con','AlltoAll · 双路径并发']);
+ setOptions('usage',usage,req.use??(fresh?'rs':undefined));
+ const use=$('usage').value;
+ const simplified=(!p.pod&&depth>2)||depth===4||link!==standard||['ring','mixed','clos','split'].includes(shape)||key==='asym'||(['pr','pr150'].includes(key)&&depth>1);
+ const ranges=['框内',p.pod||depth>2?'超节点内':'跨机','超节点间','跨区域'];
+ if(key==='legacy')ranges[0]='同组内';
+ if(level==='dual')ranges[0]='双机域内';
+ if(key==='asym'){ranges[0]='实例内';ranges[1]='实例间'}
+ if(ax)ranges[0]='模组内';
+ if(rail)ranges[2]='同轨';
+ const layers=lines.map((l,i)=>({
+   idx:i,line:l,scope:ranges[i],form:i===0?shapes[mode]:rail&&i===last?'Rail':'Clos',
+   sizes:i===0?instances:rail&&i===2?sequence(railCount,()=>ranks/railCount):i===last?[ranks]:sequence(count/2**i,()=>p.n*mul*(2**i))
+ }));
+ return {key,p,level,depth,last,count,twin,ax,ub,link,lines,shape,rail,mixed,mode,sizes,mul,cards,ranks,groups,instances,divisor,sym,d0,railCount,use,simplified,layers,op:ops[use]};
+}
+function makePlan(m){
+ if(m.still)return null;
+ if(m.mode==='paired')return pairedPlan(m);
+ const {use,depth,layers,rail,mode}=m;
+ const skipInner=depth>1&&m.d0===1;
+ const inner=mode==='ring'?'Ring':mode==='clos'?'NHR':m.twin?'RHD':m.mixed?'Mesh / Clos':'Mesh';
+ let dims=layers.map((l,i)=>({ids:[i],name:'L'+i,algo:i?'NHR':inner,scope:l.scope}));
+ if(rail&&['rs','ar','ag'].includes(use))dims=[
+   {ids:[0,1],name:'L0+1',algo:'Mesh',scope:'超节点内'},
+   {ids:[2],name:'L2',algo:'NHR',scope:'同号卡之间'}
+ ];
+ if(skipInner)dims=dims.slice(1);
+ const engine=m.key==='pr'&&m.link==='roce'&&m.depth>1?'链路对照':m.key==='legacy'?'引擎示意':m.key==='a2i'?'教学示例':['par','ccu'].includes(use)?'CcuSched':'Aicpu';
+ const exec=use==='pipe'?'PipeLine':use==='par'?'Parallel':use==='con'?'Concur':depth===4?'分层示意':dims.length===1?'Sole':'Sequence';
+ const activeUnit=m.rail?'超节点':m.key==='asym'?'实例':'服务器';
+ const phase=(dim,action)=>{
+   const via=dim.algo==='广播'?'':`用 ${dim.algo} `;
+   return {...dim,action,detail:`${dim.scope}通信，${via}${action}。`};
+ };
+ const reduce=dims.map(d=>phase(d,'归约并分散数据切片'));
+ const gather=dims.slice().reverse().map(d=>phase(d,'收集并拼接切片'));
+ let phases=reduce,intro=`按${dims.map(d=>d.scope).join(' → ')}的顺序逐层归约，每个 rank 保留一份结果。`;
+ if(use==='ag'||use==='ccu'){
+   phases=gather;
+   intro=`按${dims.slice().reverse().map(d=>d.scope).join(' → ')}的顺序收集切片，最后每个 rank 都拿到完整数据。`;
+ }else if(use==='ar'){
+   phases=reduce.slice(0,-1).concat(phase(dims.at(-1),'完成全归约'),gather.slice(1));
+   intro='先在内层分散归约，再在外层全归约，最后向内逐层收集完整结果。';
+ }else if(use==='bc'){
+   phases=dims.slice().reverse().map(d=>phase({...d,algo:'广播'},'把同一份数据传给下一组成员'));
+   intro=`以 rank 0 为根，先把数据发送给各${activeUnit}的代表，再分发给所有 rank。`;
+ }else if(use==='pipe'||use==='par'){
+   const both={ids:[0,1],name:'L0+1',algo:'Mesh / NHR'};
+   phases=use==='pipe'?[phase(dims[0],'处理首个数据块'),{...both,detail:'上一块在 L1 交换时，下一块在 L0 处理，两层工作重叠。'},phase(dims[1],'完成余下块的外层交换'),phase(dims[0],'收集归约结果')]:
+   [{...both,detail:'切片 A 走 L0，切片 B 走 L1，两个方向同时处理。'},{...both,detail:'切片 A 和 B 交换通信维度，完成另一维的归约。'}];
+   intro=use==='pipe'?'数据分块后，让一块的跨机通信与下一块的机内通信重叠。':'CCU 将数据分成两份，同时在两维归约，再交换维度。';
+ }else if(use==='con'){
+   phases=[{ids:[0],name:'L0',algo:'Mesh / Clos',detail:'同一层内，部分数据经 Mesh 直连，其余数据经 Clos 交换。'}];
+   intro='每个 rank 向各对端发送不同切片，同时使用 L0 的两条路径。';
+ }
+ if(dims.length===1&&!['con','pipe','par'].includes(use)){
+   intro=({rs:'在同一通信组内完成归约，每个 rank 只保留自己的结果切片。',ag:'每个 rank 贡献一份切片，并收集所有 rank 的数据。',ar:'每个 rank 贡献输入，归约完成后所有 rank 得到相同的完整结果。',bc:'根 rank 0 把同一份数据广播给所有成员。',ccu:'CCU 调度数据搬运，每个 rank 收集完整数据。'})[use];
+ }
+ if(m.ax&&depth===1){
+   phases.forEach(s=>{s.detail='两个模组分别演示组内通信。虚线表示 PCIe，未推断跨模组算法。'});
+   intro='分别查看两个模组内的通信。跨模组的 PCIe 路径未计入 Mesh。';
+ }
+ if(m.link==='pcie'&&depth===1)intro='仅展示 PCIe 可达性。单层算法的实际支持情况取决于设备与引擎。';
+ if(skipInner)intro=(m.link==='pcie'?'PCIe 层取 d₀ = 1。':'GCD 为 1，常规两级匹配不可用。')+'这里演示改走外层的思路。';
+ if(use==='rs'&&depth===2&&mode==='mesh'&&m.sym&&!m.twin&&!m.ax)intro=`先在每台服务器内做 Mesh 归约，再通过 ${m.lines[1]} 在同号卡间用 NHR 归约分散。`;
+ if(m.key==='asym'&&use==='rs')intro='先按 GCD 分成 5 个 4 卡组，再让各组同一位置的 rank 交换归约结果。';
+ if(rail&&use!=='bc')intro='将物理 L0 和 L1 合并为超节点内的一维，物理 L2 上的同号卡构成另一维。';
+ const names=use==='bc'?['广播']:dims.map(d=>d.algo);
+ return {engine,exec,phases,intro,names};
+}
+
+
+let m,plan,step=-1,layer=null,focus=null,timer=null,zoom=1,tx=0,ty=0,layout={},compact=false;
+const chart=$('chart');
+const ink='#213350',muted='#5d718d',font="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif";
+const esc=v=>String(v).replace(/[&<>"']/g,q=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[q]));
+const rect=(x,y,w,h,r,fill,stroke='none',sw=1,attr='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" ${attr}/>`;
+const txt=(x,y,s,size=16,color=ink,weight=500,anchor='middle',attr='')=>`<text x="${x}" y="${y}" font-size="${size}" fill="${color}" font-weight="${weight}" text-anchor="${anchor}" ${attr}>${esc(s)}</text>`;
+const line=(d,color,w=2,extra='')=>`<path d="${d}" stroke="${color}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" fill="none" ${extra}/>`;
+const dot=(x,y,c,r=4)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="white" stroke="${c}" stroke-width="2.4"/>`;
+const defs=`<defs>
+  <linearGradient id="chipface" x2="0" y2="1"><stop stop-color="#5586f8"/><stop offset="1" stop-color="#3262db"/></linearGradient>
+  <linearGradient id="case" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#f4f8ff"/></linearGradient>
+  <linearGradient id="steel" x2="0" y2="1"><stop stop-color="#45617b"/><stop offset="1" stop-color="#273c55"/></linearGradient>
+  <linearGradient id="lid" x2="0" y2="1"><stop stop-color="#e5f1f8"/><stop offset="1" stop-color="#a6c0d6"/></linearGradient>
+  <linearGradient id="fabric" x2="0" y2="1"><stop stop-color="#c7f1ed"/><stop offset="1" stop-color="#7cd5ca"/></linearGradient>
+ </defs>`;
+function active(i){return step>=0&&plan.phases[step].ids.includes(i)}
+function shown(i){return layer!==null?layer===i:step<0||active(i)}
+function rankText(g,j){
+ const start=g.start+j*m.mul;
+ return `rank ${start}`+(m.twin?`、${start+1}`:'');
+}
+function who(g,j){
+ if(m.mode==='paired')return `${m.duo?'板卡':'模组'} ${g.id} · NPU ${g.start+j} · ${rankText(g,j)}`;
+ return (m.level==='dual'?`Server ${Math.floor(j/8)}`:m.key==='asym'?`L0 实例 ${g.id}`:`Server ${g.id}`)+` · NPU ${m.level==='dual'?j%8:j} · ${rankText(g,j)}`;
+}
+function rackGlyph(x,y,k=1){
+ return `<g transform="translate(${x} ${y}) scale(${k})">`+sequence(2,j=>rect(0,10*j,22,8,2.2,'#e1ebff','#5982de',1.35)+
+   rect(3,10*j+3,6,2,1,'#5680db')+`<circle cx="17" cy="${10*j+4}" r="1.3" fill="#4674d5"/>`).join('')+'</g>';
+}
+function bigSwitch(cx,y,i){
+ const color=palette[i],label=m.rail?'跨超节点分轨':`${m.lines[i]} 交换网络`;
+ const dx=(label.length>10?112:92);
+ let out=rect(-dx,-31,36,24,6,color.bg)+txt(18-dx,-14,'L'+i,15,color.text,700)+txt(47-dx,-12,label,20,ink,630,'start');
+ out+=rect(-107,57,214,7,4,'#193852','none',1,'opacity=".09"');
+ out+=`<path d="M-109 26 -91 3 Q-89 0 -82 0 H82 Q89 0 91 3 L109 26Z" fill="url(#${i===1?'fabric':'lid'})" stroke="${i===1?'#4bb1a4':'#92aec6'}" stroke-width="1.4"/>`;
+ out+=line('M-31 10h26l-5-4m5 4-5 4M31 16H5l5-4m-5 4 5 4',i===1?'#278f86':'#57758f',2.6);
+ for(const side of [-1,1])for(let j=0;j<6;j++){
+   const x=side*(56+4*j);out+=line(`M${x} 7 l${side*6} 11`,i===1?'#65baaf':'#94aec4',1.6);
+ }
+ out+=rect(-110,24,220,34,5,'url(#steel)','#223b50',1.5,'class="switch"');
+ out+=line('M-106 26h212','#ffffff',1,'opacity=".4"');
+ for(let j=0;j<16;j++){
+   const x=-72+j*10+(j>=8?7:0);
+   out+=rect(x,34,7.2,10,1.3,'#122436','#839caf',.9)+rect(x+1,47,5,2,1,j%4===0?'#e0c17b':'#72edb8');
+ }
+ for(let j=0;j<3;j++)out+=`<circle cx="${-97+j*7}" cy="41" r="2" fill="${j===2?'#86a3ba':'#6defc3'}"/>`;
+ out+=line('M95 36h8m-8 5h8m-8 5h8','#8aa4b9',1.5);
+ return `<g transform="translate(${cx} ${y})" data-level="${i}" tabindex="0" role="button" aria-label="聚焦 L${i} ${label}" opacity="${shown(i)?1:.48}"><title>L${i} · ${label}，点击聚焦</title>${out}</g>`;
+}
+function smallSwitch(x,y,i,w=144){
+ const c=palette[i],s=m.lines[i];
+ return `<g transform="translate(${x} ${y})" data-level="${i}" tabindex="0" role="button" aria-label="聚焦 L${i}" opacity="${shown(i)?1:.5}">`+
+  rect(-w/2,-17,w,34,8,c.bg,c.border,1.5,'class="switch"')+
+  rect(-w/2+9,-7,26,14,3,c.text)+sequence(4,j=>rect(-w/2+12+5.5*j,-2,3.2,5,1,'#fff')).join('')+
+  txt(16,5.4,`L${i} · ${s}`,s.length>5?14:15,c.text,640)+'</g>';
+}
+function elbow(x,y,X,Y,turn){
+ const a=Math.sign(X-x),b=Math.min(11,Math.abs(X-x)/2,turn-y,Y-turn);
+ if(Math.abs(X-x)<2||b<=0)return `M${x} ${y}L${X} ${Y}`;
+ return `M${x} ${y}V${turn-b}q0 ${b} ${a*b} ${b}H${X-a*b}q${a*b} 0 ${a*b} ${b}V${Y}`;
+}
+function cable(d,i,lit=true){
+ const color=palette[i],hot=active(i)&&lit;
+ const variant=m.lines[i]==='UBOE'?'stroke-dasharray="8 5"':m.lines[i]==='UB_RTP'?'stroke-dasharray="3 5"':'';
+ const c=shown(i)&&lit?color.line:'#ccd6e3';
+ return line(d,c,hot?4.8:2.65,variant)+(hot?line(d,'white',2,'class="active" opacity=".88"'):'');
+}
+function toServer(x,y,X,Y,turn,i,g,detail=false){
+ const on=focus===null||focus.g===g||i>1||m.rail;
+ const c=on&&shown(i)?palette[i].line:'#bdcce0';
+ let s=cable(elbow(x,y,X,Y,turn),i,on)+dot(X,Y,c);
+ if(detail&&m.lines[i]==='RoCE'&&m.p.gen==='A2'&&!m.ax){
+   s+=txt(X+10,Y-13,`×${m.groups[g].n}`,15,on&&shown(i)?palette[i].text:muted,580,'start');
+ }
+ return s;
+}
+function chip(g,j,x,y,size){
+ const sel=focus&&focus.g===g.id&&focus.j===j;
+ const railPeer=focus&&focus.g!==g.id&&focus.j===j&&(m.paired||m.rail&&g.id%2===focus.g%2);
+ const other=focus&&focus.g!==g.id&&!railPeer;
+ const label=who(g,j),n=m.mode==='paired'?g.start+j:j;
+ let out='';
+ const fill=sel?'#ef9031':railPeer?'#8a68df':other?'#91abe8':'url(#chipface)';
+ if(sel||railPeer)out+=rect(-size/2-5,-size/2-5,size+10,size+10,10,'none',sel?'#f2b55a':'#9b7aea',2);
+ if(size>24){
+   for(let k=-1;k<=1;k++){
+     const v=size/2+2,t=k*size/5;
+     out+=line(`M${t} ${-v} v4 M${t} ${v}v-4 M${-v} ${t}h4 M${v} ${t}h-4`,'#80a2e9',1.7);
+   }
+ }
+ const split=m.twin;
+ const detailed=split&&m.depth===1;
+ const rx=size*.185,w=detailed?size*1.68:split?size*1.25:size;
+ out+=rect(-w/2,-size/2+1.5,w,size,rx,'#1647ac','none',1,'opacity=".19"');
+ out+=rect(-w/2,-size/2,w,size,rx,fill,sel?'#d37a19':'#3262d1',1,'class="chip"');
+ if(detailed){
+   out+=txt(0,-3,'NPU '+j,14,'white',640);
+   for(let die=0;die<2;die++){
+     const px=(die?1:-1)*w*.231;
+     out+=rect(px-15,1.5,30,17,3,'#e8f1ff')+txt(px,14,j*2+die,13,'#274caa',650);
+   }
+   out+=line('M-5 10h10','#ffd17a',2.8);
+ }else if(split){
+   out+=txt(0,1,`N${j}`,size*.41,'white',650);
+   out+=rect(-w*.42,size*.135,w*.38,size*.237,1.6,'#cedfff')+rect(w*.04,size*.135,w*.38,size*.237,1.6,'#cedfff');
+   out+=line(`M${-w*.085} ${size*.25}h${w*.17}`,'#ffd392',2.7);
+ }else out+=txt(0,size*.181,n,Math.min(22,size*(n>9?.46:.53)),'white',620);
+ return `<g data-node="${g.id}-${j}" transform="translate(${x} ${y})" tabindex="0" role="button" aria-label="${label}" aria-pressed="${!!sel}"><title>${label}${split?' · 双 die 由 SIO 直连':''}</title>${out}</g>`;
+}
+function ellipse(n,cx,cy,rx,ry){
+ return sequence(n,j=>{
+   const a=-Math.PI/2+(2*j+(n%2?0:1))*Math.PI/n;
+   return [cx+rx*Math.cos(a),cy+ry*Math.sin(a)];
+ });
+}
+function wiring(g,pts,cx,cy,k,restrict=null){
+ const {mode}=m,ring=mode==='ring',fabric=mode==='clos'||m.mixed;
+ const chosen=focus&&focus.g===g.id?focus.j:null;
+ const highlight=selected=>shown(0)&&(!focus||chosen!==null&&selected);
+ let out='';
+ const mesh=restrict||pts.map((_,i)=>i);
+ function conn(a,b,see,base=1.5){
+   const hot=highlight(see),flash=hot&&active(0)&&see;
+   const d=`M${a.join(' ')} L${b.join(' ')}`;
+   const c=!hot?'#ced9ea':(chosen!==null||flash)?'#245be0':'#6394ef';
+   out+=line(d,c,hot&&(chosen!==null||flash)?2.6:base,`opacity="${hot?(see||ring?1:pts.length>9?.49:.72):.55}"`);
+   if(flash)out+=line(d,'#f7fbff',1.45,'class="active"');
+ }
+ if(fabric){
+   pts.forEach((p,j)=>conn(p,[cx,cy],j===(chosen??0),1.9));
+ }
+ if(mode!=='clos'){
+   for(let i=0;i<mesh.length;i++)for(let j=i+1;j<mesh.length;j++){
+     const a=mesh[i],b=mesh[j];
+     if(ring&&j-i!==1&&!(i===0&&j===mesh.length-1))continue;
+     if(m.mixed&&(a>=Math.ceil(pts.length/2)||b>=Math.ceil(pts.length/2)))continue;
+     const src=chosen??(restrict?mesh[0]:0);
+     conn(pts[a],pts[b],a===src||b===src,ring?3.1:pts.length>9?1.1:1.55);
+   }
+ }
+ if(fabric)out+=rect(cx-25*k,cy-12*k,50*k,k*24,5*k,'#e5eeff','#85a7e9',1.3)+txt(cx,cy+4.5*k,'Clos',13*k,'#2f5eb6',650);
+ return out;
+}
+function server(g,cx,y,w,h){
+ const single=m.depth===1,dual=m.level==='dual',dense=w<220,short=h<=240;
+ const x=cx-w/2,cy=y+h/2+(single?0:6),rh=h/2-(dual?77:64);
+ const rankEnd=g.start+g.n*m.mul-1;
+ let desc=`rank ${g.start} – ${rankEnd}`;
+ const name=g.caption|| (dual?'Server 0 + 1':m.key==='asym'?`L0 实例 ${g.id}`:`Server ${g.id}`);
+ const bw=42,headY=y+27;
+ const selected=focus?.g===g.id;
+ let out=rect(x,y+3,w,h,15,'#dde6f6','none',1,'opacity=".58"')+
+   rect(x,y,w,h,15,'url(#case)',selected?'#6d94ee':'#bbcff0',selected?2.5:1.55)+
+   rackGlyph(x+17,headY-9,dense?.82:1)+txt(x+(dense?42:48),headY+6,name,dense?16:18,ink,620,'start')+
+   rect(x+w-bw-14,headY-12,bw,24,6,'#e5eeff')+txt(x+w-14-bw/2,headY+5,g.n+'P',14.5,'#345fb7',630);
+ const size=g.n===2?(m.duo?55:70):single?(g.n>8?39:47):g.n>9?28:short?25:dense?27:32;
+ let pts=[];
+ if(m.ax){
+   const dx=w*.255,base=cy+10;
+   const L=ellipse(4,cx-dx,base,w*.154,rh*.79);
+   const R=g.n===6?[[cx+dx,base-rh*.555],[cx+dx,base+rh*.555]]:ellipse(4,cx+dx,base,w*.154,rh*.79);
+   pts=L.concat(R);
+   out+=line(`M${cx-dx} ${base} H${cx+dx}`,'#d69024',2.7,'stroke-dasharray="6 5"');
+   out+=rect(cx-24,base-33,48,23,6,'#fff2d8')+txt(cx,base-16,'PCIe',14,'#956119',600);
+   for(let k=0;k<2;k++){
+    const c=cx+(k===0?-dx:dx);
+    out+=rect(c-w*.185,y+56,w*.370,h-104,12,'#f5f8ff','#b5ccf1',1.4,'stroke-dasharray="5 4"');
+    out+=txt(c,y+78,`模组 ${k}`,15,muted,570);
+    out+=wiring(g,pts,c,cy,1,k===0?[0,1,2,3]:sequence(g.n-4,i=>i+4));
+   }
+ }else{
+   const rx=Math.min(w*.35,rh*1.55);
+   pts=ellipse(g.n,cx,cy,rx,rh*(g.n>9?1.05:1));
+   if(g.n===2)pts=[[cx-w*.29,cy],[cx+w*.29,cy]];
+   if(g.n===4)pts=ellipse(4,cx,cy,rx*1.14,rh*1.15);
+   out+=wiring(g,pts,cx,cy,dense?.8:1);
+ }
+ if(g.n===2){
+   const c=shown(0)?palette[0].text:muted;
+   pts.forEach(([xx,yy],j)=>{
+     out+=txt(xx,yy-size*.5-24,`NPU ${g.start+j}`,m.duo?17:20,ink,630);
+     out+=txt(xx,yy+size*.5+34,`rank ${g.start+j}`,m.duo?16:19,muted);
+   });
+   out+=rect(cx-50,cy-16,100,32,8,palette[0].bg,'#bcd0ff')+txt(cx,cy+6,m.duo?'HCCS':m.lines[0],16,c,640);
+   desc=m.duo?'1 张板卡 · 2 个 NPU':m.key==='pr150'?'Atlas 150 · 每卡 84 GB HBM':'Atlas 350 · 每卡 112 GB HBM';
+ }
+ if(single&&m.twin){
+   desc='卡内数字为两个 die 的 rank  ·  SIO 直连';
+ }
+ if(dual)desc='卡上为 rank  ·  Server 0 对应 0 – 7  /  Server 1 对应 8 – 15';
+ if(m.twin&&!single)desc=`${desc}  ·  双 die`;
+ out+=pts.map(([x1,y1],j)=>chip(g,j,x1,y1,size)).join('');
+ out+=txt(cx,y+h-16,desc,single?16:15,muted,510);
+ return `<g aria-label="${name}">${out}</g>`;
+}
+function smallServer(g,cx,y,w){
+ const x=cx-w/2;
+ let out=rect(x,y,w,123,11,'url(#case)','#b7cef2',1.5)+rackGlyph(x+13,y+11,.72)+txt(x+36,y+24,'Server '+g.id,14.5,ink,620,'start')+
+  txt(x+w-12,y+24,g.n+'P',14,palette[0].text,600,'end');
+ const pts=ellipse(g.n,cx,y+69,w*.40,25);
+ out+=wiring(g,pts,cx,y+69,.59);
+ out+=pts.map(([xx,yy],j)=>chip(g,j,xx,yy,18)).join('');
+ return out+txt(cx,y+115,`rank ${g.start} – ${g.start+g.n*m.mul-1}`,12.5,muted,500);
+}
+
+function drawPaired(){
+ const W=1040,H=464;
+ const ctrl=palette[1],detail=m.paired?'同号卡配对':m.duo?'双板接入':'无需同号配对';
+ const col=shown(1)?ctrl.line:'#c8d3e3';
+ let body=txt(W/2,40,m.duo?'单台服务器 · 两张 300I Duo':'单框 · 左右两个模组',21,ink,630);
+ m.groups.forEach((g,k)=>{
+   body+=server({...g,caption:m.duo?`板卡 ${k}`:`模组 ${k}`},k?817:223,76,399,344);
+ });
+ body+=cable('M423 248 H617',1)+dot(423,248,col)+dot(617,248,col);
+ body+=rect(462,227,116,42,9,shown(1)?ctrl.bg:'#f4f6fa',col,1.5)+txt(520,255,m.lines[1],19,ctrl.text,650);
+ body+=txt(520,298,detail,16,muted,530);
+ if(m.paired)body+=txt(520,326,`${focus?.j??0}  ↔  ${(focus?.j??0)+8}`,17,ctrl.text,630);
+ const head=m.p.name+' · '+(m.duo?'2 张板卡 · 4 个 NPU':'16 张 NPU')+' · '+m.ranks+' 个 rank';
+ mount(W,H,body,head,m.layers.map(l=>l.scope+' '+l.line).join('   /   ')+'   ·   '+detail);
+}
+function drawScale(){
+ const {size,units,unit,npuPerUnit,p,rankCount}=m;
+ // 每格对应一个展示单元。仅汇总规模，不从数量反推端口或网络层。
+ const top=units===1?0:59;
+ const W=980,H=490+top,middle=W/2;
+ const bundle=units===96?8:units===48?4:1;
+ const cells=units/bundle,cols=cells===1?1:4,rows=Math.ceil(cells/cols);
+ let content=txt(middle,48,`${size}P · ${p.title}`,24,ink,650);
+ content+=txt(middle,80,`${units} 个${unit}  ×  ${npuPerUnit} 张 NPU     /     ${rankCount} 个 rank`,18,muted,540);
+ if(units>1){
+   const fabric=m.key==='a5'?'灵衢互联柜 × 4':m.key==='a3'?'总线设备柜 × 4':p.gen==='A3'?'HCCS 交换网络':'灵衢交换网络';
+   content+=rect(40,103,900,top+344,17,'#edf9f7','#9adacc',1.5);
+   content+=rect(58,117,864,40,9,'#d5f1eb')+txt(middle,143,fabric,18,'#126e5e',640);
+   for(const x of [80,850]){
+     content+=rect(x,128,48,17,4,'#228c7b');
+     for(let i=0;i<6;i++)content+=rect(x+4+7*i,133,4.7,7,1,'#d7fff9');
+   }
+ }
+ const stepWidth=880/cols,stepHeight=332/rows;
+ for(let i=0;i<cells;i++){
+   const cx=50+stepWidth*(i%cols+.5),cy=109+top+stepHeight*(Math.floor(i/cols)+.5);
+   const w=stepWidth-14,h=stepHeight-14;
+   content+=rect(cx-w/2,cy-h/2,w,h,12,'url(#case)','#bdd0f5',1.5);
+   const amount=bundle*npuPerUnit,rankUnit=amount*(p.gen==='A3'?2:1);
+   const group=unit+' '+(bundle===1?i:`${i*bundle}–${i*bundle+bundle-1}`);
+   if(cells===1){
+     content+=rackGlyph(cx-16,cy-125,1.5)+txt(cx,cy-70,`${group}   ·   ${amount} 张 NPU`,21,ink,600);
+     for(let j=0;j<64;j++){
+       const x=cx-300+(j%16)*40,y=cy-31+Math.floor(j/16)*35;
+       content+=rect(x-15,y-15,30,27,5,'url(#chipface)')+txt(x,y+3,j,13,'#fff',600);
+     }
+     content+=txt(cx,cy+117,'rank 0 – 63',16,muted);
+   }else{
+     content+=txt(cx,cy-h*.24,group,h>85?17:15,ink,620);
+     const barWidth=Math.min(20,160/bundle);
+     for(let j=0;j<bundle;j++){
+       if(bundle>1)content+=rect(cx+(j-bundle/2)*barWidth+2,cy-6,barWidth-4,11,2,'#5284e8');
+       else content+=txt(cx,cy+5,`${amount} 张 NPU`,15,palette[0].text,560);
+     }
+     content+=txt(cx,cy+h*.32,`rank ${i*rankUnit} – ${(i+1)*rankUnit-1}`,14,muted,500);
+   }
+ }
+ content+=txt(middle,471+top,`每格 ${bundle} 个${unit} · ${bundle*npuPerUnit} 张 NPU    /    ${m.key==='a3'?'按柜均分示意':'按顺序编号'}，省略物理布线`,15,muted);
+ mount(W,H,content,`${p.title} · ${size}P 规模总览`,`${units} 个${unit} × ${npuPerUnit} 张 NPU · ${rankCount} 个 rank`);
+}
+function boardGlyph(x,y,kind){
+ let s=rect(x-118,y-77,236,154,14,'#d9e8fb','#a6c0e6',2);
+ const board=kind!=='处理器';
+ if(board){
+   for(let i=0;i<20;i++)s+=rect(x-76+i*8,y+77,6,12,1,'#e6b76c');
+   for(let side of [-1,1])for(let i=-1;i<=1;i++){
+     s+=rect(x+side*84-15,y+i*40-13,30,26,3,'#6f98c8');
+     s+=line(`M${x+side*69} ${y+i*40}h${-side*20}`,'#6f98c8',2);
+   }
+ }else for(let i=0;i<15;i++)for(const side of [-1,1])s+=line(`M${x-98+i*14} ${y+side*77}v${side*8}`,'#6f98c8',4);
+ s+=rect(x-54,y-54,108,108,10,'url(#chipface)')+rect(x-42,y-42,84,84,6,'none','#8ab7ff',2);
+ return s+txt(x,y+7,kind==='处理器'?'NPU':kind,17,'#fff',620);
+}
+function drawReference(){
+ const p=m.p;
+ const W=900,H=440,mid=W/2;
+ let a=txt(mid,56,p.title||p.name,25,ink,650);
+ if(p.slots){
+   const n=p.slots,d=n===8?90:142;
+   a+=txt(mid,95,p.detail,17,muted)+rect(53,132,794,234,15,'url(#case)','#abc5e8',1.8);
+   for(let i=0;i<n;i++){
+     const x=mid+(i-(n-1)/2)*d,half=m.key==='up'&&i>=6,y=half?229:166,width=d*.76;
+     a+=rect(x-width/2,y,width,321-y,7,half?'#ddf7ef':'#e6efff',half?'#84c7b8':'#9dbbea',1.5);
+     a+=rect(x-16,y+16,32,32,6,half?palette[1].line:palette[0].line)+txt(x,y+38,i+1,16,'#fff',650);
+     a+=txt(x,305,m.key==='up'?half?'FHHL':'FHFL':'加速卡',14,ink,600);
+     a+=rect(x-width/2,329,width,7,3,'#9aaac1');
+   }
+   a+=txt(mid,403,`${p.port}  ·  只表示装配容量，不推断卡间链路`,16,muted);
+ }else{
+   a+=txt(mid,98,p.spec,18,muted);
+   if(['集群基础单元','异构组件','超节点','源码机型'].includes(p.category))a+=rackGlyph(mid-66,162,6);
+   else a+=boardGlyph(mid,218,p.category);
+   a+=txt(mid,362,p.detail,17,ink,520)+txt(mid,398,'产品层级示意 · 未定义集合通信拓扑',15,muted);
+ }
+ mount(W,H,a,(p.title||p.name)+' · '+p.kind,p.spec);
+}
+
+function draw(){
+ if(m.mode==='scale')return drawScale();
+ if(m.still)return drawReference();
+ if(m.mode==='paired')return drawPaired();
+ const mobile=compact&&m.groups.length===4;
+ const single=m.depth===1,two=m.depth===2,top=m.last,four=m.depth===4;
+ const vertical=compact&&two&&m.groups.length===2;
+ const W=single?(compact?605:735):vertical?512:mobile?564:four?1150:1080;
+ const H=single?458:vertical?830:two?(mobile?778:507):four?660:mobile?603:574;
+ const mid=W/2;
+ let back='',nodes='',wires='',boxes='';
+ if(single){
+   boxes+=server(m.groups[0],mid,23,compact?546:594,411);
+ }else{
+   const sy=two?(mobile||vertical?49:60):47,rootY=sy+58;
+   nodes+=bigSwitch(mid,sy,top);
+   if(two){
+     const n=m.groups.length;
+     m.groups.forEach((g,i)=>{
+       if(vertical){
+         const cy=165+i*334;
+         if(i===0)wires+=toServer(mid,rootY,mid,cy,127,1,i);
+         else{
+           wires+=cable(`M${mid-72} ${rootY}V121Q${mid-72} 132 ${mid-83} 132H30Q19 132 19 143V469Q19 480 30 480H${mid-11}Q${mid} 480 ${mid} 491V${cy}`,1,!focus||focus.g===i)+dot(mid,cy,palette[1].line);
+         }
+         boxes+=server(g,mid,cy,434,297);
+         return;
+       }
+       const skinny=n===4;
+       const cx=mobile?149+(i%2)*266:skinny?147+i*262:mid+(i===0?-238:238);
+       const y=mobile?(i<2?172:476):skinny?201:188;
+       const w=mobile?229:skinny?237:434,h=mobile?272:skinny?280:297;
+       const pin=mid+(i-(n-1)/2)*(n===4?43:82);
+       if(mobile&&i>=2){
+         const s=i===2?-1:1,X=mid+s*266,start=mid+s*83;
+         const d=`M${start} ${rootY}V118q0 9 ${s*9} 9H${X-s*9}q${s*9} 0 ${s*9} 9V451q0 9 ${-s*9} 9H${cx+s*9}q${-s*9} 0 ${-s*9} 9V${y}`;
+         wires+=cable(d,1,!focus||focus.g===i)+dot(cx,y,palette[1].line);
+       }else{
+         const start=mobile?mid+(i?28:-28):pin;
+         const t=mobile?148:skinny&&(i===0||i===3)?147:164;
+         wires+=toServer(start,rootY,cx,y,t,1,i,!mobile);
+       }
+       boxes+=server(g,cx,y,w,h);
+     });
+   }else if(!four&&!mobile){
+     for(let p=0;p<2;p++){
+       const xc=mid+(p?263:-263);
+       back+=rect(xc-253,150,506,403,18,'#eff9f7','#92d8c7',1.5,'stroke-dasharray="7 5"');
+       nodes+=txt(xc-235,189,'SuperPod '+p,16,'#2c6e64',630,'start')+smallSwitch(xc,183,1,160);
+       if(!m.rail)wires+=toServer(mid+(p?46:-46),rootY,xc,166,128,2,p*2);
+       else for(let k=0;k<4;k++){
+         const s=p?1:-1,offset=(k-1.5)*12;
+         wires+=cable(elbow(mid+s*(70-k*18),rootY,xc-s*offset,166,117+k*8),2,!focus||Math.floor((focus.g%2*m.p.n+focus.j)/4)===k);
+       }
+       for(let j=0;j<2;j++){
+         const x1=xc+(j?123:-123),id=p*2+j;
+         wires+=toServer(xc+(j?28:-28),200,x1,253,223,1,id);
+         boxes+=server(m.groups[id],x1,253,228,280);
+       }
+     }
+     if(m.rail)nodes+=rect(mid-64,111,128,29,6,palette[2].bg)+txt(mid,131,`${m.railCount} 轨 · 4 轨/线`,15,palette[2].text,620);
+   }else{
+     const n=four?4:2;
+     if(four)for(let z=0;z<2;z++){
+       const xc=mid+(z?W/4:-W/4);
+       back+=rect(xc-278,135,556,511,16,'#f6f3ff','#cdbdf1',1.6,'stroke-dasharray="7 5"');
+       nodes+=txt(xc-259,177,'区域 '+z,17,palette[2].text,650,'start')+smallSwitch(xc,170,2);
+       wires+=toServer(mid+(z?40:-40),rootY,xc,153,119,3,4*z);
+     }
+     for(let p=0;p<n;p++){
+       const xc=W/n*(p+.5),y=four?229:168,k=p%2?1:-1;
+       back+=rect(xc-126,y,252,400,14,'#eff9f7','#8bcebe',1.5,'stroke-dasharray="7 5"');
+       nodes+=txt(xc-111,y+30,'SuperPod '+p,16,'#276f62',630,'start')+smallSwitch(xc,y+63,1,160);
+       const from=four?mid+(p<2?-W/4:W/4):mid;
+       wires+=toServer(from+k*35,four?187:rootY,xc,y+46,four?209:137,2,p*2);
+       if(m.rail&&p===0)nodes+=txt(mid,157,`${m.railCount} 条轨`,15,palette[2].text,650);
+       for(let j=0;j<2;j++){
+          const gid=2*p+j,yy=y+115+j*140;
+          wires+=cable(`M${xc-45} ${y+80}V${y+94}H${xc-110}V${yy+61}H${xc-94}`,1,!focus||focus.g===gid);
+          boxes+=smallServer(m.groups[gid],xc+8,yy,204);
+       }
+     }
+   }
+ }
+ const head=`${m.p.name} · ${m.cards}P · ${m.ranks} 个 rank`;
+ const desc=m.layers.map(l=>`L${l.idx} ${l.scope} ${l.line} ${l.form}`).join('，');
+ mount(W,H,back+boxes+wires+nodes,head,desc);
+}
+function mount(W,H,shapes,head,desc){
+ const body=`<g font-family="${font}">${shapes}</g>`;
+ layout={W,H,body,head,desc};
+ chart.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ $('viewport').style.setProperty('--vh',`${Math.max(m.depth===1?248:225,Math.round($('viewport').clientWidth*H/W))}px`);
+ chart.innerHTML=`<title id="charttitle">${esc(head)}</title><desc id="chartdesc">${esc(desc)}</desc>${defs}<g id="pan">${body}</g>`;
+ view();
+}
+
+
+
+const articleRows=items=>items.map(([a,b])=>`<article><h3>${a}</h3><p>${b}</p></article>`).join('');
+function describeStill(){
+ const {p,mode,kind,npuPerUnit,unit,units,size,rankCount}=m,scale=mode==='scale';
+ $('title').textContent=scale?`${size}P 规模总览`:p.short||p.name;
+ $('summary').textContent=scale?`${units} 个${unit} · ${rankCount} 个 rank`:p.category;
+ $('sym').textContent=scale?'分组展示':kind;$('sym').className='badge';
+ $('boxHint').textContent=p.category+' · '+(p.gen||kind);
+ $('levelHint').textContent=scale?`每个${unit}按 ${npuPerUnit} 张卡展示`:'产品层级与通信层级分开标注';
+ $('linkHint').textContent=scale?'省略物理端口和逐卡接线':'仅列产品资料中的接口或用途';
+ $('shapeHint').textContent=scale?'按数量分组，不推断网络实例':p.slots?'装配位置不代表 rank 编号':'未指定卡间连线';
+ $('usageHint').textContent=scale?'切到局部示例可演示通信':'规格页不运行通信演示';
+ $('legend').innerHTML='';
+ $('explain').innerHTML=articleRows(scale?[
+   ['整域规模',`${p.title}。${p.spec}。`],
+   ['卡和 rank',`${units} × ${npuPerUnit} = ${size} 张 NPU。按本页${p.gen==='A3'?'每卡两个 die 各占一个 rank':'一卡一 rank'}的示例口径，共 ${rankCount} 个 rank。`],
+   ['如何读图',m.key==='a3'?'按 12 个计算柜均分 384 张卡，每柜 32 张为算术示例。实际柜内分布和网络层以配置为准。':'图中按数量顺序分组。每格的边界用来计数，实际 L0、L1 和 L2 实例从设备拓扑文件确定。']
+ ]:[
+   [p.category,p.spec+'。'],[p.slots?'装配方式':'产品定位',p.detail],['组网依据',p.note]
+ ]);
+ $('notice').hidden=true;
+ $('track').innerHTML=scale?`<strong>${p.title}</strong>`:`<strong>${kind}</strong>`;
+ $('message').textContent=scale?'切换到局部示例，查看同一机型如何连接卡、服务器和超节点。':p.note;
+ $('message').hidden=false;
+ $('tip').hidden=$('end').hidden=true;
+ $('related').textContent=scale?'查看局部组网':p.jump?'查看相关示例':'机型覆盖';
+}
+function describePaired(){
+ const {p,duo,paired,lines}=m;
+ $('title').textContent=duo?'300I Duo 双板组网':'Box16 双模组组网';
+ $('summary').textContent=duo?'2 张板卡 · 4 个 NPU · 4 个 rank':'1 个子框 · 16 张 NPU · 16 个 rank';
+ $('sym').textContent=duo?'单机限定':paired?'同平面配对':'RoCE 互联';
+ $('sym').className='badge';
+ $('boxHint').textContent=duo?'310P · 每张板卡包含 2 个 NPU':'A2 · 左右两个 8 卡模组';
+ $('levelHint').textContent=duo?'按板卡展示同一服务器内的设备':'设备编号为 0～7 与 8～15';
+ $('linkHint').textContent=duo?'卡内 HCCS，卡间 PCIe 示意':paired?'例：0 号卡和 8 号卡成对选择':'由 RoCE 网络提供跨模组连接';
+ $('shapeHint').textContent=duo?'4 个 NPU 对应 4 个 rank':'点击卡片查看配对规则';
+ $('usageHint').textContent='按通信范围演示，省略算法选路';
+ $('legend').innerHTML=m.layers.map((l,i)=>`<button class="key" data-key="${i}" style="--c:${palette[i].text}"><i class="swatch" style="--c:${palette[i].line}"></i>${l.scope} · ${l.line}</button>`).join('');
+ $('explain').innerHTML=articleRows(duo?[
+  ['板卡与 NPU','2 张 300I Duo 推理卡共有 4 个 NPU。图中数字为 Device ID，本例与 rank 编号一致。'],
+  ['连接方式','HCOMM 按设备对查询 HCCS 或 PCIe。图中把卡间接入合并为一条线，不推断交换机数量。'],
+  ['算子限制','当前 Atlas 推理系列仅列 300I Duo，限单机。图中只开放归约、全收集与归约分散，具体上限因 API 而异。']
+ ]:[
+  ['模组划分','左侧模组为 0～7 号卡，右侧为 8～15 号卡。图中展示完整 16 卡。'],
+  ['跨模组选卡',p.note],
+  ['对照方法','切换「线」比较 PCIe 与 RoCE。这里展示卡号配对条件，未推断端口到端口的实际走线。']
+ ]);
+ $('notice').hidden=true;
+}
+function syncPreset(){
+ const active=presets.find(q=>q.box===m.key&&q.level===m.level&&q.link===m.link&&q.shape===m.shape&&q.use===m.use);
+ $('preset').value=active?.id||'custom';
+ $('lesson').textContent=active?.tip||(m.still?m.p.detail||m.p.spec:'当前为自定义组合。可继续调整五个维度，或选择一组典型配置。');
+ $('counter').textContent=active?`${presets.indexOf(active)+1} / ${presets.length}`:'自定义';
+}
+function chooseBox(box,req={}){
+ $('box').value=box;
+ changeField('box',req);
+}
+function choosePreset(id){
+ const target=presets.find(s=>s.id===id);
+ if(target)chooseBox(target.box,target);
+}
+function nextPreset(delta){
+ const index=presets.findIndex(s=>s.id===$('preset').value);
+ const i=index===-1?(delta===1?0:presets.length-1):(index+delta+presets.length)%presets.length;
+ choosePreset(presets[i].id);
+}
+setOptions('preset',[['custom','自定义组合'],...presets.map(s=>[s.id,s.name])],'intro');
+$('preset').options[0].disabled=true;
+$('preset').onchange=()=>choosePreset($('preset').value);
+$('prev').onclick=()=>nextPreset(-1);
+$('next').onclick=()=>nextPreset(1);
+$('related').onclick=()=>{
+ if(m.mode==='scale')chooseBox(m.key,{level:'four'});
+ else if(m.p.jump)chooseBox(m.p.jump);
+ else openInventory();
+};
+function openInventory(){
+ const rows=inventory.map(([id])=>id);
+ const stats=['组网演示','装配示意','规格参考'].map(t=>`${rows.filter(k=>typeOf(products[k])===t).length} 项${t}`).join('，');
+ const entries=keys=>keys.map(k=>{
+   const p=products[k];
+   return `<button class="record" data-product="${k}"><span><b>${p.title||p.name}</b><small>${p.spec||p.note}</small></span><span class="status ${p.slots?'build':p.kind?'spec':''}">${typeOf(p)}</span>${icon('arrow')}</button>`;
+ }).join('');
+ modal('机型覆盖与资料边界',[]);
+ $('dialog').classList.add('catalog');
+ $('content').innerHTML=`<p class="overview">《昇腾产品全景》总表共 ${rows.length} 项，其中 ${stats}。点选条目可切换视图。组网演示用于学习，具体算子的产品支持范围请按对应 API 核对。</p>`+
+ unique(inventory.map(a=>a[1])).map(tag=>{
+    const keys=inventory.filter(a=>a[1]===tag).map(a=>a[0]);
+    return `<h3>${tag} · ${keys.length}</h3>${entries(keys)}`;
+ }).join('')+
+ `<h3>仓库与心智模型补充 · 不计入产品总表</h3>${entries(supplements)}
+ <p>总表中的 Atlas 800 A3 为风冷超节点家族，含 Atlas 800T A3、Atlas 800I A3 等款型。Atlas 800I A3 Server 另按服务器展示。A+X 和 16P + 4P 为教学场景，未单独计为产品。其他版本、历史 SKU 和第三方整机未逐项核验。</p>`;
+}
+$('coverage').onclick=openInventory;
+$('content').onclick=e=>{
+ const button=e.target.closest('[data-product]');
+ if(!button)return;
+ $('dialog').close();
+ chooseBox(button.dataset.product);
+};
+
+function describe(){
+ syncPreset();
+ $('play').hidden=!!m.still;
+ $('related').hidden=!m.still;
+ $('legend').hidden=!!m.still;
+ if(m.still)return describeStill();
+ if(m.mode==='paired')return describePaired();
+ const {p,count,cards,ranks,twin,groups,link,layers,instances,sym,divisor,rail,depth,op}=m;
+ const initial=layers[0],highest=layers.at(-1);
+ const countText=m.key==='asym'?'2 个 L0 实例':`${count} 台服务器`;
+ $('title').textContent=cards+'P 组网图';
+ $('summary').textContent=`${countText}  ·  ${cards} 张 NPU  ·  ${ranks} 个 rank`;
+ $('sym').textContent=rail?'分轨组网':sym?'对称组网':'非对称组网';
+ $('sym').className='badge'+(sym?'':' warn');
+ $('boxHint').textContent=`${p.gen}  ·  ${twin?'每卡 2 个 die，各占 1 个 rank':'每张 NPU 对应 1 个 rank'}`;
+ $('levelHint').textContent=m.key==='asym'?'两个实例经上层网络互联':depth===4?'2 区域 × 2 超节点 × 2 台服务器':depth===3?`2 超节点 × 2 台服务器 × ${p.n} 卡`:
+   !sym||m.ax?`${count} 台服务器，共 ${cards} 张卡`:`${count} 台服务器 × ${cards/count} 张 NPU`;
+ $('linkHint').textContent=m.ax?'模组内 HCCS，模组间 PCIe':rail?'超节点内互联，轨间相互独立':twin?'卡内 SIO，框内卡间 HCCS':link==='pcie'?'链路对比示意，L0 仅经 PCIe':depth===1?(link==='mem'?'灵衢内存语义对比示意':'L0 · '+initial.scope+'互联'):layers.map(l=>'L'+l.idx+' '+l.scope).join('，');
+ $('shapeHint').textContent=rail?`${m.railCount} 条轨，跨超节点连接同号卡`:m.mixed?'L0 全域交换，子集另有直连':!sym?`L0 ${list(instances)}，GCD = ${divisor}`:
+   m.mode==='ring'?'每张卡只连左右两个邻居':m.mode==='clos'?'各卡经交换设备互通':m.ax?'同一台服务器中有两个 Mesh':depth===1?'所有卡两两直连':`L0 ${twin?'卡级互联':'两两直连'}，L1 经交换网络`;
+ $('usageHint').textContent=`${plan.engine} · ${plan.exec} · ${plan.names.join(' / ')}`;
+ $('legend').innerHTML=layers.map((l,i)=>`<button class="key" data-key="${i}" style="--c:${palette[i].text}" aria-pressed="false" title="聚焦 L${i} ${l.scope}"><i class="swatch" style="--c:${palette[i].line}"></i><b>L${i}</b>${l.line}<em>·</em>${l.form}</button>`).join('');
+ const total=`${ranks} 个 rank`;
+ const topInfo=depth===1?`本图只有 L0。`:rail?`L2 分为 ${m.railCount} 条轨，每条含 ${highest.sizes[0]} 个 rank。`:
+   `L${depth-1} 的一个实例覆盖全部 ${total}。`;
+ const groupInfo=m.link==='pcie'?'按两级匹配规则，纯 PCIe 内层取 d₀ = 1。':depth===1?(m.ax?'图中每个模组各算一个 L0 实例。':'此处只观察一个 L0 实例。'):
+    !sym?(divisor===1?'GCD 为 1，普通非 HOSTCPU 两级匹配无法打平。':`按 GCD = ${divisor} 划分为 ${ranks/divisor} 组，每组 ${divisor} 个 rank。`):`各实例等大，每个包含 ${instances[0]} 个 rank。`;
+ const info=({
+   mesh:`${m.twin?'A3 的 SIO 与 HCCS 混合拓扑按卡简化。':''}首个 ${groups[0].n} 卡 Mesh 有 ${groups[0].n*(groups[0].n-1)/2} 对卡间连接。`,
+   ring:'图中只画相邻两卡的逻辑收发，沿环转发。Ring 是算法示意，不属于 Level0Shape 的三个取值。',
+   mixed:'一个 Clos 实例覆盖整个 L0，另一个 Mesh 实例连接其中一部分卡。两者处在同一层。',
+   clos:'L0 中央的 Clos 代表可互通的交换网络，每张卡都有到该网络的连接。',
+   ax:'两个 Mesh 内部各自全互联，虚线是模组之间的 PCIe 路径。'
+ })[m.mode];
+ const extra=rail?'不同超节点的同号卡加入同一条轨。':depth>=2?m.p.gen==='A2'&&m.lines[1]==='RoCE'&&!m.ax?'上行线合并了同一服务器内各张卡的 RoCE 接入。':`上行线汇总了到 ${highest.line} 交换网络的连接。`:'';
+ const explainUse=rail&&['ag','ar','rs'].includes(m.use)?`算法名示例为 <code>${plan.engine}${op}SequenceMeshNHR</code>。物理 L0 与 L1 合成算法内层，L2 对应外层。`:
+   `示意组合为 <code>${plan.engine} · ${op} · ${plan.exec}</code>。${plan.phases.map(s=>s.name+' '+s.algo).join(' → ')}。`;
+ $('explain').innerHTML=[
+   ['L0 实例与分组',`<code>${list(instances)}</code>。${groupInfo}${depth>1?topInfo:''}`],
+   [m.mode==='mixed'?'同层的两种路径':m.mode==='ax'?'模组间的连接':rail?'跨超节点的轨':'卡与卡怎么连',info+extra],
+   ['算法拆解',explainUse]
+ ].map(([a,b])=>`<article><h3>${a}</h3><p>${b}</p></article>`).join('');
+ const notices=[];
+ if(m.key==='a2i')notices.push('这里演示 800I A2 的硬件连接。当前仓库中 HcclAllReduce 的 A2 支持清单未列出该型号，图中步骤只作原语教学。');
+ if(m.key==='legacy')notices.push(m.p.note);
+ if(m.key==='pr'&&m.link==='roce'&&m.depth>1)notices.push('HcommChannelCreate 文档列明，Atlas 350 不支持 AICPU_TS 引擎配合 RoCE 使用。');
+ if(['pr','pr150'].includes(m.key))notices.push('产品资料列出双卡与四卡灵衢互联。跨机或不同链路的组合只作教学对照，具体连线与算法由拓扑文件确定。');
+ if(depth===4)notices.push('L3 的含义由拓扑文件决定。这里假设它连接两个区域，仅演示物理层级。');
+ if(depth>=3&&!p.pod)notices.push('为比较层级，按此机型的卡数构造了示例超节点。');
+ if(link==='pcie'||link==='mem'||(p.pod&&depth>1&&link==='roce')||(!p.pod&&depth===2&&link==='pod'))notices.push('当前协议用于对比，未核实该机型对该连线的支持。');
+ if(!sym&&divisor===1)notices.push('GCD 为 1，图中保留原始实例。HOSTCPU 的例外条件见两级匹配代码。');
+ if(m.simplified&&!notices.length)notices.push('此组合用于理解拓扑，机型、协议和算法的实际支持范围取决于 CANN 版本与配置。');
+ $('notice').textContent=notices.join(' ');
+ $('notice').hidden=!notices.length;
+}
+function updateView(){
+ if(m.still){draw();return}
+ const phases=plan.phases;
+ const playing=timer!==null;
+ $('play').innerHTML=icon(playing?'pause':'play');
+ $('play').title=playing?'暂停演示':step===phases.length-1?'重新播放':'播放通信过程';
+ $('play').setAttribute('aria-label',$('play').title);
+ $('track').innerHTML=`<strong>${m.op}</strong>`+phases.map((s,j)=>{
+    const c=palette[s.ids.at(-1)];
+    return `<button class="step" data-step="${j}" aria-pressed="${step===j}" title="第 ${j+1} 步 · ${esc(s.detail)}" style="--c:${c.text};--bg:${c.bg}"><b>${s.name}</b>${s.algo}</button>`;
+ }).join(icon('arrow'));
+ $('message').textContent=step<0?plan.intro:`第 ${step+1} / ${phases.length} 步　${phases[step].detail}`;
+ $('end').hidden=step<0;
+ $('legend').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',layer===i||active(i)));
+ $('tip').hidden=focus===null&&layer===null;
+ $('message').hidden=!$('tip').hidden;
+ if(layer!==null){
+  const l=m.layers[layer];
+  $('tiptext').innerHTML=m.mode==='paired'?`<b>${l.scope} · ${l.line}</b>　${l.form}，按所选范围高亮。`:`<b>L${layer} · ${l.scope}</b>　${l.line} · ${l.form}　${l.sizes.length} 个网络实例，大小 ${list(l.sizes)}（rank）`;
+ }else if(focus){
+   const {g,j}=focus,G=m.groups[g],peer=m.groups[g<2?g+2:g-2];
+   const rank=G.start+j*m.mul;
+   let more=m.mode==='paired'?m.duo?'同一板卡中的两个 NPU 分别占一个 rank。':m.paired?`同平面配对卡为 ${m.groups[1-g].start+j} 号卡。`:'模组间采用 RoCE，无需按同号配对。':m.twin?'两个 die 经 SIO 直连。':m.mode==='ring'?`相邻卡为 ${(j+G.n-1)%G.n} 和 ${(j+1)%G.n}。`:m.mode==='clos'?'经 Clos 交换网络接入。':
+      m.mixed?(j<Math.ceil(G.n/2)?'同时接入直连 Mesh 和全域 Clos。':'接入全域 Clos。'):
+      m.ax?`属于模组 ${j<4?0:1}。`:`在 L0 与另 ${G.n-1} 张卡直连。`;
+   if(m.rail)more+=` 轨 ${g%2*m.p.n+j} 连接另一超节点的 ${rankText(peer,j)}。`;
+   else if(!m.sym&&m.divisor>1){
+     const begin=Math.floor(rank/m.divisor)*m.divisor;
+     more+=` 打平后所在组为 rank ${begin} – ${begin+m.divisor-1}。`;
+   }else if(m.sym&&m.depth===2&&!m.ax&&m.mode!=='paired'){
+     more+=` 同号卡对应 ${m.groups.map(q=>'r'+(q.start+j*m.mul)+(m.twin?'/'+(q.start+j*m.mul+1):'')).join('、')}。`;
+   }
+   $('tiptext').innerHTML=`<b>${who(G,j)}</b>　${more}`;
+ }
+ draw();
+}
+function halt(){clearInterval(timer);timer=null}
+function clearAll(){halt();step=-1;layer=null;focus=null}
+function showAll(){clearAll();updateView()}
+function changeField(key,req={}){
+ clearAll();zoom=1;tx=ty=0;
+ m=configure(key,req);plan=makePlan(m);describe();
+ if(key==='usage'&&!m.still)step=0;
+ updateView();
+}
+function pickLayer(i){
+ const toggle=layer===i;
+ clearAll();layer=toggle?null:i;updateView();
+}
+function play(){
+ if(m.still)return;
+ if(timer!==null){halt();updateView();return}
+ focus=layer=null;
+ if(step<0||step===plan.phases.length-1)step=0;
+ timer=setInterval(()=>{
+   if(step<plan.phases.length-1)step++;
+   else{halt();step=-1}
+   updateView();
+ },2800);
+ updateView();
+}
+function view(){
+ const {W,H}=layout;
+ const maxX=Math.max(0,(zoom-1)*W/2),maxY=Math.max(0,(zoom-1)*H/2);
+ tx=Math.min(maxX,Math.max(-maxX,tx));ty=Math.min(maxY,Math.max(-maxY,ty));
+ $('pan').setAttribute('transform',`translate(${tx+W*(1-zoom)/2} ${ty+H*(1-zoom)/2}) scale(${zoom})`);
+ $('fit').textContent=Math.round(zoom*100)+'%';
+ $('minus').disabled=zoom<=.5;$('plus').disabled=zoom>=3;
+ $('viewport').classList.toggle('drag',zoom>1);
+}
+function zoomTo(n){zoom=Math.max(.5,Math.min(3,n));view()}
+let drag=null,moved=false;
+chart.addEventListener('pointerdown',e=>{
+ moved=false;
+ if(zoom<=1||e.button!==0)return;
+ drag={x:e.clientX,y:e.clientY,tx,ty};
+});
+chart.addEventListener('pointermove',e=>{
+ if(!drag)return;
+ const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+ if(!moved&&Math.abs(dx)+Math.abs(dy)<4)return;
+ moved=true;chart.setPointerCapture(e.pointerId);$('viewport').classList.add('dragging');
+ const scale=chart.getScreenCTM().a;
+ tx=drag.tx+dx/scale;ty=drag.ty+dy/scale;view();
+});
+for(const ev of ['pointerup','pointercancel','blur'])window.addEventListener(ev,()=>{drag=null;$('viewport').classList.remove('dragging')});
+function selectGraphic(e){
+ if(moved&&e.type==='click')return;
+ const target=e.target.closest('[data-node],[data-level]');
+ if(!target){if(focus||layer!==null)showAll();return}
+ if(target.dataset.level!==undefined)pickLayer(+target.dataset.level);
+ else{
+   const [g,j]=target.dataset.node.split('-').map(Number);
+   const same=focus?.g===g&&focus.j===j;
+   clearAll();if(!same)focus={g,j};
+   updateView();
+ }
+ if(e.type==='keydown'){
+   const attr=target.hasAttribute('data-node')?'data-node':'data-level';
+   chart.querySelector(`[${attr}="${target.getAttribute(attr)}"]`)?.focus({preventScroll:true});
+ }
+}
+chart.addEventListener('click',selectGraphic);
+chart.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectGraphic(e)}});
+$('form').onchange=e=>changeField(e.target.id);
+$('track').onclick=e=>{
+ const b=e.target.closest('[data-step]');if(!b)return;
+ const n=+b.dataset.step,toggle=step===n;
+ clearAll();step=toggle?-1:n;updateView();
+ $('track').querySelector(`[data-step="${n}"]`).focus({preventScroll:true});
+};
+$('legend').onclick=e=>{const b=e.target.closest('[data-key]');if(b)pickLayer(+b.dataset.key)};
+$('play').onclick=play;
+$('end').onclick=$('clear').onclick=showAll;
+$('minus').onclick=()=>zoomTo(zoom-.25);
+$('plus').onclick=()=>zoomTo(zoom+.25);
+$('fit').onclick=()=>zoomTo(1);
+$('reset').onclick=()=>choosePreset('intro');
+$('wide').onclick=()=>{
+ const state=$('work').classList.toggle('wide');
+ $('wide').innerHTML=icon(state?'collapse':'expand');
+ $('wide').title=state?'退出展开 (Esc)':'展开画布';
+ $('wide').setAttribute('aria-label',$('wide').title);
+ zoomTo(1);
+};
+window.addEventListener('keydown',e=>{
+ if(e.key!=='Escape'||$('dialog').open)return;
+ if($('work').classList.contains('wide'))$('wide').click();else showAll();
+});
+function modal(title,items){
+ $('dialog').classList.remove('catalog');
+ if(timer!==null){halt();updateView()}
+ $('dialog-title').textContent=title;
+ $('content').innerHTML=items.map(([h,txt])=>`<h3>${h}</h3><p>${txt}</p>`).join('');
+ $('dialog').showModal();$('dialog').scrollTop=0;
+}
+$('dismiss').onclick=()=>$('dialog').close();
+$('dialog').onclick=e=>{
+ if(e.target!==$('dialog'))return;
+ const r=e.target.getBoundingClientRect();
+ if(e.clientX<r.left||e.clientY<r.top||e.clientX>r.right||e.clientY>r.bottom)e.target.close();
+};
+$('guide').onclick=()=>modal('读图指南',[
+ ['典型组网与机型覆盖','顶部下拉框可一键切换典型配置，左右箭头逐个对照。手动更改后，若五项与某个预设完全相同，会自动显示其名称。「机型覆盖」可按产品类别查看总表与仓库补充项。'],
+ ['整域与局部','在「层级」中选择整域规模可看卡数与 rank 总数。装配图只标机箱内位置，规格页只列已知参数。这些视图都不会推算集合通信路径。'],
+ ['从 32P 开始','默认示例中，4 台 Atlas 800T A2 各有 8 张 NPU。蓝色芯片上的数字为框内卡号，框下方是全局 rank 范围。点击一张卡，可以查看它的 rank 与相邻关系。'],
+ ['按五个维度改图','先选盒子与层级，再选链路、形状和用法。切换机型时自动载入示例规模和协议。其余下拉框会保留仍然适用的选项。点击每项旁的信息图标可查定义。'],
+ ['先看连线，再看算法','点击下方图例或交换机可聚焦某层，再点一次恢复。框内线表示卡级关系，上行线汇总多张卡的接入。选用法或点播放键可逐层看通信范围，流动虚线仅提示活跃链路。'],
+ ['试试分轨与非对称','选 Atlas 950 SuperPoD，再选分轨，点一张卡找另一超节点中的同号卡。选抽象实例 16P + 4P，点不同的卡查看 GCD 分组。'],
+ ['查看与导出','用加减号缩放，放大后可拖动。点击百分比恢复原比例。导出 SVG 会保留当前高亮与说明，并包含画布外的全部节点。'],
+ ['适用范围','本页根据示例配置绘图，不读取设备或 rank table。rank 按示例顺序编号。图中的交换机代表交换网络，机型对比、算法步骤均用于学习，实际组网和选路以对应配置与软件版本为准。']
+]);
+$('form').onclick=e=>{
+ const b=e.target.closest('[data-help]');if(!b)return;
+ if(m.still)return modal(m.p.title||m.p.name,[[m.kind,m.p.spec],[m.mode==='scale'?'规模说明':'使用范围',m.mode==='scale'?'按顺序划分展示单元，未推断跨柜布线。切换层级可回到局部组网。':m.p.note]]);
+ if(m.mode==='paired')return modal(m.p.name,[['如何读图',m.p.note],['演示范围','图中按设备组展示链路，实际传输方式需由设备查询。板卡或模组不直接等于 RankGraph 网络层。']]);
+ const help={
+   box:[['谁包含谁','AI 集群可以包含多个超节点。一个超节点包含服务器，服务器中可有一个或多个模组，模组内有 NPU 卡，卡内有 die。'],[m.p.name,m.p.note],['rank 与卡','rank 是通信域里的逻辑成员。A2 和 950 一卡一 rank，A3 一张卡两个 die，每个 die 各占一个 rank。P 只计算卡数。']],
+   level:[['网络层与实例','L0 通常对应机内，L1 通常对应服务器间，L2 可以跨超节点。L3 在这里表示跨区域的示意层，具体编号由配置决定。950 的网络层与服务器边界可以不同。'],...m.layers.map(l=>[`L${l.idx} · ${l.scope}`,`${l.sizes.length} 个网络实例，每个实例包含的 rank 数依次为 ${list(l.sizes)}。`])],
+   link:[['链路语义',unique(m.lines.flatMap(s=>s.split(' + '))).map(k=>linkInfo[k]).join('')],['如何看图','同一层的线用同一种颜色。上行线汇总多路接入，交换网络简化为一个图标。橙色虚线代表模组间 PCIe，流动的虚线提示当前演示的活跃路径。'],['协议枚举','HCOMM 的 CommProtocol 分别定义 HCCS、RoCE、PCIe、SIO、UB_MEM、UB_CTP、UB_RTP 和 UBOE 等协议。']],
+   shape:[['直连、交换与逻辑环','Mesh 内各卡两两直连。Clos 内所有节点经交换网络互通。Ring 用相邻两卡的收发关系表示逻辑环。'],['两个容易混淆的组合','Mesh → Clos 表示 L0 为 Mesh、L1 为 Clos。MESH_1D_CLOS 表示 L0 这一层内同时存在全域 Clos 和局部 Mesh。'],['对称与 GCD',`当前 L0 实例为 ${list(m.instances)}，最大公约数为 ${m.divisor}。非对称时，两级匹配可按 GCD 切分小组。GCD 为 1 时，普通非 HOSTCPU 路径不支持这种打平。`],['分轨','服务器层、超节点层与最高层都要有多个实例。轨和超节点交叉，示例按同号卡划分等大的轨。A3 的借轨故障备份是另一种机制。']],
+   usage:[['引擎、算子、执行方式与各层算法',`${plan.engine} · ${m.op} · ${plan.exec} · ${plan.names.join(' / ')}。${plan.intro}`],['读懂算法名','例如 AicpuReduceScatterSequenceMeshNHR，依次是 AI CPU、归约分散、顺序执行、内层 Mesh 与外层 NHR。此版本该名称注册在至少三层物理分轨路径，逻辑层和物理层可有不同数量。'],['执行方式','Sole 在单层使用一种模板。Sequence 按阶段执行。Parallel 同时处理两个维度的切片后交换维度。PipeLine 让相邻块的处理重叠。Concur 在同一层使用多条路径。'],['算法','Mesh 面向所有对端，NHR 是非均衡层次环，RHD 通过递归折半与倍增交换数据。演示按层高亮，并未模拟每一轮的精确收发。']]
+ };
+ const k=b.dataset.help;
+ modal(fields.find(a=>a[0]===k)[1]+' · '+$(k).selectedOptions[0].text,help[k]);
+};
+$('ref').onclick=()=>modal('文档与源码',[
+ ['参考文档','《昇腾组网心智模型》第 1–7 节给出五个维度与 32P 示例。《昇腾产品全景》第 2、5、6 节给出机型与规模。<br><code>ascend-network-mental-model.md</code><br><code>ascend-product-overview.md</code>'],
+ ['HCOMM · c5a6cc94d','RankGraph、拓扑类型和链路协议。<br><code>include/hccl/hccl_rank_graph.h</code><br><code>include/hcomm_res_defs.h</code><br><code>src/coll_communicator_mgr/rank_graph/rank_graph.cc</code>'],
+ ['HCCL · b98262f2','以下路径相对于 <code>src/ops/op_common/</code>。<br><code>inc/alg_param.h</code> 定义层编号与分轨判定。<br><code>topo_info/topo_host.cc</code> 判定 L0 形状。<br><code>algorithm/topo_match/topo_match_two_level.cc</code> 处理 GCD 与 PCIe。<br><code>algorithm/topo_match/topo_match_base_v2.cc</code> 按轨分组。<br><code>selector/alg_attrs_registry.cc</code> 解析算法名。'],
+ ['补充机型与使用约束','HCCL 的训练系列分组、推理系列单机约束及实例见 <code>docs/zh/user_guide/constraints.md</code> 与 <code>cluster_info_config/rank_table_config_300i_duo.md</code>。Box16 同平面选卡见 <code>hccl_env/HCCL_INTRA_PCIE_ENABLE.md</code> 与 <code>hccl_env/HCCL_INTRA_ROCE_ENABLE.md</code>。A2 支持范围和 Duo 限制按 <code>docs/zh/api_ref/comm_op_interface/</code> 下的各算子说明区分。HCOMM 自定义算子开发支持范围见 <code>docs/zh/comm_op_dev_guide/intro.md</code>。'],
+ ['原语与执行器','两级 ReduceScatter 从内向外执行，AllGather 可按相反顺序收集。分轨下的逻辑层映射参考 HCCL 的以下实现。<br><code>src/ops/reduce_scatter/algorithm/executor/ins_v2_reduce_scatter_sequence_executor_aicpu.cc</code><br><code>src/ops/all_gather/algorithm/executor/ins_v2_all_gather_sequence_executor_aicpu.cc</code>'],
+ ['边界','示例不调用真实 HCCL selector，不保证每种教学组合都有对应注册算法。实际选路还取决于数据量、数据类型、执行引擎和拓扑文件。']
+]);
+function exportSvg(){
+ const {W,H,head,desc,body}=layout,width=Math.max(1080,W+48),h=H+214;
+ const note=m.still?m.mode==='scale'?'显示数量分组，未推断物理线路。':m.p.detail:focus?who(m.groups[focus.g],focus.j):layer!==null?`聚焦 · ${m.layers[layer].scope}`:step>=0?`第 ${step+1} 步 · ${plan.phases[step].detail}`:'全局视图';
+ const text=`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${h}" viewBox="0 0 ${width} ${h}" font-family="${font}">
+ <title>${esc(head)}</title><style>.active{stroke-dasharray:7 8}</style>${defs}${rect(0,0,width,h,0,'#fbfcff')}${txt(32,41,head,23,ink,650,'start')}
+ ${txt(32,73,desc,16,muted,500,'start')}${line(`M32 92H${width-32}`,'#dfe6f1',1)}
+ <g transform="translate(${(width-W)/2} 91)">${body}</g>${line(`M32 ${H+101}H${width-32}`,'#dfe6f1',1)}
+ ${txt(32,H+135,m.still?`${m.kind}   /   ${m.protocol}`:`${plan.engine} · ${m.op} · ${plan.exec}   /   ${plan.phases.map(a=>a.name+' '+a.algo).join(' → ')}`,16,ink,630,'start')}
+ ${txt(32,H+165,note,15,palette[0].text,550,'start')}
+ ${txt(32,H+192,m.still?'昇腾组网实验室    /    昇腾产品全景    /    规格与装配不代表集合通信能力':'昇腾组网实验室    /    HCCL · HCOMM    /    教学示意，交换网络与多路接入按组显示',14,muted,450,'start')}</svg>`;
+ const url=URL.createObjectURL(new Blob([text],{type:'image/svg+xml;charset=utf-8'}));
+ const a=document.createElement('a');a.href=url;a.download=m.still?`Ascend-${m.key}-${m.level}.svg`:`Ascend-${m.key}-${m.cards}P-${m.shape}-${m.op}.svg`;
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+$('save').onclick=exportSvg;
+compact=$('viewport').clientWidth<670;
+changeField('box');
+let oldWidth=$('viewport').clientWidth;
+new ResizeObserver(([entry])=>{
+ const w=entry.contentRect.width;
+ if(w!==oldWidth){oldWidth=w;compact=w<670;draw()}
+}).observe($('viewport'));
+</script>
+</body>
+</html>

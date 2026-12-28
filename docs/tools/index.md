@@ -16,6 +16,11 @@
 - [Git 实用速查](git-cheatsheet.md)：每日循环、撤销与找回、分支合并变基、远程协作与急救清单
 - [opencode 使用教程](opencode-guide.md)：会话管理、Plan/Build 工作流、AGENTS.md 项目规则与自定义命令
 
+## 交互工具
+
+- [集合通信原语实验室](../public/tools/collective-primitives-lab.html)：Broadcast / Reduce / AllReduce / AllGather / ReduceScatter / AlltoAll / 变长家族 / AlltoAllW / Send-Recv / BatchSendRecv / Barrier 分步演示，逐步看数据行为与读写账本（可离线打开）
+- [AllGather 选路代价计算器](../public/tools/allgather-cost-calculator.html)：按 rankSize / 拓扑 / 数据量估算 HCCL AllGather 候选算法代价
+
 ## 快捷键速查
 
 - [VS Code 快捷键速查](vscode-shortcuts.md)：按使用频率排列的编辑、导航、搜索与终端快捷键
