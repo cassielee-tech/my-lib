@@ -1,10 +1,12 @@
 import { posix } from 'node:path'
-import { defineConfig } from 'vitepress'
+import { defineConfig, type DefaultTheme } from 'vitepress'
 import { withMermaid } from 'vitepress-plugin-mermaid'
 import {
   model, device, training, partition, collectives, parallel, ascend, source, practice,
   mainline, stages
 } from './course'
+
+const base = '/my-lib/'
 
 /**
  * 正文图片和文件链接使用相对路径（如 `../../public/images/foo.svg`），这样
@@ -40,6 +42,8 @@ function rewritePublicAssets(md: any) {
         token.attrSet('href', url)
         // 独立实验工具是静态 HTML，让浏览器直接打开，避免被文档路由接管。
         if (/^\/tools\/.*\.html(?:[?#]|$)/.test(url)) {
+          // 设置 target 后 VitePress 会跳过链接处理，需要自行补上部署路径。
+          token.attrSet('href', base + url.slice(1))
           token.attrSet('target', '_blank')
           token.attrSet('rel', 'noopener')
         }
@@ -49,11 +53,259 @@ function rewritePublicAssets(md: any) {
   }
 }
 
+function toolLink(text: string, filename: string) {
+  return { text, link: `/tools/${filename}.html`, target: '_blank', rel: 'noopener' }
+}
+
+const primitivesLab = toolLink('集合通信原语实验室', 'collective-primitives-lab')
+const interactiveTools = [
+  primitivesLab,
+  toolLink('昇腾组网实验室', 'ascend-network-lab'),
+  toolLink('AllGather 选路代价计算器', 'allgather-cost-calculator')
+]
+
+// 共享专栏目录，沿用原文章路径和按路径保存的学习进度。
+const aiSidebar: DefaultTheme.SidebarItem[] = [
+  {
+    text: 'AI基础学习',
+    collapsed: false,
+    items: [
+      { text: '专栏目录', link: '/ai-basics/' },
+      { text: '学习路线与进度', link: '/learning-path' },
+      {
+        text: '模型全景', collapsed: true,
+        items: [
+          { text: '导读', link: '/ai-basics/model-overview/' },
+          { text: '⚡ 速通版｜模型全景', link: '/ai-basics/model-overview/00-quickstart' },
+          ...model.items
+        ]
+      },
+      {
+        text: '单卡执行系统', collapsed: true,
+        items: [
+          { text: '导读', link: '/ai-basics/single-card/' },
+          { text: '⚡ 速通版｜单卡执行', link: '/ai-basics/single-card/00-quickstart' },
+          ...device.items,
+          { text: '专题｜2026 主流 AI 加速卡全景（选修）', link: '/ai-basics/single-card/mainstream-ai-accelerators' }
+        ]
+      },
+      {
+        text: '训练与推理系统', collapsed: true,
+        items: [
+          { text: '导读', link: '/ai-basics/training-inference/' },
+          { text: '⚡ 速通版｜训练与推理', link: '/ai-basics/training-inference/00-quickstart' },
+          ...training.items
+        ]
+      },
+      {
+        text: '并行策略', collapsed: true,
+        items: [
+          { text: '导读', link: '/ai-basics/parallelism/' },
+          { text: '⚡ 速通版｜并行策略', link: '/ai-basics/parallelism/00-quickstart' },
+          ...partition.items,
+          ...parallel.items
+        ]
+      },
+      {
+        text: '集合通信', collapsed: true,
+        items: [
+          { text: '导读', link: '/collective-comm/' },
+          { text: '⚡ 速通版｜集合通信', link: '/collective-comm/00-quickstart' },
+          ...collectives.items,
+          { ...primitivesLab, text: '🧪 原语交互实验室' }
+        ]
+      }
+    ]
+  }
+]
+
+const ascendSidebar: DefaultTheme.SidebarItem[] = [
+  {
+    text: '昇腾生态',
+    collapsed: false,
+    items: [
+      { text: '专栏目录', link: '/ascend-ecosystem/' },
+      {
+        text: '昇腾平台', collapsed: true,
+        items: [
+          { text: '导读', link: '/ascend-ecosystem/platform/' },
+          ...ascend.items
+        ]
+      },
+      { text: '产品全景', link: '/ascend-ecosystem/ascend-product-overview' },
+      {
+        text: '组网形态', collapsed: true,
+        items: [
+          { text: '目录', link: '/HCCL-HCOMM/reference/topology/' },
+          { text: '单机内部', link: '/HCCL-HCOMM/reference/topology/intra-node' },
+          { text: 'RoCE 集群', link: '/HCCL-HCOMM/reference/topology/roce-cluster' },
+          { text: 'UB 超节点', link: '/HCCL-HCOMM/reference/topology/ub-supernode' },
+          { text: '多平面网络', link: '/HCCL-HCOMM/reference/topology/multi-plane-network' },
+          { text: '层次化混合组网', link: '/HCCL-HCOMM/reference/topology/hierarchical-hybrid-network' },
+          { text: '整机形态', link: '/HCCL-HCOMM/reference/topology/machine-forms' }
+        ]
+      },
+      { text: '组网心智模型', link: '/ascend-ecosystem/ascend-network-mental-model' },
+      {
+        text: 'HCCL源码学习', collapsed: true,
+        items: [
+          { text: '双仓概览', link: '/HCCL-HCOMM/' },
+          { text: '源码导读', link: '/HCCL-HCOMM/source-study/' },
+          ...source.items,
+          { text: '下一步｜结课实战 →', link: practice.required[0].link }
+        ]
+      },
+      {
+        text: 'HCCL 参考手册', collapsed: true,
+        items: [
+          { text: '导读', link: '/HCCL-HCOMM/reference/' },
+          {
+            text: '总览', collapsed: true,
+            items: [
+              { text: 'HCCL 概述', link: '/HCCL-HCOMM/reference/overview/hccl-overview' },
+              { text: '算子与算法总览', link: '/HCCL-HCOMM/reference/overview/operators-and-algorithms-overview' },
+              { text: 'L0/L1/L2 分级原理', link: '/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles' },
+              { text: '集群组网总览', link: '/HCCL-HCOMM/reference/overview/cluster-networking-overview' }
+            ]
+          },
+          {
+            text: '算子参考', collapsed: true,
+            items: [
+              { text: '目录', link: '/HCCL-HCOMM/reference/operators/' },
+              { text: 'AllReduce', link: '/HCCL-HCOMM/reference/operators/all_reduce' },
+              { text: 'Reduce', link: '/HCCL-HCOMM/reference/operators/reduce' },
+              { text: 'ReduceScatter', link: '/HCCL-HCOMM/reference/operators/reduce_scatter' },
+              { text: 'ReduceScatterV', link: '/HCCL-HCOMM/reference/operators/reduce_scatter_v' },
+              { text: 'AllGather', link: '/HCCL-HCOMM/reference/operators/all_gather' },
+              { text: 'AllGatherV', link: '/HCCL-HCOMM/reference/operators/all_gather_v' },
+              { text: 'Broadcast', link: '/HCCL-HCOMM/reference/operators/broadcast' },
+              { text: 'Scatter', link: '/HCCL-HCOMM/reference/operators/scatter' },
+              { text: 'AlltoAll/V/VC', link: '/HCCL-HCOMM/reference/operators/all_to_all_v' },
+              { text: 'Send', link: '/HCCL-HCOMM/reference/operators/send' },
+              { text: 'Recv', link: '/HCCL-HCOMM/reference/operators/recv' },
+              { text: 'BatchSendRecv', link: '/HCCL-HCOMM/reference/operators/batch_send_recv' },
+              { text: 'Barrier', link: '/HCCL-HCOMM/reference/operators/barrier' }
+            ]
+          },
+          {
+            text: '算法参考', collapsed: true,
+            items: [
+              { text: '目录', link: '/HCCL-HCOMM/reference/algorithms/' },
+              { text: '机制｜selector', link: '/HCCL-HCOMM/reference/algorithms/algo_selector' },
+              { text: '机制｜组合', link: '/HCCL-HCOMM/reference/algorithms/algorithm-combinations' },
+              { text: '机制｜分层矩阵', link: '/HCCL-HCOMM/reference/algorithms/hierarchical-matrix' },
+              { text: 'Ring', link: '/HCCL-HCOMM/reference/algorithms/ring' },
+              { text: 'Mesh/FullMesh', link: '/HCCL-HCOMM/reference/algorithms/fullmesh' },
+              { text: 'RHD（递归倍增）', link: '/HCCL-HCOMM/reference/algorithms/rhd-recursive-doubling' },
+              { text: 'Star', link: '/HCCL-HCOMM/reference/algorithms/star' },
+              { text: 'NHR', link: '/HCCL-HCOMM/reference/algorithms/nhr' },
+              { text: 'NB', link: '/HCCL-HCOMM/reference/algorithms/nb' },
+              { text: 'AHC', link: '/HCCL-HCOMM/reference/algorithms/ahc' },
+              { text: 'Pipeline', link: '/HCCL-HCOMM/reference/algorithms/pipeline' },
+              { text: 'Pairwise', link: '/HCCL-HCOMM/reference/algorithms/pairwise' }
+            ]
+          },
+          {
+            text: '协议与传输', collapsed: true,
+            items: [
+              { text: '目录', link: '/HCCL-HCOMM/reference/protocols/' },
+              { text: 'UB_MEM', link: '/HCCL-HCOMM/reference/protocols/ub_mem' },
+              { text: 'URMA', link: '/HCCL-HCOMM/reference/protocols/urma' },
+              { text: 'RoCE/RDMA', link: '/HCCL-HCOMM/reference/protocols/roce_rdma' },
+              { text: 'HCCS/PCIe/SIO', link: '/HCCL-HCOMM/reference/protocols/hccs_pcie' },
+              { text: 'UB 网络（CTP/RTP/UBoE）', link: '/HCCL-HCOMM/reference/protocols/ub-network' },
+              { text: '对称内存', link: '/HCCL-HCOMM/reference/protocols/symmetric-memory' }
+            ]
+          },
+          {
+            text: '通信域', collapsed: true,
+            items: [
+              { text: '目录', link: '/HCCL-HCOMM/reference/comm-domain/' },
+              { text: '创建方式', link: '/HCCL-HCOMM/reference/comm-domain/creation-methods' },
+              { text: '配置', link: '/HCCL-HCOMM/reference/comm-domain/configuration' }
+            ]
+          },
+          {
+            text: '通信引擎', collapsed: true,
+            items: [
+              { text: '目录', link: '/HCCL-HCOMM/reference/engines/' },
+              { text: 'AICPU_TS', link: '/HCCL-HCOMM/reference/engines/aicpu_ts' },
+              { text: 'CCU', link: '/HCCL-HCOMM/reference/engines/ccu' },
+              { text: 'AIV', link: '/HCCL-HCOMM/reference/engines/aiv' },
+              { text: 'Host CPU_TS', link: '/HCCL-HCOMM/reference/engines/host_cpu_ts' }
+            ]
+          },
+          {
+            text: '执行模式', collapsed: true,
+            items: [
+              { text: '目录', link: '/HCCL-HCOMM/reference/execution-modes/' },
+              { text: 'ACL Graph 图捕获', link: '/HCCL-HCOMM/reference/execution-modes/acl-graph-capture' },
+              { text: '框架集成', link: '/HCCL-HCOMM/reference/execution-modes/framework-integration' }
+            ]
+          },
+          {
+            text: '排障手册', collapsed: true,
+            items: [
+              { text: '总入口', link: '/HCCL-HCOMM/reference/troubleshooting/' },
+              { text: '定位流程', link: '/HCCL-HCOMM/reference/troubleshooting/troubleshooting-workflow' },
+              { text: 'EI 错误码全表', link: '/HCCL-HCOMM/reference/troubleshooting/ei-error-codes' },
+              { text: '案例目录', link: '/HCCL-HCOMM/reference/troubleshooting/cases/' },
+              { text: '案例｜精度', link: '/HCCL-HCOMM/reference/troubleshooting/cases/precision/' },
+              { text: '案例｜coredump', link: '/HCCL-HCOMM/reference/troubleshooting/cases/coredump/' },
+              { text: '案例｜AIC', link: '/HCCL-HCOMM/reference/troubleshooting/cases/aic/' },
+              { text: '案例｜AIV', link: '/HCCL-HCOMM/reference/troubleshooting/cases/aiv/' },
+              { text: '案例｜资料配置', link: '/HCCL-HCOMM/reference/troubleshooting/cases/data-config/' },
+              { text: '案例｜拦截', link: '/HCCL-HCOMM/reference/troubleshooting/cases/intercept/' },
+              { text: '案例｜整网', link: '/HCCL-HCOMM/reference/troubleshooting/cases/network/' },
+              { text: '案例｜建链', link: '/HCCL-HCOMM/reference/troubleshooting/cases/connection/' }
+            ]
+          },
+          {
+            text: '性能分析', collapsed: true,
+            items: [
+              { text: '目录', link: '/HCCL-HCOMM/reference/performance/' },
+              { text: '采集与分析', link: '/HCCL-HCOMM/reference/performance/collection-and-analysis' },
+              { text: '慢快与拥塞', link: '/HCCL-HCOMM/reference/performance/slow-fast-and-congestion' }
+            ]
+          },
+          {
+            text: '运行与约束', collapsed: true,
+            items: [
+              { text: '目录', link: '/HCCL-HCOMM/reference/runtime-constraints/' },
+              { text: '环境变量', link: '/HCCL-HCOMM/reference/runtime-constraints/environment-variables' },
+              { text: '约束', link: '/HCCL-HCOMM/reference/runtime-constraints/constraints' },
+              { text: '可靠性与安全', link: '/HCCL-HCOMM/reference/runtime-constraints/reliability-and-security' },
+              { text: '支持与构建', link: '/HCCL-HCOMM/reference/runtime-constraints/support-and-build' }
+            ]
+          },
+          {
+            text: '扩展机制', collapsed: true,
+            items: [
+              { text: '目录', link: '/HCCL-HCOMM/reference/extensions/' },
+              { text: '算法插件', link: '/HCCL-HCOMM/reference/extensions/algorithm-plugins' },
+              { text: 'MC2 与 RFC', link: '/HCCL-HCOMM/reference/extensions/mc2_and_rfc' }
+            ]
+          }
+        ]
+      },
+      {
+        text: 'AIE｜AI 辅助开发', collapsed: true,
+        items: [
+          { text: '导读', link: '/HCCL-HCOMM/AIE/' },
+          { text: '0｜现状调研：CANN 集合通信的 AI 工程化版图', link: '/HCCL-HCOMM/AIE/00-cann-collective-comm-ai-engineering-landscape' },
+          { text: '1｜HCCL 技能包：一键安装与使用指南', link: '/HCCL-HCOMM/AIE/01-hccl-skills-quickstart' }
+        ]
+      },
+      { text: '笔记｜CANN Learning Hub', link: '/ascend-ecosystem/platform/cann-learning-hub' }
+    ]
+  }
+]
+
 export default withMermaid(defineConfig({
   lang: 'zh-CN',
   title: 'Cassie’s Stack',
   description: 'HCCL 算子开发课程、双仓源码、集合通信实战与个人笔记',
-  base: '/my-lib/',
+  base,
   cleanUrls: true,
   lastUpdated: true,
   // 默认翻页由侧栏顺序决定，但主线要跨专栏并跳过选修和参考资料。
@@ -68,7 +320,7 @@ export default withMermaid(defineConfig({
     frontmatter.prev ??= index ? neighbor(index - 1) : { text: '学习路线', link: '/learning-path' }
     frontmatter.next ??= index + 1 < mainline.length
       ? neighbor(index + 1)
-      : { text: '更多实战复盘', link: '/reviews/' }
+      : { text: '更多工作总结', link: '/reviews/' }
   },
   // 不把非站点内容渲染成页面：public/ 内的源文件、本地草稿与未发布需求预调研
   srcExclude: [
@@ -93,7 +345,7 @@ export default withMermaid(defineConfig({
   },
 
   head: [
-    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/my-lib/favicon.svg' }],
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: base + 'favicon.svg' }],
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:site_name', content: 'Cassie’s Stack' }],
     [
@@ -106,306 +358,54 @@ export default withMermaid(defineConfig({
   themeConfig: {
     nav: [
       { text: '首页', link: '/' },
-      { text: '学习路线', link: '/learning-path' },
       {
-        text: 'AI基础',
+        text: 'AI基础学习',
+        activeMatch: '^/(ai-basics/|collective-comm/|learning-path$)',
         items: [
           { text: '专栏目录', link: '/ai-basics/' },
+          { text: '学习路线与进度', link: '/learning-path' },
           { text: '模型全景', link: '/ai-basics/model-overview/' },
           { text: '单卡执行系统', link: '/ai-basics/single-card/' },
           { text: '训练与推理系统', link: '/ai-basics/training-inference/' },
-          { text: '并行策略', link: '/ai-basics/parallelism/' }
+          { text: '并行策略', link: '/ai-basics/parallelism/' },
+          { text: '集合通信', link: '/collective-comm/' }
         ]
       },
-      { text: '集合通信', link: '/collective-comm/' },
       {
         text: '昇腾生态',
+        activeMatch: '^/(ascend-ecosystem/|HCCL-HCOMM/)',
         items: [
           { text: '专栏目录', link: '/ascend-ecosystem/' },
-          { text: '昇腾平台（课程）', link: '/ascend-ecosystem/platform/' },
+          { text: '昇腾平台', link: '/ascend-ecosystem/platform/' },
           { text: '产品全景', link: '/ascend-ecosystem/ascend-product-overview' },
-          { text: '组网心智模型', link: '/ascend-ecosystem/ascend-network-mental-model' }
+          { text: '组网形态', link: '/HCCL-HCOMM/reference/topology/' },
+          { text: '组网心智模型', link: '/ascend-ecosystem/ascend-network-mental-model' },
+          { text: 'HCCL源码学习', link: '/HCCL-HCOMM/source-study/' },
+          { text: 'HCCL 参考手册', link: '/HCCL-HCOMM/reference/' },
+          { text: 'AIE｜AI 辅助开发', link: '/HCCL-HCOMM/AIE/' }
         ]
       },
+      { text: '工作总结', link: '/reviews/', activeMatch: '^/reviews/' },
       {
-        text: 'HCCL & HCOMM',
+        text: '工具与效率',
+        activeMatch: '^/tools/',
         items: [
-          { text: '专栏目录', link: '/HCCL-HCOMM/' },
-          { text: '源码学习', link: '/HCCL-HCOMM/source-study/' },
-          { text: '参考手册', link: '/HCCL-HCOMM/reference/' },
-          { text: 'AIE', link: '/HCCL-HCOMM/AIE/' }
+          { text: '专栏目录', link: '/tools/' },
+          ...interactiveTools
         ]
       },
-      { text: '实战复盘', link: '/reviews/' },
-      { text: '工具与效率', link: '/tools/' },
       { text: '个人杂谈', link: '/personal/' }
     ],
 
     sidebar: {
-      '/ai-basics/': [
-        {
-          text: 'AI基础',
-          items: [
-            { text: '专栏目录', link: '/ai-basics/' },
-            {
-              text: '模型全景（第 1-6 章）', collapsed: true,
-              items: [
-                { text: '导读', link: '/ai-basics/model-overview/' },
-                { text: '⚡ 速通版｜模型全景', link: '/ai-basics/model-overview/00-quickstart' },
-                ...model.items,
-              ]
-            },
-            {
-              text: '单卡执行系统（第 1-8 章 + 专题）', collapsed: true,
-              items: [
-                { text: '导读', link: '/ai-basics/single-card/' },
-                { text: '⚡ 速通版｜单卡执行', link: '/ai-basics/single-card/00-quickstart' },
-                ...device.items,
-                { text: '专题｜2026 主流 AI 加速卡全景（选修）', link: '/ai-basics/single-card/mainstream-ai-accelerators' }
-              ]
-            },
-            {
-              text: '训练与推理系统（第 1-6 章）', collapsed: true,
-              items: [
-                { text: '导读', link: '/ai-basics/training-inference/' },
-                { text: '⚡ 速通版｜训练与推理', link: '/ai-basics/training-inference/00-quickstart' },
-                ...training.items,
-              ]
-            },
-            {
-              text: '并行策略（第 1-9 章）', collapsed: true,
-              items: [
-                { text: '导读', link: '/ai-basics/parallelism/' },
-                { text: '⚡ 速通版｜并行策略', link: '/ai-basics/parallelism/00-quickstart' },
-                ...partition.items,
-                { text: '第 3 章后先读集合通信 →', link: collectives.required[0].link },
-                ...parallel.items,
-                { text: '下一步｜昇腾平台 →', link: ascend.required[0].link }
-              ]
-            }
-          ]
-        }
-      ],
-      '/collective-comm/': [
-        {
-          text: '集合通信',
-          items: [
-            { text: '专栏目录', link: '/collective-comm/' },
-            { text: '⚡ 速通版｜集合通信', link: '/collective-comm/00-quickstart' },
-            ...collectives.items,
-            { text: '🧪 原语交互实验室', link: '/tools/collective-primitives-lab.html', target: '_blank', rel: 'noopener' },
-            { text: '下一步｜并行策略第 4 章 →', link: parallel.required[0].link },
-            { text: 'HCCL & HCOMM →', link: '/HCCL-HCOMM/' }
-          ]
-        }
-      ],
-      '/ascend-ecosystem/': [
-        {
-          text: '昇腾生态',
-          items: [
-            { text: '专栏目录', link: '/ascend-ecosystem/' },
-            {
-              text: '课程｜昇腾平台', collapsed: false,
-              items: [
-                { text: '导读', link: '/ascend-ecosystem/platform/' },
-                ...ascend.items,
-              ]
-            },
-            {
-              text: '参考资料', collapsed: false,
-              items: [
-                { text: '产品全景', link: '/ascend-ecosystem/ascend-product-overview' },
-                { text: '组网心智模型', link: '/ascend-ecosystem/ascend-network-mental-model' },
-                { text: '笔记｜CANN Learning Hub', link: '/ascend-ecosystem/platform/cann-learning-hub' }
-              ]
-            },
-            { text: 'HCCL & HCOMM →', link: '/HCCL-HCOMM/' }
-          ]
-        }
-      ],
-      '/HCCL-HCOMM/': [
-        {
-          text: 'HCCL & HCOMM',
-          items: [
-            { text: '专栏目录', link: '/HCCL-HCOMM/' },
-            { text: 'HCCL 与 HCOMM 源码学习', link: '/HCCL-HCOMM/source-study/' },
-            { text: 'HCCL 参考手册', link: '/HCCL-HCOMM/reference/' },
-            { text: 'AIE｜AI Engineering', link: '/HCCL-HCOMM/AIE/' }
-          ]
-        }
-      ],
-      '/HCCL-HCOMM/AIE/': [
-        {
-          text: 'AIE｜AI Engineering',
-          items: [
-            { text: '导读', link: '/HCCL-HCOMM/AIE/' },
-            { text: '0｜现状调研：CANN 集合通信的 AI 工程化版图', link: '/HCCL-HCOMM/AIE/00-cann-collective-comm-ai-engineering-landscape' },
-            { text: '1｜HCCL 技能包：一键安装与使用指南', link: '/HCCL-HCOMM/AIE/01-hccl-skills-quickstart' },
-            { text: 'HCCL & HCOMM →', link: '/HCCL-HCOMM/' }
-          ]
-        }
-      ],
-      '/HCCL-HCOMM/source-study/': [
-        {
-          text: 'HCCL 与 HCOMM 源码学习',
-          items: [
-            { text: '导读', link: '/HCCL-HCOMM/source-study/' },
-            ...source.items,
-            { text: '下一步｜结课实战 →', link: practice.required[0].link },
-            { text: 'HCCL 参考手册 →', link: '/HCCL-HCOMM/reference/' }
-          ]
-        }
-      ],
-      '/HCCL-HCOMM/reference/': [
-        {
-          text: 'HCCL 参考手册',
-              items: [
-                { text: '导读', link: '/HCCL-HCOMM/reference/' },
-                {
-                  text: '总览', collapsed: true,
-                  items: [
-                    { text: 'HCCL 概述', link: '/HCCL-HCOMM/reference/overview/hccl-overview' },
-                    { text: '算子与算法总览', link: '/HCCL-HCOMM/reference/overview/operators-and-algorithms-overview' },
-                    { text: 'L0/L1/L2 分级原理', link: '/HCCL-HCOMM/reference/overview/l0-l1-l2-grading-principles' },
-                    { text: '集群组网总览', link: '/HCCL-HCOMM/reference/overview/cluster-networking-overview' }
-                  ]
-                },
-                {
-                  text: '算子参考', collapsed: true,
-                  items: [
-                    { text: '目录', link: '/HCCL-HCOMM/reference/operators/' },
-                    { text: 'AllReduce', link: '/HCCL-HCOMM/reference/operators/all_reduce' },
-                    { text: 'Reduce', link: '/HCCL-HCOMM/reference/operators/reduce' },
-                    { text: 'ReduceScatter', link: '/HCCL-HCOMM/reference/operators/reduce_scatter' },
-                    { text: 'ReduceScatterV', link: '/HCCL-HCOMM/reference/operators/reduce_scatter_v' },
-                    { text: 'AllGather', link: '/HCCL-HCOMM/reference/operators/all_gather' },
-                    { text: 'AllGatherV', link: '/HCCL-HCOMM/reference/operators/all_gather_v' },
-                    { text: 'Broadcast', link: '/HCCL-HCOMM/reference/operators/broadcast' },
-                    { text: 'Scatter', link: '/HCCL-HCOMM/reference/operators/scatter' },
-                    { text: 'AlltoAll/V/VC', link: '/HCCL-HCOMM/reference/operators/all_to_all_v' },
-                    { text: 'Send', link: '/HCCL-HCOMM/reference/operators/send' },
-                    { text: 'Recv', link: '/HCCL-HCOMM/reference/operators/recv' },
-                    { text: 'BatchSendRecv', link: '/HCCL-HCOMM/reference/operators/batch_send_recv' },
-                    { text: 'Barrier', link: '/HCCL-HCOMM/reference/operators/barrier' }
-                  ]
-                },
-                {
-                  text: '算法参考', collapsed: true,
-                  items: [
-                    { text: '目录', link: '/HCCL-HCOMM/reference/algorithms/' },
-                    { text: '机制｜selector', link: '/HCCL-HCOMM/reference/algorithms/algo_selector' },
-                    { text: '机制｜组合', link: '/HCCL-HCOMM/reference/algorithms/algorithm-combinations' },
-                    { text: '机制｜分层矩阵', link: '/HCCL-HCOMM/reference/algorithms/hierarchical-matrix' },
-                    { text: 'Ring', link: '/HCCL-HCOMM/reference/algorithms/ring' },
-                    { text: 'Mesh/FullMesh', link: '/HCCL-HCOMM/reference/algorithms/fullmesh' },
-                    { text: 'RHD（递归倍增）', link: '/HCCL-HCOMM/reference/algorithms/rhd-recursive-doubling' },
-                    { text: 'Star', link: '/HCCL-HCOMM/reference/algorithms/star' },
-                    { text: 'NHR', link: '/HCCL-HCOMM/reference/algorithms/nhr' },
-                    { text: 'NB', link: '/HCCL-HCOMM/reference/algorithms/nb' },
-                    { text: 'AHC', link: '/HCCL-HCOMM/reference/algorithms/ahc' },
-                    { text: 'Pipeline', link: '/HCCL-HCOMM/reference/algorithms/pipeline' },
-                    { text: 'Pairwise', link: '/HCCL-HCOMM/reference/algorithms/pairwise' }
-                  ]
-                },
-                {
-                  text: '组网形态', collapsed: true,
-                  items: [
-                    { text: '目录', link: '/HCCL-HCOMM/reference/topology/' },
-                    { text: '单机内部', link: '/HCCL-HCOMM/reference/topology/intra-node' },
-                    { text: 'RoCE 集群', link: '/HCCL-HCOMM/reference/topology/roce-cluster' },
-                    { text: 'UB 超节点', link: '/HCCL-HCOMM/reference/topology/ub-supernode' },
-                    { text: '多平面网络', link: '/HCCL-HCOMM/reference/topology/multi-plane-network' },
-                    { text: '层次化混合组网', link: '/HCCL-HCOMM/reference/topology/hierarchical-hybrid-network' },
-                    { text: '整机形态', link: '/HCCL-HCOMM/reference/topology/machine-forms' }
-                  ]
-                },
-                {
-                  text: '协议与传输', collapsed: true,
-                  items: [
-                    { text: '目录', link: '/HCCL-HCOMM/reference/protocols/' },
-                    { text: 'UB_MEM', link: '/HCCL-HCOMM/reference/protocols/ub_mem' },
-                    { text: 'URMA', link: '/HCCL-HCOMM/reference/protocols/urma' },
-                    { text: 'RoCE/RDMA', link: '/HCCL-HCOMM/reference/protocols/roce_rdma' },
-                    { text: 'HCCS/PCIe/SIO', link: '/HCCL-HCOMM/reference/protocols/hccs_pcie' },
-                    { text: 'UB 网络（CTP/RTP/UBoE）', link: '/HCCL-HCOMM/reference/protocols/ub-network' },
-                    { text: '对称内存', link: '/HCCL-HCOMM/reference/protocols/symmetric-memory' }
-                  ]
-                },
-                {
-                  text: '通信域', collapsed: true,
-                  items: [
-                    { text: '目录', link: '/HCCL-HCOMM/reference/comm-domain/' },
-                    { text: '创建方式', link: '/HCCL-HCOMM/reference/comm-domain/creation-methods' },
-                    { text: '配置', link: '/HCCL-HCOMM/reference/comm-domain/configuration' }
-                  ]
-                },
-                {
-                  text: '通信引擎', collapsed: true,
-                  items: [
-                    { text: '目录', link: '/HCCL-HCOMM/reference/engines/' },
-                    { text: 'AICPU_TS', link: '/HCCL-HCOMM/reference/engines/aicpu_ts' },
-                    { text: 'CCU', link: '/HCCL-HCOMM/reference/engines/ccu' },
-                    { text: 'AIV', link: '/HCCL-HCOMM/reference/engines/aiv' },
-                    { text: 'Host CPU_TS', link: '/HCCL-HCOMM/reference/engines/host_cpu_ts' }
-                  ]
-                },
-                {
-                  text: '执行模式', collapsed: true,
-                  items: [
-                    { text: '目录', link: '/HCCL-HCOMM/reference/execution-modes/' },
-                    { text: 'ACL Graph 图捕获', link: '/HCCL-HCOMM/reference/execution-modes/acl-graph-capture' },
-                    { text: '框架集成', link: '/HCCL-HCOMM/reference/execution-modes/framework-integration' }
-                  ]
-                },
-                {
-                  text: '排障手册', collapsed: true,
-                  items: [
-                    { text: '总入口', link: '/HCCL-HCOMM/reference/troubleshooting/' },
-                    { text: '定位流程', link: '/HCCL-HCOMM/reference/troubleshooting/troubleshooting-workflow' },
-                    { text: 'EI 错误码全表', link: '/HCCL-HCOMM/reference/troubleshooting/ei-error-codes' },
-                    { text: '案例目录', link: '/HCCL-HCOMM/reference/troubleshooting/cases/' },
-                    { text: '案例｜精度', link: '/HCCL-HCOMM/reference/troubleshooting/cases/precision/' },
-                    { text: '案例｜coredump', link: '/HCCL-HCOMM/reference/troubleshooting/cases/coredump/' },
-                    { text: '案例｜AIC', link: '/HCCL-HCOMM/reference/troubleshooting/cases/aic/' },
-                    { text: '案例｜AIV', link: '/HCCL-HCOMM/reference/troubleshooting/cases/aiv/' },
-                    { text: '案例｜资料配置', link: '/HCCL-HCOMM/reference/troubleshooting/cases/data-config/' },
-                    { text: '案例｜拦截', link: '/HCCL-HCOMM/reference/troubleshooting/cases/intercept/' },
-                    { text: '案例｜整网', link: '/HCCL-HCOMM/reference/troubleshooting/cases/network/' },
-                    { text: '案例｜建链', link: '/HCCL-HCOMM/reference/troubleshooting/cases/connection/' }
-                  ]
-                },
-                {
-                  text: '性能分析', collapsed: true,
-                  items: [
-                    { text: '目录', link: '/HCCL-HCOMM/reference/performance/' },
-                    { text: '采集与分析', link: '/HCCL-HCOMM/reference/performance/collection-and-analysis' },
-                    { text: '慢快与拥塞', link: '/HCCL-HCOMM/reference/performance/slow-fast-and-congestion' }
-                  ]
-                },
-                {
-                  text: '运行与约束', collapsed: true,
-                  items: [
-                    { text: '目录', link: '/HCCL-HCOMM/reference/runtime-constraints/' },
-                    { text: '环境变量', link: '/HCCL-HCOMM/reference/runtime-constraints/environment-variables' },
-                    { text: '约束', link: '/HCCL-HCOMM/reference/runtime-constraints/constraints' },
-                    { text: '可靠性与安全', link: '/HCCL-HCOMM/reference/runtime-constraints/reliability-and-security' },
-                    { text: '支持与构建', link: '/HCCL-HCOMM/reference/runtime-constraints/support-and-build' }
-                  ]
-                },
-                {
-                  text: '扩展机制', collapsed: true,
-                  items: [
-                    { text: '目录', link: '/HCCL-HCOMM/reference/extensions/' },
-                    { text: '算法插件', link: '/HCCL-HCOMM/reference/extensions/algorithm-plugins' },
-                    { text: 'MC2 与 RFC', link: '/HCCL-HCOMM/reference/extensions/mc2_and_rfc' }
-                  ]
-                }
-              ]
-        }
-      ],
+      '/ai-basics/': aiSidebar,
+      '/collective-comm/': aiSidebar,
+      '/learning-path': aiSidebar,
+      '/ascend-ecosystem/': ascendSidebar,
+      '/HCCL-HCOMM/': ascendSidebar,
       '/reviews/': [
         {
-          text: '实战复盘',
+          text: '工作总结',
           items: [
             { text: '专栏目录', link: '/reviews/' },
             ...practice.items,
@@ -506,6 +506,7 @@ export default withMermaid(defineConfig({
           text: '工具与效率',
           items: [
             { text: '专栏目录', link: '/tools/' },
+            { text: '交互工具', collapsed: false, items: interactiveTools },
             {
               text: '开发工作流', collapsed: false,
               items: [

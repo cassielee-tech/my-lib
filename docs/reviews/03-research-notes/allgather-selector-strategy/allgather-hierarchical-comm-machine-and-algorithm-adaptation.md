@@ -1,6 +1,6 @@
 # AllGather 分级通信：机型与算法适配
 
-> 返回：[研究合集](index.md) · [实战复盘](/reviews/)
+> 返回：[研究合集](index.md) · [工作总结](/reviews/)
 
 > 研究对象：`cann/hccl`（HEAD `66b4970b`，分支 `feature/sym-costmodel-agv-reduce`）+ `cann/hcomm`（HEAD `7e1e47baf`，分支 `master`），2026-12-02。
 > 可视化决策图：[`allgather-hierarchical-path-decision.html`](../../../public/files/allgather-selector/allgather-hierarchical-path-decision.html)（按机型分区的完整选路图，可离线打开/打印）。

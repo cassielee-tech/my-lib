@@ -262,7 +262,7 @@ DDP 的选择是后者：反向 hook 触发时把桶的 AllReduce 发到通信�
 
 1. **旅程六站**：DDP hook 触发 → Reducer 按桶发起归约 → ProcessGroupHCCL（检查+取流）→ `HcclAllReduce` 入口 → HCCL 内部（选算法→编排→传输）→ 任务挂流异步返回。
 2. **每层只做自己的事**：框架管时机与对象、门面管检查与取流、HCCL 管执行——追踪调用链的过程就是反复问"这一步是谁的职责"。
-3. **本章止步于入口**：入口之后的 selector/executor/template/Transport 下潜，全部属于 [HCCL 与 HCOMM 源码学习](../../HCCL-HCOMM/source-study/index.md)（单元 5/6）。
+3. **本章止步于入口**：入口之后的 selector/executor/template/Transport 下潜，全部属于 [HCCL源码学习](../../HCCL-HCOMM/source-study/index.md)（单元 5/6）。
 
 ### 1. 总装：六站时序
 
@@ -376,7 +376,7 @@ API 返回时间和设备结果可用时间要分别记录。查看设备时间�
 
 下一步的两个方向：
 
-1. **下潜源码**：[HCCL 与 HCOMM 源码学习](../../HCCL-HCOMM/source-study/index.md)——从单元 0 双仓地图开始，单元 6 承接本章的第四站，单元 9～11 进阶到自定义通信算子开发；
+1. **下潜源码**：[HCCL源码学习](../../HCCL-HCOMM/source-study/index.md)——从单元 0 双仓地图开始，单元 6 承接本章的第四站，单元 9～11 进阶到自定义通信算子开发；
 2. **回望理论**：带着调用链的具体问题回读 [《集合通信》](/collective-comm/)（例如"selector 在哪一步用到了 α-β-γ"）。
 
 ### 最终参考资料

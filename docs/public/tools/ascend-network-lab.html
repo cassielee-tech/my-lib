@@ -105,6 +105,9 @@ body:has(.wide),body:has(dialog[open]){overflow:hidden}
 .read-top{height:62px;gap:12px}
 .read-top button{font-size:13px;color:#536886;gap:6px;padding:6px 0}
 .read-top button .ico{width:16px}
+.read-top #bandAudit{margin-left:auto;color:#345b9d}
+#content a{color:#2359ab;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:390px){.read-top{gap:6px}.read-top h2{font-size:14px}.read-top #ref,.read-top #bandAudit{font-size:12px}}
 .explain{display:grid;grid-template-columns:1fr 1fr 1.17fr;border-top:1px solid var(--line);padding-top:18px}
 .explain article{padding:0 22px;min-width:0}
 .explain article:first-child{padding-left:0}
@@ -127,9 +130,10 @@ dialog p+code{display:block;margin-top:6px}
 @media(min-width:1500px) and (min-height:920px){.field{padding:17px 0}.demo{min-height:112px}.config{padding-left:24px;padding-right:24px}}
 @media(max-height:830px) and (min-width:961px){.mast{height:60px}main{padding-top:16px}.config-top,.bar{min-height:57px}.field{gap:6px;padding:11px 0}select{height:36px}#viewport{min-height:clamp(360px,50vh,440px)}.demo{min-height:93px;padding:14px 21px}.legends{padding-bottom:12px}.read{margin-top:16px}}
 @media(max-width:1190px){.grid{grid-template-columns:268px minmax(0,1fr);gap:16px}.config{padding:0 16px 5px}.bar,.demo{padding-left:16px;padding-right:16px}.row{gap:7px}.summary{padding-left:10px;font-size:13px}.legends{gap:4px 8px}.key{font-size:12px}.demo{gap:12px}.wrap{width:96%}.help{font-size:12px}}
-@media(max-width:960px){.grid{grid-template-columns:1fr;gap:15px}.form{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.field{grid-column:span 2;min-width:0;display:flex;flex-direction:column;padding:0;gap:5px}.field:nth-child(n+4){grid-column:span 3}.field+.field{border:0}.config{padding-bottom:16px}.config-top{border:0;min-height:53px}.mast{height:60px}.help{font-size:12px}main{padding-top:15px}.bar{min-height:58px}.read{margin-top:15px}.explain{grid-template-columns:1fr;gap:14px}.explain article{padding:0;border:0!important}.demo{min-height:90px}.summary{padding-left:12px}.wrap{width:95%}#viewport{min-height:clamp(350px,49vw,445px)}}
-@media(max-width:680px){.brand span,.actions .btn:not(.primary) span,.field .help{display:none}.mast{height:56px}.brand{gap:6px}.logo{width:28px}h1{font-size:17px}.actions{gap:4px}.actions .btn{font-size:12px;height:33px;padding:0 9px;gap:5px}.grid{gap:12px}main{padding-top:12px}.config{padding:0 13px 13px}.config-top{min-height:46px}h2{font-size:16px}.form{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.form .field{grid-column:span 1}.field:last-child{grid-column:span 2}.label label{font-size:13px;gap:6px}.num{font-size:11px;width:21px;height:19px}select{font-size:13px;height:35px;padding-left:8px;padding-right:21px;background-position:right 5px center}.row{gap:3px 6px}.row h2{font-size:16px}.badge{font-size:11px;padding:2px 5px}.summary{display:block;width:100%;font-size:11.5px;padding:0;margin:0;border:0}.bar{padding:10px 12px;gap:3px}.scale{gap:0}.scale button{width:24px}.scale #fit{width:40px;font-size:12px}.scale .split{margin:0 4px}.legends{padding:0 5px 9px;gap:5px}.key{padding:4px;font-size:11px;gap:4px}.key b{font-size:11px}.swatch{width:14px}.demo{padding:15px 12px;gap:11px;align-items:flex-start}.play{width:35px;height:35px}.play .ico{width:17px}.track{gap:5px}.track strong{font-size:13px;margin:0}.step{font-size:11.5px;padding:4px 5px;gap:4px}.step b{font-size:11px}.track .ico{width:12px}#message{font-size:12.5px}#viewport{min-height:var(--vh,410px)}.read{padding:0 16px 15px}.read-top{height:54px}#tip{font-size:12px;gap:4px}.panel{border-radius:12px}.wide .summary{display:none}.wide #viewport{min-height:0}}
+@media(max-width:960px){.grid{grid-template-columns:1fr;gap:15px}.form{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.field{grid-column:span 2;min-width:0;display:flex;flex-direction:column;padding:0;gap:5px}.field+.field{border:0}.config{padding-bottom:16px}.config-top{border:0;min-height:53px}.mast{height:60px}.help{font-size:12px}main{padding-top:15px}.bar{min-height:58px}.read{margin-top:15px}.explain{grid-template-columns:1fr;gap:14px}.explain article{padding:0;border:0!important}.demo{min-height:90px}.summary{padding-left:12px}.wrap{width:95%}#viewport{min-height:clamp(350px,49vw,445px)}}
+@media(max-width:680px){.brand span,.actions .btn:not(.primary) span,.field .help{display:none}.mast{height:56px}.brand{gap:6px}.logo{width:28px}h1{font-size:17px}.actions{gap:4px}.actions .btn{font-size:12px;height:33px;padding:0 9px;gap:5px}.grid{gap:12px}main{padding-top:12px}.config{padding:0 13px 13px}.config-top{min-height:46px}h2{font-size:16px}.form{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.form .field{grid-column:span 1}.form .field:nth-child(n+5){grid-column:span 2}.label label{font-size:13px;gap:6px}.num{font-size:11px;width:21px;height:19px}select{font-size:13px;height:35px;padding-left:8px;padding-right:21px;background-position:right 5px center}.row{gap:3px 6px}.row h2{font-size:16px}.badge{font-size:11px;padding:2px 5px}.summary{display:block;width:100%;font-size:11.5px;padding:0;margin:0;border:0}.bar{padding:10px 12px;gap:3px}.scale{gap:0}.scale button{width:24px}.scale #fit{width:40px;font-size:12px}.scale .split{margin:0 4px}.legends{padding:0 5px 9px;gap:5px}.key{padding:4px;font-size:11px;gap:4px}.key b{font-size:11px}.swatch{width:14px}.demo{padding:15px 12px;gap:11px;align-items:flex-start}.play{width:35px;height:35px}.play .ico{width:17px}.track{gap:5px}.track strong{font-size:13px;margin:0}.step{font-size:11.5px;padding:4px 5px;gap:4px}.step b{font-size:11px}.track .ico{width:12px}#message{font-size:12.5px}#viewport{min-height:var(--vh,410px)}.read{padding:0 16px 15px}.read-top{height:54px}#tip{font-size:12px;gap:4px}.panel{border-radius:12px}.wide .summary{display:none}.wide #viewport{min-height:0}}
 .work.wide #viewport{min-height:0}
+.work:not(.wide) #viewport.ubx-quad{min-height:var(--vh,720px)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 .presets{display:flex;align-items:center;gap:15px;padding:13px 19px;margin-bottom:17px;border-radius:13px}
@@ -159,6 +163,123 @@ dialog.catalog{width:min(650px,94vw)}
 @media(max-width:1100px){.presets{gap:9px 14px;flex-wrap:wrap;padding:12px 15px}#lesson{flex-basis:100%;order:4;border:0;padding:0}.selector{flex:1}.selector #preset{width:100%}}
 @media(max-width:680px){.presets{display:grid;grid-template-columns:1fr auto;gap:7px;padding:9px 12px;margin-bottom:12px}.presets label{font-size:14px}.selector,#lesson{grid-column:1/-1}.selector{grid-row:2;gap:2px}.selector #preset{min-width:0;flex:1;font-size:12px}.selector button{width:24px}#lesson{font-size:12px}#coverage{grid-column:2;grid-row:1;border:0;padding:3px 2px;font-size:12px}#counter{font-size:11px}.record{gap:5px;padding:9px 1px}.record .ico{display:none}.record b{font-size:13px}.status{font-size:11px}.catalog #content{padding:15px}.demo:has(#related:not([hidden])){flex-wrap:wrap}.demo:has(#related:not([hidden])) .demo-content{min-width:100%}}
 
+
+@media(min-width:961px){.field{padding:10px 0;gap:5px}.field select{height:37px}.config-top{min-height:58px}}
+@media(min-width:681px) and (max-width:960px){#opParams label{flex-basis:96px}.work:not(.wide) #viewport.ubx-tall{min-height:min(var(--vh),840px)}}
+@media(max-width:680px){#chipHint{display:block;font-size:11px;overflow-wrap:anywhere}#chip,#box{font-size:12px}}
+#quickOps{margin-left:auto;font-size:12px;color:var(--blue);padding:2px 6px;margin-right:5px}
+#opParams{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#opParams label{display:flex;flex:1 1 103px;gap:5px;align-items:center;white-space:nowrap;font-size:12px;color:#536781}
+#opParams select{flex:1;min-width:0;height:31px;width:0;background-position:right 6px center;padding:0 21px 0 7px;font-size:12.5px}
+#usageHint.restricted{color:#996216}
+#io{display:flex;gap:4px 9px;flex-wrap:wrap;align-items:center;margin-top:8px;color:#475b76;font-size:13px;line-height:1.55}
+#io .io-label{font-size:11.5px;line-height:20px;border-radius:5px;padding:1px 7px;color:#3a5ba2;background:#edf3ff}
+#io strong{font-weight:570;color:#146356}
+#io .ico{width:15px;color:#8393ac}
+.opRole{font-size:12px;color:#47546d;background:#fff;border:1px solid #d6dfed;border-radius:6px;padding:4px 9px}
+.record[aria-pressed=true]{background:#edf3ff}
+@media(max-width:680px){#io{font-size:12px;gap:4px 6px}#usageHint.restricted{display:block}#opParams label{flex:1 1 120px}.opRole{font-size:11px}.demo .track strong{overflow-wrap:anywhere}}
+
+
+#chart [data-wire]{cursor:pointer;outline:none}
+#chart .wire-hit{pointer-events:stroke;stroke:transparent}
+#chart [data-wire]:hover .wire-hit,#chart [data-wire]:focus-visible .wire-hit{stroke:#ee6822;stroke-opacity:.34}
+#chart [data-wire][aria-pressed=true] .wire-hit{stroke:#f07c35;stroke-opacity:.14}
+#chart [data-wire][aria-pressed=false]:hover .wire-path>path:first-child{stroke:#d74d0d}
+#chart .wire-path{pointer-events:none}
+#wireOpen{display:inline-flex;color:#355da6;background:#eef4ff;border:1px solid #d6e3fa;gap:6px;border-radius:7px;padding:4px 9px;font-size:12px;white-space:nowrap}
+#wireOpen[aria-pressed=true]{color:#a84209;background:#fff5ea;border-color:#efc69e}
+#wireOpen .ico{height:14px;width:14px}
+#bandwidth{border-top:1px solid #e0e6f1;padding:13px 21px 15px;background:linear-gradient(120deg,#fffaf4,#fff 49%);font-size:13px;line-height:1.6}
+.band-head,.band-values{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}
+.band-head label{font-size:14px;font-weight:620;white-space:nowrap;color:#a9440b}
+.band-head label:before{content:"";display:inline-block;width:17px;vertical-align:middle;background:#e75d12;height:3px;margin-right:7px;border-radius:3px}
+#wireSelect{font-size:13px;height:32px;flex:1;min-width:0;max-width:520px}
+#wireSource{font-size:12px;color:#345b9d;margin-left:auto;padding:4px 7px}
+#wireClose{background:#f1f4fa;width:28px;height:28px}
+.band-values{margin:8px 0 3px;gap:4px 10px}
+.band-values strong{font-weight:670;color:#162e56;font-size:18px;letter-spacing:-.02em}
+.band-values b{background:#e2f5ef;color:#076b57;font-size:12px;border-radius:5px;padding:2px 7px;font-weight:570}
+.band-values b.estimate{color:#865218;background:#fff0d9}
+#wireNote{color:#54657e;font-size:12.5px;margin:0;overflow-wrap:anywhere}
+#wireDetail{color:#485f7d}
+.work.wide #bandwidth{max-height:42vh;overflow:auto}
+@media(max-width:680px){#bandwidth{padding:10px 12px}#wireSelect{flex-basis:100%;max-width:none;order:4}.band-head{gap:6px}#wireOpen{font-size:11px}#wireNote{font-size:12px}.band-values strong{font-size:16px}}
+/* 原语、步骤与算法详情 */
+#quickAlgos{margin-left:auto;color:var(--blue);font-size:12px;padding:3px 5px}
+#quickOps{margin-left:0;margin-right:0;padding:3px 5px}
+.track{gap:6px}
+.track .op-title{padding:3px 2px;font-size:14px;font-weight:650;color:var(--ink);text-align:left;white-space:normal;overflow-wrap:anywhere}
+.track .op-title span{font-size:12px;font-weight:500;color:var(--sub)}
+.term-phase{border-radius:7px;display:inline-flex;align-items:stretch;flex-wrap:wrap;max-width:100%;background:var(--bg);color:var(--c)}
+.term-phase:has(.step[aria-pressed=true]){box-shadow:inset 0 0 0 1.5px var(--c)}
+.term-phase .step{border-radius:7px 0 0 7px;min-width:35px;background:transparent;padding:6px 9px}
+.term-phase .step[aria-pressed=true]{box-shadow:none}
+.term-phase .step[aria-pressed=true] b{font-weight:750}
+.term-step{padding:6px 8px;gap:5px;position:relative;color:var(--c);font-weight:560;font-size:12.5px;line-height:1.45;white-space:normal;text-align:left}
+.term-step:before{content:"";width:1px;position:absolute;left:0;top:20%;height:60%;background:currentColor;opacity:.24}
+.track .term-step .ico{width:14px;height:14px;color:inherit}
+.term-step:not(:disabled):hover,.track .term-phase .step:hover{color:var(--c);background:rgba(45,84,166,.08);box-shadow:inset 0 0 0 1px var(--c)}
+.term-link{display:inline-block;white-space:normal;font-size:inherit;color:#214fbd;text-align:left;border-radius:3px;border-bottom:1px dotted #8aa9ee;line-height:1.55;overflow-wrap:anywhere}
+.phase-line{display:block;margin-top:4px}
+.phase-line b{display:inline-block;color:#475b76;font:600 12px var(--mono);margin-right:4px}
+#algoExtra{display:flex;gap:4px 9px;flex-wrap:wrap;margin:5px 0;color:var(--sub);font-size:12px;align-items:baseline}
+#algoExtra button{font-size:12px}
+#algoExtra .book-shortcut{color:var(--blue);font-weight:580;gap:4px;padding:2px 4px}
+#algoExtra .ico{width:14px;height:14px}
+dialog.algo-dialog{width:min(625px,94vw)}
+.algo-dialog .info-title{z-index:2;gap:10px}
+.algo-dialog h2{overflow-wrap:anywhere}
+.term-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;color:var(--sub);font-size:13px}
+.term-type{background:#eaf1ff;color:#2453be;font-weight:600;border-radius:5px;padding:3px 8px;font-size:12px}
+#content .term-plain{font-size:15px;line-height:1.8;color:var(--ink);margin:10px 0 15px}
+.term-context,.term-example{margin:12px 0;padding:13px 15px;background:#f1f6ff;border-radius:10px}
+#content .term-context h3,.term-example strong{margin:0;font-size:13.5px;color:#244fba}
+.term-context .term-jump{color:#294873;font-size:13px;text-align:left;display:grid;grid-template-columns:auto 1fr auto;gap:10px;padding:10px 0;width:100%;white-space:normal;border-bottom:1px solid #d7e4f8;border-radius:0}
+.term-jump b{white-space:nowrap;font-weight:620}
+.term-jump em{display:flex;color:var(--blue);align-items:center;white-space:nowrap;font-style:normal;gap:2px;font-size:12px}
+.term-jump:hover em{text-decoration:underline}
+.term-jump .ico{width:14px;height:14px}
+.term-example{background:#effaf7}
+.term-example strong,.term-example p,#content .term-calc{color:#086654}
+.term-example p{margin-top:3px}
+.term-related,.term-footer{display:flex;gap:6px 10px;align-items:center;flex-wrap:wrap;color:var(--sub);font-size:13px;margin-top:15px}
+.term-footer{justify-content:space-between;padding-top:13px;border-top:1px solid var(--edge)}
+.term-footer button{color:var(--blue);padding:4px 6px;font-weight:580}
+.term-footer small{font-size:12px;overflow-wrap:anywhere}
+.term-search{padding-bottom:12px}
+.search-box{display:flex;align-items:center;gap:6px;position:relative}
+#termSearch{font:inherit;border:1px solid #c9d7ef;border-radius:8px;padding:9px 12px;background:#f9fbff;min-width:0;flex:1;color:var(--ink)}
+#termSearch:focus-visible{outline:2px solid #94b5ff}
+#termCount{font-size:12px;color:var(--sub);min-width:44px;text-align:center}
+.term-filters{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}
+.term-filters button{color:#526481;font-size:12.5px;padding:5px 9px;background:#f2f5fa}
+.term-filters button[aria-pressed=true]{background:var(--blue);color:white}
+.term-row b{overflow-wrap:anywhere;color:var(--ink);font-size:14px}
+.term-row .status{white-space:nowrap}
+.term-empty{padding:20px 2px}
+@media(max-width:680px){
+ #quickOps,#quickAlgos{font-size:12px}
+ .track{gap:5px}
+ .track .op-title{font-size:13px}
+ .track .term-phase .step{min-width:33px;padding:6px}
+ .term-step{font-size:12px;padding:6px;gap:3px}
+ #operationDemo{gap:7px;flex-wrap:wrap}
+ #operationDemo .demo-content{flex-basis:calc(100% - 46px)}
+ #operationDemo #end,#operationDemo #related{margin-left:auto}
+ .algo-dialog #content{padding:15px}
+ .algo-dialog .info-title{padding:13px 14px}
+ .algo-dialog h2{font-size:16px}
+ .term-context,.term-example{padding:11px}
+ .term-context .term-jump{grid-template-columns:1fr auto;gap:5px}
+ .term-jump span{grid-row:2;grid-column:1/-1}
+ .term-row{gap:7px;padding:10px 3px}
+ .term-row .ico{display:none}
+ .term-filters button{padding:6px 8px}
+}
+@media(max-height:660px){
+ .work.wide #operationDemo{max-height:40vh;overflow:auto;align-items:flex-start}
+}
 </style>
 </head>
 <body>
@@ -213,15 +334,28 @@ dialog.catalog{width:min(650px,94vw)}
         <div class="legends" id="legend" aria-label="点击图例聚焦网络层"></div>
 
       </div>
-      <div class="demo">
+
+      <section id="bandwidth" aria-label="选中链路的带宽" hidden>
+        <div class="band-head">
+          <label for="wireSelect">链路带宽</label>
+          <select id="wireSelect" aria-describedby="wireNote"></select>
+          <button id="wireSource">口径与来源</button>
+          <button id="wireClose" class="close" aria-label="关闭带宽详情" title="关闭带宽详情 (Esc)"><i data-icon="x"></i></button>
+        </div>
+        <div aria-live="polite" aria-atomic="true">
+          <div class="band-values"><b id="wireBasis"></b><strong id="wireRate"></strong><span id="wireDetail"></span></div>
+          <p id="wireNote"></p>
+        </div>
+      </section>
+      <div class="demo" id="operationDemo">
         <button id="play" class="play" title="播放通信过程" aria-label="播放通信过程"><i data-icon="play"></i></button>
-        <div class="demo-content"><div class="track" id="track"></div><p id="message" aria-live="polite"></p><div id="tip" aria-live="polite" hidden><span id="tiptext"></span><button class="close" id="clear" aria-label="取消聚焦"><i data-icon="x"></i></button></div></div>
+        <div class="demo-content"><div class="track" id="track"></div><p id="message" aria-live="polite"></p><div id="algoExtra" hidden></div><div id="io" hidden></div><div id="tip" aria-live="polite" hidden><span id="tiptext"></span><button class="close" id="clear" aria-label="取消聚焦"><i data-icon="x"></i></button></div></div>
         <button id="related" hidden></button><button id="end" hidden>看全图</button>
       </div>
     </section>
   </div>
   <section class="panel read">
-    <div class="read-top"><h2>读懂这张图</h2><button id="ref"><i data-icon="code"></i>文档与源码</button></div>
+    <div class="read-top"><h2>读懂这张图</h2><button id="bandAudit" aria-haspopup="dialog">带宽核查</button><button id="ref"><i data-icon="code"></i>文档与源码</button></div>
     <div class="explain" id="explain"></div>
     <p class="notice" id="notice" hidden></p>
   </section>
@@ -261,15 +395,21 @@ const palette=[
  {line:'#8a68df',text:'#6b44bf',bg:'#f1ebff',border:'#cfbdf5'},
  {line:'#e29b32',text:'#a26010',bg:'#fff2d9',border:'#f2c577'}
 ];
-const fields=[['box','盒子'],['level','层级'],['link','线'],['shape','形'],['usage','用法']];
+const opFields=`<div id="opParams" hidden>
+ <label id="rootField" for="opRoot">根节点<select id="opRoot"></select></label>
+ <label id="fnField" for="opFn">归约<select id="opFn"></select></label>
+ <label id="srcField" for="opSrc">发送<select id="opSrc"></select></label>
+ <label id="dstField" for="opDst">接收<select id="opDst"></select></label>
+</div>`;
+const fields=[['chip','芯片'],['box','盒子'],['level','层级'],['link','线'],['shape','形'],['usage','用法']];
 $('form').innerHTML=fields.map(([key,name],i)=>`<div class="field">
-  <div class="label"><label for="${key}"><span class="num">0${i+1}</span>${name}</label><button class="info" data-help="${key}" aria-label="了解${name}" title="了解${name}">${icon('info')}</button></div>
-  <select id="${key}" aria-describedby="${key}Hint"></select><div class="help" id="${key}Hint"></div></div>`).join('');
+  <div class="label"><label for="${key}"><span class="num">0${i+1}</span>${name}</label>${key==='usage'?'<button type="button" id="quickAlgos" title="查算法中文名、原理、轮次和适用场景" aria-haspopup="dialog">算法速查</button><button id="quickOps" title="查看 16 项原语与输入输出">原语速查</button>':''}<button class="info" data-help="${key}" aria-label="了解${name}" title="了解${name}">${icon('info')}</button></div>
+  <select id="${key}" aria-describedby="${key}Hint"></select>${key==='usage'?opFields:''}<div class="help" id="${key}Hint"></div></div>`).join('');
 
 // 每项的数量是示例中参与通信的卡数，整机的规模上限另列。
 const products={
- a2:{name:'Atlas 800T A2',gen:'A2',n:8,level:'four',note:'8 卡训练服务器，每卡配一路 200GE RoCE。默认复现文档的四机 32P 示例。'},
- a2i:{name:'Atlas 800I A2',gen:'A2',n:8,level:'two',note:'8 卡推理服务器，跨机示例为 8 路 200GE RoCE。'},
+ a2:{name:'Atlas 800T A2',gen:'A2',n:8,level:'four',note:'8 卡训练服务器，整机提供 8 个 200GE RoCE 端口。默认复现文档的四机 32P 示例。'},
+ a2i:{name:'Atlas 800I A2',gen:'A2',n:8,level:'two',note:'按 8 卡全互联款型演示。整机提供 8 个 200GE RoCE 端口。'},
  ax:{name:'A2 · A+X 双模组',gen:'A2',n:8,level:'one',note:'这里用 4+4 或 4+2 卡说明一台服务器内的两个模组。模组内走 HCCS，模组间以 PCIe 相连。'},
  a3i:{name:'Atlas 800I A3 Server',gen:'A3',n:8,level:'one',note:'一台服务器有 8 张 NPU。每张卡包含两个 die，各自占一个 rank。'},
  a3:{name:'Atlas 900 A3 SuperPoD',gen:'A3',n:8,level:'pods',pod:true,note:'一个超节点最大 384 张 NPU。图中仅取部分服务器，每台 8 张卡，对应 16 个 rank。'},
@@ -308,14 +448,14 @@ const inventory=[
 ];
 const capacity={a5:[64,1024],a3:[384],a3air:[384],e850:[96,768]};
 Object.assign(products,{
- pr150:{gen:'A5',name:'Atlas 150 · 950PR',n:4,level:'pair',note:'950PR 推理卡，84 GB HBM。产品页列出 2 卡和 4 卡灵衢互联，图中按直连关系示意。'},
+ pr150:{gen:'A5',name:'Atlas 150 · 950PR',n:4,level:'pair',note:'950PR 推理卡，84 GB HBM。参考资料列出 2 卡和 4 卡灵衢互联，图中按直连关系示意。'},
  duo:{gen:'310P',name:'Atlas 300I Duo',n:4,level:'one',note:'仅展示单机场景。两张板卡各有 2 个 NPU，按 rank table 示例把 4 个 Device 编为 rank 0～3。'},
  box16:{gen:'A2',name:'Atlas 200T A2 Box16',n:16,level:'one',note:'单框左右各有 8 张卡。跨模组走 PCIe 时，两边需选择等量且同平面的卡，例如 0 与 8、1 与 9。RoCE 不受此配对条件限制。'},
  legacy:{gen:'910',name:'Atlas 训练系列 · 910',n:4,level:'one',note:'0～3 号卡与 4～7 号卡分属两个组网。单机选 2 或 4 张时必须在同一组内。这里取前一组，组内按 HCOMM 的 1DMESH 枚举展示。'},
  podA2:{gen:'A2',name:'Atlas 900 A2 PoD',kind:'规格参考',category:'集群基础单元',spec:'HCCL · A2 训练产品',detail:'API 文档列入 A2 支持范围，未给出该机型的完整卡间接线。',note:'本页不把 PoD 产品名直接当作 L1 网络层。可对照 800T A2 的多机组网。',jump:'a2'},
  up:{slots:8,short:'800I A2 2UP',port:'PCIe 5.0',detail:'6 个全高全长位置与 2 个全高半长位置。',note:'FHFL / FHHL 描述板卡尺寸。这里只画装配位置，不能据此推断 6 + 2 两个 Mesh 或 8 个 rank。'},
  center:{slots:8,short:'Atlas 800 · 3000',port:'PCIe 4.0',detail:'2U 中心推理服务器，按最多 8 张加速卡展示。',note:'示例按 300I Pro / 300V Pro 的板卡上限排列。PCIe 扩展位数量与集合通信域大小不能等同。'},
- edge:{slots:3,short:'Atlas 500 Pro · 3000',port:'板卡装配',detail:'边缘推理服务器，按最多 3 张加速卡展示。',note:'产品资料给出的 10/25GE 与 GE 是整机网络接口，不能直接当作 NPU 的 RoCE 互联。'},
+ edge:{slots:3,short:'Atlas 500 Pro · 3000',port:'板卡装配',detail:'边缘推理服务器，按最多 3 张加速卡展示。',note:'板载 4 × 10GE/25GE 光口和 2 × GE 电口是整机网络接口，不能直接当作 NPU 的 RoCE 互联。'},
  i300:{port:'PCIe 5.0',detail:'通用推理卡，HBM 容量有 32 和 64 GB 两档。',note:'HCOMM 算子开发指南列出此卡。仅凭接口和产品名不能确定卡间 Mesh 或 HCCL 支持矩阵。'},
  ipro:{port:'PCIe 4.0 ×16',detail:'单槽半高半长，低功耗推理。',note:'可用于 3000 型号的推理服务器。当前 HCCL 文档在 Atlas 推理系列下仅列 300I Duo。',jump:'center'},
  vpro:{port:'PCIe 4.0 ×16',detail:'单槽半高半长，面向高清视频处理。',note:'可查看 3000 型号的装配示意，不能从板卡数量推断多卡集合通信能力。',jump:'edge'},
@@ -334,13 +474,49 @@ const extraRefs=[
  ['t300','Atlas 300T Pro','训练卡','910 · 机内链路选择','训练系列的机内链路配置说明列出了这款训练卡。','HCCL_INTRA_PCIE_ENABLE 和 HCCL_INTRA_ROCE_ENABLE 可以选择 PCIe 或 RoCE。具体卡间接线还要看服务器。','legacy'],
  ['iBox','A200I A2 Box','异构组件','A2 · 自定义通信算子','HCOMM 自定义通信算子开发指南列出的 A2 异构组件。','指南确认了适用型号，未给出本组件的完整卡间拓扑。请勿套用 200T A2 Box16 的配对规则。','a2i'],
  ['a3box','A200T A3 Box8','超节点','A3 · 超节点内链路','HCCL_INTRA_ROCE_ENABLE 文档单列了此机型。','在文档限定的 LLM-DataDist 场景下开启该变量，HCCL 和 LLM-DataDist 都采用 RoCE。不能据此推断其他 A3 超节点均如此。','a3air'],
- ['ubx','UBX · 350L','源码机型','HCCL · 主板标识','alg_param.h 将 UBX 机型标为 350L。','代码按主板标识识别。现有资料不足以把该机型与 Atlas 350 加速卡视为同一产品，未复用其组网。',null]
 ];
 for(const [id,name,category,spec,detail,note,jump] of extraRefs){
  products[id]={name,category,spec,detail,note,jump,kind:'规格参考'};
 }
-const supplements=['box16','legacy','podA2',...extraRefs.map(row=>row[0])];
+products.ubx={name:'UBX · 350L',gen:'A5',n:16,level:'one',category:'源码机型',spec:'950 系列 · 4 组 4P Mesh + UB Clos · 跨机 RoCE',note:'UBX（350L）主板标识为 0x44。一个 OS 内有 4 组独立的 4 卡 Mesh，跨组通过 UB Clos 互联。'};
+const supplements=['ubx','box16','legacy','podA2',...extraRefs.map(row=>row[0])];
 const labOnly=['ax','asym'];
+
+const chipFamilies=[
+ ['all','全部芯片',null,'a2'],
+ ['a2','昇腾 910B · A2',['a2','a2i','ax','box16','podA2','iBox'],'a2'],
+ ['a3','昇腾 910C · A3',['a3i','a3','a3air','a3box'],'a3'],
+ ['a5','昇腾 950 系列 · 含 UBX',['ubx','pr','pr150','cpr','e650','e850','a5','cdt'],'ubx'],
+ ['pr','昇腾 950PR',['pr','pr150','cpr'],'pr'],
+ ['dt','昇腾 950DT',['e650','e850','a5','cdt'],'e650'],
+ ['infer','昇腾 310 / 310P',['duo','ipro','vpro','v300','center','edge'],'duo'],
+ ['old','昇腾 910 · 早期训练系列',['legacy','t300'],'legacy'],
+ ['other','芯片待确认 / 抽象示例',['up','i300','mod','dev','asym'],'asym']
+];
+// 产品映射优先使用细分型号。仅有系列证据的 350L 保留在 950 大类。
+const boxFamilies=new Map(chipFamilies.flatMap(f=>(f[2]||[]).map(key=>[key,f])));
+const familyOf=key=>boxFamilies.get(key);
+function chipTitle(key){
+ if(key==='ubx')return '昇腾 950 系列';
+ if(key==='asym')return '抽象示例';
+ return familyOf(key)[0]==='other'?'芯片待确认':familyOf(key)[1];
+}
+const familyById=id=>chipFamilies.find(f=>f[0]===id);
+function selectFamily(id,box){
+ $('chip').value=id;
+ const [, ,keys,defaultBox]=familyById(id);
+ const choices=boxChoices(id);
+ setOptions('box',choices,box&&(!keys||keys.includes(box))?box:defaultBox);
+}
+function chipGuide(){
+ modal('芯片与盒子的对应关系',[
+ ['芯片筛选','先选芯片，再选对应的服务器、超节点、加速卡或拓扑示例。选择「全部芯片」可以浏览所有盒子。选择典型组网或点击机型覆盖中的条目会同步切换芯片。'],
+ ['昇腾 950 系列','选择「昇腾 950 系列 · 含 UBX」可看 UBX（350L）和 950PR、950DT 产品。350L 是机型代号，不能仅凭名称归到 Atlas 350。仓库没有给出明确的 PR / DT 细分，UBX 只放在系列下。'],
+ ['A2 与 A3','910B、910C 沿用《昇腾产品全景》的代际叫法。产品页可能统一写作昇腾 910。组网和兼容性仍应以实际机型为准。'],
+ ['装配与规格','推理服务器按参考文档列出的典型装卡归组。未明确标注处理器的产品归入「芯片待确认 / 抽象示例」。产品名称中的 A2 后缀不能单独确定芯片型号。']
+ ]);
+}
+
 const typeOf=p=>p.kind||'组网演示';
 const scene=(id,name,box,level,link,shape,use,tip)=>({id,name,box,level,link,shape,use,tip});
 const presets=[
@@ -355,6 +531,10 @@ const presets=[
  scene('pr2','950PR · Atlas 150 双卡','pr150','pair','ub','mesh','ag','先看两张标卡的灵衢直连，再切到四卡比较。'),
  scene('pr4','950PR · Atlas 350 四卡','pr','one','ub','mesh','ar','观察 4 张卡之间的 6 对直连关系，按教学用 Mesh 展示。'),
  scene('full','650E · 双机 16P Full Mesh','e650','dual','ub','mesh','ccu','两台物理服务器可以同属一个逻辑直连域。'),
+ scene('ubx16','UBX · 单机 16P','ubx','one','ubx','full16','ar','单机 4 组 4 卡 Mesh，组间经 UB Clos。选卡对称时，两个通信平面在 RankGraph 中同属 L0。'),
+ scene('ubx6','UBX · 非对称 4 + 2','ubx','one','ubx','part6','rs','两组分别选 4 卡和 2 卡。对比单机 16P，此时保留 L0 Mesh 与 L1 Clos。'),
+ scene('ubx32','UBX · 双机 32P','ubx','two','ubxRoce','full16','ag','两台 350L 通过 L3 RoCE 互联。点图例可分别查看组内、机内和跨机范围。'),
+ scene('ubx64','UBX · 四机 64P','ubx','four','ubxRoce','full16','ag','4 台 350L，每台 16 卡。点一张卡可查看其他三台的同序号卡，点紫线可查看 L3 RoCE 带宽依据。'),
  scene('mixed','950 · L0 同层混合','a5','one','ub','mixed','con','全域 Clos 与局部 Mesh 同在 L0，比较它与两层组网的区别。'),
  scene('plain','950 · 双超节点普通互联','a5','pods','ub','mesh','rs','L2 只有一个实例。切到下一例，对照分轨后的同号卡。'),
  scene('rail','950 · 双超节点 16 轨','a5','pods','ub','split','rs','点击卡片查找另一超节点的同号卡，观察物理三层如何映射为算法两层。'),
@@ -372,7 +552,406 @@ const layouts={
  pods:[3,4,'L0 – L2 · 双超节点'],zones:[4,8,'L0 – L3 · 跨区域示意']
 };
 const shapes={mesh:'Mesh',clos:'Clos',ring:'Ring',mixed:'Mesh 与 Clos 同层',split:'分轨',uneven:'非对称',odd:'非对称',ax:'双 Mesh',ax6:'双 Mesh'};
-const ops={rs:'ReduceScatter',ag:'AllGather',ar:'AllReduce',pipe:'AllReduce',par:'AllReduce',bc:'Broadcast',ccu:'AllGather',con:'AlltoAll'};
+
+// 对齐 collective-primitives-lab.html 的 CATALOG，原语和执行变体分别维护。
+const primitiveGroups=[
+ ['一对多 · 分发',['bc','scatter']],
+ ['多对一 · 汇聚',['gather','reduce']],
+ ['多对多 · 全员',['ar','ag','rs','alltoall']],
+ ['变长 / 高级布局',['allgatherv','reducescatterv','alltoallv','alltoallvc','alltoallw']],
+ ['点对点与同步',['sendrecv','batchsendrecv','barrier']]
+];
+const primitives={
+ bc:['Broadcast','广播','根节点提供一份数据，所有 rank 得到同一份副本。'],
+ scatter:['Scatter','分发','根节点按目的 rank 拆分输入，每人只拿自己的那一片。'],
+ gather:['Gather','收集 · MPI','每人贡献一片，只有根节点按 rank 顺序收齐所有切片。'],
+ reduce:['Reduce','归约','全员逐元素归约，只有根节点得到完整结果。'],
+ ar:['AllReduce','全归约','逐元素归约全部输入，每个 rank 都得到相同的完整结果。'],
+ ag:['AllGather','全收集','按 rank 顺序拼接各自贡献的等长片，每人都有完整副本。'],
+ rs:['ReduceScatter','归约分散','逐元素归约后等分结果，每个 rank 只保留自己的片段。'],
+ alltoall:['AlltoAll','全交换','每人按目的 rank 分成等长块，接收方按来源 rank 存放各块。'],
+ allgatherv:['AllGatherV','变长收集','各 rank 贡献的长度可以不同，所有人按 recvCounts 和 recvDispls 放置各片。'],
+ reducescatterv:['ReduceScatterV','变长归约分散','不同目的段的长度可不同，同一目的段在所有发送方长度一致。每人只保留自己那段的归约结果。'],
+ alltoallv:['AlltoAllV','变长交换','不同收发对可用不同块长，各 rank 用本地发送和接收计数及偏移描述布局。'],
+ alltoallvc:['AlltoAllVC','全局计数矩阵','与 AlltoAllV 的数据交换语义相同。sendCountMatrix 第 i 行第 j 列表示从 rank i 发给 rank j 的元素数。'],
+ alltoallw:['AlltoAllW','任意布局 · MPI','逐对指定计数、字节偏移与数据类型，接收端可以保留空洞。每对的收发类型签名必须匹配。'],
+ sendrecv:['Send / Recv','点对点收发','一对 rank 匹配发送和接收，其余成员不参与该消息。'],
+ batchsendrecv:['BatchSendRecv','批量收发','每个参与者把多条点对点请求作为一批提交。各条 SEND 与远端 RECV 逐一匹配。'],
+ barrier:['Barrier','同步栅栏','所有 rank 到达同步点后才能继续。没有用户数据输入或输出。']
+};
+const variants={pipe:'ar',par:'ar',ccu:'ag',con:'alltoall'};
+const baseUse=id=>variants[id]||id;
+const ops=Object.fromEntries([...Object.keys(primitives),...Object.keys(variants)].map(id=>[id,primitives[baseUse(id)][0]]));
+const rootOps=['bc','scatter','gather','reduce'],reduceOps=['reduce','ar','rs','reducescatterv'];
+const exchangeOps=['alltoall','alltoallv','alltoallvc','alltoallw'];
+const mpiOnly=id=>id==='gather'||id==='alltoallw';
+function opApi(id){
+ if(id==='gather')return 'MPI_Gather / PyTorch gather';
+ if(id==='alltoallw')return 'MPI_Alltoallw';
+ if(id==='sendrecv')return 'HcclSend / HcclRecv';
+ return 'Hccl'+primitives[id][0];
+}
+// 只标记仓内文档明确的限制，不从硬件连线推导 API 可用性。
+function usageLimit(box,id){
+ if(mpiOnly(id))return `${primitives[id][0]} 仅作语义对照，当前 HCCL 没有独立的公开接口。`;
+ if(box==='duo'&&['bc','scatter','reduce','sendrecv','barrier','alltoallvc'].includes(id))return `当前接口文档未支持 Atlas 300I Duo 上的 ${primitives[id][0]}，仅演示通信语义。`;
+ if(box==='legacy'&&['allgatherv','reducescatterv','alltoallvc'].includes(id))return `当前 Atlas 训练系列文档不支持 ${primitives[id][0]}，仅演示通信语义。`;
+ if(box==='a2i'&&id!=='barrier')return `当前 ${opApi(id)} 接口的 A2 支持清单未列出 800I A2，以下步骤只作教学示意。`;
+ return '';
+}
+// 同一份词条用于步骤、速查、弹窗和导出。阶段标签与实际算法选择分开维护。
+const glossary=new Map();
+function registerTerms(group,entries){
+ for(const [key,cn,en,plain,rounds,fit,example='',aka=''] of entries){
+   glossary.set(key,{key,group,cn,en,plain,rounds,fit,example,aka});
+ }
+}
+const BASE='通信算法',FAMILY='算法变体',EXEC='执行方式',DEVICE='执行引擎',NET='拓扑与链路',OP='通信原语';
+registerTerms(BASE,[
+ ['Mesh','全互联','Mesh / Full Mesh','每个参与者直接和其他参与者交换自己负责的数据，多条连接可以同时工作。','直接交换可以在一轮内向所有对端发起收发。全归约还可能拆成分片归约和收集两个阶段。','适合组内直连多、可以同时收发的场景。参与者增多时，每人要维护的连接也随之增多。','4 卡全互联有 6 对连接。R0 可以直接把不同切片发给 R1、R2、R3。','FullMesh Full Mesh'],
+ ['NHR','非均衡层次环','Nonuniform Hierarchical Ring','每轮换一批伙伴，把发往同一方向的切片合在一起传。这样能用较少的轮次覆盖整个通信组。','N 个参与者做一次归约分散或全收集，典型轮数为 ⌈log₂ N⌉。单个阶段的轮数与完整全归约的轮数不同。','适合跨服务器、跨超节点通信。组内人数为 5、6 等非 2 的幂时，也能安排分轮交换。','以 8 人归约分散为例，把输出分成 8 片。每人逐轮把负责的范围从 8 片缩到 4 片、2 片，最后保留自己的 1 片。'],
+ ['RHD','递归折半倍增','Recursive Halving-Doubling','全归约时，两两交换并合并一半数据，直到每人负责一片完整结果。随后反向交换，逐轮拼回全部结果。','当 N 是 2 的幂时，折半和倍增各需 log₂ N 轮。其他规模可能先合并部分参与者，结束时再补发结果。','适合用分阶段的成对交换实现归约或收集。归约分散只需关注折半阶段，全收集只需关注倍增阶段。','4 人全归约中，每人负责的片数依次为 4 → 2 → 1 → 2 → 4。最后每个人都收到同一份完整结果。','H-D_R'],
+ ['RD','递归倍增','Recursive Doubling','每轮与一名新伙伴交换目前掌握的数据。全收集时，每轮能收齐的来源数翻倍。','经典的 N = 2ᵏ 示例需要 k 轮。全归约的倍增版本还会在每轮合并整份向量。','适合对照小消息下全收集或全归约的伙伴选择。与 RHD 的区别在于，RD 示例直接开始倍增。','8 人全收集时，R0 依次找 R1、R2、R4，每轮结束后掌握的来源数从 1 变为 2、4、8。'],
+ ['HD','折半倍增','Halving-Doubling','按二分关系配对。归约分散时逐轮缩小负责的范围，全收集时把范围逐轮扩大。','经典实现要求 N 是 2 的幂，单个折半或倍增阶段需要 log₂ N 轮。','适合等规模配对。阅读 HCCL 代码时还要区分 HD 模板和能处理非 2 的幂规模的 RHD 模板。','8 个参与者做归约分散，3 轮过后每人负责 1/8 的结果。'],
+ ['Ring','环形传递','Ring','参与者排成一个逻辑环。每轮从上一个邻居接收一片，同时向下一个邻居发一片。','标准单环的归约分散、全收集各需 N−1 轮。两阶段全归约共 2(N−1) 轮。','适合持续传输分块数据、希望每人只与固定邻居收发的场景。逻辑相邻的卡可以通过交换网络连通。','4 人成环，R0 → R1 → R2 → R3 → R0。3 轮可让每人的一片数据到达所有其他人。'],
+ ['Double-Ring','双环传递','Double Ring','把数据分给两条逻辑环，让两部分同时沿各自的环传递。','若每条环都有 N 人，各自的全收集仍需 N−1 轮。两条环可以重叠运行。','适合能同时利用多条通信路径的组内传输。两个环共享瓶颈时，加速幅度会受限。','例如两组数据分别顺时针、逆时针传递。'],
+ ['Pairwise','逐对交换','Pairwise Exchange','每轮只向一个目标发、从一个来源收，下一轮换伙伴，直到每份数据都到达目的地。','N 个参与者轮换伙伴的经典示例需要 N−1 轮远端交换，本地块原地保留。按服务器分组时应按组计算。','适合全交换类原语，例如 AlltoAll、AlltoAllV 和 AlltoAllVC。分轮发送可以减少多个目标同时争用网口。','4 人全交换时，R0 依次发给 R1、R2、R3，同时依次从 R3、R2、R1 接收。'],
+ ['Tree','树形传递','Tree','根节点先把数据发给少数子节点，再由子节点继续转发。归约时沿相反方向逐层合并。','单向传递的轮数取决于树高。平衡二叉树的层数随 log₂ N 增长。','常用于广播和归约，让中间节点分担根节点的工作。','7 人二叉树广播中，根先发给 2 人，这 2 人再分别转发给另外 2 人。'],
+ ['Star','星形收发','Star','根节点直接面向所有其他参与者分发或收集数据。','连接和带宽充足时，根可以在一轮中发起所有收发。','适合有明确根节点的广播、收集和分发。根的端口带宽会影响整体速度。','R0 做广播时，R1、R2、R3 各从 R0 直接收到同一份数据。'],
+ ['NB','非均匀数据块交换','Nonuniform Bruck','逐轮改变伙伴间隔，把要发往同一方向的数据块集中传输，最后补齐剩余块。','典型单阶段需要 ⌈log₂ N⌉ 轮，N 可以是非 2 的幂。','适合参与者数量较多、希望减少交换轮次的场景。','5 人全收集时只需覆盖 5 个来源，最后一轮可以只补缺少的来源。'],
+ ['AHC','非对称分层拼接','Asymmetric Hierarchical Concatenate','先把靠近的卡组成小组，再按数据量划分逻辑位置，让大小不同的组也能彼此交换。','分组、组间交换和组内整理会分别产生开销。轮数取决于各组大小和所用算法。','适合分层网络中组间带宽紧张、各组卡数不同的归约分散、全收集和全归约。','一边 2 张卡，另一边 3 张卡，可以重新切分各卡负责的数据，按逻辑位置配对。'],
+ ['NHR-HCF','最大公约数分组','NHR / Highest Common Factor','先求出各超节点服务器数量的最大公约数，再按这个大小划分对称的逻辑组。','分组确定通信范围，具体轮数取决于随后采用的算法。','用于理解 A3 上超节点所含服务器数不同、每台服务器卡数相同的情况。','两侧各有 4 台和 6 台服务器，最大公约数为 2，可按每 2 台一组重新组织。','GCD'],
+ ['GroupMesh','分组全互联','Grouped Full Mesh','把要联系的对端分组，一批完成后再联系下一批，限制同时收发的连接数量。','轮数随分组数和允许同时收发的对端数变化。','适合理解大规模全交换中，如何在超节点内多路并发、在跨超节点时控制并发。','将 8 个目标分为 2 批，每批同时服务 4 个目标。','GROUP_MESH 分组Full Mesh']
+]);
+registerTerms(EXEC,[
+ ['Sole','单算法执行','Sole','由一个算法模板完成当前任务，数据在同一通信范围内交换。','执行器只选择一个模板，模板内部仍可能有多轮收发。','适合一组卡直接完成通信，或上层已经把任务拆成独立的子任务。','一组 8 卡直接完成 Mesh 全收集。'],
+ ['Sequence','顺序执行','Sequence','把通信拆成几个有先后依赖的阶段，上一阶段交出结果后，下一阶段再处理。','按演示条从左到右执行。每个阶段的实际收发轮数由对应算法决定。','适合机内先做局部处理、机间再汇总的分层通信。全收集可以按相反方向逐层完成。','两层全归约可先在机内归约分散，再跨机全归约，最后回到机内收齐结果。'],
+ ['PipeLine','流水执行','Pipeline','将大消息切成连续的小块。上一块跨机传时，下一块已经开始在机内处理。','先启动第一块，中间重叠处理多个块，最后收尾。总轮数和切块数、算法有关。','适合机内和跨机链路能同时工作、数据足够大的场景。','A 块进入 L1 时，B 块进入 L0。两块依次经过同样的阶段。'],
+ ['Parallel','两维并行','Parallel','把数据分成两份，分别先走不同的通信维度，再互换维度以完成剩余工作。','本页用两个阶段演示维度交换。每个阶段里两条路径可以重叠工作。','适合两个通信维度都有可用带宽，且数据可以拆开处理的场景。','第一阶段 A 走 L0、B 走 L1。第二阶段 A 走 L1、B 走 L0。'],
+ ['Concur','同层并发','Concurrent Execution','在同一层里把数据分给多条路径，让直连和交换网络一起传。','两路可以同时开始，完成时间还取决于两路各自的负载。','适合同一组参与者之间同时有直连和交换路径的情况。','例如一份数据走 Mesh，另一份走 Clos，接收方再按位置拼好。'],
+ ['StrictOrdered','严格保序','Strict Ordered Execution','规定各份数据参与归约的顺序，尽量避免执行顺序变化影响浮点结果。','固定先后依赖，实际轮数由模板和参与人数决定。','适合需要控制归约顺序的确定性计算。'],
+ ['OmniPipe','多维流水','OmniPipe','把数据切成多块，让不同通信维度同时处理不同块，并按各维度的带宽分配工作。','取决于维度、分块和各方向的传输进度。','可用于理解 UBX 的 Mesh 和 Clos 怎样协同传输。带宽面板给出的算法标定值只适用于相应的模型。']
+]);
+registerTerms(FAMILY,[
+ ['Mesh2Die','双芯粒全互联','Mesh over Two Dies','按两个芯粒上的端口分组，同时收发，再汇总结果。','两个芯粒可以并发工作，轮数由所用的全互联模板决定。','适合直连端口分布在两个芯粒上的设备。'],
+ ['MeshOneShot','一次全互联','One-shot Mesh','每人把完整输入直接发给其他人，再在本地做归约。','一轮直接交换。每人对外发送约 N−1 份完整输入。','适合全归约的小消息，能减少等待，但数据变大后总流量高。'],
+ ['MeshTwoShot','两阶段全互联','Two-shot Mesh','先分发切片并各自归约，再交换归约后的结果片。','全归约分为归约分散和全收集两个阶段。','适合希望降低全量复制开销的大消息。'],
+ ['MeshChunk','分块全互联','Chunked Mesh','把数据切成小块，轮流与对端交换，传输时同步做归约。','在典型归约分散中，N 个参与者进行 N−1 步交换。','适合直连环境下的等长或变长归约分散。'],
+ ['MeshChunkTwoShot','分块两阶段全互联','Chunked Two-shot Mesh','先分块轮换对端并做归约，再把每人负责的结果分给所有人。','包含两个阶段，第一阶段又分成多次交换。','适合希望分批处理前半段数据的全归约。'],
+ ['MeshConcur','直连与上行分流','Mesh with Concurrent Paths','一部分切片直达对端，另一部分绕经上层交换网络，按可用带宽分流。','两条路径并发，轮数取决于所选通信模板。','适合直连之外还有空闲上行带宽的拓扑。'],
+ ['MeshConcurrent','双路径全互联','Concurrent Mesh','在同一组参与者之间，把给每个对端的数据分成两份，经直连和交换路径同时发送。','多条路径并行传输，每条路径的收发步数取决于调度。','适合全交换和变长全交换。'],
+ ['MeshChunkConcur','分块双路径并发','Concurrent Chunked Mesh','既把数据分块轮换发送，又把每一块分给直连和上行两条路径。','分块轮数随参与人数变化，块内两路可以重叠。','适合两级网络中较大消息的归约分散。'],
+ ['MeshSingleChannel','单通道全互联','Single-channel Mesh','每对参与者只建一条通道，不需要再在多通道间拆分和对齐数据。','只限制每对参与者的通道数，通信轮数取决于具体操作。','适合全交换中通道资源受限、希望减少同步开销的场景。'],
+ ['NDA','NPU 直驱网卡','NPU Direct RDMA Async','让 NPU 异步驱动主机侧的网卡搬运数据。','这是发起通信的方式，轮数由搭配的 Mesh 或 NHR 等算法决定。','用于理解 UBX 上的主机网卡通信路径。网卡数量和单口速率需单独核对。'],
+ ['NHRAicpuReduce','控制核归约层次环','NHR with AI CPU Reduction','沿 NHR 路径交换数据，由 AI CPU 执行归约计算。','典型分层交换按对数轮数进行，归约计算也会占用时间。','适合常规模板无法直接处理的某些数据类型和运算。'],
+ ['HDAicpuReduce','控制核折半归约','HD with AI CPU Reduction','每轮成对交换一部分数据，由 AI CPU 计算留下的结果。','经典 N = 2ᵏ 的折半阶段为 k 轮。','用于阅读归约分散中由控制核计算的折半模板。']
+]);
+for(const [base,cn] of [['Mesh','全互联'],['NHR','层次环']]){
+ const rounds=base==='Mesh'?'沿用全互联的收发安排，增加通道不代表增加轮数。':'每个层次环阶段仍按伙伴关系分轮，单阶段典型为 ⌈log₂ N⌉ 轮。';
+ registerTerms(FAMILY,[
+  [base+'MultiLink','多链路'+cn,base+' Multi-link','按各链路的端口数分配数据，让多条链路同时服务同一个对端。',rounds,'适合一对参与者之间有多条可用链路的情况。'],
+  [base+'MultiJetty','多队列'+cn,base+' Multi-Jetty','为同一对端建立多个通信端点（Jetty），每个端点负责一部分数据。',rounds,'适合可用多个队列并发提交收发任务的场景。队列数与物理端口数需要分别统计。'],
+  [base+'NDA','网卡直驱'+cn,base+' / NPU Direct RDMA Async','沿用'+cn+'的收发关系，由 NPU 异步驱动主机侧的网卡传输。',rounds,'适合分析 UBX 的主机网卡直驱路径。']
+ ]);
+}
+registerTerms(DEVICE,[
+ ['Aicpu','控制核执行','AI CPU','由 NPU 内的控制核安排数据搬运、归约和同步。','负责发起和协调任务，轮数由通信算法决定。','阅读算法名时，Aicpu 前缀说明任务由谁调度。','Aicpu + ReduceScatter + Sequence + Mesh + NHR 可读作控制核调度归约分散，依次进行全互联和层次环交换。','AICPU_TS'],
+ ['CcuSched','通信单元调度','Collective Communication Unit Scheduling','集合通信加速单元（CCU）向灵衢通信引擎下达任务，让数据在两端内存间传输。','调度单元决定怎样发任务，收发轮数仍由算法决定。','用于理解昇腾 950 系列的通信调度路径。','','CCU CCU_SCHED'],
+ ['CcuMS','通信单元缓冲搬运','CCU Memory Slice','数据先进入通信单元的缓冲区，再按任务要求处理和写回。','分块、可用缓冲区和算法都会影响实际步数。','适合分析使用 CCU 缓冲区的通信模板。','','CCU_MS'],
+ ['Aiv','向量核执行','AI Vector Core','由向量计算核直接执行通信相关操作。','执行核不限定轮数。','常用于分析小消息时延与计算资源占用的取舍。']
+]);
+// 当图只表达通信范围时，保留链路类型，避免把物理拓扑解释成已选算法。
+const netRounds='这里描述连接方式。通信轮数要根据原语、分组和算法另算。';
+registerTerms(NET,[
+ ['UB Mesh','灵衢直连','Unified Bus Mesh','同一组 NPU 之间两两直连，每条蓝线代表一对卡。',netRounds,'UBX 每个满配组有 4 张卡，每张有 3 个直连口，因此一组共有 6 对直连。'],
+ ['Clos','多级交换','Clos Network','各卡先接入交换网络，再通过交换设备到达目标。图中一条上行线可能合并了多个端口。',netRounds,'可用来理解多个直连组或多台服务器如何互通。'],
+ ['UB Clos','灵衢交换','Unified Bus Clos','来自不同 Mesh 组的卡通过灵衢交换网络互通。',netRounds,'在 UBX 上，每颗 NPU 有 4 个 Clos 口，4 张入选卡对应 16 个上行口。'],
+ ['RoCE','以太网远程直访','RDMA over Converged Ethernet','通过以太网让一端的网卡直接读写另一端已授权的内存区域。',netRounds,'本图常用于展示服务器之间的传输。线条汇总了一个接入范围，单口速率取决于网卡配置。'],
+ ['HCCS','卡间高速互联','Huawei Cache Coherence System','通过设备间的高速连接交换数据，可以直接访问对端的内存。',netRounds,'用于观察服务器内多张卡之间的连接。'],
+ ['PCIe','外围设备互联','Peripheral Component Interconnect Express','通过主机或交换芯片连接板卡。能否互访还取决于板卡位置和路由。',netRounds,'适合观察板卡间或模组间的接入关系。']
+]);
+const opAliases={ar:'AR',ag:'AG',rs:'RS',allgatherv:'AGV',reducescatterv:'RSV',alltoall:'A2A',alltoallv:'A2AV',alltoallvc:'A2AVC',alltoallw:'A2AW',sendrecv:'P2P'};
+const relatedTerms={
+ bc:['Tree','Star'],scatter:['Star','Tree'],gather:['Tree','Star'],reduce:['Tree','Star'],
+ ar:['RHD','RD','Ring','MeshTwoShot'],ag:['RD','Ring','NHR'],rs:['NHR','HD','Ring'],
+ allgatherv:['Ring','NHR'],reducescatterv:['MeshChunk','Ring'],alltoall:['Pairwise','GroupMesh'],
+ alltoallv:['Pairwise','MeshConcurrent'],alltoallvc:['Pairwise','GroupMesh'],alltoallw:['Pairwise']
+};
+for(const [id,[key,cn,plain]] of Object.entries(primitives)){
+ const aliases=opAliases[id]||'';
+ const note=mpiOnly(id)?'当前只对照通信语义。':id==='barrier'?'所有参与者都进入同步点后才能继续执行。':
+   ['sendrecv','batchsendrecv'].includes(id)?'收发两端需要匹配来源、目的、类型和数据量。':
+   rootOps.includes(id)?'这项操作需要指定根节点，切换根节点可以观察数据从哪里来、到哪里去。':
+   exchangeOps.includes(id)?'每一对发送方和接收方都要约定好彼此交换的数据。':'可以对照下方的输入和输出，观察每个参与者最终保留哪些数据。';
+ registerTerms(OP,[[key,cn,key+(aliases?' / '+aliases:''),plain,'原语说明参与者最终得到什么，具体轮数取决于采用的算法。',note,'',aliases]]);
+}
+const reduceNames={SUM:'求和',MAX:'最大值',MIN:'最小值',PROD:'求积'};
+const phaseKeys=s=>{
+ const keys=s.algo.split(' / ').map(k=>m.ubx&&k==='Mesh'?'UB Mesh':k);
+ if(m.ubx&&s.name.includes(' '))keys.unshift(['UB Mesh','UB Clos','RoCE'][s.ids[0]]);
+ return unique(keys.filter(k=>glossary.has(k)));
+};
+const termName=k=>glossary.has(k)?k+'（'+glossary.get(k).cn+'）':reduceNames[k]?k+'（'+reduceNames[k]+'）':k;
+const phaseLabel=s=>s.algo.split(' / ').map(k=>termName(m.ubx&&k==='Mesh'?'UB Mesh':k)).join(' / ');
+function contextKeys(){
+ return plan?unique([...plan.phases.flatMap(phaseKeys),plan.exec,plan.engine,m.op].filter(k=>glossary.has(k))):[];
+}
+function learningLinks(){
+ if(!plan)return [];
+ const used=contextKeys();
+ if(!used.some(k=>[BASE,FAMILY].includes(glossary.get(k).group)))return (relatedTerms[m.primitive]||[]).slice(0,2);
+ return [];
+}
+function termButton(key,which=-1,css='term-link',label=''){
+ const a=glossary.get(key);
+ if(!a)return esc(key);
+ const name=termName(key);
+ return `<button type="button" class="${css}" data-algo="${esc(key)}" data-phase="${which}" aria-haspopup="dialog" aria-label="${esc(name)}，查看详情" title="${esc(name+' · '+a.plain)}">${esc(label||name)}${css==='term-step'?icon('info'):''}</button>`;
+}
+function phaseButtons(s,j){
+ const c=palette[s.ids.at(-1)??(m.primitive==='barrier'?1:0)];
+ const style=`--c:${c.text};--bg:${c.bg}`;
+ const keys=phaseKeys(s),range=m.ubx&&s.name.includes(' ');
+ const name=range?s.name.split(' ')[0]:s.name;
+ const left=`<button type="button" class="step" data-step="${j}" aria-pressed="${step===j}" title="${esc('高亮第 '+(j+1)+' 步 · '+s.detail)}" aria-label="${esc('高亮第 '+(j+1)+' 步 '+s.name+' '+phaseLabel(s))}" style="${style}"><b>${esc(name)}</b>${keys.length&&!range?'':esc(phaseLabel(s))}</button>`;
+ if(!keys.length)return left;
+ return `<span class="term-phase" style="${style}">${left}${keys.map(k=>termButton(k,j,'term-step')).join('')}</span>`;
+}
+function phaseReading(s){
+ if(m.ubx||m.mode==='paired'||!s.action||m.ax&&m.depth===1)return s.detail;
+ const action=s.action.replace(/SUM|MAX|MIN|PROD/g,x=>termName(x));
+ const verb={'Mesh':'各参与者直接向对端收发切片','Ring':'每轮把切片传给下一个邻居','NHR':'每轮换伙伴，合并发送切片',
+  'RHD':action.includes('收集')?'两两交换已有切片，逐轮拼回更多结果':action.includes('全归约')?'先把负责的数据折半，再逐轮收齐结果':'两两交换后，各自保留负责的一半数据'};
+ return verb[s.algo]?`${s.scope}使用 ${termName(s.algo)}。${verb[s.algo]}，${action}。`:s.detail;
+}
+function currentStepSummary(s){
+ const keys=phaseKeys(s);
+ const list=keys.length?keys.map(k=>termButton(k)).join(' / '):esc(phaseLabel(s));
+ return `<span class="phase-line"><b>${esc(s.name)}</b> ${list}</span>`;
+}
+function currentUse(){
+ const tags=[plan.engine,plan.exec].map(k=>termButton(k)).join(' · ');
+ return tags+plan.phases.map(currentStepSummary).join('');
+}
+function currentWhy(k,s){
+ if(k==='Mesh')return m.rail?'图中把 L0 和 L1 合成一个通信维度，演示超节点内的数据交换。':'这个阶段演示组内多路收发。每个参与者可以直接交换自己负责的片段。';
+ if(k==='NHR')return s.ids[0]===0?'本例在交换网络上用分轮收发组织数据。':'这一层的参与者分散在不同组，分轮换伙伴可以减少逐个转发的等待。';
+ if(k==='RHD')return '本例按成对交换来讲解 A3 的组内通信。一个 NPU 可以包含两个 rank，配对按 rank 理解。';
+ if(k==='Ring')return '当前选择了逻辑环，亮起的连线依次连接相邻参与者。';
+ if(glossary.get(k).group===NET)return '亮线只标出这一步涉及的通信范围。';
+ return '';
+}
+function roundHint(k,indices){
+ if(!plan||!indices.length||!['Mesh','NHR','Ring','RHD'].includes(k)||m.ubx||!m.sym||m.rail||m.ax||m.mixed||m.depth>2||m.mode==='paired'||m.limit)return '';
+ const s=plan.phases[indices[0]];
+ if(s.ids.length!==1||!['ag','rs','ar','ccu'].includes(m.use))return '';
+ const inner=s.ids[0]===0,n=inner?m.instances[0]:m.count;
+ if(n<2||!Number.isInteger(n))return '';
+ const label=inner?'组内':'跨机同序号组内';
+ const full=m.primitive==='ar'&&s.action?.includes('全归约');
+ const op=full?'全归约':s.action?.includes('收集')?'全收集':'归约分散';
+ if(k==='Mesh')return `本例${label}有 ${n} 个 rank，每个 rank 可与其余 ${n-1} 个对端直接交换。`;
+ if(k==='RHD'&&!Number.isInteger(Math.log2(n)))return '';
+ const count=(k==='Ring'?n-1:Math.ceil(Math.log2(n)))*(full?2:1);
+ return `按本例${label}的 ${n} 个 rank 计算，${op}${full?'按归约分散和全收集两阶段估算，':''}约需 ${count} 轮。`;
+}
+// 当前示例只解释页面已经展示的路径。搜索到的其他词条只作对照。
+let lookup={q:'',group:'全部',scroll:0};
+const normalizeTerm=x=>x.toLowerCase().replace(/[\s_./()（）-]/g,'');
+function matchingTerms(q,group='全部'){
+ const needle=normalizeTerm(q);
+ const active=contextKeys();
+ const score=a=>normalizeTerm(a.key)===needle?0:normalizeTerm(a.key).startsWith(needle)?1:2;
+ const results=Array.from(glossary.values()).filter(a=>{
+   if(group==='当前示例'?!active.includes(a.key):group!=='全部'&&group!==a.group)return false;
+   return [a.key,a.cn,a.en,a.aka].some(z=>normalizeTerm(z).includes(needle));
+ });
+ return results.sort((a,b)=>needle?score(a)-score(b):Number(active.includes(b.key))-Number(active.includes(a.key)));
+}
+function showResults(){
+ const found=matchingTerms(lookup.q,lookup.group),used=contextKeys();
+ if(normalizeTerm(lookup.q)==='ndr'){
+   $('termCount').textContent='0 项';
+   $('termList').innerHTML='<p class="term-empty">本页没有 NDR 算法。要查非均衡层次环，可看 '+termButton('NHR')+'。</p>';
+   return;
+ }
+ $('termCount').textContent=found.length+' 项';
+ const row=a=>`<button type="button" class="record term-row" data-algo="${esc(a.key)}" aria-haspopup="dialog"><span><b>${esc(a.key)} · ${esc(a.cn)}</b><small>${esc(a.plain)}</small></span><span class="status ${used.includes(a.key)?'build':'spec'}">${used.includes(a.key)?'当前示例':esc(a.group)}</span>${icon('arrow')}</button>`;
+ $('termList').innerHTML=found.map(row).join('')||`<p class="term-empty">没有找到匹配项。可改用缩写、中文名，或切换到「全部」。</p>`;
+}
+function openGlossary(reset=true){
+ if(reset)lookup={q:'',group:'全部',scroll:0};
+ modal('算法速查',[]);
+ $('dialog').classList.add('catalog','algo-dialog');
+ const filters=['全部',...(plan?['当前示例']:[]),BASE,FAMILY,EXEC,DEVICE,NET,OP];
+ $('content').innerHTML=`<div class="term-search"><div class="search-box"><input id="termSearch" type="search" aria-label="搜索中文、英文或缩写" placeholder="搜中文、英文或缩写，如 NHR、递归" autocomplete="off"><span id="termCount" aria-live="polite"></span></div><div class="term-filters" role="group" aria-label="筛选术语">${filters.map(f=>`<button data-filter="${f}" aria-pressed="${lookup.group===f}">${f}</button>`).join('')}</div></div><div id="termList"></div>`;
+ const input=$('termSearch');
+ input.value=lookup.q;
+ input.oninput=()=>{lookup.q=input.value;showResults();$('dialog').scrollTop=0};
+ showResults();
+ $('dialog').scrollTop=lookup.scroll;
+ if(reset)input.focus?.({preventScroll:true});
+}
+function termSource(a){
+ if(a.group===NET||a.group===DEVICE)return '《昇腾组网心智模型》及 Hcomm 接口文档';
+ if(a.group===OP||a.key==='RD'||a.key==='Tree')return '通信原语实验室 · 原语定义与分轮示例';
+ if(a.key==='OmniPipe')return 'HCCL · omnipipe_data_slice_calc.h 和 OmniPipe 执行器';
+ if(a.group===FAMILY||a.group===EXEC||a.key==='HD')return 'HCCL · HCCL_ALGO.md、alg_parse.h 与《昇腾组网心智模型》';
+ return 'HCCL · 集合通信用户指南 / 算法简介';
+}
+const contrasts={RD:['RHD','HD'],RHD:['RD','NHR'],NHR:['Ring','RHD','NB'],Ring:['Double-Ring','NHR'],Mesh:['MeshOneShot','MeshTwoShot'],PipeLine:['Parallel','Concur'],Parallel:['PipeLine','Concur'],Concur:['Parallel','PipeLine'],Sequence:['Sole','PipeLine'],Aicpu:['CcuSched','Aiv'],CcuSched:['CcuMS','Aicpu'],Pairwise:['Mesh','GroupMesh'],Star:['Tree'],Tree:['Star'],HD:['RD','RHD'],'UB Mesh':['UB Clos','Mesh'],'UB Clos':['UB Mesh','RoCE']};
+function showTerm(key,fromStep=-1){
+ const a=glossary.get(key);
+ if(!a)return;
+ const indices=plan?plan.phases.flatMap((s,i)=>phaseKeys(s).includes(key)?[i]:[]):[];
+ const used=contextKeys().includes(key);
+ const opId=Object.keys(primitives).find(id=>primitives[id][0]===key);
+ const links=contrasts[key]||relatedTerms[opId]||[];
+ const fromList=$('dialog').open&&!!$('termList');
+ if(fromList)lookup.scroll=$('dialog').scrollTop;
+ else if(!$('dialog').open||!$('dialog').classList.contains('algo-dialog'))lookup={q:'',group:'全部',scroll:0};
+ modal(key+' · '+a.cn,[]);
+ $('dialog').classList.add('algo-dialog');
+ const title=`<div class="term-top"><span class="term-type">${a.group}</span><span>${esc(a.en)}</span></div>`;
+ const context=used?`<div class="term-context"><h3>当前示例 · ${esc(m.op)} · ${m.ranks} 个 rank</h3>`+
+    (indices.length?indices.map(i=>{
+      const s=plan.phases[i],here=i===(fromStep>=0?fromStep:step);
+      return `<button class="term-jump" data-jump="${i}" title="回到组网图并高亮这一步"><b>第 ${i+1} 步 · ${esc(s.name)}</b><span>${esc(s.detail)}</span><em>${here?'查看本步':'看路径'} ${icon('arrow')}</em></button>`;
+    }).join('')+`<p>${esc(currentWhy(key,plan.phases[indices[0]]))}</p>`:
+      `<p>${esc(a.group===OP?opDescription(m).input+' → '+opDescription(m).output:plan.intro)}</p>`)+
+    '</div>':'';
+ const estimate=roundHint(key,indices);
+ const row=(title,body)=>body?`<h3>${esc(title)}</h3><p>${esc(body)}</p>`:'';
+ const example=a.example?`<div class="term-example"><strong>举个例子</strong><p>${esc(a.example)}</p></div>`:'';
+ $('content').innerHTML=title+`<p class="term-plain">${esc(a.plain)}</p>`+context+example+
+   row(a.group===OP?'如何理解':a.group===NET?'图上怎么看':a.group===DEVICE?'谁来执行':'什么时候用',a.fit)+
+   row('通信轮次',a.rounds)+(estimate?`<p class="term-calc">${esc(estimate)}</p>`:'')+
+   (links.length?`<div class="term-related">对照阅读 ${links.map(k=>termButton(k)).join('')}</div>`:'')+
+   `<div class="term-footer"><button type="button" data-book="list">${icon('book')}算法速查</button><small>${esc(termSource(a))}</small></div>`;
+ $('dialog').scrollTop=0;
+ $('dismiss').focus?.({preventScroll:true});
+}
+function clickTerm(e){
+ const button=e.target.closest('[data-algo]');
+ if(!button)return false;
+ showTerm(button.dataset.algo,Number(button.dataset.phase??-1));
+ return true;
+}
+function handleTermDialog(e){
+ const filter=e.target.closest('[data-filter]');
+ if(filter){
+   lookup.group=filter.dataset.filter;
+   $('content').querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',b===filter));
+   $('dialog').scrollTop=0;showResults();return true;
+ }
+ if(e.target.closest('[data-book]')){openGlossary(false);$('termSearch').focus?.({preventScroll:true});return true}
+ const jump=e.target.closest('[data-jump]');
+ if(jump){
+   const i=Number(jump.dataset.jump);
+   $('dialog').close();clearAll();step=i;updateView();
+   $('track').querySelector(`[data-step="${i}"]`)?.focus?.({preventScroll:true});
+   return true;
+ }
+ return clickTerm(e);
+}
+
+function usageOptions(box,extras,preferred){
+ const select=$('usage'),value=preferred??select.value;
+ const groups=primitiveGroups.map(([name,ids])=>[name,ids.map(id=>{
+   const [op,cn]=primitives[id];
+   return [id,`${op} · ${cn}${!mpiOnly(id)&&usageLimit(box,id)?'（示意）':''}`];
+ })]);
+ if(extras.length)groups.push(['进阶 · 执行方式',extras]);
+ select.replaceChildren(...groups.map(([label,options])=>{
+   const group=document.createElement('optgroup');group.label=label;
+   group.append(...options.map(([v,t])=>new Option(t,v)));
+   return group;
+ }));
+ select.value=groups.some(([,items])=>items.some(([v])=>v===value))?value:'rs';
+}
+function readParams(m,reset,changed){
+ const el=$('opParams');
+ $('quickOps').hidden=!!m.still;
+ $('usageHint').classList.remove('restricted');
+ if(m.still){el.hidden=true;return}
+ const id=m.primitive=baseUse(m.use),n=m.ranks;
+ const isRoot=rootOps.includes(id),canReduce=reduceOps.includes(id),p2p=id==='sendrecv';
+ el.hidden=!isRoot&&!canReduce&&!p2p;
+ $('rootField').hidden=!isRoot;$('fnField').hidden=!canReduce;
+ $('srcField').hidden=$('dstField').hidden=!p2p;
+ const ranks=sequence(n,i=>[String(i),'R'+i]);
+ const val=(name,dflt)=>!reset&&$(name).value!==''&&Number($(name).value)<n?Number($(name).value):dflt;
+ const examplePeer=m.paired?m.n:m.rail?n/2:n-1;
+ let src=val('opSrc',0),dst=val('opDst',examplePeer);
+ if(src===dst){
+   if(changed==='opDst')src=(dst+n-1)%n;
+   else dst=(src+1)%n;
+ }
+ m.root=val('opRoot',0);m.src=src;m.dst=dst;
+ setOptions('opRoot',ranks,String(m.root));
+ setOptions('opSrc',ranks,String(src));
+ setOptions('opDst',ranks,String(dst));
+ setOptions('opFn',[['SUM','SUM 求和'],['MAX','MAX 最大'],['MIN','MIN 最小'],['PROD','PROD 求积']],reset?'SUM':undefined);
+ m.fn=$('opFn').value;
+ m.api=opApi(id);m.limit=usageLimit(m.key,id);
+ m.pairs=p2p?[[src,dst]]:id==='batchsendrecv'?[[0,examplePeer],[examplePeer,0]]:[];
+ m.pairLayers=m.pairs.map(([a,b])=>pairScope(m,a,b));
+}
+function rankPosition(m,r){
+ const g=m.groups.find(q=>q.start<=r&&r<q.start+q.n*m.mul);
+ return {group:g.id,card:Math.floor((r-g.start)/m.mul),die:(r-g.start)%m.mul};
+}
+function pairScope(m,a,b){
+ const s=rankPosition(m,a),t=rankPosition(m,b);
+ const sameGroup=s.group===t.group;
+ if(m.ubx){
+   const i=sameGroup?0:m.groups[s.group].server===m.groups[t.group].server?1:2;
+   return {s,t,i,scope:['同组 UB Mesh','跨组 UB Clos','跨机 L3 RoCE'][i]};
+ }
+ const sameCard=sameGroup&&s.card===t.card;
+ const acrossModule=sameGroup&&m.ax&&(s.card<4)!==(t.card<4);
+ let i=0;
+ if(!sameGroup){
+   i=1;
+   while(i<m.last&&Math.floor(s.group/2**i)!==Math.floor(t.group/2**i))i++;
+ }
+ const scope=sameCard?'卡内 SIO':acrossModule?'跨模组 PCIe':`${m.layers[i].scope} ${m.layers[i].line.replace('SIO + ','')}`;
+
+ const crossRail=m.rail&&i===2&&(s.card!==t.card||s.group%2!==t.group%2);
+ const crossPlane=m.paired&&!sameGroup&&s.card!==t.card;
+ const gap=Math.abs(s.card-t.card);
+ const nonAdjacent=m.mode==='ring'&&sameGroup&&gap>1&&gap<m.groups[s.group].n-1;
+ const note=crossRail?'跨超节点且不同轨，未推断中转路径':crossPlane?'两端非同平面配对，未推断跨模组路径':nonAdjacent?'环上两端不相邻，未推断中转方向':'';
+ return {s,t,sameCard,acrossModule,i,scope,note};
+}
+function opDescription(m){
+ const id=m.primitive,n=m.ranks,root='R'+m.root,op=m.fn;
+ const segments=sequence(n,i=>[2,1,3,2][i%4]);
+ const counts=`[${segments.slice(0,4).join(', ')}${n>4?', …':''}]`;
+ const peer=id==='batchsendrecv'?m.pairs[0][1]:n-1,arr=`[X₀, …, X${peer}]`;
+ const exchange=`R0 → R${peer}`;
+ const data={
+   bc:[`${root} 持有 X`,'所有 rank 得到 X'],
+   scatter:[`${root} 持有 ${arr}`,'Rj 只拿 Xⱼ'],
+   gather:['Ri 贡献 Xᵢ',`仅 ${root} 收到 ${arr}`],
+   reduce:[`全员贡献等长数据 · ${op}`,`仅 ${root} 得到完整结果`],
+   ar:[`全员逐元素 ${op}`,'全员得到相同结果'],
+   ag:['Ri 贡献等长片 Xᵢ',`全员收到 ${arr}`],
+   rs:[`每人 ${n} 段 · 逐元素 ${op}`,'Rj 只拿第 j 段归约结果'],
+   alltoall:[`Ri 发给 Rj 的块为 Xᵢⱼ`,'Rj 按来源 i 收齐等长块'],
+   allgatherv:[`各片长度 ${counts}`,`每人收齐 ${sum(segments)} 个元素`],
+   reducescatterv:[`${op} · 段长 ${counts}`,'R0 拿 2 个元素，R1 拿 1 个'],
+   alltoallv:[`${exchange} 发送 3 个元素`,`R${peer} 为 R0 预留 3 个元素`],
+   alltoallvc:[`sendCountMatrix[0][${peer}] = 3`,`${exchange} 发送 3 个元素`],
+   alltoallw:[`${exchange} · 2 个 float32`,`按字节偏移放置 8 字节`],
+   sendrecv:[`R${m.src} · Send(M)`,`R${m.dst} · Recv(M)`],
+   batchsendrecv:[`R0 → R${peer} 发送 A`,`R${peer} → R0 同批发送 B`],
+   barrier:[`${n-1} 个 rank 等待`,`R${peer} 到达后全员放行`]
+ };
+ const [input,output]=data[id];
+ return {input,output,meaning:primitives[id][2]};
+}
+
 const linkInfo={
  HCCS:'HCCS 用内存语义连接设备。',RoCE:'RoCE 在以太网上承载 RDMA。',SIO:'SIO 连接同一卡内的两个 die。',
  UB_MEM:'UB_MEM 使用灵衢的内存语义。',UB_CTP:'UB_CTP 使用灵衢的无连接传输面。',UBOE:'UBOE 将灵衢承载在以太网上。',UB_RTP:'UB_RTP 使用灵衢的可靠传输面。',
@@ -397,12 +976,111 @@ function setViewMode(key,p,level){
  return {key,p,kind,mode,level,size,npuPerUnit,rankCount,units:size/npuPerUnit,unit:['a5','a3'].includes(key)?'计算柜':'计算节点',
     use:mode,shape:mode,link:mode,still:true,protocol,arrangement,depth:0,layers:[]};
 }
+
+// 下标对应绘图平面。tag 才是 RankGraph 层号，同一层可以有多个平面。
+// Hcomm !3166 (0d981f0cb) 与 ut_rootinfo_for_350L。PG 指向同一组 Clos 物理口。
+const ubxPorts={mesh:3,clos:4};
+const ubxPairs=n=>n*(n-1)/2;
+const ubxPortCount=n=>n*ubxPorts.clos;
+function ubxTotals(){
+ return {pairs:sum(m.parts.map(ubxPairs)),ports:ubxPortCount(m.perServer)};
+}
+function ubxWiringText(){
+ const {pairs,ports}=ubxTotals();
+ return `每颗 NPU 有 ${ubxPorts.mesh} 个 Mesh 口和 ${ubxPorts.clos} 个 Clos 口。当前每机选 ${m.perServer} 卡，卡间有 ${pairs} 条组内直连，共配有 ${ports} 个 Clos 上行口。${m.count>1?`全图共 ${pairs*m.count} 条直连、${ports*m.count} 个 Clos 口。`:''}实际启用数量取决于选路。`;
+}
+function ubxPortNotes(){
+ return [
+  ['UB 物理口',ubxWiringText()+' 组内每对卡只计一条直连。Clos 的端口组（PG）地址与 4 个物理口指向同一组资源，不能重复计数。'],
+  ['核对端口数','Hcomm 提交 <code>0d981f0cb</code>（!3166）列出每颗 NPU 的端口构成。<code>ut_topoaddrinfo.cc</code> 中的 <code>ut_rootinfo_for_350L</code> 样例使用 Mesh 口 0、1、2 和 Clos 口 4、5、6、7。<code>eid_util.c</code> 将端口 ID 0x3F 识别为端口组。'],
+  ['核对单口速率','350L 对应驱动拓扑文件 <code>driver/topo/950/atlas_850_3.json</code>。拓扑描述用于核对连接关系，单口速率须查对应板型规格或设备端口状态。']
+ ];
+}
+const ubxLayouts=[
+ ['full16','16P · 4 + 4 + 4 + 4',[4,4,4,4]],
+ ['half8','8P · 4 + 4',[4,4]],
+ ['spread8','8P · 2 + 2 + 2 + 2',[2,2,2,2]],
+ ['part6','6P · 4 + 2（非对称）',[4,2]],
+ ['part4','4P · 单组全互联',[4]]
+];
+function ubxConfig(p,req,fresh){
+ const level=$('level').value,count=layouts[level][1];
+ const link=count===1?'ubx':'ubxRoce';
+ setOptions('link',[[link,count===1?'UB 直连 + UB Clos':'UB 直连 + UB Clos → RoCE']]);
+ $('link').disabled=true;
+ setOptions('shape',ubxLayouts.map(([id,name])=>[id,name]),req.shape??(fresh?'full16':undefined));
+ const shape=$('shape').value,parts=ubxLayouts.find(a=>a[0]===shape)[2];
+ const perServer=sum(parts),ranks=count*perServer,sym=unique(parts).length===1;
+ const groups=sequence(count,server=>parts.map((n,mesh)=>({
+   server,mesh,n,id:server*parts.length+mesh,device:mesh*4,start:server*perServer+sum(parts.slice(0,mesh))
+ }))).flat();
+ const instances=groups.map(g=>g.n);
+ const layers=[
+   {idx:0,tag:'L0',scope:'组内',line:'UB 直连',form:'Mesh',sizes:instances},
+   {idx:sym?0:1,tag:sym?'L0':'L1',scope:'机内',line:'UB',form:'Clos',sizes:sequence(count,()=>perServer)}
+ ];
+ if(count>1)layers.push({idx:3,tag:'L3',scope:'跨机',line:'RoCE',form:'Clos',sizes:[ranks]});
+ usageOptions('ubx',[],req.use??(fresh?'ar':undefined));
+ const use=$('usage').value;
+ return {key:'ubx',p,ubx:true,mode:'ubx',level,link,shape,sym,parts,perServer,count,groups,layers,instances,
+   use,op:ops[use],cards:ranks,ranks,mul:1,depth:layers.length,last:layers.length-1,
+   divisor:instances.reduce(gcd),lines:layers.map(l=>l.line)};
+}
+function ubxPlan(m){
+ const order=sequence(m.depth);
+ const phase=(i,action)=>{
+   const l=m.layers[i];
+   return {ids:[i],name:l.tag,algo:l.form==='Mesh'?'Mesh':i===2?'RoCE':'UB Clos',detail:`${l.scope}通过 ${l.line} ${l.form==='Mesh'?'Mesh':'Clos'} ${action}。`};
+ };
+ const reduce=order.map(i=>phase(i,`执行 ${m.fn} 归约分散`));
+ const gather=order.slice().reverse().map(i=>phase(i,'按 rank 顺序收集切片'));
+ const phases=m.use==='ag'?gather:m.use==='rs'?reduce:
+   [...reduce.slice(0,-1),phase(m.last,`完成 ${m.fn} 全归约`),...gather.slice(1)];
+ return {engine:'通信范围',exec:'分步示意',names:unique(phases.map(a=>a.algo)),phases,
+   intro:`${primitives[m.use][2]} ${m.sym?'蓝色 Mesh 和绿色 UB Clos 同属 L0。':'蓝色 Mesh 属于 L0，绿色 UB Clos 属于 L1。'}${m.count>1?'跨机走 L3 RoCE。':''}`};
+}
+function ubxLayerText(l){
+ const size=l.sizes.every(n=>n===l.sizes[0])?l.sizes[0]:list(l.sizes);
+ return `${l.tag} · ${l.scope} ${l.line} ${l.form}　${l.sizes.length} ${l.form==='Mesh'?'个直连组':'个交换范围'}，各含 ${size} 个 rank`;
+}
+function ubxHelp(key){
+ const planes=m.layers.map(l=>[l.tag+' · '+l.scope,ubxLayerText(l)]);
+ const items={
+   box:[['UBX · 350L',m.p.note],['编号','每台机器的 NPU 编号从 0 开始。组 0 至组 3 分别包含 0–3、4–7、8–11 和 12–15 号卡。本图按选中卡的顺序连续编号 rank。']],
+   level:[['通信平面与层号','350L 拆层形态先区分机内直连和交换。若各参与组的 rank 数相同，RankGraph 将 Clos 合入 L0。若数量不同，保留 L0 Mesh 和 L1 Clos。跨机 RoCE 仍为 L3。'],...planes],
+   link:[['UB 与 RoCE','组内有 UB 直连，UB Clos 连接同机各组。跨机走 L3 RoCE，端口数与速率依 Host 网卡配置而定。'],...ubxPortNotes(),...planes],
+   shape:[['每台机器的选卡方式','数字按组依次表示参与通信的卡数。例子选各组中编号靠前的卡。只画入选的卡，多机时各机使用相同的选法。'],['相同卡数，不同分组','比较 4 + 4 和 2 + 2 + 2 + 2。两者都是每机 8 卡，前者有两个直连组，后者有四个。再切到 4 + 2，查看非对称分层。']]
+ };
+ modal('UBX · '+fields.find(f=>f[0]===key)[1],items[key]);
+}
+function describeUBX(){
+ const {sym,count,ranks,parts,perServer,layers}=m;
+ const config=parts.join(' + '),multi=count>1;
+ $('title').textContent=`UBX · ${ranks}P`;
+ $('summary').textContent=`${count} 台 350L × ${perServer} 卡 · ${ranks} 个 rank`;
+ $('sym').textContent=sym?'对称 · 同层':'非对称 · 分层';
+ $('sym').className='badge'+(sym?'':' warn');
+ $('boxHint').textContent='每台 16 张卡 · 4 组 4P Mesh';
+ $('levelHint').textContent=unique(layers.map(l=>l.tag)).join(' + ')+' · '+(sym?'机内同层':'机内拆层');
+ $('linkHint').textContent=multi?'随层级确定 · 机内 UB，跨机 RoCE':'随层级确定 · 组内直连，组间经 Clos';
+ $('shapeHint').textContent=`每台选 ${perServer} 卡 · ${parts.length} 个直连组`;
+ $('legend').innerHTML=layers.map((l,i)=>`<button class="key" data-key="${i}" style="--c:${palette[i].text}" aria-pressed="false" title="${ubxLayerText(l)}"><i class="swatch" style="--c:${palette[i].line}"></i><b>${l.tag}</b>${i===2?'RoCE':i===1?'UB Clos':'UB Mesh'}</button>`).join('');
+ const why=sym?'参与的各组卡数相等，RankGraph 将机内 Clos 并回 L0。蓝线和绿线区分两个通信平面。':'参与的各组卡数不同，保留 L0 组内直连和 L1 机内交换。';
+ $('explain').innerHTML=articleRows([
+   ['每机选卡 · '+config,`每组最多 4 卡。卡片上是本机 NPU 号，R 表示全局 rank。${multi?'各机的起始 rank 依次为 '+sequence(count,i=>'R'+i*perServer).join('、')+'。':'点卡片可查看所属组和直连卡。'}`],
+   [sym?'为什么有两个 L0':'为什么保留 L1',why+(multi?' 跨机固定标为 L3，与机内分层无关。':'')],
+   ['每机端口与直连',ubxWiringText()]
+ ]);
+ $('notice').textContent='蓝线表示选中卡之间的直连，绿线汇总本组的 Clos 端口。点击连线或口数可查看带宽模型，UB 单口线速待核实。'+(multi?'跨机 RoCE 口数与速率取决于 Host 网卡配置。':'');
+ $('notice').hidden=false;
+}
+
 function pairedConfig(key,p,req,fresh){
  const duo=key==='duo',n=duo?2:8;
  setOptions('link',duo?[['duo','HCCS + PCIe']]:[['pciePair','模组间 PCIe'],['rocePair','模组间 RoCE']],req.link??(fresh?'pciePair':undefined));
  const link=$('link').value,paired=link==='pciePair';
  setOptions('shape',[['paired',duo?'2 张板卡 × 2 个 NPU':'左右模组 · 8 + 8']]);
- setOptions('usage',[['ar','AllReduce · 全归约'],['ag','AllGather · 全收集'],['rs','ReduceScatter · 归约分散']],req.use??(fresh?'ar':undefined));
+ usageOptions(key,[],req.use??(fresh?'ar':undefined));
  const use=$('usage').value;
  const groups=[{id:0,n,start:0},{id:1,n,start:n}];
  const layers=[{idx:0,scope:duo?'板卡内':'模组内',line:'HCCS',form:duo?'双 NPU':'Mesh',sizes:[n,n]},
@@ -416,21 +1094,23 @@ function pairedPlan(m){
  const b={ids:[1],name:outer,algo:m.lines[1],detail:m.paired?'跨模组选择相同平面的卡，例如 0 与 8。绿色连线合并展示跨模组接入。':m.duo?'板卡之间的 PCIe 接入按组简化，具体端点由实际链路查询确定。':'跨模组使用 RoCE 时，无需遵守 PCIe 的同平面配对条件。'};
  return {engine:'连接范围',exec:'分组示意',names:[a.algo,b.algo],phases:m.use==='ag'?[b,a]:m.use==='ar'?[a,b,a]:[a,b],intro:`${m.op} 按${inner}、${outer}两个范围演示。分组仅用于读图，未指定实际执行算法。`};
 }
-function boxChoices(){
+function boxChoices(filter='all'){
  const base=inventory.map(([id])=>id).concat(supplements,labOnly);
- const sorted=base.filter(id=>!products[id].kind).concat(base.filter(id=>products[id].kind));
+ const ids=familyById(filter)[2]||base;
+ const sorted=ids.filter(id=>!products[id].kind).concat(ids.filter(id=>products[id].kind));
  return sorted.map(id=>{
    const p=products[id];
    return [id,(p.short||p.name)+(p.kind?' · '+(p.slots?'装配':'规格'):'')];
  });
 }
 
-setOptions('box',boxChoices(),'a2');
+setOptions('chip',chipFamilies.map(([id,name])=>[id,name]),'all');
+selectFamily('all','a2');
 function configure(change='box',req={}){
  const key=$('box').value,p=products[key],fresh=change==='box';
- const levels=p.kind?[]:({asym:['two'],legacy:['one'],duo:['one'],box16:['one'],e650:['dual','one'],ax:['one','two'],pr:['pair','one','two','four'],pr150:['pair','one','two','four']})[key]||
+ const levels=p.kind?[]:({ubx:['one','two','four'],asym:['two'],legacy:['one'],duo:['one'],box16:['one'],e650:['dual','one'],ax:['one','two'],pr:['pair','one','two','four'],pr150:['pair','one','two','four']})[key]||
    ['one','two','four','pods','zones'];
- const choices=levels.map(k=>[k,key==='asym'?'L0 + L1 · 两个实例':key==='duo'?'单机 · 2 张板卡':key==='box16'?'单框 · 2 个模组':key==='legacy'?'L0 · 同组 4 卡':k==='one'&&['pr','pr150'].includes(key)?'L0 · 四卡互联':!p.pod&&k==='pods'?'L0 – L2 · 跨域示意':layouts[k][2]]);
+ const choices=levels.map(k=>[k,key==='ubx'?({one:'单机 · 1 个 OS',two:'双机 · 跨机 L3',four:'四机 · 跨机 L3'}[k]):key==='asym'?'L0 + L1 · 两个实例':key==='duo'?'单机 · 2 张板卡':key==='box16'?'单框 · 2 个模组':key==='legacy'?'L0 · 同组 4 卡':k==='one'&&['pr','pr150'].includes(key)?'L0 · 四卡互联':!p.pod&&k==='pods'?'L0 – L2 · 跨域示意':layouts[k][2]]);
  if(p.kind)choices.push(['info',p.category+' · '+p.kind]);
  for(const n of capacity[key]||[])choices.push(['size'+n,n+'P · 整域规模']);
  setOptions('level',choices,req.level??(fresh?p.level:undefined));
@@ -438,6 +1118,7 @@ function configure(change='box',req={}){
  $('level').disabled=choices.length===1;
  for(const id of ['link','shape','usage'])$(id).disabled=still;
  if(still)return setViewMode(key,p,$('level').value);
+ if(key==='ubx')return ubxConfig(p,req,fresh);
  if(key==='duo'||key==='box16')return pairedConfig(key,p,req,fresh);
  const level=$('level').value,[depth,count]=layouts[level],last=depth-1,twin=p.gen==='A3',ub=p.gen==='A5'||key==='asym',ax=key==='ax';
  const local=key==='legacy'?'组内互联':twin?'SIO + HCCS':ax?'HCCS + PCIe':ub?'UB_MEM':'HCCS';
@@ -474,14 +1155,14 @@ function configure(change='box',req={}){
  const divisor=instances.reduce(gcd),sym=unique(instances).length===1;
  const d0=link==='pcie'?1:divisor;
  const railCount=rail?p.n*2:0;
- const usage=[['rs','ReduceScatter · 归约分散'],['ag','AllGather · 全收集'],['ar','AllReduce · 全归约'],['bc','Broadcast · 广播']];
+ const usage=[];
  if(depth===2&&sym&&mode==='mesh'&&link!=='pcie'){
    usage.push(['pipe','AllReduce · 流水执行']);
    if(ub&&key!=='asym')usage.push(['par','AllReduce · CCU 并行']);
  }
  if(ub&&mode==='mesh'&&depth===1)usage.push(['ccu','AllGather · CCU 执行']);
  if(ub&&mixed&&depth===1)usage.push(['con','AlltoAll · 双路径并发']);
- setOptions('usage',usage,req.use??(fresh?'rs':undefined));
+ usageOptions(key,usage,req.use??(fresh?'rs':undefined));
  const use=$('usage').value;
  const simplified=(!p.pod&&depth>2)||depth===4||link!==standard||['ring','mixed','clos','split'].includes(shape)||key==='asym'||(['pr','pr150'].includes(key)&&depth>1);
  const ranges=['框内',p.pod||depth>2?'超节点内':'跨机','超节点间','跨区域'];
@@ -496,8 +1177,104 @@ function configure(change='box',req={}){
  }));
  return {key,p,level,depth,last,count,twin,ax,ub,link,lines,shape,rail,mixed,mode,sizes,mul,cards,ranks,groups,instances,divisor,sym,d0,railCount,use,simplified,layers,op:ops[use]};
 }
+
+// 数据语义按原语定义，层级顺序仅用于解读图，不声明 HCCL 实际选路。
+function primitivePlan(m){
+ const id=m.primitive,n=m.ranks,root='R'+m.root,peer=id==='batchsendrecv'?m.pairs[0][1]:n-1;
+ const phase=(ids,name,algo,detail)=>({ids,name,algo,detail});
+ const plan=(exec,phases,intro)=>({engine:mpiOnly(id)?'MPI 对照':'原语示意',exec,phases,intro,names:unique(phases.map(q=>q.algo))});
+ const info=opDescription(m);
+ if(id==='barrier'){
+   return plan('同步',[
+     phase([],'01','等待',`R0 到 R${n-2} 已进入同步点，等待最后的 R${peer}。`),
+     phase([],'02','到齐',`R${peer} 到达。全部 ${n} 个 rank 满足放行条件。`),
+     phase([],'03','放行','各 rank 的流可以继续执行后续操作，用户缓冲区保持不变。')
+   ],info.meaning);
+ }
+ if(m.pairs.length){
+   const batch=id==='batchsendrecv',p=m.pairLayers[0];
+   const levels=unique(m.pairLayers.filter(l=>!l.note&&!l.sameCard&&!l.acrossModule).map(l=>l.i));
+   const src='R'+m.src,dst='R'+m.dst;
+   const via=p.note||p.scope;
+   const route=p.sameCard?'卡内':p.acrossModule?'PCIe':m.ubx?m.layers[p.i].tag:m.mode==='paired'?m.layers[p.i].scope:'L'+p.i;
+   return plan(batch?'批量收发':'点对点',[
+      phase([],'01',batch?'组批':'匹配',batch?`R0 和 R${peer} 各提交一发一收，按远端 rank、数据类型和数量逐对匹配。`:`${src} 的发送目标是 ${dst}，${dst} 的接收来源是 ${src}。`),
+      phase(levels,route,batch?'双向收发':'传输',batch?`A 从 R0 到 R${peer}，B 反向传回。通信范围为${via}。`:`${src} → ${dst}，${via}。其余 rank 不参与该消息的收发。`),
+      phase([],'03','完成',batch?`R0 收到 B，R${peer} 收到 A，全部配对请求完成。`:`${dst} 的接收缓冲区写入 M，${src} 的发送缓冲区保持原值。`)
+   ],info.meaning);
+ }
+ if(exchangeOps.includes(id)&&m.use!=='con'){
+   const layout={
+     alltoall:['等长切块',`每个发送方把数据分为 ${n} 个等长块，第 j 块以 Rj 为目的地。`,'按来源排列','每个接收方的第 i 块来自 Ri。自己的块本地保留。'],
+     alltoallv:['本地计数',`R0 的 sendCounts[${peer}] = 3，R${peer} 的 recvCounts[0] = 3。`,'按偏移写入','用 sdispls 定位发送段，用 rdispls 放置接收段。偏移按对应数据类型的元素计。'],
+     alltoallvc:['全局矩阵',`所有人提供相同的 sendCountMatrix。第 0 行、第 ${peer} 列为 3。`,'按列接收',`R${peer} 按矩阵第 ${peer} 列确定各源的贡献量。交换结果与相同布局的 AlltoAllV 一致。`],
+     alltoallw:['逐对布局',`R0 给 R${peer} 发送 2 个 float32，示例中从字节偏移 16 开始读取。`,'按字节写入',`R${peer} 从字节偏移 32 开始存放这 8 字节。收发类型签名逐对匹配。`]
+   }[id];
+   const route=sequence(m.depth).filter(i=>i!==0||m.depth===1||m.d0!==1);
+   return plan('定向交换',[
+     phase([],'01',layout[0],layout[1]),
+     phase(route,'02','交换',`按目的 rank 交换各块。例如 R0 把属于 R${peer} 的块发给 R${peer}，其余对端也各收自己的块。`),
+     phase([],'03',layout[2],layout[3])
+   ],info.meaning);
+ }
+ if(!rootOps.includes(id)&&!['allgatherv','reducescatterv'].includes(id))return null;
+ const outwards=['bc','scatter','allgatherv'].includes(id);
+ const order=sequence(m.depth).filter(i=>!(i===0&&m.depth>1&&m.d0===1));
+ if(outwards)order.reverse();
+ const actions={
+  bc:['广播',`从 ${root} 分发同一份 X`,'所有成员持有 X'],
+  scatter:['分发',`将 ${root} 的数据按目的 rank 切块并转发`,'Rj 拿到自己的第 j 块'],
+  gather:['汇聚','保留各自切片并向根节点收集',`仅 ${root} 按 rank 顺序拼好全部切片`],
+  reduce:[m.fn,`对相同位置的元素执行 ${m.fn}`,`只有 ${root} 拿到完整归约结果`],
+  allgatherv:['变长收集','交换不同长度的片段','各 rank 按接收偏移放置所有片段'],
+  reducescatterv:['变长归约',`按目的段对齐后执行 ${m.fn}`,'每人只接收与自己段长相符的结果']
+ }[id];
+ const phases=order.map((i,j)=>{
+   const scope=m.layers[i].scope;
+   const title=m.ubx?m.layers[i].tag+' '+(i===0?'Mesh':i===1?'Clos':'RoCE'):m.mode==='paired'?scope:'L'+i;
+   const tail=j===order.length-1?'，'+actions[2]:'';
+   return phase([i],title,actions[0],`${scope}，${actions[1]}${tail}。`);
+ });
+ if(m.ax&&m.depth===1)phases.push(phase([],'说明','模组边界','图中仅展示模组内连接。跨模组数据交换需另行选路。'));
+ return plan(rootOps.includes(id)?'根节点通信':'变长布局',phases,info.meaning);
+}
+function primitiveRole(r){
+ if(rootOps.includes(m.primitive)&&r===m.root)return 'root';
+ if(m.primitive==='sendrecv')return r===m.src?'src':r===m.dst?'dst':'';
+ if(m.primitive==='batchsendrecv')return r===0||r===m.pairs[0][1]?'both':'';
+ if(m.primitive==='barrier'&&step>=0)return step===2?'ready':step===0&&r===m.ranks-1?'late':'waiting';
+ return '';
+}
+const roleColors={root:'#d77a13',src:'#ce6819',dst:'#00836e',both:'#7751cd',waiting:'#798ba4',late:'#da8022',ready:'#00836e'};
+function nodeRole(g,j){
+ if(focus||layer!==null)return '';
+ const r=g.start+j*m.mul;
+ const left=primitiveRole(r),right=m.twin?primitiveRole(r+1):'';
+ if(left==='late'||right==='late')return 'late';
+ return left&&right&&left!==right?'both':left||right;
+}
+function inPairPath(i,group){
+ if(!m.pairs.length||step<0)return true;
+ return m.pairLayers.some(({s,t,i:scope})=>{
+   if(i>scope)return false;
+   const span=2**(i-1);
+   return [s.group,t.group].some(g=>Math.floor(g/span)===Math.floor(group/span));
+ });
+}
+function roleLabel(){
+ if(m.still)return '';
+ if(rootOps.includes(m.primitive))return `根节点 R${m.root}`;
+ if(m.primitive==='sendrecv')return `发送 R${m.src} → 接收 R${m.dst}`;
+ if(m.primitive==='batchsendrecv')return `同批双向 R0 ⇄ R${m.pairs[0][1]}`;
+ if(m.primitive==='barrier')return '仅同步 · 无用户数据';
+ return '';
+}
+
 function makePlan(m){
  if(m.still)return null;
+ const semantic=primitivePlan(m);
+ if(semantic)return semantic;
+ if(m.ubx)return ubxPlan(m);
  if(m.mode==='paired')return pairedPlan(m);
  const {use,depth,layers,rail,mode}=m;
  const skipInner=depth>1&&m.d0===1;
@@ -510,25 +1287,21 @@ function makePlan(m){
  if(skipInner)dims=dims.slice(1);
  const engine=m.key==='pr'&&m.link==='roce'&&m.depth>1?'链路对照':m.key==='legacy'?'引擎示意':m.key==='a2i'?'教学示例':['par','ccu'].includes(use)?'CcuSched':'Aicpu';
  const exec=use==='pipe'?'PipeLine':use==='par'?'Parallel':use==='con'?'Concur':depth===4?'分层示意':dims.length===1?'Sole':'Sequence';
- const activeUnit=m.rail?'超节点':m.key==='asym'?'实例':'服务器';
  const phase=(dim,action)=>{
-   const via=dim.algo==='广播'?'':`用 ${dim.algo} `;
+   const via=`用 ${dim.algo} `;
    return {...dim,action,detail:`${dim.scope}通信，${via}${action}。`};
  };
- const reduce=dims.map(d=>phase(d,'归约并分散数据切片'));
+ const reduce=dims.map(d=>phase(d,`执行 ${m.fn} 归约并分散数据切片`));
  const gather=dims.slice().reverse().map(d=>phase(d,'收集并拼接切片'));
  let phases=reduce,intro=`按${dims.map(d=>d.scope).join(' → ')}的顺序逐层归约，每个 rank 保留一份结果。`;
  if(use==='ag'||use==='ccu'){
    phases=gather;
    intro=`按${dims.slice().reverse().map(d=>d.scope).join(' → ')}的顺序收集切片，最后每个 rank 都拿到完整数据。`;
  }else if(use==='ar'){
-   phases=reduce.slice(0,-1).concat(phase(dims.at(-1),'完成全归约'),gather.slice(1));
+   phases=reduce.slice(0,-1).concat(phase(dims.at(-1),`完成 ${m.fn} 全归约`),gather.slice(1));
    intro='先在内层分散归约，再在外层全归约，最后向内逐层收集完整结果。';
- }else if(use==='bc'){
-   phases=dims.slice().reverse().map(d=>phase({...d,algo:'广播'},'把同一份数据传给下一组成员'));
-   intro=`以 rank 0 为根，先把数据发送给各${activeUnit}的代表，再分发给所有 rank。`;
  }else if(use==='pipe'||use==='par'){
-   const both={ids:[0,1],name:'L0+1',algo:'Mesh / NHR'};
+   const both={ids:[0,1],name:'L0+1',algo:dims.map(d=>d.algo).join(' / ')};
    phases=use==='pipe'?[phase(dims[0],'处理首个数据块'),{...both,detail:'上一块在 L1 交换时，下一块在 L0 处理，两层工作重叠。'},phase(dims[1],'完成余下块的外层交换'),phase(dims[0],'收集归约结果')]:
    [{...both,detail:'切片 A 走 L0，切片 B 走 L1，两个方向同时处理。'},{...both,detail:'切片 A 和 B 交换通信维度，完成另一维的归约。'}];
    intro=use==='pipe'?'数据分块后，让一块的跨机通信与下一块的机内通信重叠。':'CCU 将数据分成两份，同时在两维归约，再交换维度。';
@@ -537,7 +1310,7 @@ function makePlan(m){
    intro='每个 rank 向各对端发送不同切片，同时使用 L0 的两条路径。';
  }
  if(dims.length===1&&!['con','pipe','par'].includes(use)){
-   intro=({rs:'在同一通信组内完成归约，每个 rank 只保留自己的结果切片。',ag:'每个 rank 贡献一份切片，并收集所有 rank 的数据。',ar:'每个 rank 贡献输入，归约完成后所有 rank 得到相同的完整结果。',bc:'根 rank 0 把同一份数据广播给所有成员。',ccu:'CCU 调度数据搬运，每个 rank 收集完整数据。'})[use];
+   intro=({rs:'在同一通信组内完成归约，每个 rank 只保留自己的结果切片。',ag:'每个 rank 贡献一份切片，并收集所有 rank 的数据。',ar:'每个 rank 贡献输入，归约完成后所有 rank 得到相同的完整结果。',ccu:'CCU 调度数据搬运，每个 rank 收集完整数据。'})[use];
  }
  if(m.ax&&depth===1){
    phases.forEach(s=>{s.detail='两个模组分别演示组内通信。虚线表示 PCIe，未推断跨模组算法。'});
@@ -545,14 +1318,16 @@ function makePlan(m){
  }
  if(m.link==='pcie'&&depth===1)intro='仅展示 PCIe 可达性。单层算法的实际支持情况取决于设备与引擎。';
  if(skipInner)intro=(m.link==='pcie'?'PCIe 层取 d₀ = 1。':'GCD 为 1，常规两级匹配不可用。')+'这里演示改走外层的思路。';
- if(use==='rs'&&depth===2&&mode==='mesh'&&m.sym&&!m.twin&&!m.ax)intro=`先在每台服务器内做 Mesh 归约，再通过 ${m.lines[1]} 在同号卡间用 NHR 归约分散。`;
+ if(use==='rs'&&depth===2&&mode==='mesh'&&m.sym&&!m.twin&&!m.ax)intro=`机内各卡直接交换切片，先算出局部结果。各机同号卡再经 ${m.lines[1]} 分轮交换，每人保留自己负责的结果片。`;
  if(m.key==='asym'&&use==='rs')intro='先按 GCD 分成 5 个 4 卡组，再让各组同一位置的 rank 交换归约结果。';
- if(rail&&use!=='bc')intro='将物理 L0 和 L1 合并为超节点内的一维，物理 L2 上的同号卡构成另一维。';
- const names=use==='bc'?['广播']:dims.map(d=>d.algo);
+ if(rail)intro='将物理 L0 和 L1 合并为超节点内的一维，物理 L2 上的同号卡构成另一维。';
+ const names=dims.map(d=>d.algo);
  return {engine,exec,phases,intro,names};
 }
 
 
+let selectedWire=null;
+const wiresById=new Map();
 let m,plan,step=-1,layer=null,focus=null,timer=null,zoom=1,tx=0,ty=0,layout={},compact=false;
 const chart=$('chart');
 const ink='#213350',muted='#5d718d',font="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif";
@@ -575,6 +1350,7 @@ function rankText(g,j){
  return `rank ${start}`+(m.twin?`、${start+1}`:'');
 }
 function who(g,j){
+ if(m.ubx)return `Server ${g.server} · Mesh ${g.mesh} · NPU ${g.device+j} · ${rankText(g,j)}`;
  if(m.mode==='paired')return `${m.duo?'板卡':'模组'} ${g.id} · NPU ${g.start+j} · ${rankText(g,j)}`;
  return (m.level==='dual'?`Server ${Math.floor(j/8)}`:m.key==='asym'?`L0 实例 ${g.id}`:`Server ${g.id}`)+` · NPU ${m.level==='dual'?j%8:j} · ${rankText(g,j)}`;
 }
@@ -583,9 +1359,10 @@ function rackGlyph(x,y,k=1){
    rect(3,10*j+3,6,2,1,'#5680db')+`<circle cx="17" cy="${10*j+4}" r="1.3" fill="#4674d5"/>`).join('')+'</g>';
 }
 function bigSwitch(cx,y,i){
+ const tag=m.layers[i].tag||'L'+i;
  const color=palette[i],label=m.rail?'跨超节点分轨':`${m.lines[i]} 交换网络`;
  const dx=(label.length>10?112:92);
- let out=rect(-dx,-31,36,24,6,color.bg)+txt(18-dx,-14,'L'+i,15,color.text,700)+txt(47-dx,-12,label,20,ink,630,'start');
+ let out=rect(-dx,-31,36,24,6,color.bg)+txt(18-dx,-14,tag,15,color.text,700)+txt(47-dx,-12,label,20,ink,630,'start');
  out+=rect(-107,57,214,7,4,'#193852','none',1,'opacity=".09"');
  out+=`<path d="M-109 26 -91 3 Q-89 0 -82 0 H82 Q89 0 91 3 L109 26Z" fill="url(#${i===1?'fabric':'lid'})" stroke="${i===1?'#4bb1a4':'#92aec6'}" stroke-width="1.4"/>`;
  out+=line('M-31 10h26l-5-4m5 4-5 4M31 16H5l5-4m-5 4 5 4',i===1?'#278f86':'#57758f',2.6);
@@ -600,7 +1377,7 @@ function bigSwitch(cx,y,i){
  }
  for(let j=0;j<3;j++)out+=`<circle cx="${-97+j*7}" cy="41" r="2" fill="${j===2?'#86a3ba':'#6defc3'}"/>`;
  out+=line('M95 36h8m-8 5h8m-8 5h8','#8aa4b9',1.5);
- return `<g transform="translate(${cx} ${y})" data-level="${i}" tabindex="0" role="button" aria-label="聚焦 L${i} ${label}" opacity="${shown(i)?1:.48}"><title>L${i} · ${label}，点击聚焦</title>${out}</g>`;
+ return `<g transform="translate(${cx} ${y})" data-level="${i}" tabindex="0" role="button" aria-label="聚焦 ${tag} ${label}" opacity="${shown(i)?1:.48}"><title>${tag} · ${label}，点击聚焦</title>${out}</g>`;
 }
 function smallSwitch(x,y,i,w=144){
  const c=palette[i],s=m.lines[i];
@@ -614,28 +1391,367 @@ function elbow(x,y,X,Y,turn){
  if(Math.abs(X-x)<2||b<=0)return `M${x} ${y}L${X} ${Y}`;
  return `M${x} ${y}V${turn-b}q0 ${b} ${a*b} ${b}H${X-a*b}q${a*b} 0 ${a*b} ${b}V${Y}`;
 }
-function cable(d,i,lit=true){
+
+// 一条图线可能代表一组接入。规格、模型标定、实测值不能混用。
+function localWire(g,a,b){
+ const type=b<0?'clos':m.mode==='ring'?'ring':'mesh';
+ return {id:`${type}-${g.id}-${a}-${b}`,i:0,type,g:g.id,a,b};
+}
+function upperWire(i,g,rail=-1){
+ return {id:`up-${i}-${g}-${rail}`,i,type:'upper',g,rail};
+}
+
+// 接入标注按产品的外部接口统计。rank 数、选卡数和轨数都不能证明端口启用数量。
+const serverPorts={
+ a2:{ports:8,gbps:200,source:'华为 · Atlas 800T A2 技术规格 · 网络'},
+ a2i:{ports:8,gbps:200,source:'华为 · Atlas 800I A2 技术规格 · 外部网络'},
+ a3i:{ports:8,gbps:400,ubPorts:56,source:'华为 · Atlas 800I A3 技术规格 · 网络'},
+ a3air:{ports:8,gbps:400,ubPorts:56,source:'昇腾社区 · Atlas 800 A3 风冷超节点技术规格 · 网络'},
+ e850:{perNpu:400,source:'昇腾社区 · Atlas 850E Specifications · Networking'},
+ e650:{perNpu:400,source:'昇腾社区 · Atlas 650E 技术规格 · 网络'}
+};
+const bandwidthSources={
+ a2:['Atlas 800T A2','https://e.huawei.com/cn/products/computing/ascend/atlas-800t-a2'],
+ a2i:['Atlas 800I A2','https://e.huawei.com/cn/products/computing/ascend/atlas-800i-a2'],
+ a2mesh:['A2 全互联的单向折算','https://ascend-inference-wiki.readthedocs.io/zh-cn/latest/explanations/ascend-npu-hardware/'],
+ a2paper:['SymTensor 第 9 页','https://hlpp-conference.github.io/hlpp-2025/assets/slides/technical/ts3_3_symtensor.pdf#page=9'],
+ a3i:['Atlas 800I A3','https://e.huawei.com/cn/products/computing/ascend/atlas-800i-a3'],
+ a3air:['Atlas 800 A3','https://www.hiascend.com/hardware/cluster?tag=800a3'],
+ a3:['Atlas 900 A3','https://www.hiascend.com/hardware/cluster?tag=900a3'],
+ die:['CloudMatrix384 论文 §3.3','https://arxiv.org/html/2506.12708v2'],
+ pr:['Atlas 350','https://www.hiascend.com/hardware/accelerator-card'],
+ pr150:['Atlas 150 规格汇编（第三方）','https://jia.je/kb/hardware/huawei.html'],
+ e650:['Atlas 650E','https://www.hiascend.com/hardware/ai-server'],
+ e850:['Atlas 850E','https://www.hiascend.com/en-sg/hardware/cluster?tag=850e'],
+ a5:['Atlas 950 SuperPoD','https://www.hiascend.com/hardware/cluster'],
+ ub950:['昇腾 950 NPU 架构白皮书','https://public-download.obs.cn-east-2.myhuaweicloud.com/ascend/%E6%98%87%E8%85%BE950%20NPU%E6%9E%B6%E6%9E%84%E7%99%BD%E7%9A%AE%E4%B9%A6.pdf#page=30'],
+ duo:['Atlas 300I Duo','https://e.huawei.com/cn/products/computing/ascend/atlas-300i-duo'],
+ center:['Atlas 800 3000','https://e.huawei.com/cn/products/computing/ascend/atlas-800-inference-3000'],
+ i300:['Atlas 300I A2','https://e.huawei.com/cn/products/computing/ascend/atlas-300i-a2'],
+ ipro:['Atlas 300I Pro','https://e.huawei.com/cn/products/computing/ascend/atlas-300-ai'],
+ vpro:['Atlas 300V Pro','https://e.huawei.com/cn/products/computing/ascend/atlas-300v-pro'],
+ edge:['Atlas 500 Pro 3000','https://e.huawei.com/cn/products/computing/ascend/atlas-500-pro-3000']
+};
+function bandwidthLinks(...keys){
+ return keys.filter(k=>bandwidthSources[k]).map(k=>{
+   const [label,url]=bandwidthSources[k];
+   return `<a href="${url}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`;
+ }).join(' · ');
+}
+function accessInfo(g){
+ const spec=serverPorts[m.key];
+ if(m.ubx&&g)return {label:`${ubxPortCount(g.n)} 口`,countOnly:true};
+ if(!spec||m.depth<2||!g)return null;
+ const protocol=m.lines[1];
+ if(spec.perNpu&&['RoCE','UBOE'].includes(protocol)){
+   const rate=spec.perNpu;
+   return {label:`${rate} Gb/s/NPU`,source:spec.source,basis:'每 NPU 单向规格',rate,
+     detail:`${protocol} · 每 NPU 单向 ${rate/8} GB/s`,
+     note:`本组有 ${g.n} 张卡。产品按每颗 NPU 标注，无法据此确定物理口数或整条上行线的吞吐。`};
+ }
+ if(!spec.ports||protocol!=='RoCE')return null;
+ const {ports,gbps:rate,source}=spec;
+ const partial=g.n!==m.p.n;
+ const label=`${ports} × ${rate}GE${partial?'*':''}`;
+ const scope=partial?`此处只选用 ${g.n} 张卡。星号标出整机规格，参与通信的物理口数待确认。`:
+    `整机 ${ports} 口同时满速时，单向理论合计 ${ports*rate/8} GB/s。该值不代表单对 rank 的吞吐。`;
+ return {label,source,basis:'单口单向规格',rate,detail:`整机 ${ports} × ${rate}GE · 单口单向 ${rate/8} GB/s`,
+   note:scope+(m.twin?'每张卡的两个 die 分别计 rank，不能按 rank 数翻倍。':'')};
+}
+// 设备、机柜或卡组的额定指标单列，保持原有规格口径。
+function hardwareCaption(){
+ const {key,mode}=m;
+ if(m.still&&mode!=='scale')return '';
+ if(key==='ubx'){
+   const {pairs,ports}=ubxTotals();
+   return `每卡 Mesh ${ubxPorts.mesh} 口、Clos ${ubxPorts.clos} 口   /   每机所选 ${pairs} 条直连、${ports} 个上行口`;
+ }
+ const spec=serverPorts[key];
+ const access=!m.still&&accessInfo(m.groups[0]);
+ const partial=access&&spec?.ports&&m.groups.some(g=>g.n!==m.p.n);
+ if(partial)return `* 标注为整机 RoCE 规格，所选卡使用的端口数待确认。`;
+ if(spec?.ubPorts){
+   const roce=access?'':`RoCE ${spec.ports} × ${spec.gbps}GE   ·   `;
+   return `单机接口   /   ${roce}灵衢 ${spec.ubPorts} × ${spec.gbps}GE`;
+ }
+ if(spec?.ports)return access?'':`单机接口   /   RoCE ${spec.ports} × ${spec.gbps}GE`;
+ if(key==='e850')return '每节点灵衢双向最高 8 × 1.68 TB/s'+(access?'':'   ·   UBoE 或 RoCE 单向 400 Gb/s/NPU');
+ if(key==='e650')return (m.level==='dual'?'双机灵衢双向总计 2 × 8 × 1.68 TB/s':'单机灵衢双向总计 8 × 784 GB/s')+`   ·   UBoE 或 RoCE 单向 400 Gb/s/NPU`;
+ if(key==='a3')return 'D2D 双向理论带宽 784 GB/s   ·   单口规格待确认';
+ if(key==='a5')return '单柜双向互联最高 64 × 1.68 TB/s   ·   单口规格待确认';
+ if(key==='pr'||key==='pr150'){
+   const hint=key==='pr150'?'资料参考 · ':'';
+   if(m.lines[0]==='PCIe')return hint+'单卡接口   /   PCIe 5.0 ×16   ·   双向 128 GB/s';
+   if(!m.sym||mode!=='mesh')return hint+'每卡双向互联   /   双卡 424 GB/s   ·   四卡 318 GB/s';
+   return hint+`${m.groups[0].n===2?'双卡 · 每卡 4 个 x4 口 · 424':'四卡 · 每卡 3 个 x4 口 · 318'} GB/s（双向）`+(m.depth>1?'   ·   跨机端口规格待确认':'');
+ }
+ if(key==='duo')return '单板接口   /   PCIe 4.0 ×16   ·   板间实际速率待确认';
+ if(key==='box16')return m.paired?'8 组同平面配对   ·   PCIe 速率待确认':'跨模组 RoCE   ·   端口数和速率待确认';
+ if(key==='ax')return '模组间 PCIe   ·   '+(m.depth>1?'跨机 RoCE   ·   ':'')+'端口数和速率待确认';
+ if(key==='legacy')return '组内互联   ·   端口数和速率待确认';
+ if(key==='asym')return '抽象分组示例   ·   不对应特定机型的端口配置';
+ return '';
+}
+function accessBadge(w){
+ if(!w.badge)return '';
+ const info=accessInfo(m.groups[w.g]);
+ if(!info)return '';
+ const {x,y,small,lit}=w.badge,sel=selectedWire===w.id,visible=lit&&shown(w.i);
+ const fs=small?12.3:14.5,wide=info.label.includes('NPU');
+ const width=info.countOnly?62:(small?(wide?99:81):(wide?116:96))+(info.label.endsWith('*')?6:0);
+ const height=small?20:22;
+ const left=small||w.badge.alignLeft?x-width:x;
+ const color=sel?'#ae400c':visible?palette[w.i].text:muted;
+ const bg=sel?'#fff1e5':visible?'#e0f6f0':'#eff3f9';
+ const border=sel?'#ec9b64':visible?'#9cdccc':'#d7e1ee';
+ return `<g class="port-rate" data-access="${w.g}">`+
+   rect(left,y-height/2,width,height,6,bg,border,1)+
+   txt(left+width/2,y+fs*.354,info.label,fs,color,640)+'</g>';
+}
+function accessWire(g,x,y,lit,small=false){
+ const w=upperWire(1,g);
+ if(accessInfo(m.groups[g]))w.badge={x,y,lit,small};
+ return w;
+}
+
+function wireInfo(w){
+ const {type,i,a,b}=w,g=m.groups[w.g],net=m.layers[i];
+ const plane=type==='sio'?'卡内':type==='bridge'||m.mode==='paired'?type==='bridge'?'模组间':net.scope:net.tag||'L'+net.idx;
+ let proto=type==='sio'?'SIO':type==='bridge'?'PCIe':m.ubx?(i===2?'RoCE':'UB'):net.line;
+ if(i===0&&type!=='sio'&&type!=='bridge'&&(m.twin||m.ax))proto='HCCS';
+ const kind=type==='sio'?'双 die':type==='bridge'?'跨模组':type==='clos'?'Clos':type==='mesh'?'Mesh':type==='ring'?'逻辑环':
+    m.mode==='paired'?m.paired?'配对':'接入':net.form;
+ let ends;
+ if(type==='upper'){
+   if(m.ubx)ends=i===1?`Server ${g.server} · Mesh ${g.mesh} ↔ UB Clos`:`Server ${w.g} ↔ 跨机交换网络`;
+   else if(m.mode==='paired')ends=m.duo?'板卡 0 ↔ 板卡 1':'模组 0 ↔ 模组 1';
+   else if(i===1)ends=(m.key==='asym'?'实例 ':'Server ')+w.g+' ↔ '+(m.depth>2?`SuperPod ${Math.floor(w.g/2)}`:'交换网络');
+   else if(i===2)ends=`SuperPod ${Math.floor(w.g/2)} ↔ `+(m.rail?w.rail>=0?`轨 ${w.rail*4}–${w.rail*4+3}`:'分轨网络':m.depth===4?`区域 ${Math.floor(w.g/4)}`:'上层交换网络');
+   else ends=`区域 ${Math.floor(w.g/4)} ↔ 跨区域网络`;
+ }else if(type==='bridge')ends=`Server ${g.id} · 模组 0 ↔ 模组 1`;
+ else if(type==='sio')ends=`Server ${g.id} · NPU ${a} · R${g.start+a*2} ↔ R${g.start+a*2+1}`;
+ else{
+   const group=m.ubx?`Server ${g.server} · 组 ${g.mesh}`:m.mode==='paired'?`${m.duo?'板卡':'模组'} ${g.id}`:m.key==='asym'?`实例 ${g.id}`:`Server ${g.id}`;
+   const endpoint=j=>m.level==='dual'?`S${Math.floor(j/8)} 卡 ${j%8}`:m.twin?`卡 ${j}`:`R${g.start+j}`;
+   ends=(m.level==='dual'?'':group+' · ')+endpoint(a)+' ↔ '+(b<0?'Clos':endpoint(b));
+ }
+ const access=type==='upper'&&i===1?accessInfo(g):null;
+ const suffix=access?' · '+access.label:m.ubx&&i===0?' · 1 条直连':'';
+ const label=`${plane} · ${proto} ${kind}　${ends}${suffix}`;
+ return {label,ends,plane,proto,kind};
+}
+// 3 种口径独立保存。成本模型的参数不能替代网卡线速，仿真端口也不等于实机配置。
+const bwModel={
+ direct:48,clos:53.125,                    // hccl_vm · ascend950，x4，GB/s
+ ubx:{mesh:50,ag:191,rs:225,roce:25,       // OmniPipe 通用规划参数
+   ag2d:[92.049,150.847],rs2d:[74.035,145.515]} // 1 GiB，二维成本模型
+};
+const vmSource='HCOMM · hccl_vm / device_spec_yaml_demo_ascend950.yaml · bandwidth.port_gbps';
+const omSource='HCCL · omnipipe_data_slice_calc.h';
+const dieSource='Serving Large Language Models on Huawei CloudMatrix384 · §3.3';
+const cardSource=key=>key==='pr'?'昇腾社区 · Atlas 350 技术规格':'《昇腾产品全景》§4.1 与 Atlas 150 公开规格汇编';
+function ubxModel(i){
+ const b=bwModel.ubx,op=m.primitive;
+ if(!['ag','rs','ar'].includes(op))return null;
+ // 页面只能按选卡图举例，真实 axes 取自 MatchTopoForProbe 得到的算法通信组。
+ if(!m.sym||m.parts.length<2||m.parts[0]<2)return null;
+ const two=m.count===1;
+ if(i===2)return two?null:{value:b.roce+' GB/s',label:'跨机 OmniPipe',symbol:'BW_OMNI_UBX_ROCE'};
+ const ag=two?b.ag2d[i]:i===0?b.mesh:b.ag;
+ const rs=two?b.rs2d[i]:i===0?b.mesh:b.rs;
+ const value=op==='ar'&&ag!==rs?`RS ${rs} / AG ${ag} GB/s`:`${op==='rs'?rs:ag} GB/s`;
+ const label=two?'二维 OmniPipe · 1 GiB 标定':'跨机 OmniPipe · 分片参数';
+ const symbol=two?'BW_OMNI_UBX_2D_COST_*':i===0?'BW_OMNI_DEFAULT':'BW_OMNI_UBX_*_CLOS';
+ return {value,label,symbol};
+}
+function wireBandwidth(w){
+ const info=wireInfo(w),{proto,kind}=info;
+ const upper=w.type==='upper',g=m.groups[w.g],key=m.key;
+ const card=key==='pr'||key==='pr150',mesh=kind==='Mesh';
+ const make=(basis,rate,detail,note,source,isSpec=false)=>({...info,basis,rate,detail,note,source,isSpec});
+ const spec=(...args)=>make(...args,true);
+ const missing=(detail,note,source='《昇腾组网心智模型》第 4 节 · 拓扑与协议')=>make('待实机核对','速率待确认',detail,note,source);
+ if(w.type==='ring')return missing('逻辑环只描述通信次序','每一跳可能经过多条物理链路。需结合实际布线和端口状态确认。','《昇腾组网心智模型》第 5 节');
+ if(key==='asym')return missing('抽象的 16P + 4P 分组','此示例只说明分组和选路，没有指定设备。');
+ if(proto==='SIO')return make('论文参考 · 封装内','最高 270 GB/s 单向','910C 两个 die 间 · 双向合计 540 GB/s',
+   '论文描述的是 CloudMatrix384 的封装内互联总量。图中把它画成一条线，单条 SIO 物理通道的速率待确认。',dieSource+'（封装内）');
+ if(proto==='RoCE'||proto==='UBOE'){
+   const access=upper&&w.i===1?accessInfo(g):null;
+   if(access)return spec(access.basis,`${access.rate} Gb/s`,access.detail,access.note,access.source);
+   if(m.ubx&&w.i===2){
+     const sample=ubxModel(2),note='Host 网卡可能由多颗 NPU 共享。口数、协商速率与实际可用带宽需查本机网卡。';
+     return sample?make('跨机模型 · 非线速',sample.value,'L3 RoCE · OmniPipe 第三维输入',
+       '图中紫线按服务器汇总。'+note,omSource+' · '+sample.symbol):
+       missing('L3 RoCE · 跨机汇总',note,'HCOMM · ProcessLayerRoce / npu_nic_affinity.c');
+   }
+   if(key==='a3'&&proto==='RoCE')return make('论文参考 · 每 NPU','最高 400 Gb/s 单向','CloudMatrix384 · 每 NPU 50 GB/s',
+      '论文给出每个 die 最高 200 Gb/s，两个 die 共用一颗 NPU 的统计口径。图中汇总路径的物理端口数待核实。',dieSource+'（RDMA）');
+   return missing(m.rail&&w.i===2?'按轨汇总的交换路径':proto+' · 汇总路径',
+    '此处没有匹配的端口规格。服务器端口速率不能沿用到上层交换网络，也不能按卡数或轨数推算。','HCOMM · CommProtocol / RankGraph（仅确认连接语义）');
+ }
+ if(proto==='HCCS'){
+   if(m.twin){
+     const cfg=serverPorts[key];
+     if(upper&&w.i===1&&cfg?.ubPorts){
+       return spec('单机总线接口 · 单口',cfg.gbps+' Gb/s',`整机 ${cfg.ubPorts} × ${cfg.gbps}GE · 单口标称 ${cfg.gbps/8} GB/s`,
+        '仅列出单机总线接口。图中的 HCCS 汇总路径未指定实际启用的端口，RoCE 另计。',cfg.source);
+     }
+     return missing('A3 · 卡间通信路径',
+       '产品的 D2D 双向理论带宽为 784 GB/s。卡间流量可经过交换网络，不能据此推算单条 HCCS 线速。',
+       cfg?cfg.source.replace(' · 网络',' · D2D'):'昇腾社区 · Atlas 900 A3 SuperPoD · D2D');
+   }
+   if((key==='a2'||key==='a2i')&&w.type==='mesh'&&m.mode==='mesh')return make('全互联示例 · 对称折算','约 28 GB/s 单向','每对卡 1 条 HCCS · 双向合计 56 GB/s',
+    '按 8 卡全互联、7 条等速链路、收发对称计算。从单卡双向 392 GB/s 折算，每条单向约为 392 ÷ 7 ÷ 2 = 28 GB/s。不同板型需另查。','A2 全互联 · SymTensor 第 9 页 / Ascend Inference Wiki §8.1');
+   return missing(upper?'HCCS 汇总接入':'HCCS 组内互联','当前板型或拓扑未证实单线速率。HCCL 的跨片模型参数不能用作这条线的硬件规格。');
+ }
+ if(proto==='PCIe'){
+   if(card)return make(key==='pr'?'单卡接口规格':'单卡接口 · 资料参考','128 GB/s 双向','PCIe 5.0 ×16',
+     '板卡接口的标称值包括收发两向。卡间吞吐还取决于协商宽度、交换路径和共享情况。',cardSource(key),key==='pr');
+   return missing(m.duo?'单板 PCIe 4.0 ×16':'PCIe · 模组或板卡接入',
+     '需确认两端的 PCIe 代际、协商宽度和共享路径。OmniPipe 混合拓扑下的分片参数不能用于标注这条线。',
+     m.duo?'华为 · Atlas 300I Duo 技术规格':omSource+' · level0PcieMix 分支');
+ }
+ if(['UB','UB_MEM','UB_CTP','UB_RTP'].includes(proto)){
+   if(card){
+     if(!upper&&mesh&&m.mode==='mesh'&&g&&(g.n===2||g.n===4)){
+       const ports=g.n===2?4:3;
+       return make(key==='pr'?'每卡互联 · 双向':'每卡双向 · 资料参考',`${g.n===2?424:318} GB/s 双向`,`${g.n} 卡配置 · 每卡 ${ports} 个 x4 UB 口`,
+          g.n===2?'两个方向和多个端口已计入每卡带宽，不能再乘以端口数。':'每卡带宽覆盖通向其他三张卡的端口。任意两卡间的吞吐不能按这个总量计算。',cardSource(key),key==='pr');
+     }
+     return missing('对比拓扑 · UB 接入','标卡规格只列出双卡和四卡直连，不能据此推算交换网络或跨机带宽。',cardSource(key));
+   }
+   if(m.ubx){
+     const sample=ubxModel(w.i);
+     const detail=mesh?`两卡间 1 条直连 · 本组 ${g.n} 卡共 ${ubxPairs(g.n)} 条直连`:
+       `本组 ${g.n} 卡 × 每卡 ${ubxPorts.clos} 口 = ${ubxPortCount(g.n)} 个 Clos 口`;
+     const role=mesh?'直连':'交换',scope=mesh?'每卡 3 个 Mesh 口。':'端口组不重复计数。';
+     const note=scope+'350L 单口线速待确认。';
+     if(sample)return make('模型参考 · 非线速',sample.value,detail,
+       `${sample.label}，对应 ${m.op} 的 ${mesh?'Mesh':'Clos'} 维度。${note}`,omSource+' · '+sample.symbol+' / HCOMM 0d981f0cb');
+     return make('端口仿真 · 非线速',`${mesh?bwModel.direct:bwModel.clos} GB/s`,detail,
+       `仅为昇腾 950 x4 ${role}口仿真输入，不推算当前原语带宽。${note}`,vmSource+' / HCOMM 0d981f0cb');
+   }
+   if(!['e650','e850','a5'].includes(key))return missing('协议对比示例','此机型的示意拓扑不对应已核实的 UB 硬件配置。');
+   const value=mesh?bwModel.direct:bwModel.clos;
+   return make('端口仿真 · 非线速',value+' GB/s',`昇腾 950 · 单个 x4 ${mesh?'直连':'交换'}口`,
+    'HCOMM 仿真器按端口类型设置的输入值。图中连线可能合并多口，实际宽度与线速需核对设备配置。',vmSource);
+ }
+ return missing('未注明具体物理协议','请核对该机型的拓扑文件和实际端口配置。');
+}
+function wire(d,shape,w){
+ wiresById.set(w.id,w);
+ const chosen=w.id===selectedWire,tiny=w.type==='sio';
+ const visible=chosen?line(d,'#ffffff',tiny?5:8)+line(d,'#dd5014',tiny?3:4.9):shape;
+ const hit=line(d,'transparent',tiny?7:11,'class="wire-hit" vector-effect="non-scaling-stroke" pointer-events="stroke"');
+ const named=wireInfo(w).label;
+ return `<g role="button" tabindex="-1" data-wire="${w.id}" aria-pressed="${chosen}" aria-label="${esc(named)}"><title>${esc(named)} · 点击查看带宽</title><g class="wire-path">${visible}</g>${hit}${accessBadge(w)}</g>`;
+}
+function renderBandwidth(){
+ if(selectedWire&&!wiresById.has(selectedWire))selectedWire=null;
+ const w=wiresById.get(selectedWire);
+ $('bandwidth').hidden=!w;
+ $('operationDemo').hidden=!!w;
+ $('wireOpen')?.setAttribute('aria-pressed',!!w);
+ if(!w)return;
+ const info=wireBandwidth(w);
+ const options=Array.from(wiresById.values()).sort((a,b)=>b.i-a.i).map(item=>[item.id,wireInfo(item).label]);
+ setOptions('wireSelect',options,selectedWire);
+ $('wireBasis').textContent=info.basis;
+ $('wireBasis').classList.toggle('estimate',!info.isSpec);
+ $('wireRate').textContent=info.rate;
+ $('wireDetail').textContent=info.detail;
+ $('wireNote').textContent=info.note;
+ $('wireSelect').title=info.label;
+}
+function inspectWire(id){
+ if(id&&!wiresById.has(id))return;
+ halt();
+ selectedWire=id;
+ updateView();
+ if(id&&$('bandwidth').getBoundingClientRect?.().bottom>window.innerHeight)$('bandwidth').scrollIntoView({block:'nearest'});
+}
+$('wireSelect').onchange=e=>inspectWire(e.target.value);
+$('wireClose').onclick=()=>{inspectWire(null);$('wireOpen')?.focus?.({preventScroll:true})};
+function bandwidthAudit(){
+ return [
+  ['核查范围 · 2026-12-29','按 HCCL <code>b98262f2</code> 和 HCOMM <code>c5a6cc94d</code> 检查端口、通信分组、成本模型与仿真输入。设备规格按具体机型单列。页面没有读取设备，也没有执行带宽测试。'],
+  ['A2 · 机内与跨机',bandwidthLinks('a2','a2i','a2mesh','a2paper')+'<br>两款服务器的 RoCE 都为 8 × 200GE。800I A2 有可选全互联款型。全互联示例按每颗 NPU 的 7 条 HCCS 均分双向 392 GB/s，每条单向约 28 GB/s。外部 200GE 单口为 25 GB/s 单向。'],
+  ['A3 · 卡内与设备间',bandwidthLinks('a3i','a3air','a3','die')+'<br>800I A3 和 800 A3 的每个节点均提供 8 × 400GE RoCE 与 56 × 400GE 总线接口。784 GB/s 是设备互联双向理论指标。CloudMatrix384 论文给出的封装内双 die 互联上限为双向合计 540 GB/s。'],
+  ['Atlas 350 / 150 · 标卡',bandwidthLinks('pr','pr150')+'<br>双卡每卡 4 个 x4 UB 口，双向 424 GB/s。四卡每卡 3 个 x4 UB 口，双向 318 GB/s。PCIe 5.0 ×16 的双向 128 GB/s 单独统计。Atlas 150 采用《昇腾产品全景》与公开规格汇编交叉核对，未取得独立的厂商规格原文。'],
+  ['950DT · 节点、机柜与整域',bandwidthLinks('e650','e850','a5')+'<br>650E 单机灵衢双向总带宽为 8 × 784 GB/s，双机为 2 × 8 × 1.68 TB/s。850E 单节点最高为 8 × 1.68 TB/s 双向。两款网络规格均按每 NPU 单向 400 Gb/s 标注。950 SuperPoD 单柜最高 64 × 1.68 TB/s 双向，1024 卡整域总带宽最高 1.72 PB/s。'],
+  ['UBX · 350L', 'HCOMM <code>0d981f0cb</code> 和 <code>ut_rootinfo_for_350L</code> 支持每卡 3 个 Mesh 口、4 个 Clos 口。跨机走 Host 网卡。350L 板级单口线速与实际网卡配置仍需在设备上核对。'],
+  ['UBX · OmniPipe 输入（GB/s）','在全收集（AG）、归约分散（RS）及全归约对应阶段的示例中，按示例通信维度区分两套值。<br><strong>单机二维</strong>　按 1 GiB 数据标定，Mesh 的 AG / RS 为 92.049 / 74.035，Clos 为 150.847 / 145.515。<br><strong>跨机三维</strong>　Mesh 默认 50，Clos 的 AG / RS 为 191 / 225，跨机 RoCE 为 25。这些是模型输入，单口速率与整机吞吐不能从中读出。'],
+  ...modelReferences(),
+  ['板卡与装配视图',bandwidthLinks('duo','i300','ipro','vpro','center','edge')+'<br>300I A2 使用 PCIe 5.0。300I Duo、300I Pro 和 300V Pro 的接口按 PCIe 4.0 ×16 展示。800 3000 的 9 个 PCIe 4.0 槽位含 1 个 RAID 专用槽。500 Pro 的 4 个 10/25GE 光口和 2 个 GE 电口属于板载网卡。800I A2 2UP 的 PCIe 5.0 扩展信息沿用项目文档，需核对交付型号。'],
+  ['无法确定单线速率的场景','A+X、Box16、逻辑环、分轨及抽象示例中，缺少端口映射的连线保留待确认。规格和装配视图不推算通信带宽。']
+ ];
+}
+function modelReferences(){
+ return [
+  ['950 单口 · 仿真与芯片上限',bandwidthLinks('ub950')+'<br>HCOMM 的 <code>test/hccl_vm/asset/cluster_model/config/device/device_spec_yaml_demo_ascend950.yaml</code> 给 x4 直连口和交换口分别设置 48、53.125 GB/s。<code>simulator/config.py</code> 按每秒十亿字节换算。白皮书中单口最高 4 × 112 Gb/s，即原始单向 56 GB/s，实际可以降为 x2 或 x1。仿真值、芯片上限都不能证明板级配置。'],
+  ['HCCL · 算法成本', '在 <code>src/ops/op_common/selector/cost_model.cc</code> 中，<code>InitBandwidth</code> 将跨片参数设为 56 GB/s，Host RoCE 参数设为 25 GB/s。<code>CalcMeshParam</code> 和 <code>CalcNHRParams</code> 根据引擎及端口参与方式估算耗时。这些参数不能作为所有 HCCS 或 RoCE 线的额定值。'],
+  ['OmniPipe · 适用条件','<code>omnipipe_data_slice_calc.h</code> 中的 UBX 二维标定只适用于相应二维分支。通用 Clos 分片参数 AG / RS 为 191 / 224 GB/s，UBX 为 191 / 225 GB/s。PCIe 混合拓扑下，两个与四个 Clos 分组的 AG / RS 成本输入分别为 20 / 29 和 35 / 35 GB/s。均不能直接标到物理线上。']
+ ];
+}
+function currentBandwidthSources(w,data){
+ const k=m.key,items=[];
+ const links=bandwidthLinks(k,...(m.twin?['die']:['a2','a2i'].includes(k)&&data.proto==='HCCS'?['a2mesh','a2paper']:[]));
+ const source=esc(data.source);
+ items.push(['当前依据',source+(links?'<br>'+links:'')]);
+ if(m.ubx){
+   if(w.i<2)items.push(...ubxPortNotes());
+   if(w.i===2)items.push(['Host 网卡与 NPU','HCOMM 的 <code>rank_info_types.c</code> 通过 <code>ProcessLayerRoce</code> 建立 L3。<code>npu_nic_affinity.c</code> 从 <code>virtualTopology.xml</code> 或驱动获取亲和关系。请核对网卡共享关系及协商速率。']);
+   const sample=ubxModel(w.i);
+   if(sample){
+     const phase=m.count===1?
+       '此示例以单机对称分组说明二维标定。仅当 Mesh 与 Clos 两个维度都大于 1、第三维等于 1 且不混用 PCIe 时，才取 1 GiB 标定参数。':
+       '此示例按第三维大于 1 的跨机分组展示，不采用二维标定。Mesh 使用默认 50，Clos 分别取全收集 191、归约分散 225，跨机取 25 GB/s。';
+     const stem={ag:'all_gather',rs:'reduce_scatter',ar:'all_reduce'}[m.primitive];
+     items.push(['为何显示这个模型值',phase+'<br>本页展示常量原值。真实通信组由拓扑匹配决定，执行器还会考虑 0.85 利用率、分组规模和流水步数。RS 指归约分散，AG 指全收集。<br><code>src/ops/'+stem+'/algorithm/executor/ins_v2_'+stem+'_omnipipe_executor.cc</code> 的 <code>CalcCostCoeff</code> 及 <code>omnipipe_executor_utils.h</code>。']);
+   }else items.push(['当前原语与分组','单组、非对称组或其他通信原语不直接套用二维全收集和归约分散标定。具体执行器与分组需结合实机日志确认。']);
+   if(m.primitive==='alltoallv'&&w.i<2)items.push(['AlltoAllV 的端口参数','<code>ins_temp_ubx_all_to_all_v_mesh_1D.cc</code> 在多板分支把 4 个 Clos 口传入 <code>CalcMeshParam</code>，Mesh 传入 1。这里描述模型的并发方式，无法据此读出线速。']);
+ }
+ if(m.p.gen==='A5'&&data.proto.startsWith('UB')&&data.proto!=='UBOE'&&!['pr','pr150'].includes(k))items.push(modelReferences()[0]);
+ if(['e650','e850','a5'].includes(k))items.push(['产品规格的统计范围',esc(hardwareCaption())+'。节点和机柜的总带宽不能按卡数或线条数均分。']);
+ if(m.twin&&['HCCS','SIO'].includes(data.proto))items.push(['三个不同的范围','以论文中的 910C 为例，封装内双 die 间合计最高 540 GB/s 双向。每个 die 接入交换网络的 7 个收发器各为 224 Gb/s，单个 die 单向合计 196 GB/s，两个 die 双向共计 784 GB/s。物理收发器、机箱面板接口和图中的通信路径分别统计。']);
+ if(data.proto==='PCIe')items.push(modelReferences()[2]);
+ if(['HCCS','RoCE'].includes(data.proto))items.push(modelReferences()[1]);
+ if(k==='pr150')items.push(['资料范围','Atlas 150 已对照项目文档与第三方规格资料。未取得该型号独立的厂商规格原文，请以交付板卡为准。']);
+ return items;
+}
+$('wireSource').onclick=()=>{
+ const w=wiresById.get(selectedWire);if(!w)return;
+ const data=wireBandwidth(w);
+ modal('链路带宽 · 口径与来源',[
+   [esc(data.label),`<strong>${esc(data.basis)}　${esc(data.rate)}</strong><br>${esc(data.detail)}。${esc(data.note)}`.replaceAll('。。','。')],
+   ...currentBandwidthSources(w,data),
+   ['速率单位','8 比特等于 1 字节。200GE 单向标称 200 Gb/s，即 25 GB/s。400GE 对应 50 GB/s。双向指标合计了发送和接收两个方向。'],
+   ['如何核实实际带宽','核对机型、拓扑文件、端口状态与协商速率，再用相同的通信组、原语、数据量和执行引擎实测。页面不读取设备状态，汇总线的标称值不能作为一对 rank 的吞吐。']
+ ]);
+};
+$('bandAudit').onclick=()=>modal('带宽核查 · 规格与模型',bandwidthAudit());
+function cable(d,i,lit=true,edge=null){
  const color=palette[i],hot=active(i)&&lit;
  const variant=m.lines[i]==='UBOE'?'stroke-dasharray="8 5"':m.lines[i]==='UB_RTP'?'stroke-dasharray="3 5"':'';
  const c=shown(i)&&lit?color.line:'#ccd6e3';
- return line(d,c,hot?4.8:2.65,variant)+(hot?line(d,'white',2,'class="active" opacity=".88"'):'');
+ const path=line(d,c,hot?4.8:2.65,variant)+(hot?line(d,'white',2,'class="active" opacity=".88"'):'');
+ return edge?wire(d,path,edge):path;
 }
-function toServer(x,y,X,Y,turn,i,g,detail=false){
- const on=focus===null||focus.g===g||i>1||m.rail;
+function toServer(x,y,X,Y,turn,i,g){
+ const on=(focus===null||focus.g===g||i>1||m.rail)&&inPairPath(i,g);
  const c=on&&shown(i)?palette[i].line:'#bdcce0';
- let s=cable(elbow(x,y,X,Y,turn),i,on)+dot(X,Y,c);
- if(detail&&m.lines[i]==='RoCE'&&m.p.gen==='A2'&&!m.ax){
-   s+=txt(X+10,Y-13,`×${m.groups[g].n}`,15,on&&shown(i)?palette[i].text:muted,580,'start');
- }
- return s;
+ const edge=i===1?accessWire(g,X+9,Y-15,on):upperWire(i,g);
+ return cable(elbow(x,y,X,Y,turn),i,on,edge)+dot(X,Y,c);
 }
 function chip(g,j,x,y,size){
  const sel=focus&&focus.g===g.id&&focus.j===j;
- const railPeer=focus&&focus.g!==g.id&&focus.j===j&&(m.paired||m.rail&&g.id%2===focus.g%2);
- const other=focus&&focus.g!==g.id&&!railPeer;
- const label=who(g,j),n=m.mode==='paired'?g.start+j:j;
- let out='';
- const fill=sel?'#ef9031':railPeer?'#8a68df':other?'#91abe8':'url(#chipface)';
+ const ubxPeer=focus&&m.ubx&&m.sym&&m.count>1&&m.groups[focus.g].mesh===g.mesh;
+ const railPeer=focus&&focus.g!==g.id&&focus.j===j&&(ubxPeer||m.paired||m.rail&&g.id%2===focus.g%2);
+ const role=nodeRole(g,j),tint=roleColors[role];
+ const other=focus&&focus.g!==g.id&&!railPeer||(!focus&&layer===null&&m.pairs.length&&!role);
+ const label=who(g,j),n=m.ubx?g.device+j:m.mode==='paired'?g.start+j:j;
+ let out='',inside='';
+ const fill=sel?'#ef9031':railPeer?'#8a68df':tint||(other?'#93a7d0':'url(#chipface)');
  if(sel||railPeer)out+=rect(-size/2-5,-size/2-5,size+10,size+10,10,'none',sel?'#f2b55a':'#9b7aea',2);
  if(size>24){
    for(let k=-1;k<=1;k++){
@@ -647,20 +1763,25 @@ function chip(g,j,x,y,size){
  const detailed=split&&m.depth===1;
  const rx=size*.185,w=detailed?size*1.68:split?size*1.25:size;
  out+=rect(-w/2,-size/2+1.5,w,size,rx,'#1647ac','none',1,'opacity=".19"');
- out+=rect(-w/2,-size/2,w,size,rx,fill,sel?'#d37a19':'#3262d1',1,'class="chip"');
+ out+=rect(-w/2,-size/2,w,size,rx,fill,sel?'#d37a19':tint||(other?'#8297bd':'#3262d1'),1,'class="chip"');
  if(detailed){
    out+=txt(0,-3,'NPU '+j,14,'white',640);
    for(let die=0;die<2;die++){
      const px=(die?1:-1)*w*.231;
-     out+=rect(px-15,1.5,30,17,3,'#e8f1ff')+txt(px,14,j*2+die,13,'#274caa',650);
+     const marking=role&&roleColors[primitiveRole(g.start+j*2+die)];
+     out+=rect(px-15,1.5,30,17,3,marking||'#e8f1ff',marking?'white':'none',1.3)+txt(px,14,g.start+j*2+die,13,marking?'white':'#274caa',650);
    }
-   out+=line('M-5 10h10','#ffd17a',2.8);
+   inside='M-5 10h10';
  }else if(split){
    out+=txt(0,1,`N${j}`,size*.41,'white',650);
-   out+=rect(-w*.42,size*.135,w*.38,size*.237,1.6,'#cedfff')+rect(w*.04,size*.135,w*.38,size*.237,1.6,'#cedfff');
-   out+=line(`M${-w*.085} ${size*.25}h${w*.17}`,'#ffd392',2.7);
+   for(let die=0;die<2;die++){
+     const accent=role&&roleColors[primitiveRole(g.start+2*j+die)];
+     out+=rect(w*(die?.04:-.42),size*.135,w*.38,size*.237,1.6,accent||'#cedfff',accent?'white':'none',1.1);
+   }
+   inside=`M${-w*.085} ${size*.25}h${w*.17}`;
  }else out+=txt(0,size*.181,n,Math.min(22,size*(n>9?.46:.53)),'white',620);
- return `<g data-node="${g.id}-${j}" transform="translate(${x} ${y})" tabindex="0" role="button" aria-label="${label}" aria-pressed="${!!sel}"><title>${label}${split?' · 双 die 由 SIO 直连':''}</title>${out}</g>`;
+ const sio=inside?'<g transform="translate('+x+' '+y+')">'+wire(inside,line(inside,'#ffca56',2.8),{id:'sio-'+g.id+'-'+j,i:0,g:g.id,a:j,type:'sio'})+'</g>':'';
+ return `<g data-node="${g.id}-${j}" transform="translate(${x} ${y})" tabindex="0" role="button" aria-label="${label}" aria-pressed="${!!sel}"><title>${label}${split?' · 双 die 由 SIO 直连':''}</title>${out}</g>`+sio;
 }
 function ellipse(n,cx,cy,rx,ry){
  return sequence(n,j=>{
@@ -670,16 +1791,25 @@ function ellipse(n,cx,cy,rx,ry){
 }
 function wiring(g,pts,cx,cy,k,restrict=null){
  const {mode}=m,ring=mode==='ring',fabric=mode==='clos'||m.mixed;
- const chosen=focus&&focus.g===g.id?focus.j:null;
+ const root=rootOps.includes(m.primitive)&&active(0)?rankPosition(m,m.root):null;
+ const chosen=focus&&focus.g===g.id?focus.j:root&&root.group===g.id?root.card:null;
  const highlight=selected=>shown(0)&&(!focus||chosen!==null&&selected);
  let out='';
  const mesh=restrict||pts.map((_,i)=>i);
  function conn(a,b,see,base=1.5){
-   const hot=highlight(see),flash=hot&&active(0)&&see;
+   const path=m.pairLayers[0];
+   if(path&&step>=0){
+     const onCard=j=>j===path.s.card||j===path.t.card;
+     const aIdx=pts.indexOf(a),bIdx=pts.indexOf(b);
+     const local=path.i===0&&path.s.group===g.id&&!path.sameCard&&!path.acrossModule;
+     see=local&&onCard(aIdx)&&(bIdx<0||onCard(bIdx));
+   }
+   const hot=highlight(see)&&(!path||step<0||see),flash=hot&&active(0)&&see;
    const d=`M${a.join(' ')} L${b.join(' ')}`;
    const c=!hot?'#ced9ea':(chosen!==null||flash)?'#245be0':'#6394ef';
-   out+=line(d,c,hot&&(chosen!==null||flash)?2.6:base,`opacity="${hot?(see||ring?1:pts.length>9?.49:.72):.55}"`);
-   if(flash)out+=line(d,'#f7fbff',1.45,'class="active"');
+   let segment=line(d,c,hot&&(chosen!==null||flash)?2.6:base,`opacity="${hot?(see||ring?1:pts.length>9?.49:.72):.55}"`);
+   if(flash)segment+=line(d,'#f7fbff',1.45,'class="active"');
+   out+=wire(d,segment,localWire(g,pts.indexOf(a),pts.indexOf(b)));
  }
  if(fabric){
    pts.forEach((p,j)=>conn(p,[cx,cy],j===(chosen??0),1.9));
@@ -715,7 +1845,8 @@ function server(g,cx,y,w,h){
    const L=ellipse(4,cx-dx,base,w*.154,rh*.79);
    const R=g.n===6?[[cx+dx,base-rh*.555],[cx+dx,base+rh*.555]]:ellipse(4,cx+dx,base,w*.154,rh*.79);
    pts=L.concat(R);
-   out+=line(`M${cx-dx} ${base} H${cx+dx}`,'#d69024',2.7,'stroke-dasharray="6 5"');
+   const bridge=`M${cx-dx} ${base} H${cx+dx}`;
+   out+=wire(bridge,line(bridge,'#d69024',2.7,'stroke-dasharray="6 5"'),{id:'bridge-'+g.id,g:g.id,i:0,type:'bridge'});
    out+=rect(cx-24,base-33,48,23,6,'#fff2d8')+txt(cx,base-16,'PCIe',14,'#956119',600);
    for(let k=0;k<2;k++){
     const c=cx+(k===0?-dx:dx);
@@ -750,8 +1881,10 @@ function server(g,cx,y,w,h){
 }
 function smallServer(g,cx,y,w){
  const x=cx-w/2;
- let out=rect(x,y,w,123,11,'url(#case)','#b7cef2',1.5)+rackGlyph(x+13,y+11,.72)+txt(x+36,y+24,'Server '+g.id,14.5,ink,620,'start')+
-  txt(x+w-12,y+24,g.n+'P',14,palette[0].text,600,'end');
+ let out=rect(x,y,w,123,11,'url(#case)','#b7cef2',1.5);
+ if(accessInfo(g))out+=txt(x+8,y+22.5,'Server '+g.id+' · '+g.n+'P',12,ink,620,'start');
+ else out+=rackGlyph(x+13,y+11,.72)+txt(x+36,y+24,'Server '+g.id,14.5,ink,620,'start')+
+   txt(x+w-12,y+24,g.n+'P',14,palette[0].text,600,'end');
  const pts=ellipse(g.n,cx,y+69,w*.40,25);
  out+=wiring(g,pts,cx,y+69,.59);
  out+=pts.map(([xx,yy],j)=>chip(g,j,xx,yy,18)).join('');
@@ -760,16 +1893,22 @@ function smallServer(g,cx,y,w){
 
 function drawPaired(){
  const W=1040,H=464;
- const ctrl=palette[1],detail=m.paired?'同号卡配对':m.duo?'双板接入':'无需同号配对';
+ const ctrl=palette[1],detail=m.paired?'需同平面配对':m.duo?'双板接入':'无需同号配对';
  const col=shown(1)?ctrl.line:'#c8d3e3';
  let body=txt(W/2,40,m.duo?'单台服务器 · 两张 300I Duo':'单框 · 左右两个模组',21,ink,630);
  m.groups.forEach((g,k)=>{
    body+=server({...g,caption:m.duo?`板卡 ${k}`:`模组 ${k}`},k?817:223,76,399,344);
  });
- body+=cable('M423 248 H617',1)+dot(423,248,col)+dot(617,248,col);
+ body+=cable('M423 248 H617',1,true,upperWire(1,0))+dot(423,248,col)+dot(617,248,col);
  body+=rect(462,227,116,42,9,shown(1)?ctrl.bg:'#f4f6fa',col,1.5)+txt(520,255,m.lines[1],19,ctrl.text,650);
  body+=txt(520,298,detail,16,muted,530);
- if(m.paired)body+=txt(520,326,`${focus?.j??0}  ↔  ${(focus?.j??0)+8}`,17,ctrl.text,630);
+ 
+ if(m.paired){
+   const path=m.pairLayers[0],j=focus?.j??path?.s.card??0;
+   const mismatch=!focus&&!!path?.note;
+   const pairing=mismatch?'当前两端不配对':`${j}  ↔  ${j+8}`;
+   body+=txt(520,326,pairing,16,mismatch?'#ad6217':ctrl.text,630);
+ }
  const head=m.p.name+' · '+(m.duo?'2 张板卡 · 4 个 NPU':'16 张 NPU')+' · '+m.ranks+' 个 rank';
  mount(W,H,body,head,m.layers.map(l=>l.scope+' '+l.line).join('   /   ')+'   ·   '+detail);
 }
@@ -855,7 +1994,97 @@ function drawReference(){
  mount(W,H,a,(p.title||p.name)+' · '+p.kind,p.spec);
 }
 
+
+function drawUBX(){
+ const multi=m.count>1,quad=m.count===4,stack=compact&&multi,n=m.parts.length;
+ const cols=(multi||compact)?Math.min(2,n):n,rows=n/cols;
+ const dense=rows>1,gw=cols===1?360:dense?210:cols===4?224:compact||multi?216:320;
+ const gh=dense?150:multi?192:compact?188:232;
+ const gap=dense?42:20,span=cols*gw+(cols-1)*gap,sw=span+42;
+ const first=dense?121:multi?144:166,sh=first+rows*gh+(rows-1)*32+22;
+ const hostCols=stack?1:Math.min(2,m.count),hostRows=m.count/hostCols;
+ const top=quad?152:multi?(stack?118:136):18;
+ const left=quad?(stack?60:44):stack?50:18,right=quad?44:18;
+ const W=left+hostCols*sw+(hostCols-1)*26+right,H=top+hostRows*sh+(hostRows-1)*24+18;
+ let frames='',paths='',nodes='';
+ const pair=m.pairLayers[0],pick=focus!==null?m.groups[focus.g]:null;
+ const endpoints=pair&&step>=0?[pair.s.group,pair.t.group]:null;
+ const pathOn=g=>pick?pick.id===g.id:!endpoints||endpoints.includes(g.id);
+ if(multi)nodes+=bigSwitch(W/2,40,2);
+ function drawGroup(g,x,y){
+   const cx=x+gw/2,cy=y+gh/2+14,dx=gw*(dense ? 0.252 : 0.24),dy=gh*(dense ? 0.192 : 0.206);
+   const size=dense?31:multi?36:compact?38:45;
+   const pts=g.n===2?[[cx-dx,cy],[cx+dx,cy]]:[[cx-dx,cy-dy],[cx+dx,cy-dy],[cx-dx,cy+dy],[cx+dx,cy+dy]];
+   const on=pick?.id===g.id;
+   let out=rect(x,y,gw,gh,12,'url(#case)',on?'#6292f4':'#b8cdf5',on?2.5:1.4);
+   out+=txt(x+14,y+25,'Mesh '+g.mesh,dense?15:17,ink,630,'start');
+   out+=txt(x+gw-14,y+25,`R${g.start} – R${g.start+g.n-1}`,dense?14:15,muted,520,'end');
+   for(let a=0;a<g.n;a++)for(let b=a+1;b<g.n;b++){
+     const selected=pick?on&&(focus.j===a||focus.j===b):!endpoints||
+       (pair.i===0&&pair.s.group===g.id&&[a,b].includes(pair.s.card)&&[a,b].includes(pair.t.card));
+     const d=`M${pts[a].join(' ')}L${pts[b].join(' ')}`;
+     const segment=active(0)&&selected?cable(d,0):line(d,selected&&shown(0)?palette[0].line:'#d1dceb',on?2.7:2);
+     out+=wire(d,segment,localWire(g,a,b));
+   }
+   out+=pts.map(([px,py],j)=>chip(g,j,px,py,size)).join('');
+   return out;
+ }
+ for(let server=0;server<m.count;server++){
+   const sx=left+(server%hostCols)*(sw+26),sy=top+Math.floor(server/hostCols)*(sh+24),mid=sx+sw/2;
+   const cy=sy+(dense?66:multi?75:86),tag=m.layers[1].tag;
+   frames+=rect(sx,sy,sw,sh,18,'#f5f9ff','#bfd1ec',1.5);
+   const start=server*m.perServer;
+   nodes+=rackGlyph(sx+19,sy+15,.93)+txt(sx+49,sy+31,`Server ${server}`,18,ink,650,'start')+
+      txt(sx+sw-18,sy+31,`${m.perServer}P · R${start} – R${start+m.perServer-1}`,16,muted,550,'end');
+   if(multi){
+     // 上排从顶部接入。后续服务器沿画布两侧独立走线，保持每条 L3 可单独选择。
+     let edge;
+     if(server<hostCols){
+       const offset=stack?mid-W/2:server?42:-42;
+       edge=elbow(W/2+offset,98,mid,cy-22,quad?134:stack?113:119);
+     }else{
+       const side=stack?(server===2?1:-1):(server===2?-1:1);
+       const inner=stack&&server===1&&quad;
+       const lane=inner?42:side<0?20:W-20;
+       const turn=inner?134:quad?113:105;
+       const pin=W/2+side*(inner?40:quad?84:65);
+       edge=`M${pin} 98V${turn}H${lane}V${cy}H${mid+side*109}`;
+     }
+     const connected=!endpoints||endpoints.some(id=>m.groups[id].server===server);
+     paths+=cable(edge,2,connected,upperWire(2,server));
+   }
+   const switchName=tag+' · UB Clos';
+   nodes+=`<g data-level="1" role="button" tabindex="0" aria-label="聚焦 ${switchName}" opacity="${shown(1)?1:.56}">`+
+     rect(mid-109,cy-22,218,44,9,'#e1f7f2','#7acdbf',1.5,'class="switch"')+
+     rect(mid-94,cy-10,56,20,4,'#207f76')+
+     sequence(6,j=>rect(mid-89+8*j,cy-5,5,9,1,'#a2efe0')).join('')+
+     txt(mid+33,cy+6,switchName,17,'#11665f',640)+'</g>';
+   for(const g of m.groups.filter(t=>t.server===server)){
+     const col=g.mesh%cols,row=Math.floor(g.mesh/cols);
+     const x=sx+21+col*(gw+gap),y=sy+first+row*(gh+32),cx=x+gw/2;
+     const on=pathOn(g),sign=col?1:-1;
+     let d;
+     if(row){
+       const tx=mid+sign*8;
+       d=elbow(tx,cy+22,cx,y,y-15);
+     }else{
+       const pin=mid+(col-(cols-1)/2)*(cols===4?54:118);
+       d=elbow(pin,cy+22,cx,y,y-(cols===4&&(col===0||col===3)?34:18));
+     }
+     const alignLeft=col<(cols-1)/2;
+     const access=accessWire(g.id,cx+(alignLeft?-9:9),y-15,on);
+     access.badge.alignLeft=alignLeft;
+     paths+=cable(d,1,on,access);
+     nodes+=drawGroup(g,x,y)+dot(cx,y,shown(1)&&on?palette[1].line:'#c7d3e5',3.6);
+   }
+ }
+ const desc=`${m.count} 台 × 每机 ${m.parts.join(' + ')} 卡 · L0 UB Mesh · ${m.layers[1].tag} UB Clos${multi?' · L3 RoCE':''}　/　卡上数字为本机 NPU 号，R 为全局 rank`;
+ mount(W,H,frames+paths+nodes,`UBX · 350L · ${m.ranks}P · ${m.sym?'对称':'非对称'}选卡`,desc);
+}
+
 function draw(){
+ wiresById.clear();
+ if(m.ubx)return drawUBX();
  if(m.mode==='scale')return drawScale();
  if(m.still)return drawReference();
  if(m.mode==='paired')return drawPaired();
@@ -878,7 +2107,7 @@ function draw(){
          const cy=165+i*334;
          if(i===0)wires+=toServer(mid,rootY,mid,cy,127,1,i);
          else{
-           wires+=cable(`M${mid-72} ${rootY}V121Q${mid-72} 132 ${mid-83} 132H30Q19 132 19 143V469Q19 480 30 480H${mid-11}Q${mid} 480 ${mid} 491V${cy}`,1,!focus||focus.g===i)+dot(mid,cy,palette[1].line);
+           wires+=cable(`M${mid-72} ${rootY}V121Q${mid-72} 132 ${mid-83} 132H30Q19 132 19 143V469Q19 480 30 480H${mid-11}Q${mid} 480 ${mid} 491V${cy}`,1,(!focus||focus.g===i)&&inPairPath(1,i),accessWire(i,mid+9,cy-15,(!focus||focus.g===i)&&inPairPath(1,i)))+dot(mid,cy,palette[1].line);
          }
          boxes+=server(g,mid,cy,434,297);
          return;
@@ -891,11 +2120,11 @@ function draw(){
        if(mobile&&i>=2){
          const s=i===2?-1:1,X=mid+s*266,start=mid+s*83;
          const d=`M${start} ${rootY}V118q0 9 ${s*9} 9H${X-s*9}q${s*9} 0 ${s*9} 9V451q0 9 ${-s*9} 9H${cx+s*9}q${-s*9} 0 ${-s*9} 9V${y}`;
-         wires+=cable(d,1,!focus||focus.g===i)+dot(cx,y,palette[1].line);
+         wires+=cable(d,1,(!focus||focus.g===i)&&inPairPath(1,i),accessWire(i,cx+9,y-15,(!focus||focus.g===i)&&inPairPath(1,i)))+dot(cx,y,palette[1].line);
        }else{
          const start=mobile?mid+(i?28:-28):pin;
-         const t=mobile?148:skinny&&(i===0||i===3)?147:164;
-         wires+=toServer(start,rootY,cx,y,t,1,i,!mobile);
+         const t=mobile?141:skinny?(i===0||i===3?147:164):153;
+         wires+=toServer(start,rootY,cx,y,t,1,i);
        }
        boxes+=server(g,cx,y,w,h);
      });
@@ -907,7 +2136,8 @@ function draw(){
        if(!m.rail)wires+=toServer(mid+(p?46:-46),rootY,xc,166,128,2,p*2);
        else for(let k=0;k<4;k++){
          const s=p?1:-1,offset=(k-1.5)*12;
-         wires+=cable(elbow(mid+s*(70-k*18),rootY,xc-s*offset,166,117+k*8),2,!focus||Math.floor((focus.g%2*m.p.n+focus.j)/4)===k);
+         wires+=cable(elbow(mid+s*(70-k*18),rootY,xc-s*offset,166,117+k*8),2,(!focus||Math.floor((focus.g%2*m.p.n+focus.j)/4)===k)&&
+           (!m.pairs.length||m.pairLayers.some(v=>[v.s,v.t].some(pos=>Math.floor((pos.group%2*m.p.n+pos.card)/4)===k))),upperWire(2,p*2,k));
        }
        for(let j=0;j<2;j++){
          const x1=xc+(j?123:-123),id=p*2+j;
@@ -933,7 +2163,7 @@ function draw(){
        if(m.rail&&p===0)nodes+=txt(mid,157,`${m.railCount} 条轨`,15,palette[2].text,650);
        for(let j=0;j<2;j++){
           const gid=2*p+j,yy=y+115+j*140;
-          wires+=cable(`M${xc-45} ${y+80}V${y+94}H${xc-110}V${yy+61}H${xc-94}`,1,!focus||focus.g===gid);
+          wires+=cable(`M${xc-45} ${y+80}V${y+94}H${xc-110}V${yy+61}H${xc-94}`,1,(!focus||focus.g===gid)&&inPairPath(1,gid),accessWire(gid,xc+103,yy+18,(!focus||focus.g===gid)&&inPairPath(1,gid),true));
           boxes+=smallServer(m.groups[gid],xc+8,yy,204);
        }
      }
@@ -944,12 +2174,27 @@ function draw(){
  mount(W,H,back+boxes+wires+nodes,head,desc);
 }
 function mount(W,H,shapes,head,desc){
+ const caption=hardwareCaption();
+ if(caption){
+   const units=Array.from(caption).reduce((total,c)=>total+(/[ -~]/.test(c)?0.6:1),0);
+   const fontSize=Math.min(W>=900?16:15,(W-50)/units);
+   const width=Math.min(W-18,Math.round(units*fontSize)+32);
+   shapes+='<g class="hardware-note">'+rect((W-width)/2,H+1,width,29,8,'#eef3fa','#d9e4f1',1)+
+     txt(W/2,H+16+fontSize*.33,caption,fontSize,'#405775',560)+'</g>';
+   H+=39;
+ }
  const body=`<g font-family="${font}">${shapes}</g>`;
+ const chipName=chipTitle(m.key),model=chipName.replace(/^昇腾 /,'');
+ if(head.includes(' · '+model))head=head.replace(' · '+model,' · '+chipName);
+ else if(!head.includes(chipName))head+=` · ${chipName}`;
+ $('viewport').classList.toggle('ubx-tall',!!m.ubx&&compact&&m.count===2);
+ $('viewport').classList.toggle('ubx-quad',!!m.ubx&&m.count===4);
  layout={W,H,body,head,desc};
  chart.setAttribute('viewBox',`0 0 ${W} ${H}`);
  $('viewport').style.setProperty('--vh',`${Math.max(m.depth===1?248:225,Math.round($('viewport').clientWidth*H/W))}px`);
  chart.innerHTML=`<title id="charttitle">${esc(head)}</title><desc id="chartdesc">${esc(desc)}</desc>${defs}<g id="pan">${body}</g>`;
  view();
+ renderBandwidth();
 }
 
 
@@ -995,7 +2240,7 @@ function describePaired(){
  $('explain').innerHTML=articleRows(duo?[
   ['板卡与 NPU','2 张 300I Duo 推理卡共有 4 个 NPU。图中数字为 Device ID，本例与 rank 编号一致。'],
   ['连接方式','HCOMM 按设备对查询 HCCS 或 PCIe。图中把卡间接入合并为一条线，不推断交换机数量。'],
-  ['算子限制','当前 Atlas 推理系列仅列 300I Duo，限单机。图中只开放归约、全收集与归约分散，具体上限因 API 而异。']
+  ['算子限制','300I Duo 限单机。仅作语义对照的原语已经标明，具体使用限制以对应 API 文档为准。']
  ]:[
   ['模组划分','左侧模组为 0～7 号卡，右侧为 8～15 号卡。图中展示完整 16 卡。'],
   ['跨模组选卡',p.note],
@@ -1006,11 +2251,11 @@ function describePaired(){
 function syncPreset(){
  const active=presets.find(q=>q.box===m.key&&q.level===m.level&&q.link===m.link&&q.shape===m.shape&&q.use===m.use);
  $('preset').value=active?.id||'custom';
- $('lesson').textContent=active?.tip||(m.still?m.p.detail||m.p.spec:'当前为自定义组合。可继续调整五个维度，或选择一组典型配置。');
+ $('lesson').textContent=active?.tip||(m.still?m.p.detail||m.p.spec:'当前为自定义组合。可切换芯片或调整组网参数，或选择一组典型配置。');
  $('counter').textContent=active?`${presets.indexOf(active)+1} / ${presets.length}`:'自定义';
 }
 function chooseBox(box,req={}){
- $('box').value=box;
+ selectFamily(req.chip||familyOf(box)[0],box);
  changeField('box',req);
 }
 function choosePreset(id){
@@ -1037,7 +2282,7 @@ function openInventory(){
  const stats=['组网演示','装配示意','规格参考'].map(t=>`${rows.filter(k=>typeOf(products[k])===t).length} 项${t}`).join('，');
  const entries=keys=>keys.map(k=>{
    const p=products[k];
-   return `<button class="record" data-product="${k}"><span><b>${p.title||p.name}</b><small>${p.spec||p.note}</small></span><span class="status ${p.slots?'build':p.kind?'spec':''}">${typeOf(p)}</span>${icon('arrow')}</button>`;
+   return `<button class="record" data-product="${k}"><span><b>${p.title||p.name}</b><small>${chipTitle(k)}　/　${p.spec||p.note}</small></span><span class="status ${p.slots?'build':p.kind?'spec':''}">${typeOf(p)}</span>${icon('arrow')}</button>`;
  }).join('');
  modal('机型覆盖与资料边界',[]);
  $('dialog').classList.add('catalog');
@@ -1050,7 +2295,22 @@ function openInventory(){
  <p>总表中的 Atlas 800 A3 为风冷超节点家族，含 Atlas 800T A3、Atlas 800I A3 等款型。Atlas 800I A3 Server 另按服务器展示。A+X 和 16P + 4P 为教学场景，未单独计为产品。其他版本、历史 SKU 和第三方整机未逐项核验。</p>`;
 }
 $('coverage').onclick=openInventory;
+$('quickOps').onclick=openOps;
+$('quickAlgos').onclick=()=>openGlossary();
+$('algoExtra').onclick=e=>{
+ if(e.target.closest('[data-book]'))return openGlossary();
+ clickTerm(e);
+};
+$('explain').onclick=clickTerm;
 $('content').onclick=e=>{
+ if(handleTermDialog(e))return;
+ const entry=e.target.closest('[data-op]');
+ if(entry){
+   $('dialog').close();
+   $('usage').value=entry.dataset.op;
+   changeField('usage');
+   return;
+ }
  const button=e.target.closest('[data-product]');
  if(!button)return;
  $('dialog').close();
@@ -1063,6 +2323,7 @@ function describe(){
  $('related').hidden=!m.still;
  $('legend').hidden=!!m.still;
  if(m.still)return describeStill();
+ if(m.ubx)return describeUBX();
  if(m.mode==='paired')return describePaired();
  const {p,count,cards,ranks,twin,groups,link,layers,instances,sym,divisor,rail,depth,op}=m;
  const initial=layers[0],highest=layers.at(-1);
@@ -1091,16 +2352,15 @@ function describe(){
    clos:'L0 中央的 Clos 代表可互通的交换网络，每张卡都有到该网络的连接。',
    ax:'两个 Mesh 内部各自全互联，虚线是模组之间的 PCIe 路径。'
  })[m.mode];
- const extra=rail?'不同超节点的同号卡加入同一条轨。':depth>=2?m.p.gen==='A2'&&m.lines[1]==='RoCE'&&!m.ax?'上行线合并了同一服务器内各张卡的 RoCE 接入。':`上行线汇总了到 ${highest.line} 交换网络的连接。`:'';
- const explainUse=rail&&['ag','ar','rs'].includes(m.use)?`算法名示例为 <code>${plan.engine}${op}SequenceMeshNHR</code>。物理 L0 与 L1 合成算法内层，L2 对应外层。`:
-   `示意组合为 <code>${plan.engine} · ${op} · ${plan.exec}</code>。${plan.phases.map(s=>s.name+' '+s.algo).join(' → ')}。`;
+ const extra=rail?'不同超节点的同号卡加入同一条轨。':depth>=2?serverPorts[m.key]?.ports&&m.lines[1]==='RoCE'?'上行线汇总每台服务器的 RoCE 接入，端口数按卡统计。':`上行线汇总了到 ${highest.line} 交换网络的连接。`:'';
+ const explainUse=currentUse()+(rail&&['ag','ar','rs'].includes(m.use)?`<br><code>${plan.engine}${op}SequenceMeshNHR</code> 中，物理 L0 与 L1 合成算法内层，L2 对应外层。`:'');
  $('explain').innerHTML=[
    ['L0 实例与分组',`<code>${list(instances)}</code>。${groupInfo}${depth>1?topInfo:''}`],
    [m.mode==='mixed'?'同层的两种路径':m.mode==='ax'?'模组间的连接':rail?'跨超节点的轨':'卡与卡怎么连',info+extra],
    ['算法拆解',explainUse]
  ].map(([a,b])=>`<article><h3>${a}</h3><p>${b}</p></article>`).join('');
  const notices=[];
- if(m.key==='a2i')notices.push('这里演示 800I A2 的硬件连接。当前仓库中 HcclAllReduce 的 A2 支持清单未列出该型号，图中步骤只作原语教学。');
+ 
  if(m.key==='legacy')notices.push(m.p.note);
  if(m.key==='pr'&&m.link==='roce'&&m.depth>1)notices.push('HcommChannelCreate 文档列明，Atlas 350 不支持 AICPU_TS 引擎配合 RoCE 使用。');
  if(['pr','pr150'].includes(m.key))notices.push('产品资料列出双卡与四卡灵衢互联。跨机或不同链路的组合只作教学对照，具体连线与算法由拓扑文件确定。');
@@ -1112,6 +2372,68 @@ function describe(){
  $('notice').textContent=notices.join(' ');
  $('notice').hidden=!notices.length;
 }
+
+function renderUsage(){
+ const extra=$('algoExtra');
+ extra.hidden=!!m.still;
+ if(m.still){$('io').hidden=true;return}
+ const {input,output,meaning}=opDescription(m);
+ const p=m.primitive;
+ const how=[plan.engine,plan.exec].filter(k=>glossary.has(k));
+ const more=learningLinks();
+ const tools=how.length?how.map(k=>termButton(k)).join(' · '):more.length?'相关算法 '+more.map(k=>termButton(k)).join(' · '):'';
+ extra.innerHTML=tools+`<button class="book-shortcut" data-book="list" aria-haspopup="dialog">${icon('book')}算法速查</button>`;
+ $('io').hidden=false;
+ $('io').innerHTML=`<span class="io-label">${p==='barrier'?'同步':p==='batchsendrecv'?'同批':'示例'}</span><span>${esc(input)}</span>${p==='batchsendrecv'?'<b>＋</b>':icon('arrow')}<strong>${esc(output)}</strong>`;
+ const levelHint=rootOps.includes(p)?`根节点 R${m.root}`:m.pairs.length?roleLabel():p==='barrier'?'仅同步':termName(plan.exec);
+ const reduction=reduceOps.includes(p)?' · '+m.fn:'';
+ $('usageHint').textContent=(m.limit?'仅语义对照 · ':'')+m.api;
+ $('usageHint').classList.toggle('restricted',!!m.limit);
+ if(m.limit){
+   $('notice').textContent=m.limit+($('notice').hidden?'':' '+$('notice').textContent);
+   $('notice').hidden=false;
+ }
+ if(!m.ubx&&(m.mode==='paired'||m.limit||plan.engine==='原语示意'||plan.engine==='MPI 对照')){
+   const cell=$('explain').querySelector('article:last-child');
+   if(cell)cell.innerHTML=`<h3>${m.op} · ${levelHint}${reduction}</h3><p>${meaning} <code>${m.api}</code></p>`;
+ }
+ const roles=roleLabel();
+ if(roles)$('legend').innerHTML+=`<span class="opRole">${esc(roles)}</span>`;
+ $('legend').innerHTML+=`<button id="wireOpen" type="button" aria-pressed="false" aria-controls="bandwidth" title="可点图中连线，也可在列表中选择链路">${icon('info')}点连线查带宽</button>`;
+}
+function opGuide(){
+ const id=m.primitive,meta=primitives[id],info=opDescription(m);
+ const steps=plan.phases.map(p=>esc(p.name)+' '+(phaseKeys(p).length?phaseKeys(p).map(k=>termButton(k)).join(' / '):esc(phaseLabel(p)))).join(' → ');
+ const intro=m.limit||'仅演示通信语义和可能经过的网络范围。实际接口可用性还取决于机型、算子参数和版本。';
+ const clauses=[
+  [meta[0]+' · '+meta[1],`${info.meaning}<br><code>${m.api}</code>　${intro}`],
+  ['当前示例',`${info.input} ${id==='batchsendrecv'?'与':'→'} ${info.output}。`]
+ ];
+ if(rootOps.includes(id))clauses.push(['根节点',`当前 root 为 R${m.root}。橙色卡片标出根节点。在 A3 上按 die 的 rank 编号选择。`]);
+ if(reduceOps.includes(id))clauses.push(['归约方式','SUM 求和，MAX 取最大值，MIN 取最小值，PROD 求积。可用操作受数据类型和设备限制。']);
+ if(m.pairs.length)clauses.push(['收发关系','橙色为发送端，绿色为接收端，紫色表示同一张卡上同时有收发。图中只表示端点和涉及的网络范围，不推断中转节点。']);
+ if(id==='barrier')clauses.push(['同步状态','灰色表示等待，橙色表示尚未到达，绿色表示已经放行。图中不显示数据传输。']);
+ if(id==='allgatherv'||id==='reducescatterv')clauses.push(['变长示例','以 2、1、3、2 为循环段长。AllGatherV 展示各 rank 的贡献，ReduceScatterV 展示各 rank 的接收结果。']);
+ if(exchangeOps.includes(id))clauses.push(['交换类原语','等长块用 AlltoAll，变长块用 AlltoAllV。AlltoAllVC 通过全局矩阵提供计数。MPI AlltoAllW 支持逐对设置类型和字节偏移。']);
+ clauses.push(['演示步骤',`${termButton(plan.engine)} · ${termButton(plan.exec)}。${steps}。${plan.intro===info.meaning?'':esc(plan.intro)}`]);
+ if(!m.ubx&&!['原语示意','MPI 对照','连接范围'].includes(plan.engine))clauses.push(
+   ['读懂算法名','例如 AicpuReduceScatterSequenceMeshNHR，依次是 AI CPU、归约分散、顺序执行、内层 Mesh 与外层 NHR。此版本该名称注册在至少三层物理分轨路径，逻辑层和物理层可有不同数量。'],
+   ['执行方式',Array.from(glossary.values()).filter(a=>a.group===EXEC).map(a=>termButton(a.key)).join(' · ')],
+   ['算法与轮次','点算法名称可以查看交换过程和适用条件。图上一步表示一个通信阶段，可能包含多轮收发。']
+ );
+ clauses.push(['继续查阅','<button class="term-link" data-book="list">打开算法速查</button>，可按缩写或中文名查找。']);
+ modal('用法 · 当前通信原语',clauses);
+}
+function openOps(){
+ modal('通信原语速查 · 16 项',[]);
+ $('dialog').classList.add('catalog');
+ $('content').innerHTML=`<p class="overview">按数据从哪里来、最终交给谁选择原语。点击条目切换，保留当前组网。标有「仅示意」的条目用于语义对照。</p>`+
+ primitiveGroups.map(([label,ids])=>`<h3>${label}</h3>`+ids.map(id=>{
+   const [name,cn,meaning]=primitives[id];
+   return `<button class="record" data-op="${id}" aria-pressed="${m.primitive===id}"><span><b>${name} · ${cn}</b><small>${meaning}</small><small>${opApi(id)}</small></span>${usageLimit(m.key,id)?'<span class="status spec">仅示意</span>':''}${icon('arrow')}</button>`;
+ }).join('')).join('');
+}
+
 function updateView(){
  if(m.still){draw();return}
  const phases=plan.phases;
@@ -1119,18 +2441,17 @@ function updateView(){
  $('play').innerHTML=icon(playing?'pause':'play');
  $('play').title=playing?'暂停演示':step===phases.length-1?'重新播放':'播放通信过程';
  $('play').setAttribute('aria-label',$('play').title);
- $('track').innerHTML=`<strong>${m.op}</strong>`+phases.map((s,j)=>{
-    const c=palette[s.ids.at(-1)];
-    return `<button class="step" data-step="${j}" aria-pressed="${step===j}" title="第 ${j+1} 步 · ${esc(s.detail)}" style="--c:${c.text};--bg:${c.bg}"><b>${s.name}</b>${s.algo}</button>`;
- }).join(icon('arrow'));
- $('message').textContent=step<0?plan.intro:`第 ${step+1} / ${phases.length} 步　${phases[step].detail}`;
+ const opBtn=`<button class="op-title" data-algo="${esc(m.op)}" aria-haspopup="dialog" title="查看通信原语">${esc(m.op)} <span>${esc(primitives[m.primitive][1])}</span></button>`;
+ $('track').innerHTML=opBtn+phases.map(phaseButtons).join(icon('arrow'));
+ $('message').textContent=step<0?plan.intro:`第 ${step+1} / ${phases.length} 步　${phaseReading(phases[step])}`;
  $('end').hidden=step<0;
- $('legend').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',layer===i||active(i)));
+ $('legend').querySelectorAll('button.key').forEach((b,i)=>b.setAttribute('aria-pressed',layer===i||active(i)));
  $('tip').hidden=focus===null&&layer===null;
  $('message').hidden=!$('tip').hidden;
+ $('io').hidden=!$('tip').hidden;
  if(layer!==null){
   const l=m.layers[layer];
-  $('tiptext').innerHTML=m.mode==='paired'?`<b>${l.scope} · ${l.line}</b>　${l.form}，按所选范围高亮。`:`<b>L${layer} · ${l.scope}</b>　${l.line} · ${l.form}　${l.sizes.length} 个网络实例，大小 ${list(l.sizes)}（rank）`;
+  $('tiptext').innerHTML=m.ubx?ubxLayerText(l):m.mode==='paired'?`<b>${l.scope} · ${l.line}</b>　${l.form}，按所选范围高亮。`:`<b>L${layer} · ${l.scope}</b>　${l.line} · ${l.form}　${l.sizes.length} 个网络实例，大小 ${list(l.sizes)}（rank）`;
  }else if(focus){
    const {g,j}=focus,G=m.groups[g],peer=m.groups[g<2?g+2:g-2];
    const rank=G.start+j*m.mul;
@@ -1144,17 +2465,31 @@ function updateView(){
    }else if(m.sym&&m.depth===2&&!m.ax&&m.mode!=='paired'){
      more+=` 同号卡对应 ${m.groups.map(q=>'r'+(q.start+j*m.mul)+(m.twin?'/'+(q.start+j*m.mul+1):'')).join('、')}。`;
    }
+   if(m.ubx)more=`组内直连 NPU ${sequence(G.n,k=>k+G.device).filter(v=>v!==G.device+j).join('、')}。本卡有 ${ubxPorts.mesh} 个 Mesh 口和 ${ubxPorts.clos} 个 Clos 口。`+(m.count>1?'跨机走 L3 RoCE。':'');
+   if(m.ubx&&m.sym&&m.count>1){
+     const matches=sequence(m.count,i=>'R'+(i*m.perServer+rank%m.perServer));
+     more+=' 同序号卡为 '+matches.join('、')+'，紫色标出其他机器上的对应卡。';
+   }
    $('tiptext').innerHTML=`<b>${who(G,j)}</b>　${more}`;
  }
  draw();
 }
 function halt(){clearInterval(timer);timer=null}
-function clearAll(){halt();step=-1;layer=null;focus=null}
+function clearAll(){halt();selectedWire=null;step=-1;layer=null;focus=null}
 function showAll(){clearAll();updateView()}
 function changeField(key,req={}){
  clearAll();zoom=1;tx=ty=0;
- m=configure(key,req);plan=makePlan(m);describe();
- if(key==='usage'&&!m.still)step=0;
+ if(key==='chip'){
+   const prior=$('box').value;
+   selectFamily($('chip').value,prior);
+   if(prior!==$('box').value)key='box';
+ }
+ m=configure(key,req);
+ m.chip=$('chip').value;
+ $('chipHint').textContent=(m.chip==='all'?'当前 · '+chipTitle(m.key):m.key==='ubx'?'350L · PR / DT 细分待确认':m.chip==='other'?chipTitle(m.key):$('box').options.length+' 个关联盒子');
+ readParams(m,key==='box'||key==='level',key);
+ plan=makePlan(m);describe();renderUsage();
+ if((key==='usage'||key.startsWith('op'))&&!m.still)step=0;
  updateView();
 }
 function pickLayer(i){
@@ -1163,6 +2498,7 @@ function pickLayer(i){
 }
 function play(){
  if(m.still)return;
+ selectedWire=null;
  if(timer!==null){halt();updateView();return}
  focus=layer=null;
  if(step<0||step===plan.phases.length-1)step=0;
@@ -1198,10 +2534,42 @@ chart.addEventListener('pointermove',e=>{
  tx=drag.tx+dx/scale;ty=drag.ty+dy/scale;view();
 });
 for(const ev of ['pointerup','pointercancel','blur'])window.addEventListener(ev,()=>{drag=null;$('viewport').classList.remove('dragging')});
+
+// 扩大的点击区域可能重叠，优先选择距离指针最近的线段。
+function closestWire(e,first){
+ if(e.target?.closest?.('.port-rate'))return first;
+ if(e.type!=='click'||!document.elementsFromPoint||!Number.isFinite(e.clientX))return first;
+ const hits=document.elementsFromPoint(e.clientX,e.clientY).filter(el=>el.classList.contains('wire-hit')&&chart.contains(el));
+ if(hits.length<2||first.dataset.wire.startsWith('sio-'))return first;
+ let best=first,distance=Infinity;
+ for(const path of hits){
+   const mat=path.getScreenCTM();
+   if(!mat)continue;
+   const len=path.getTotalLength();
+   const count=/[QCHV]/i.test(path.getAttribute('d'))?Math.max(1,Math.ceil(len*Math.hypot(mat.a,mat.b)/4)):1;
+   let prev=path.getPointAtLength(0).matrixTransform(mat);
+   for(let j=1;j<=count;j++){
+     const pt=path.getPointAtLength(j*len/count).matrixTransform(mat);
+     const x=e.clientX-prev.x,y=e.clientY-prev.y,dx=pt.x-prev.x,dy=pt.y-prev.y;
+     const t=Math.min(1,Math.max(0,(x*dx+y*dy)/(dx*dx+dy*dy||1)));
+     const d=(x-t*dx)**2+(y-t*dy)**2;
+     if(d<distance){distance=d;best=path.closest('[data-wire]')}
+     prev=pt;
+   }
+ }
+ return best;
+}
+
 function selectGraphic(e){
  if(moved&&e.type==='click')return;
- const target=e.target.closest('[data-node],[data-level]');
- if(!target){if(focus||layer!==null)showAll();return}
+ const target=e.target.closest('[data-wire],[data-node],[data-level]');
+ if(!target){if(selectedWire)inspectWire(null);else if(focus||layer!==null)showAll();return}
+ if(target.dataset.wire){
+   const id=closestWire(e,target).dataset.wire;
+   inspectWire(selectedWire===id?null:id);
+   if(e.type==='keydown')$('wireSelect').focus?.({preventScroll:true});
+   return;
+ }
  if(target.dataset.level!==undefined)pickLayer(+target.dataset.level);
  else{
    const [g,j]=target.dataset.node.split('-').map(Number);
@@ -1218,18 +2586,28 @@ chart.addEventListener('click',selectGraphic);
 chart.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectGraphic(e)}});
 $('form').onchange=e=>changeField(e.target.id);
 $('track').onclick=e=>{
+ if(clickTerm(e))return;
  const b=e.target.closest('[data-step]');if(!b)return;
  const n=+b.dataset.step,toggle=step===n;
  clearAll();step=toggle?-1:n;updateView();
  $('track').querySelector(`[data-step="${n}"]`).focus({preventScroll:true});
 };
-$('legend').onclick=e=>{const b=e.target.closest('[data-key]');if(b)pickLayer(+b.dataset.key)};
+$('legend').onclick=e=>{
+ if(e.target.closest('#wireOpen')){
+   if(selectedWire){inspectWire(null);return}
+   const list=Array.from(wiresById.values()).sort((a,b)=>b.i-a.i);
+   const edge=list.find(w=>shown(w.i))||list[0];
+   if(edge){inspectWire(edge.id);$('wireSelect').focus?.({preventScroll:true})}
+   return;
+ }
+ const b=e.target.closest('[data-key]');if(b)pickLayer(+b.dataset.key);
+};
 $('play').onclick=play;
 $('end').onclick=$('clear').onclick=showAll;
 $('minus').onclick=()=>zoomTo(zoom-.25);
 $('plus').onclick=()=>zoomTo(zoom+.25);
 $('fit').onclick=()=>zoomTo(1);
-$('reset').onclick=()=>choosePreset('intro');
+$('reset').onclick=()=>chooseBox('a2',{...presets[0],chip:'all'});
 $('wide').onclick=()=>{
  const state=$('work').classList.toggle('wide');
  $('wide').innerHTML=icon(state?'collapse':'expand');
@@ -1239,14 +2617,16 @@ $('wide').onclick=()=>{
 };
 window.addEventListener('keydown',e=>{
  if(e.key!=='Escape'||$('dialog').open)return;
+ if(selectedWire){inspectWire(null);return}
  if($('work').classList.contains('wide'))$('wide').click();else showAll();
 });
 function modal(title,items){
- $('dialog').classList.remove('catalog');
+ $('dialog').classList.remove('catalog','algo-dialog');
  if(timer!==null){halt();updateView()}
  $('dialog-title').textContent=title;
  $('content').innerHTML=items.map(([h,txt])=>`<h3>${h}</h3><p>${txt}</p>`).join('');
- $('dialog').showModal();$('dialog').scrollTop=0;
+ if(!$('dialog').open)$('dialog').showModal();
+ $('dialog').scrollTop=0;
 }
 $('dismiss').onclick=()=>$('dialog').close();
 $('dialog').onclick=e=>{
@@ -1255,10 +2635,16 @@ $('dialog').onclick=e=>{
  if(e.clientX<r.left||e.clientY<r.top||e.clientX>r.right||e.clientY>r.bottom)e.target.close();
 };
 $('guide').onclick=()=>modal('读图指南',[
- ['典型组网与机型覆盖','顶部下拉框可一键切换典型配置，左右箭头逐个对照。手动更改后，若五项与某个预设完全相同，会自动显示其名称。「机型覆盖」可按产品类别查看总表与仓库补充项。'],
+ ['典型组网与机型覆盖','顶部下拉框可一键切换典型配置，左右箭头逐个对照。手动更改后，若五个组网选项与某个预设完全相同，会自动显示其名称。「机型覆盖」可按产品类别查看总表与仓库补充项。'],
  ['整域与局部','在「层级」中选择整域规模可看卡数与 rank 总数。装配图只标机箱内位置，规格页只列已知参数。这些视图都不会推算集合通信路径。'],
  ['从 32P 开始','默认示例中，4 台 Atlas 800T A2 各有 8 张 NPU。蓝色芯片上的数字为框内卡号，框下方是全局 rank 范围。点击一张卡，可以查看它的 rank 与相邻关系。'],
- ['按五个维度改图','先选盒子与层级，再选链路、形状和用法。切换机型时自动载入示例规模和协议。其余下拉框会保留仍然适用的选项。点击每项旁的信息图标可查定义。'],
+ ['先选芯片，再配置组网','芯片用于筛选盒子。依次选择盒子、层级、线、形和用法，选择「全部芯片」可取消筛选。切换机型时自动载入示例规模和协议。其余下拉框会保留仍然适用的选项。点击每项旁的信息图标可查定义。'],
+ ['算法名和步骤分开看','点步骤左侧的 L0、L1 等层号可高亮路径，再点一次恢复全图。点右侧的算法名可查中文含义、示例和通信轮次。详情里点「看路径」可回到指定步骤。'],
+ ['算法速查','在「用法」旁点「算法速查」，可以搜 NHR、RD、RHD 或中文名。「当前示例」列出图中使用的术语，其他词条供对照。每个步骤可能包含多轮收发，演示只高亮通信范围。'],
+ ['试试 UBX','选「昇腾 950 系列 · 含 UBX」或直接选 UBX 预设。切换「形」对比每机 16P、8P 和非对称 4 + 2，再切到双机或四机查看 L3 RoCE。选择「UBX · 四机 64P」可查看四台满配 350L。图中数字是本机 NPU 号，R 表示全局 rank。'],
+ ['在「用法」中切换原语','通过「原语速查」切换五类共 16 项通信原语。根节点用橙色表示，点对点收发可分别设置两端。播放 Barrier 时只标同步状态。进阶执行方式随拓扑变化。'],
+ ['上行线标注','8 × 200GE 表示每台服务器有 8 个 200GE 端口，单口标称速率为 200 Gb/s。星号表示仅选择了部分卡，标注仍为整机规格，实际启用的端口数需另查。标注中的 /NPU 表示每颗 NPU 的速率。图下方另列整机、每卡或机柜的规格。点击「带宽核查」可以对照资料。'],
+ ['点连线查带宽','点击连线或速率标注，橙色标出选中路径。下方展示链路范围、规格或模型参考值，可从列表切换其他线。再点一次、点空白或按 Esc 关闭。密集连线可从图例的「点连线查带宽」进入列表。'],
  ['先看连线，再看算法','点击下方图例或交换机可聚焦某层，再点一次恢复。框内线表示卡级关系，上行线汇总多张卡的接入。选用法或点播放键可逐层看通信范围，流动虚线仅提示活跃链路。'],
  ['试试分轨与非对称','选 Atlas 950 SuperPoD，再选分轨，点一张卡找另一超节点中的同号卡。选抽象实例 16P + 4P，点不同的卡查看 GCD 分组。'],
  ['查看与导出','用加减号缩放，放大后可拖动。点击百分比恢复原比例。导出 SVG 会保留当前高亮与说明，并包含画布外的全部节点。'],
@@ -1266,20 +2652,28 @@ $('guide').onclick=()=>modal('读图指南',[
 ]);
 $('form').onclick=e=>{
  const b=e.target.closest('[data-help]');if(!b)return;
+ if(b.dataset.help==='chip')return chipGuide();
  if(m.still)return modal(m.p.title||m.p.name,[[m.kind,m.p.spec],[m.mode==='scale'?'规模说明':'使用范围',m.mode==='scale'?'按顺序划分展示单元，未推断跨柜布线。切换层级可回到局部组网。':m.p.note]]);
+ if(b.dataset.help==='usage')return opGuide();
+ if(m.ubx)return ubxHelp(b.dataset.help);
  if(m.mode==='paired')return modal(m.p.name,[['如何读图',m.p.note],['演示范围','图中按设备组展示链路，实际传输方式需由设备查询。板卡或模组不直接等于 RankGraph 网络层。']]);
  const help={
    box:[['谁包含谁','AI 集群可以包含多个超节点。一个超节点包含服务器，服务器中可有一个或多个模组，模组内有 NPU 卡，卡内有 die。'],[m.p.name,m.p.note],['rank 与卡','rank 是通信域里的逻辑成员。A2 和 950 一卡一 rank，A3 一张卡两个 die，每个 die 各占一个 rank。P 只计算卡数。']],
    level:[['网络层与实例','L0 通常对应机内，L1 通常对应服务器间，L2 可以跨超节点。L3 在这里表示跨区域的示意层，具体编号由配置决定。950 的网络层与服务器边界可以不同。'],...m.layers.map(l=>[`L${l.idx} · ${l.scope}`,`${l.sizes.length} 个网络实例，每个实例包含的 rank 数依次为 ${list(l.sizes)}。`])],
    link:[['链路语义',unique(m.lines.flatMap(s=>s.split(' + '))).map(k=>linkInfo[k]).join('')],['如何看图','同一层的线用同一种颜色。上行线汇总多路接入，交换网络简化为一个图标。橙色虚线代表模组间 PCIe，流动的虚线提示当前演示的活跃路径。'],['协议枚举','HCOMM 的 CommProtocol 分别定义 HCCS、RoCE、PCIe、SIO、UB_MEM、UB_CTP、UB_RTP 和 UBOE 等协议。']],
    shape:[['直连、交换与逻辑环','Mesh 内各卡两两直连。Clos 内所有节点经交换网络互通。Ring 用相邻两卡的收发关系表示逻辑环。'],['两个容易混淆的组合','Mesh → Clos 表示 L0 为 Mesh、L1 为 Clos。MESH_1D_CLOS 表示 L0 这一层内同时存在全域 Clos 和局部 Mesh。'],['对称与 GCD',`当前 L0 实例为 ${list(m.instances)}，最大公约数为 ${m.divisor}。非对称时，两级匹配可按 GCD 切分小组。GCD 为 1 时，普通非 HOSTCPU 路径不支持这种打平。`],['分轨','服务器层、超节点层与最高层都要有多个实例。轨和超节点交叉，示例按同号卡划分等大的轨。A3 的借轨故障备份是另一种机制。']],
-   usage:[['引擎、算子、执行方式与各层算法',`${plan.engine} · ${m.op} · ${plan.exec} · ${plan.names.join(' / ')}。${plan.intro}`],['读懂算法名','例如 AicpuReduceScatterSequenceMeshNHR，依次是 AI CPU、归约分散、顺序执行、内层 Mesh 与外层 NHR。此版本该名称注册在至少三层物理分轨路径，逻辑层和物理层可有不同数量。'],['执行方式','Sole 在单层使用一种模板。Sequence 按阶段执行。Parallel 同时处理两个维度的切片后交换维度。PipeLine 让相邻块的处理重叠。Concur 在同一层使用多条路径。'],['算法','Mesh 面向所有对端，NHR 是非均衡层次环，RHD 通过递归折半与倍增交换数据。演示按层高亮，并未模拟每一轮的精确收发。']]
  };
  const k=b.dataset.help;
  modal(fields.find(a=>a[0]===k)[1]+' · '+$(k).selectedOptions[0].text,help[k]);
 };
 $('ref').onclick=()=>modal('文档与源码',[
  ['参考文档','《昇腾组网心智模型》第 1–7 节给出五个维度与 32P 示例。《昇腾产品全景》第 2、5、6 节给出机型与规模。<br><code>ascend-network-mental-model.md</code><br><code>ascend-product-overview.md</code>'],
+ ['算法速查','参考 HCCL 的 <code>docs/zh/user_guide/coll_algo_intro/</code>、<code>hccl_env/HCCL_ALGO.md</code> 及 <code>src/common/alg_parse.h</code>。递归倍增和树形示例参考通信原语实验室。通信轮次按单个通信组的典型算法说明，实际轮次与分组、切片及执行方式有关。'],
+ ['UBX 四机 64P','本例按 4 台 350L × 每台 16 卡绘制，R0–R63 按机器连续编号。对称组网中，<code>topo_match_ubx.cc</code> 的 <code>TopoForLayer3</code> 按机内序号筛选跨机 rank，并检查是否存在链路。图中假设各机经 L3 RoCE 互通，紫线按机器汇总。'],
+ ['UBX 端口','Hcomm 提交 <code>0d981f0cb</code>（!3166）给出每卡 3 个 Mesh 口和 4 个 Clos 物理口。可对照 <code>product_server.c</code> 的 350L 配置和 <code>ut_topoaddrinfo.cc</code> 的端口样例。点击绿线查看所选组的端口明细。'],
+ ['带宽核查','在「读懂这张图」右侧点「带宽核查」可查看代码与公开规格对照。点选任意连线后，点击「口径与来源」可查看该路径的依据、假设和适用条件。'],
+ ['UBX（350L）','主板 ID 0x44 来自 HCCL <code>op_common/topo_info/topo_host.cc</code> 的 CalcIsUBX。HCOMM <code>src/legacy/ascend950/framework/topo/topo_addr_info/src/product_server.c</code> 定义 4P 分组和跨机 L3。<code>src/coll_communicator_mgr/rank_graph/</code> 下的 <code>phy_topo_builder.cc</code> 与 <code>rank_graph_builder.cc</code> 说明 atlas_850_3.json 的拆层和对称还原。'],
+ ['通信原语','原语分类与输入输出语义参考 <code>collective-primitives-lab.html</code> 中的 PRIMITIVES 和 CATALOG。接口参见 HCCL 的 <code>include/hccl.h</code>、<code>docs/zh/api_ref/comm_op_interface/</code> 以及 HCOMM 的 <code>include/hccl/hccl_comm.h</code>。Gather 与 AlltoAllW 仅作对照。'],
  ['HCOMM · c5a6cc94d','RankGraph、拓扑类型和链路协议。<br><code>include/hccl/hccl_rank_graph.h</code><br><code>include/hcomm_res_defs.h</code><br><code>src/coll_communicator_mgr/rank_graph/rank_graph.cc</code>'],
  ['HCCL · b98262f2','以下路径相对于 <code>src/ops/op_common/</code>。<br><code>inc/alg_param.h</code> 定义层编号与分轨判定。<br><code>topo_info/topo_host.cc</code> 判定 L0 形状。<br><code>algorithm/topo_match/topo_match_two_level.cc</code> 处理 GCD 与 PCIe。<br><code>algorithm/topo_match/topo_match_base_v2.cc</code> 按轨分组。<br><code>selector/alg_attrs_registry.cc</code> 解析算法名。'],
  ['补充机型与使用约束','HCCL 的训练系列分组、推理系列单机约束及实例见 <code>docs/zh/user_guide/constraints.md</code> 与 <code>cluster_info_config/rank_table_config_300i_duo.md</code>。Box16 同平面选卡见 <code>hccl_env/HCCL_INTRA_PCIE_ENABLE.md</code> 与 <code>hccl_env/HCCL_INTRA_ROCE_ENABLE.md</code>。A2 支持范围和 Duo 限制按 <code>docs/zh/api_ref/comm_op_interface/</code> 下的各算子说明区分。HCOMM 自定义算子开发支持范围见 <code>docs/zh/comm_op_dev_guide/intro.md</code>。'],
@@ -1287,17 +2681,37 @@ $('ref').onclick=()=>modal('文档与源码',[
  ['边界','示例不调用真实 HCCL selector，不保证每种教学组合都有对应注册算法。实际选路还取决于数据量、数据类型、执行引擎和拓扑文件。']
 ]);
 function exportSvg(){
- const {W,H,head,desc,body}=layout,width=Math.max(1080,W+48),h=H+214;
+ const {W,H,head,desc,body}=layout,width=Math.max(1080,W+48);
+ const selected=wiresById.get(selectedWire),bw=selected?wireBandwidth(selected):null;
+ // 独立 SVG 保留颜色和带宽提示，去掉网页用于扩展点击区域的透明线。
+ const drawing=body.replace(/<path [^>]*class="wire-hit"[^>]*\/>/g,'')
+   .replace(/<g role="button" tabindex="-1" data-wire="([^"]+)"[^>]*><title>[^<]*<\/title>/g,(_,id)=>{
+     const data=wireBandwidth(wiresById.get(id));
+     return '<g><title>'+esc([data.label,data.basis,data.rate,data.detail].join(' · '))+'</title>';
+   });
+ const example=bw||m.still||focus||layer!==null?null:opDescription(m);
+ const brief=!m.still&&!bw;
+ const exportKeys=brief?contextKeys().filter(k=>glossary.get(k).group!==OP):[];
+ const termFoot=exportKeys.map(termName).join('   ·   ');
+ const h=H+(example||bw?241:214)+(termFoot?28:0);
+ const caption=(y,value,size,color,weight)=>{
+   const units=Array.from(value).reduce((n,c)=>n+(/[ -~]/.test(c) ? 0.62 : 1.04),0);
+   const em=Math.min(size,(width-72)/Math.max(1,units));
+   return txt(32,H+y,value,Number(em.toFixed(2)),color,weight,'start');
+ };
+ const label=roleLabel();
  const note=m.still?m.mode==='scale'?'显示数量分组，未推断物理线路。':m.p.detail:focus?who(m.groups[focus.g],focus.j):layer!==null?`聚焦 · ${m.layers[layer].scope}`:step>=0?`第 ${step+1} 步 · ${plan.phases[step].detail}`:'全局视图';
  const text=`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${h}" viewBox="0 0 ${width} ${h}" font-family="${font}">
  <title>${esc(head)}</title><style>.active{stroke-dasharray:7 8}</style>${defs}${rect(0,0,width,h,0,'#fbfcff')}${txt(32,41,head,23,ink,650,'start')}
  ${txt(32,73,desc,16,muted,500,'start')}${line(`M32 92H${width-32}`,'#dfe6f1',1)}
- <g transform="translate(${(width-W)/2} 91)">${body}</g>${line(`M32 ${H+101}H${width-32}`,'#dfe6f1',1)}
- ${txt(32,H+135,m.still?`${m.kind}   /   ${m.protocol}`:`${plan.engine} · ${m.op} · ${plan.exec}   /   ${plan.phases.map(a=>a.name+' '+a.algo).join(' → ')}`,16,ink,630,'start')}
- ${txt(32,H+165,note,15,palette[0].text,550,'start')}
- ${txt(32,H+192,m.still?'昇腾组网实验室    /    昇腾产品全景    /    规格与装配不代表集合通信能力':'昇腾组网实验室    /    HCCL · HCOMM    /    教学示意，交换网络与多路接入按组显示',14,muted,450,'start')}</svg>`;
+ <g transform="translate(${(width-W)/2} 91)">${drawing}</g>${line(`M32 ${H+101}H${width-32}`,'#dfe6f1',1)}
+ ${caption(135,bw?'选中链路    /    '+bw.label:m.still?`${m.kind}   /   ${m.protocol}`:`${plan.engine} · ${m.op}（${primitives[m.primitive][1]}）${reduceOps.includes(m.primitive)?' ('+m.fn+')':''} · ${plan.exec}   /   ${plan.phases.map(a=>a.name+' '+a.algo).join(' → ')}`,16,ink,630)}
+ ${caption(165,bw?[bw.basis,bw.rate,bw.detail].join('   /   '):(example&&label?label+'   /   ':'')+note,14,bw?'#b2490c':palette[0].text,550)}
+ ${bw?caption(192,bw.note,14,ink,490):example?caption(192,`示例    /    ${example.input} ${m.primitive==='batchsendrecv'?'＋':'→'} ${example.output}`,14,'#146356',540):''}
+ ${termFoot?caption(example?219:192,termFoot,14,'#334f85',520):''}
+ ${caption((bw||example?219:192)+(termFoot?28:0),bw?'依据    /    '+bw.source:m.still?'昇腾组网实验室    /    昇腾产品全景    /    规格与装配不代表集合通信能力':m.limit?'教学示意    /    '+m.limit:'昇腾组网实验室    /    '+m.api+'    /    教学示意，交换网络与多路接入按组显示',14,muted,450)}</svg>`;
  const url=URL.createObjectURL(new Blob([text],{type:'image/svg+xml;charset=utf-8'}));
- const a=document.createElement('a');a.href=url;a.download=m.still?`Ascend-${m.key}-${m.level}.svg`:`Ascend-${m.key}-${m.cards}P-${m.shape}-${m.op}.svg`;
+ const a=document.createElement('a');a.href=url;a.download=m.still?`Ascend-${m.key}-${m.level}.svg`:`Ascend-${m.key}-${m.cards}P-${m.shape}-${m.op.replace(/[^a-zA-Z0-9]/g,'')}${bw?'-'+selectedWire:''}.svg`;
  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
 }
 $('save').onclick=exportSvg;

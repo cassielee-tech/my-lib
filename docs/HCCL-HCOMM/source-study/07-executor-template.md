@@ -1,6 +1,6 @@
 # 单元 7｜executor 与 template：执行机制
 
-> 所属课程：[HCCL 与 HCOMM 源码学习](index.md) · 第 7 单元（共 12 单元）
+> 所属课程：[HCCL源码学习](index.md) · 第 7 单元（共 12 单元）
 > 精读对象：`src/ops/op_common/executor/`（registry + base + HcclExecOp 总控）、`src/ops/all_reduce/executor/`（13 个执行器）、`src/ops/op_common/template/`（基类 + 数据结构 + wrapper）与 `src/ops/all_reduce/template/{aicpu,aiv,ccu}/`
 
 ::: info 本单元目标

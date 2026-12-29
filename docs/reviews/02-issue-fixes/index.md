@@ -1,6 +1,6 @@
 # 问题修复
 
-> 返回：[实战复盘](../index.md) · [首页](../../index.md)
+> 返回：[工作总结](../index.md) · [首页](../../index.md)
 
 Issue 驱动的修复实战——从问题暴露、根因定位到合入的完整链路。
 
@@ -13,4 +13,4 @@ Issue 驱动的修复实战——从问题暴露、根因定位到合入的完�
 
 ---
 
-[← 返回实战复盘](../index.md) · [进入需求迭代 →](../01-requirements/) · [进入研讨笔记 →](../03-research-notes/allgather-selector-strategy/)
+[← 返回工作总结](../index.md) · [进入需求迭代 →](../01-requirements/) · [进入研讨笔记 →](../03-research-notes/allgather-selector-strategy/)

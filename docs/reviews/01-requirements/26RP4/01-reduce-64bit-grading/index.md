@@ -1,6 +1,6 @@
 # 实践总结｜Reduce 64bit/特殊规约分级算法：集合通信与 HCCL 基础理论
 
-> **所属专栏**：[实战复盘](/reviews/)｜需求迭代
+> **所属专栏**：[工作总结](/reviews/)｜需求迭代
 >
 > **面向读者**：组内同行——有集合通信与分布式训练背景，不要求读过 hccl 仓源码。
 >
@@ -282,9 +282,9 @@ UT 首版 7/7 里 UT-5 段错误（SIOF）：`REGISTER_ALG_ATTRS` 的全局 ctor
 
 **延伸阅读**：
 
-- 本站课程（理论体系）：[集合通信专栏](/collective-comm/)（语义/代价模型/Ring/树/拓扑分级）、[HCCL 与 HCOMM 源码学习](/HCCL-HCOMM/source-study/index.md)（12 个单元 + 总结的源码精读）；
+- 本站课程（理论体系）：[集合通信专栏](/collective-comm/)（语义/代价模型/Ring/树/拓扑分级）、[HCCL源码学习](/HCCL-HCOMM/source-study/index.md)（12 个单元 + 总结的源码精读）；
 - hccl 仓官方文档：`docs/zh/architecture/architecture-brief.md`（分层与架构约束）、`docs/zh/user_guide/coll_algo_intro/`（算法原理：algo_intro/NHR/hierarchical_comm_principle）、`docs/zh/user_guide/hccl_env/HCCL_ALGO.md`（算法指定方法）。
 
 ---
 
-[返回实战复盘 →](/reviews/) · [进入下一个需求（26RP4/02） →](../02-allgatherv-reduce-zero-copy/)
+[返回工作总结 →](/reviews/) · [进入下一个需求（26RP4/02） →](../02-allgatherv-reduce-zero-copy/)

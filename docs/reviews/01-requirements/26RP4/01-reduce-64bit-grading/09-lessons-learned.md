@@ -278,5 +278,5 @@ UT 首版 7/7 里 UT-5 段错误（SIOF）：`REGISTER_ALG_ATTRS` 的全局 ctor
 **延伸阅读**：
 
 - 本需求全量材料（同目录）：《02-prerequisites.md》（小白版理论向导）、《04-SRS_SD.md》（SRS/SD 全文，含决策记录与实测数据）、《reverse-walkthrough-64bit分级算子.md》（未随博客发布）、《08-issue-alignment-dpu-reduce-non-root-output-buffer.md》、`scripts/`（NPU/ST/Checker 一键执行）；
-- 课程（理论体系）：[集合通信专栏](/collective-comm/)（语义/代价模型/Ring/树/拓扑分级）、《[HCCL 与 HCOMM 源码学习](/HCCL-HCOMM/source-study/)》（13 单元源码精读）；
+- 课程（理论体系）：[集合通信专栏](/collective-comm/)（语义/代价模型/Ring/树/拓扑分级）、《[HCCL源码学习](/HCCL-HCOMM/source-study/)》（13 单元源码精读）；
 - hccl 仓官方文档：`docs/zh/architecture/architecture-brief.md`（分层与架构约束）、`docs/zh/user_guide/coll_algo_intro/`（算法原理：algo_intro/NHR/hierarchical_comm_principle）、`docs/zh/user_guide/hccl_env/HCCL_ALGO.md`（算法指定方法）。

@@ -90,5 +90,5 @@ CANN 与 CUDA 的对照
 
 ---
 
-[← 返回昇腾平台](index.md) · [进入 HCCL & HCOMM 源码学习 →](/HCCL-HCOMM/source-study/)
+[← 返回昇腾平台](index.md) · [进入 HCCL源码学习 →](/HCCL-HCOMM/source-study/)
 

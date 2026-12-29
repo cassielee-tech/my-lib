@@ -1,6 +1,6 @@
 # 单元 3｜数据面：原语与资源
 
-> 所属课程：[HCCL 与 HCOMM 源码学习](index.md) · 第 3 单元（共 12 单元）
+> 所属课程：[HCCL源码学习](index.md) · 第 3 单元（共 12 单元）
 > 精读对象：hcomm 仓 `base_comm/primitives/` 与 `base_comm/resources/`——`hcomm_primitives.h` 的 30 个数据面动词
 
 ::: info 本单元目标

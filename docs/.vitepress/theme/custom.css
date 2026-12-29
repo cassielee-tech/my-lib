@@ -16,10 +16,9 @@
   line-height: 1.5;
 }
 
-/* 用颜色表达信息层级，但避免把整页染成高亮。 */
 .vp-doc strong {
-  color: var(--vp-c-brand-1);
-  font-weight: 750;
+  color: inherit;
+  font-weight: 650;
 }
 
 .vp-doc .custom-block.info {
@@ -274,4 +273,86 @@
   html.aside-collapsed .VPDoc.has-aside .aside {
     display: none !important;
   }
+}
+
+/* 纸色、墨色和书签绿在首页与正文共用。 */
+:root {
+  --notebook-serif: Georgia, "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", STSong, SimSun, serif;
+  --notebook-underline: #f0d29b;
+  --vp-c-bg: #fdfcf8;
+  --vp-c-bg-alt: #f6f5ee;
+  --vp-c-bg-soft: #f3f3ec;
+  --vp-c-text-1: #272f2b;
+  --vp-c-text-2: #59615c;
+  --vp-c-divider: #dedfd7;
+  --vp-c-brand-1: #32634f;
+  --vp-c-brand-2: #407759;
+  --vp-c-brand-3: #46735f;
+  --vp-c-brand-soft: #50856216;
+}
+.dark {
+  --notebook-underline: #725537;
+  --vp-c-bg: #202421;
+  --vp-c-bg-alt: #191d1a;
+  --vp-c-bg-soft: #292e2b;
+  --vp-c-text-1: #edece4;
+  --vp-c-text-2: #babfb9;
+  --vp-c-divider: #3f4840;
+  --vp-c-brand-1: #9fceb1;
+  --vp-c-brand-2: #82bb9c;
+  --vp-c-brand-3: #416f55;
+  --vp-c-brand-soft: #50856235;
+}
+
+.VPNavBarTitle .title { font: 600 21px/1.3 var(--notebook-serif); }
+.notebook-logo { margin-right: 8px; }
+.VPNavBarMenuLink.active span { box-shadow: inset 0 -2px var(--vp-c-brand-1); }
+.vp-doc h1, .vp-doc h2, .VPFeature .title { font-family: var(--notebook-serif); }
+
+/* 保留原首页的标题与操作区，插画按横向比例显示。 */
+.VPHomeHero .name {
+  position: relative;
+  isolation: isolate;
+  font-family: var(--notebook-serif);
+  font-style: italic;
+  letter-spacing: -.035em;
+}
+.VPHomeHero .name::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 5%;
+  height: .15em;
+  background: var(--notebook-underline);
+  border-radius: 70% 40% 60% 25%;
+  transform: rotate(-2deg);
+}
+.VPHomeHero .tagline { text-wrap: balance; }
+.VPHomeHero .image { margin: 0; min-width: 0; }
+.VPHomeHero .image-container {
+  width: 100%;
+  max-width: 540px;
+  height: 100%;
+  transform: none;
+}
+.notebook-art { width: 100%; height: auto; }
+@media (min-width: 960px) {
+  .VPHomeHero.has-image .main { width: 54%; }
+  .VPHomeHero .image { width: 46%; }
+  .VPHomeHero .VPButton.medium { padding-inline: 14px; }
+}
+@media (max-width: 959px) {
+  .VPHomeHero .image-container { max-width: 400px; height: auto; margin-bottom: 24px; }
+}
+
+/* 较窄屏幕用原主题的折叠菜单，给恢复后的完整导航留出空间。 */
+@media (min-width: 768px) and (max-width: 1151px) {
+  .VPNavBar .VPNavBarMenu, .VPNavBar .VPNavBarExtra { display: none; }
+  .VPNavBar .VPNavBarHamburger { display: flex; }
+  .VPNav .VPNavScreen { display: block; }
+}
+@media (min-width: 1152px) and (max-width: 1440px) {
+  .VPNavBar .DocSearch-Button .DocSearch-Button-Keys { display: none; }
+  .VPNavBar .DocSearch-Button .DocSearch-Button-Placeholder { padding-right: 0; }
+  .VPNavBar .VPNavBarMenuLink, .VPNavBarMenuGroup > .button { padding-inline: 7px; }
 }

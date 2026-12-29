@@ -1,4 +1,4 @@
-# 课程｜HCCL 与 HCOMM 源码学习
+# 课程｜HCCL源码学习 {#课程-hccl-与-hcomm-源码学习}
 
 > 返回：[HCCL & HCOMM](../index.md) · [首页](../../index.md)
 

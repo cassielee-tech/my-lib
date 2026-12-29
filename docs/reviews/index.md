@@ -1,4 +1,4 @@
-# 实战复盘
+# 工作总结
 
 > 返回：[首页](../index.md)
 
@@ -64,7 +64,7 @@ Issue 驱动的修复实战——从问题暴露、根因定位到合入的完�
 
 ## 阅读提示
 
-- **先读课程再读复盘**：各篇都以[HCCL 与 HCOMM 源码课程](/HCCL-HCOMM/source-study/index.md)的分层、注册与建链流程为底，跨不过去时先补[单元 1](/HCCL-HCOMM/source-study/01-software-architecture-and-six-api-families.md)、[单元 2](/HCCL-HCOMM/source-study/02-control-plane-life-of-comm-domain.md)；
+- **先读课程再读复盘**：各篇都以[HCCL源码学习](/HCCL-HCOMM/source-study/index.md)的分层、注册与建链流程为底，跨不过去时先补[单元 1](/HCCL-HCOMM/source-study/01-software-architecture-and-six-api-families.md)、[单元 2](/HCCL-HCOMM/source-study/02-control-plane-life-of-comm-domain.md)；
 - **按"结论 → 全景 → 细节"读**：每篇开头都有先记住的结论清单，赶时间只读结论 + 方法论清单；
 - **复盘与交付物对照读**：复盘讲脉络，交付物（同目录）是当时的第一手记录——决策记录、风险表、用例台账都在里面；
 - **方法论可平移**：影响面矩阵、参考实现三问、wire 契约意识、对照实验、rebase 三同步、"计价必须与执行分流同口径"，换一个需求照样能用。
@@ -87,4 +87,4 @@ Issue 驱动的修复实战——从问题暴露、根因定位到合入的完�
 
 ---
 
-[返回首页 →](../index.md) · [进入《HCCL 与 HCOMM 源码学习》 →](/HCCL-HCOMM/source-study/index.md)
+[返回首页 →](../index.md) · [进入《HCCL源码学习》 →](/HCCL-HCOMM/source-study/index.md)

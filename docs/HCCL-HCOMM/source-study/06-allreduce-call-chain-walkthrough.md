@@ -1,6 +1,6 @@
 # 单元 6｜AllReduce 调用链走读
 
-> 所属课程：[HCCL 与 HCOMM 源码学习](index.md) · 第 6 单元（共 12 单元）
+> 所属课程：[HCCL源码学习](index.md) · 第 6 单元（共 12 单元）
 > 精读对象：`src/ops/all_reduce/all_reduce_op.cc`（281 行）+ `all_reduce_op.h`
 
 ::: info 本单元目标

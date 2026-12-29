@@ -1,6 +1,6 @@
 # 问题修复｜AICPU 对称内存 costmodel 适配
 
-> 返回：[问题修复](../index.md) · [实战复盘](/reviews/) ｜ 状态：适配方案、验证与 Checker 复现已归档
+> 返回：[问题修复](../index.md) · [工作总结](/reviews/) ｜ 状态：适配方案、验证与 Checker 复现已归档
 
 本需求处理 AICPU 对称内存场景下 cost model 的 savedB 扣减与零拷贝验证。
 

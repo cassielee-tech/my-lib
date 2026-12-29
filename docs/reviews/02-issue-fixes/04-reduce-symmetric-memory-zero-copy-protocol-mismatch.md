@@ -1,6 +1,6 @@
 # 从 Reduce 讲起：一次「root 单独切读」把 8 卡环读死了
 
-> 所属课程：[HCCL 与 HCOMM 源码学习](/HCCL-HCOMM/source-study/index.md) · 问题修复篇（缺陷科普）
+> 所属课程：[HCCL源码学习](/HCCL-HCOMM/source-study/index.md) · 问题修复篇（缺陷科普）
 >
 > 面向不熟悉集合通信的读者：不需要先懂 HCCL，只要知道「多张卡一起算一个结果」就能读完。
 
@@ -424,4 +424,4 @@ flowchart TB
 
 ---
 
-[返回「实战复盘」目录](../index.md)
+[返回「工作总结」目录](../index.md)

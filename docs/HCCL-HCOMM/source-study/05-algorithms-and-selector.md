@@ -1,6 +1,6 @@
 # 单元 5｜集合通信算法与 selector 选择器
 
-> 所属课程：[HCCL 与 HCOMM 源码学习](index.md) · 第 5 单元（共 12 单元）
+> 所属课程：[HCCL源码学习](index.md) · 第 5 单元（共 12 单元）
 > 精读对象：`src/ops/op_common/selector/`（registry + base + execute）与 `src/ops/all_reduce/selector/all_reduce_auto_selector.cc`（728 行）
 
 ::: info 本单元目标

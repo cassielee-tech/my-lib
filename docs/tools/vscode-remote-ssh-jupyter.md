@@ -1,3 +1,9 @@
+---
+prev:
+  text: 专栏目录
+  link: /tools/
+---
+
 # VS Code + Remote SSH + Jupyter
 
 这套工作流适合这样的场景：代码和编辑界面在自己的电脑上操作，但 Python、模型、数据以及 GPU/NPU 计算都运行在远程服务器。

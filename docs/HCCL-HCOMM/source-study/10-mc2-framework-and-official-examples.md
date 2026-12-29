@@ -1,6 +1,6 @@
 # 单元 10｜MC2 自定义算子框架与官方样例
 
-> 所属课程：[HCCL 与 HCOMM 源码学习](index.md) · 第 10 单元（共 12 单元）
+> 所属课程：[HCCL源码学习](index.md) · 第 10 单元（共 12 单元）
 > 精读对象：`include/hccl_mc2.h`（97 行）+ `src/common/hccl_mc2.cc`（168 行）+ `examples/04_custom_ops_p2p` + `examples/05_custom_ops_allgather`
 
 ::: info 本单元目标

@@ -1,3 +1,9 @@
+---
+next:
+  text: VS Code + SSH + Jupyter
+  link: /tools/vscode-remote-ssh-jupyter
+---
+
 # 工具与效率
 
 > 返回：[首页](../index.md)
@@ -19,6 +25,7 @@
 ## 交互工具
 
 - [集合通信原语实验室](../public/tools/collective-primitives-lab.html)：Broadcast / Reduce / AllReduce / AllGather / ReduceScatter / AlltoAll / 变长家族 / AlltoAllW / Send-Recv / BatchSendRecv / Barrier 分步演示，逐步看数据行为与读写账本（可离线打开）
+- [昇腾组网实验室](../public/tools/ascend-network-lab.html) · 交互查看卡、服务器和超节点之间的连线、链路带宽与通信算法。
 - [AllGather 选路代价计算器](../public/tools/allgather-cost-calculator.html)：按 rankSize / 拓扑 / 数据量估算 HCCL AllGather 候选算法代价
 
 ## 快捷键速查

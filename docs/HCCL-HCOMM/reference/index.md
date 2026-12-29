@@ -25,7 +25,7 @@
 | [通信域](comm-domain/index.md) | 通信域生命周期、四种创建方式、配置 | 3 | 源码课程单元 2 |
 | [通信引擎](engines/index.md) | AICPU_TS / AIV / CCU / HostCPU_TS | 5 | 源码课程单元 4 |
 | [执行模式](execution-modes/index.md) | 执行形态、ACL Graph 图捕获、框架集成 | 3 | 源码课程单元 11 |
-| [排障手册](troubleshooting/index.md) | 三阶段定界、EI 错误码全表、八类排障决策树 | 12 | [实战复盘](/reviews/) |
+| [排障手册](troubleshooting/index.md) | 三阶段定界、EI 错误码全表、八类排障决策树 | 12 | [工作总结](/reviews/) |
 | [性能分析](performance/index.md) | 通信 Profiling 流程、慢快/拥塞分析 | 3 | CANN 命令速查 |
 | [运行与约束](runtime-constraints/index.md) | 约束、环境变量、可靠性、支持与构建 | 5 | CANN 命令速查 |
 | [扩展机制](extensions/index.md) | 算法插件（RFC 0002）、MC2 框架与 RFC 演进 | 3 | 源码课程单元 10 |

@@ -27,4 +27,4 @@ CANN 的组件、接口和源码结构会随版本变化。学概念可用最新
 
 ---
 
-[← 上一阶段 · 并行策略](/ai-basics/parallelism/09-zero-fsdp-and-hybrid-parallel.md) · [进入 HCCL & HCOMM 源码学习 →](/HCCL-HCOMM/source-study/)
+[← 上一阶段 · 并行策略](/ai-basics/parallelism/09-zero-fsdp-and-hybrid-parallel.md) · [进入 HCCL源码学习 →](/HCCL-HCOMM/source-study/)

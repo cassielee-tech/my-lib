@@ -63,7 +63,7 @@ export const ascend = stage('昇腾平台', '沿着 PyTorch、ProcessGroup 和 H
   { text: '第 2 章｜从 PyTorch 走向 HCCL', link: '/ascend-ecosystem/platform/02-from-pytorch-to-hccl' },
 ])
 
-export const source = stage('HCCL 与 HCOMM 源码', '找出入口、算法选择和执行器注册点，再用样例设计自己的算子验证。', [
+export const source = stage('HCCL源码学习', '找出入口、算法选择和执行器注册点，再用样例设计自己的算子验证。', [
   { text: '0｜双仓全景与一次 AllReduce 的旅程', link: '/HCCL-HCOMM/source-study/00-two-repos-overview-and-call-chain' },
   { text: '1｜软件架构：分层、六族 API 与两仓边界', link: '/HCCL-HCOMM/source-study/01-software-architecture-and-six-api-families' },
   { text: '2｜控制面：通信域的一生', link: '/HCCL-HCOMM/source-study/02-control-plane-life-of-comm-domain' },

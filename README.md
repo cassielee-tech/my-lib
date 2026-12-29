@@ -29,7 +29,7 @@ my-lib/
 │   │   ├── source-study/            #   ├ 双仓源码课程
 │   │   ├── reference/               #   ├ HCCL 参考手册
 │   │   └── AIE/                     #   └ AI Engineering 专栏（AI 辅助 HCCL 开发）
-│   ├── reviews/                     # 实战复盘（四个子专栏）
+│   ├── reviews/                     # 工作总结（四个子专栏）
 │   │   ├── 00-templates/            #   ├ 模板与方法论
 │   │   ├── 01-requirements/26RP4/   #   ├ 需求迭代（需求交付物，按迭代组织）
 │   │   ├── 02-issue-fixes/          #   ├ 问题修复（Issue → 合入）
@@ -46,32 +46,34 @@ my-lib/
 
 ## 内容导览
 
-博客分四类内容：**课程**（按顺序学）、**参考手册**（按需查）、**实战复盘**（真实案例）、**杂项**；另设 **AIE 方法专栏**（AI 辅助 HCCL 开发的流程与证据链）。
+博客分四类内容：**课程**（按顺序学）、**参考手册**（按需查）、**工作总结**（真实案例）、**杂项**；另设 **AIE 方法专栏**（AI 辅助 HCCL 开发的流程与证据链）。
 
 | 内容类型 | 回答的问题 | 入口 |
 | --- | --- | --- |
-| **课程** | 从零建立心智模型 | [AI基础](docs/ai-basics/index.md) · [集合通信](docs/collective-comm/index.md) · [昇腾生态](docs/ascend-ecosystem/index.md) · [HCCL & HCOMM](docs/HCCL-HCOMM/index.md) |
+| **课程** | 从零建立心智模型 | [AI基础学习](docs/ai-basics/index.md) · [集合通信](docs/collective-comm/index.md) · [昇腾生态](docs/ascend-ecosystem/index.md) · [HCCL & HCOMM](docs/HCCL-HCOMM/index.md) |
 | **参考手册** | 这个算子/错误码/组网/产品怎么查 | [HCCL 参考手册](docs/HCCL-HCOMM/reference/index.md) · [昇腾产品全景](docs/ascend-ecosystem/ascend-product-overview.md) · [组网心智模型](docs/ascend-ecosystem/ascend-network-mental-model.md) |
-| **实战复盘** | 真实需求怎么从 Issue 走到合入 | [实战复盘](docs/reviews/index.md)（含需求交付物与研讨） |
+| **工作总结** | 真实需求怎么从 Issue 走到合入 | [工作总结](docs/reviews/index.md)（含需求交付物与研讨） |
 | **杂项** | 工具速查、个人思考 | [工具与效率](docs/tools/index.md) · [个人杂谈](docs/personal/index.md) |
 
 ---
 
-## 专栏｜四个分类
+## AI基础学习与昇腾生态
 
 | 分类 | 模块 | 类型 | 链接 |
 | --- | --- | --- | --- |
-| AI基础 | 模型全景 | 课程 | [进入模块](docs/ai-basics/model-overview/index.md) |
-| AI基础 | 单卡执行系统 | 课程 | [进入模块](docs/ai-basics/single-card/index.md) |
-| AI基础 | 训练与推理系统 | 课程 | [进入模块](docs/ai-basics/training-inference/index.md) |
-| AI基础 | 并行策略 | 课程 | [进入模块](docs/ai-basics/parallelism/index.md) |
-| 集合通信 | 集合通信（岗位核心） | 课程 | [进入专栏](docs/collective-comm/index.md) |
+| AI基础学习 | 学习路线与进度 | 导览 | [学习路线](docs/learning-path.md) |
+| AI基础学习 | 模型全景 | 课程 | [进入模块](docs/ai-basics/model-overview/index.md) |
+| AI基础学习 | 单卡执行系统 | 课程 | [进入模块](docs/ai-basics/single-card/index.md) |
+| AI基础学习 | 训练与推理系统 | 课程 | [进入模块](docs/ai-basics/training-inference/index.md) |
+| AI基础学习 | 并行策略 | 课程 | [进入模块](docs/ai-basics/parallelism/index.md) |
+| AI基础学习 | 集合通信（岗位核心） | 课程 | [进入专栏](docs/collective-comm/index.md) |
 | 昇腾生态 | 昇腾平台 | 课程 | [进入模块](docs/ascend-ecosystem/platform/index.md) |
 | 昇腾生态 | 产品全景（2026-12） | 参考 | [进入页面](docs/ascend-ecosystem/ascend-product-overview.md) |
+| 昇腾生态 | 组网形态 | 参考 | [进入页面](docs/HCCL-HCOMM/reference/topology/index.md) |
 | 昇腾生态 | 组网心智模型 | 参考 | [进入页面](docs/ascend-ecosystem/ascend-network-mental-model.md) |
-| HCCL & HCOMM | HCCL 与 HCOMM 源码学习 | 课程 | [课程导学](docs/HCCL-HCOMM/source-study/index.md) |
-| HCCL & HCOMM | HCCL 参考手册 | 参考 | [手册导读](docs/HCCL-HCOMM/reference/index.md) |
-| HCCL & HCOMM | AIE｜AI Engineering | 方法 | [专栏导览](docs/HCCL-HCOMM/AIE/index.md) |
+| 昇腾生态 | HCCL源码学习 | 课程 | [课程导学](docs/HCCL-HCOMM/source-study/index.md) |
+| 昇腾生态 | HCCL 参考手册 | 参考 | [手册导读](docs/HCCL-HCOMM/reference/index.md) |
+| 昇腾生态 | AIE｜AI Engineering | 方法 | [专栏导览](docs/HCCL-HCOMM/AIE/index.md) |
 
 ## 产品全景｜昇腾当前产品（2026-12）
 
@@ -91,7 +93,7 @@ my-lib/
 
 [总览](docs/HCCL-HCOMM/reference/overview/hccl-overview.md) · [算子参考](docs/HCCL-HCOMM/reference/operators/index.md) · [算法参考](docs/HCCL-HCOMM/reference/algorithms/index.md) · [组网形态](docs/HCCL-HCOMM/reference/topology/index.md) · [协议与传输](docs/HCCL-HCOMM/reference/protocols/index.md) · [通信域](docs/HCCL-HCOMM/reference/comm-domain/index.md) · [通信引擎](docs/HCCL-HCOMM/reference/engines/index.md) · [执行模式](docs/HCCL-HCOMM/reference/execution-modes/index.md) · [排障手册](docs/HCCL-HCOMM/reference/troubleshooting/index.md) · [性能分析](docs/HCCL-HCOMM/reference/performance/index.md) · [运行与约束](docs/HCCL-HCOMM/reference/runtime-constraints/index.md) · [扩展机制](docs/HCCL-HCOMM/reference/extensions/index.md)
 
-## 实战复盘｜四个子专栏
+## 工作总结｜四个子专栏
 
 [专栏目录](docs/reviews/index.md)——**模板与方法论**（怎么写、怎么做实验）、**需求迭代**（立项需求全链路交付物）、**问题修复**（Issue 驱动的修复实战）、**研讨笔记**（专题研讨过程记录）。
 
@@ -136,6 +138,7 @@ my-lib/
 
 ## 杂项
 
+- **交互工具** · [集合通信原语实验室](docs/public/tools/collective-primitives-lab.html) · [昇腾组网实验室](docs/public/tools/ascend-network-lab.html) · [AllGather 选路代价计算器](docs/public/tools/allgather-cost-calculator.html)
 - **[工具与效率](docs/tools/index.md)**：[VS Code + SSH + Jupyter](docs/tools/vscode-remote-ssh-jupyter.md) · [Linux 服务器常用命令速查](docs/tools/linux-server-commands.md) · [CANN 常用命令速查](docs/tools/cann-commands.md) · [Git 实用速查](docs/tools/git-cheatsheet.md) · [VS Code 快捷键速查](docs/tools/vscode-shortcuts.md) · [opencode 使用教程](docs/tools/opencode-guide.md) · [Ghostty 快捷键速查](docs/tools/ghostty-shortcuts.md) · [macOS 快捷键速查](docs/tools/macos-shortcuts.md) · [Vim 常用按键与技巧](docs/tools/vim-keys-and-tips.md)
 - **[个人杂谈](docs/personal/index.md)**（含 [Now｜我在做什么](docs/personal/now.md)）
 - **[后端知识（已归档）](docs/backend-notes/index.md)**：已停止更新，入口从顶栏与首页移出

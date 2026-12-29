@@ -1,6 +1,6 @@
 # 实践总结｜UBOE/UB_RTP 建链端口注入：从 Issue 到合入的完整实战
 
-> 所属课程：[HCCL 与 HCOMM 源码学习](/HCCL-HCOMM/source-study/index.md) · 实践篇（第一个真实需求复盘）
+> 所属课程：[HCCL源码学习](/HCCL-HCOMM/source-study/index.md) · 实践篇（第一个真实需求复盘）
 
 ::: info 本篇目标
 复盘一个真实需求的完整生命周期：[Issue #966](https://gitcode.com/cann/hcomm/issues/966)（UBOE/UB_RTP 通道建链监听端口写死 60001，多 endpoint 冲突）→ 根因定位 → 方案三轮演进（两轮检视意见）→ 分层验证（UT + 上板对照实验）→ [PR #5614](https://gitcode.com/cann/hcomm/pull/5614) 合入（含三次上游冲突 rebase）。读完你能带走 **channel 建链的完整知识链路** 和一套 **可复用的需求处理方法论**。
@@ -284,4 +284,4 @@ Issue 查重/创建 → feature 分支（基于最新 upstream/master，squash �
 
 ---
 
-[返回课程导学 →](/HCCL-HCOMM/source-study/index.md) · [返回课程总结 →](/HCCL-HCOMM/source-study/summary-source-code-reading-map.md) · [返回实战复盘 →](/reviews/) · [返回 HCCL & HCOMM →](/HCCL-HCOMM/)
+[返回课程导学 →](/HCCL-HCOMM/source-study/index.md) · [返回课程总结 →](/HCCL-HCOMM/source-study/summary-source-code-reading-map.md) · [返回工作总结 →](/reviews/) · [返回 HCCL & HCOMM →](/HCCL-HCOMM/)

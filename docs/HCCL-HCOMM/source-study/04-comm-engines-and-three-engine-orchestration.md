@@ -1,6 +1,6 @@
 # 单元 4｜通信引擎：模型、瀑布与三引擎编排
 
-> 所属课程：[HCCL 与 HCOMM 源码学习](index.md) · 第 4 单元（共 12 单元）
+> 所属课程：[HCCL源码学习](index.md) · 第 4 单元（共 12 单元）
 > 精读对象：`src/common/comm_engine_utils.h`、`src/ops/op_common/template/{aicpu,aiv,ccu}/` 与 hcomm 仓 `include/ccu/*.hpp`
 
 ::: info 本单元目标

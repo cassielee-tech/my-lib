@@ -1,6 +1,6 @@
 # 问题修复｜HCCL aclgraph 模式零拷贝方案
 
-> 返回：[问题修复](../index.md) · [实战复盘](/reviews/) ｜ 状态：进行中（SE 设计）
+> 返回：[问题修复](../index.md) · [工作总结](/reviews/) ｜ 状态：进行中（SE 设计）
 
 本需求关注 aclgraph 图模式下的 HCCL 零拷贝接入。当前公开材料为 SE 设计阶段文档：
 

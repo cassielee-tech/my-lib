@@ -1,6 +1,6 @@
 # 单元 8｜资源地基与 dlsym 解耦
 
-> 所属课程：[HCCL 与 HCOMM 源码学习](index.md) · 第 8 单元（共 12 单元）
+> 所属课程：[HCCL源码学习](index.md) · 第 8 单元（共 12 单元）
 > 精读对象：`src/ops/op_common/op_common.cc`（HcclCalcTopoInfo / HcclGetAlgRes / HcclGetThread / HcclGetChannel）、`src/ops/op_common/topo/topo_host.cc`（1132 行）、`src/common/hcomm_dlsym/`（29 个文件）+ `src/common/compat.cc` + `src/hccl.cmake`
 
 ::: info 本单元目标

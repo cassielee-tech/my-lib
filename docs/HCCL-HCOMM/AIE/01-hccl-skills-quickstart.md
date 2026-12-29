@@ -339,4 +339,4 @@ hccl-architect（设计 / Dataflow Spec）
 
 ---
 
-[← 返回 AIE 导览](index.md) · [进入 HCCL 源码学习 →](../source-study/) · [返回 HCCL & HCOMM →](../index.md)
+[← 返回 AIE 导览](index.md) · [进入 HCCL源码学习 →](../source-study/) · [返回 HCCL & HCOMM →](../index.md)

@@ -1,6 +1,6 @@
 # 单元 2｜控制面：通信域的一生
 
-> 所属课程：[HCCL 与 HCOMM 源码学习](index.md) · 第 2 单元（共 12 单元）
+> 所属课程：[HCCL源码学习](index.md) · 第 2 单元（共 12 单元）
 > 精读对象：hcomm 仓 `coll_communicator_mgr/`（api_c_adpt 入口 → rank_info_detect → rank_graph → resource_mgr → communicator）
 
 ::: info 本单元目标
