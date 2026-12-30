@@ -496,6 +496,13 @@ export default withMermaid(defineConfig({
                   ]
                 }
               ]
+            },
+            {
+              text: '个人探索', collapsed: false,
+              items: [
+                { text: '个人探索总览', link: '/reviews/04-personal-explorations/' },
+                { text: '01｜通信比计算短，就不再是瓶颈了吗？', link: '/reviews/04-personal-explorations/01-communication-computation-overlap' }
+              ]
             }
           ]
         }

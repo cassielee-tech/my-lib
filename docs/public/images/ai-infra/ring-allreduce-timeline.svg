@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1340" height="1000" viewBox="0 0 1340 1000" role="img" aria-labelledby="title desc">
+  <title id="title">四卡 Ring AllReduce 的六轮收发与分段耗时</title>
+  <desc id="desc">教学示例。每卡 16 MiB 输入等分为四块，按 0、1、2、3 组成单环。前三轮各 0.20 ms，规约共 0.60 ms。后三轮分别为 0.15、0.15、0.20 ms，分发共 0.50 ms。通信共 1.10 ms，其中 0.90 ms 和后续反向计算重叠。更新额外等待 0.20 ms。</desc>
+    <rect x="0" y="0" width="1340" height="1000" rx="22" fill="#FFFFFF"/>
+  <g font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" style="font-variant-numeric:tabular-nums">
+  <g id="input-and-ring">
+    <text x="50" y="68" font-size="45" font-weight="700" fill="#112B46" text-anchor="start">四卡 Ring AllReduce 耗时分解</text>
+    <rect x="735" y="29" width="136" height="48" rx="8" fill="#E7ECF3"/>
+    <text x="803" y="62" font-size="25" font-weight="600" fill="#486079" text-anchor="middle">教学示例</text>
+    <text x="52" y="116" font-size="26" font-weight="400" fill="#486079" text-anchor="start">每卡输入 16 MiB，切成 A、B、C、D 四块，每块 4 MiB。</text>
+    <circle cx="937" cy="55" r="23" fill="#112B46"/>
+    <text x="937" y="64" font-size="26" font-weight="700" fill="#FFFFFF" text-anchor="middle">0</text>
+    <path d="M966 55h23m-8 -7 8 7 -8 7" stroke="#486079" stroke-width="3" fill="none"/>
+    <circle cx="1019" cy="55" r="23" fill="#112B46"/>
+    <text x="1019" y="64" font-size="26" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+    <path d="M1048 55h23m-8 -7 8 7 -8 7" stroke="#486079" stroke-width="3" fill="none"/>
+    <circle cx="1101" cy="55" r="23" fill="#112B46"/>
+    <text x="1101" y="64" font-size="26" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+    <path d="M1130 55h23m-8 -7 8 7 -8 7" stroke="#486079" stroke-width="3" fill="none"/>
+    <circle cx="1183" cy="55" r="23" fill="#112B46"/>
+    <text x="1183" y="64" font-size="26" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+    <path d="M1212 55h23m-8 -7 8 7 -8 7" stroke="#486079" stroke-width="3" fill="none"/>
+    <circle cx="1265" cy="55" r="23" fill="#112B46"/>
+    <text x="1265" y="64" font-size="26" font-weight="700" fill="#FFFFFF" text-anchor="middle">0</text>
+    <text x="1101" y="115" font-size="23" font-weight="400" fill="#486079" text-anchor="middle">发送方向（Rank 编号）</text>
+  </g>
+  <g id="total-and-phases">
+    <path d="M50 147H1290" stroke="#CBD8E5" stroke-width="2" fill="none"/>
+    <text x="50" y="204" font-size="28" font-weight="700" fill="#112B46" text-anchor="start">总耗时</text>
+    <path d="M190 207V193H484 M996 193H1290V207" stroke="#112B46" stroke-width="3" fill="none"/>
+    <text x="740" y="204" font-size="37" font-weight="700" fill="#112B46" text-anchor="middle">0.60 + 0.50 = 1.10 ms</text>
+    <text x="50" y="289" font-size="27" font-weight="700" fill="#112B46" text-anchor="start">阶段</text>
+    <rect x="190" y="229" width="600" height="100" rx="0" fill="#2154B5"/>
+    <text x="490" y="270" font-size="33" font-weight="700" fill="#FFFFFF" text-anchor="middle">ReduceScatter   0.60 ms</text>
+    <text x="490" y="307" font-size="24" font-weight="400" fill="#FFFFFF" text-anchor="middle">接收后累加，每卡得到一块的完整和</text>
+    <rect x="790" y="229" width="500" height="100" rx="0" fill="#00766D"/>
+    <text x="1040" y="270" font-size="33" font-weight="700" fill="#FFFFFF" text-anchor="middle">AllGather   0.50 ms</text>
+    <text x="1040" y="307" font-size="24" font-weight="400" fill="#FFFFFF" text-anchor="middle">原样转发，每卡集齐四块的和</text>
+    <rect x="788" y="229" width="4" height="100" rx="0" fill="#FFFFFF"/>
+    <text x="50" y="390" font-size="26" font-weight="700" fill="#112B46" text-anchor="start">每轮耗时</text>
+    <rect x="192" y="335" width="196" height="90" rx="0" fill="#E4EDFF"/>
+    <text x="290" y="368" font-size="22" font-weight="600" fill="#2154B5" text-anchor="middle">第 1 轮</text>
+    <text x="290" y="405" font-size="26" font-weight="700" fill="#2154B5" text-anchor="middle">0.20 ms</text>
+    <rect x="392" y="335" width="196" height="90" rx="0" fill="#E4EDFF"/>
+    <text x="490" y="368" font-size="22" font-weight="600" fill="#2154B5" text-anchor="middle">第 2 轮</text>
+    <text x="490" y="405" font-size="26" font-weight="700" fill="#2154B5" text-anchor="middle">0.20 ms</text>
+    <rect x="592" y="335" width="196" height="90" rx="0" fill="#E4EDFF"/>
+    <text x="690" y="368" font-size="22" font-weight="600" fill="#2154B5" text-anchor="middle">第 3 轮</text>
+    <text x="690" y="405" font-size="26" font-weight="700" fill="#2154B5" text-anchor="middle">0.20 ms</text>
+    <rect x="792" y="335" width="146" height="90" rx="0" fill="#D9F2ED"/>
+    <text x="865" y="368" font-size="22" font-weight="600" fill="#00766D" text-anchor="middle">第 4 轮</text>
+    <text x="865" y="405" font-size="26" font-weight="700" fill="#00766D" text-anchor="middle">0.15 ms</text>
+    <rect x="942" y="335" width="146" height="90" rx="0" fill="#D9F2ED"/>
+    <text x="1015" y="368" font-size="22" font-weight="600" fill="#00766D" text-anchor="middle">第 5 轮</text>
+    <text x="1015" y="405" font-size="26" font-weight="700" fill="#00766D" text-anchor="middle">0.15 ms</text>
+    <rect x="1092" y="335" width="196" height="90" rx="0" fill="#D9F2ED"/>
+    <text x="1190" y="368" font-size="22" font-weight="600" fill="#00766D" text-anchor="middle">第 6 轮</text>
+    <text x="1190" y="405" font-size="26" font-weight="700" fill="#00766D" text-anchor="middle">0.20 ms</text>
+    <text x="50" y="464" font-size="23" font-weight="600" fill="#486079" text-anchor="start">累计 / ms</text>
+    <path d="M190 425v9" stroke="#486079" stroke-width="2" fill="none"/>
+    <text x="190" y="464" font-size="24" font-weight="600" fill="#112B46" text-anchor="middle">0</text>
+    <path d="M390 425v9" stroke="#486079" stroke-width="2" fill="none"/>
+    <text x="390" y="464" font-size="24" font-weight="600" fill="#112B46" text-anchor="middle">0.20</text>
+    <path d="M590 425v9" stroke="#486079" stroke-width="2" fill="none"/>
+    <text x="590" y="464" font-size="24" font-weight="600" fill="#112B46" text-anchor="middle">0.40</text>
+    <path d="M790 425v9" stroke="#486079" stroke-width="2" fill="none"/>
+    <text x="790" y="464" font-size="24" font-weight="600" fill="#112B46" text-anchor="middle">0.60</text>
+    <path d="M940 425v9" stroke="#486079" stroke-width="2" fill="none"/>
+    <text x="940" y="464" font-size="24" font-weight="600" fill="#112B46" text-anchor="middle">0.75</text>
+    <path d="M1090 425v9" stroke="#486079" stroke-width="2" fill="none"/>
+    <text x="1090" y="464" font-size="24" font-weight="600" fill="#112B46" text-anchor="middle">0.90</text>
+    <path d="M1290 425v9" stroke="#486079" stroke-width="2" fill="none"/>
+    <text x="1290" y="464" font-size="24" font-weight="600" fill="#112B46" text-anchor="middle">1.10</text>
+  </g>
+  <g id="parallel-transfers">
+    <text x="50" y="519" font-size="29" font-weight="700" fill="#112B46" text-anchor="start">四卡并行收发</text>
+    <text x="265" y="518" font-size="24" font-weight="400" fill="#486079" text-anchor="start">每卡每轮收发各 4 MiB，六轮各 24 MiB</text>
+    <rect x="895" y="499" width="22" height="22" rx="4" fill="#2154B5"/>
+    <rect x="922" y="499" width="22" height="22" rx="4" fill="#00766D"/>
+    <text x="961" y="518" font-size="24" font-weight="400" fill="#486079" text-anchor="start">深色标出收到 A 块的卡</text>
+  <g id="rank-0">
+    <text x="50" y="578" font-size="29" font-weight="700" fill="#112B46" text-anchor="start">Rank 0</text>
+    <rect x="192" y="541" width="196" height="55" rx="5" fill="#EFF4FF"/>
+    <text x="290" y="577" font-size="25" font-weight="400" fill="#112B46" text-anchor="middle">发D  收C</text>
+    <rect x="392" y="541" width="196" height="55" rx="5" fill="#EFF4FF"/>
+    <text x="490" y="577" font-size="25" font-weight="400" fill="#112B46" text-anchor="middle">发C  收B</text>
+    <rect x="592" y="541" width="196" height="55" rx="5" fill="#2154B5"/>
+    <text x="690" y="577" font-size="25" font-weight="600" fill="#FFFFFF" text-anchor="middle">发B  收A</text>
+    <rect x="792" y="541" width="146" height="55" rx="5" fill="#E8F7F3"/>
+    <text x="865" y="577" font-size="25" font-weight="400" fill="#112B46" text-anchor="middle">发A  收D</text>
+    <rect x="942" y="541" width="146" height="55" rx="5" fill="#E8F7F3"/>
+    <text x="1015" y="577" font-size="25" font-weight="400" fill="#112B46" text-anchor="middle">发D  收C</text>
+    <rect x="1092" y="541" width="196" height="55" rx="5" fill="#E8F7F3"/>
+    <text x="1190" y="577" font-size="25" font-weight="400" fill="#112B46" text-anchor="middle">发C  收B</text>
+  </g>
+  <g id="rank-1">
+    <text x="50" y="638" font-size="29" font-weight="700" fill="#112B46" text-anchor="start">Rank 1</text>
+    <rect x="192" y="601" width="196" height="55" rx="5" fill="#EFF4FF"/>
+    <text x="290" y="637" font-size="25" font-weight="400" fill="#112B46" text-anchor="middle">发A  收D</text>
+    <rect x="392" y="601" width="196" height="55" rx="5" fill="#EFF4FF"/>
+    <text x="490" y="637" font-size="25" font-weight="400" fill="#112B46" text-anchor="middle">发D  收C</text>
+    <rect x="592" y="601" width="196" height="55" rx="5" fill="#EFF4FF"/>
+    <text x="690" y="637" font-size="25" font-weight="400" fill="#112B46" text-anchor="middle">发C  收B</text>
+    <rect x="792" y="601" width="146" height="55" rx="5" fill="#00766D"/>
+    <text x="865" y="637" font-size="25" font-weight="600" fill="#FFFFFF" text-anchor="middle">发B  收A</text>
+    <rect x="942" y="601" width="146" height="55" rx="5" fill="#E8F7F3"/>
+    <text x="1015" y="637" font-size="25" font-weight="400" fill="#112B46" text-anchor="middle">发A  收D</text>
+    <rect x="1092" y="601" width="196" height="55" rx="5" fill="#E8F7F3"/>
+    <text x="1190" y="637" font-size="25" font-weight="400" fill="#112B46" text-anchor="middle">发D  收C</text>
+  </g>
+  <g id="rank-2">
+    <text x="50" y="698" font-size="29" font-weight="700" fill="#112B46" text-anchor="start">Rank 2</text>
+    <rect x="192" y="661" width="196" height="55" rx="5" fill="#2154B5"/>
+    <text x="290" y="697" font-size="25" font-weight="600" fill="#FFFFFF" text-anchor="middle">发B  收A</text>
+    <rect x="392" y="661" width="196" height="55" rx="5" fill="#EFF4FF"/>
+    <text x="490" y="697" font-size="25" font-weight="400" fill="#112B46" text-anchor="middle">发A  收D</text>
+    <rect x="592" y="661" width="196" height="55" rx="5" fill="#EFF4FF"/>
+    <text x="690" y="697" font-size="25" font-weight="400" fill="#112B46" text-anchor="middle">发D  收C</text>
+    <rect x="792" y="661" width="146" height="55" rx="5" fill="#E8F7F3"/>
+    <text x="865" y="697" font-size="25" font-weight="400" fill="#112B46" text-anchor="middle">发C  收B</text>
+    <rect x="942" y="661" width="146" height="55" rx="5" fill="#00766D"/>
+    <text x="1015" y="697" font-size="25" font-weight="600" fill="#FFFFFF" text-anchor="middle">发B  收A</text>
+    <rect x="1092" y="661" width="196" height="55" rx="5" fill="#E8F7F3"/>
+    <text x="1190" y="697" font-size="25" font-weight="400" fill="#112B46" text-anchor="middle">发A  收D</text>
+  </g>
+  <g id="rank-3">
+    <text x="50" y="758" font-size="29" font-weight="700" fill="#112B46" text-anchor="start">Rank 3</text>
+    <rect x="192" y="721" width="196" height="55" rx="5" fill="#EFF4FF"/>
+    <text x="290" y="757" font-size="25" font-weight="400" fill="#112B46" text-anchor="middle">发C  收B</text>
+    <rect x="392" y="721" width="196" height="55" rx="5" fill="#2154B5"/>
+    <text x="490" y="757" font-size="25" font-weight="600" fill="#FFFFFF" text-anchor="middle">发B  收A</text>
+    <rect x="592" y="721" width="196" height="55" rx="5" fill="#EFF4FF"/>
+    <text x="690" y="757" font-size="25" font-weight="400" fill="#112B46" text-anchor="middle">发A  收D</text>
+    <rect x="792" y="721" width="146" height="55" rx="5" fill="#E8F7F3"/>
+    <text x="865" y="757" font-size="25" font-weight="400" fill="#112B46" text-anchor="middle">发D  收C</text>
+    <rect x="942" y="721" width="146" height="55" rx="5" fill="#E8F7F3"/>
+    <text x="1015" y="757" font-size="25" font-weight="400" fill="#112B46" text-anchor="middle">发C  收B</text>
+    <rect x="1092" y="721" width="196" height="55" rx="5" fill="#00766D"/>
+    <text x="1190" y="757" font-size="25" font-weight="600" fill="#FFFFFF" text-anchor="middle">发B  收A</text>
+  </g>
+    <text x="50" y="819" font-size="24" font-weight="700" fill="#112B46" text-anchor="start">跟踪 A 块</text>
+    <text x="290" y="819" font-size="24" font-weight="600" fill="#2154B5" text-anchor="middle">3 + 5 = 8</text>
+    <text x="490" y="819" font-size="24" font-weight="600" fill="#2154B5" text-anchor="middle">8 + 7 = 15</text>
+    <text x="690" y="819" font-size="24" font-weight="600" fill="#2154B5" text-anchor="middle">15 + 1 = 16</text>
+    <text x="865" y="819" font-size="24" font-weight="600" fill="#00766D" text-anchor="middle">复制 16</text>
+    <text x="1015" y="819" font-size="24" font-weight="600" fill="#00766D" text-anchor="middle">复制 16</text>
+    <text x="1190" y="819" font-size="24" font-weight="600" fill="#00766D" text-anchor="middle">复制 16</text>
+  </g>
+  <g id="overlap">
+    <path d="M50 846H1290" stroke="#CBD8E5" stroke-width="2" fill="none"/>
+    <text x="50" y="904" font-size="25" font-weight="700" fill="#112B46" text-anchor="start">训练时间线</text>
+    <rect x="190" y="864" width="900" height="60" rx="0" fill="#E7ECF3"/>
+    <rect x="1090" y="864" width="200" height="60" rx="0" fill="#FFDEB6"/>
+    <text x="640" y="904" font-size="29" font-weight="600" fill="#112B46" text-anchor="middle">与其他层的反向计算重叠  0.90 ms</text>
+    <text x="1190" y="903" font-size="26" font-weight="700" fill="#9E4209" text-anchor="middle">等待 0.20 ms</text>
+    <path d="M190 924v11" stroke="#486079" stroke-width="2" fill="none"/>
+    <path d="M1090 924v11" stroke="#486079" stroke-width="2" fill="none"/>
+    <path d="M1290 924v11" stroke="#486079" stroke-width="2" fill="none"/>
+    <text x="190" y="965" font-size="23" font-weight="400" fill="#486079" text-anchor="start">2.00 ms  开始通信</text>
+    <text x="1089" y="965" font-size="23" font-weight="400" fill="#486079" text-anchor="end">2.90 ms  反向结束</text>
+    <text x="1290" y="965" font-size="23" font-weight="600" fill="#9E4209" text-anchor="end">3.10 ms  可更新</text>
+    <text x="50" y="965" font-size="22" font-weight="400" fill="#486079" text-anchor="start">训练时刻</text>
+  </g>
+  </g>
+</svg>

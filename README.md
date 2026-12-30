@@ -25,11 +25,12 @@ my-lib/
 │   │   ├── source-study/            #   ├ 双仓源码课程
 │   │   ├── reference/               #   ├ HCCL 参考手册
 │   │   └── AIE/                     #   └ AI Engineering 专栏（AI 辅助 HCCL 开发）
-│   ├── reviews/                     # 实战复盘（四个子专栏）
+│   ├── reviews/                     # 实战复盘（五个子专栏）
 │   │   ├── 00-templates/            #   ├ 模板与方法论
 │   │   ├── 01-requirements/26RP4/   #   ├ 需求迭代（需求交付物，按迭代组织）
 │   │   ├── 02-issue-fixes/          #   ├ 问题修复（Issue → 合入）
-│   │   └── 03-research-notes/       #   └ 研讨笔记（专题研究）
+│   │   ├── 03-research-notes/       #   ├ 研讨笔记（专题研究）
+│   │   └── 04-personal-explorations/ #   └ 个人探索
 │   ├── backend-notes/               # 后端知识（已归档，不再更新）
 │   ├── tools/                       # 工具与效率
 │   ├── personal/                    # 个人杂谈（含 now.md 当前动态）
@@ -87,9 +88,9 @@ my-lib/
 
 [总览](docs/HCCL-HCOMM/reference/overview/hccl-overview.md) · [算子参考](docs/HCCL-HCOMM/reference/operators/index.md) · [算法参考](docs/HCCL-HCOMM/reference/algorithms/index.md) · [组网形态](docs/HCCL-HCOMM/reference/topology/index.md) · [协议与传输](docs/HCCL-HCOMM/reference/protocols/index.md) · [通信域](docs/HCCL-HCOMM/reference/comm-domain/index.md) · [通信引擎](docs/HCCL-HCOMM/reference/engines/index.md) · [执行模式](docs/HCCL-HCOMM/reference/execution-modes/index.md) · [排障手册](docs/HCCL-HCOMM/reference/troubleshooting/index.md) · [性能分析](docs/HCCL-HCOMM/reference/performance/index.md) · [运行与约束](docs/HCCL-HCOMM/reference/runtime-constraints/index.md) · [扩展机制](docs/HCCL-HCOMM/reference/extensions/index.md)
 
-## 实战复盘｜四个子专栏
+## 实战复盘｜五个子专栏
 
-[专栏目录](docs/reviews/index.md)——**模板与方法论**（怎么写、怎么做实验）、**需求迭代**（立项需求全链路交付物）、**问题修复**（Issue 驱动的修复实战）、**研讨笔记**（专题研讨过程记录）。
+[专栏目录](docs/reviews/index.md)——**模板与方法论**（怎么写、怎么做实验）、**需求迭代**（立项需求全链路交付物）、**问题修复**（Issue 驱动的修复实战）、**研讨笔记**（专题研讨过程记录）、[**个人探索**](docs/reviews/04-personal-explorations/index.md)（学习与工作中的问题推演）。
 
 ### 模板与方法论（`docs/reviews/00-templates/`）
 
@@ -129,6 +130,10 @@ my-lib/
 | [A5（950/960）AllGather 算子流程：归属与调用路径](docs/reviews/03-research-notes/allgather-selector-strategy/a5-operator-flow-ownership-and-call-path.md) | A5 AllGather 在 hccl/hcomm 两仓的入口、分流与算法归属，结论均附 file:line 代码证据 |
 | [AllGather 分级通信：机型与算法适配](docs/reviews/03-research-notes/allgather-selector-strategy/allgather-hierarchical-comm-machine-and-algorithm-adaptation.md) | 各代机型的分级拓扑、算法白名单与适配结论 |
 | [tuner 与 costmodel：为什么必须用代价模型选算法](docs/reviews/03-research-notes/allgather-selector-strategy/tuner-and-costmodel.md) | 组合空间爆炸下的选路成本，以及 tuner / costmodel 的分工与边界 |
+
+### 个人探索（`docs/reviews/04-personal-explorations/`）
+
+- [通信比计算短，就不再是瓶颈了吗？](docs/reviews/04-personal-explorations/01-communication-computation-overlap.md)
 
 ## 杂项
 

@@ -3,7 +3,7 @@ layout: home
 
 hero:
   name: "Cassie’s Stack"
-  tagline: "AI Infra · 昇腾 · 集合通信 · AIE · Eassys"
+  tagline: "AI Infra · CANN · HCCL · AIE · Eassys"
   actions:
     - theme: brand
       text: 学习路线与进度

@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="980" viewBox="0 0 1560 980" role="img" aria-labelledby="title desc">
+  <title id="title">四卡 Ring AllReduce 里的串行与并行</title>
+  <desc id="desc">教学示例。每卡 16 MiB 输入等分为四块，按 0、1、2、3 组成单环。前三轮各 0.20 ms，规约共 0.60 ms。后三轮分别为 0.15、0.15、0.20 ms，分发共 0.50 ms。通信共 1.10 ms，其中 0.90 ms 和后续反向计算重叠。更新额外等待 0.20 ms。</desc>
+    <rect x="0" y="0" width="1560" height="980" rx="18" fill="#FFFFFF"/>
+  <g font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" style="font-variant-numeric:tabular-nums">
+  <g id="whole-step">
+    <text x="50" y="71" font-size="49" font-weight="700" fill="#112B46" text-anchor="start">四卡 Ring AllReduce 的串行与并行</text>
+    <text x="1510" y="66" font-size="25" font-weight="500" fill="#486079" text-anchor="end">教学示例  /  单环求和</text>
+    <text x="52" y="121" font-size="30" font-weight="400" fill="#486079" text-anchor="start">每张卡把梯度分成 A、B、C、D 四块。这桶梯度就绪后，计算和通信同时开始。</text>
+    <text x="270" y="186" font-size="26" font-weight="600" fill="#486079" text-anchor="middle">0</text>
+    <path d="M270 202V223" fill="none" stroke="#9CACBD" stroke-dasharray="6 6" stroke-width="2"/>
+    <path d="M270 311V379" fill="none" stroke="#9CACBD" stroke-dasharray="6 6" stroke-width="2"/>
+    <text x="810" y="186" font-size="26" font-weight="600" fill="#486079" text-anchor="middle">0.60</text>
+    <path d="M810 202V223" fill="none" stroke="#9CACBD" stroke-dasharray="6 6" stroke-width="2"/>
+    <text x="1080" y="186" font-size="26" font-weight="600" fill="#486079" text-anchor="middle">0.90</text>
+    <path d="M1080 202V223" fill="none" stroke="#9CACBD" stroke-dasharray="6 6" stroke-width="2"/>
+    <path d="M1080 311V379" fill="none" stroke="#9CACBD" stroke-dasharray="6 6" stroke-width="2"/>
+    <text x="1260" y="186" font-size="26" font-weight="600" fill="#486079" text-anchor="middle">1.10</text>
+    <path d="M1260 202V223" fill="none" stroke="#9CACBD" stroke-dasharray="6 6" stroke-width="2"/>
+    <path d="M1260 311V379" fill="none" stroke="#9CACBD" stroke-dasharray="6 6" stroke-width="2"/>
+    <path d="M270 201H1260" stroke="#8D9FB2" stroke-width="2" fill="none"/>
+    <circle cx="270" cy="201" r="4" fill="#486079"/>
+    <circle cx="810" cy="201" r="4" fill="#486079"/>
+    <circle cx="1080" cy="201" r="4" fill="#486079"/>
+    <circle cx="1260" cy="201" r="4" fill="#486079"/>
+    <text x="55" y="209" font-size="25" font-weight="500" fill="#486079" text-anchor="start">时间 / ms</text>
+    <rect x="270" y="224" width="810" height="86" rx="6" fill="#6748B6"/>
+    <text x="675" y="279" font-size="35" font-weight="700" fill="#FFFFFF" text-anchor="middle">继续反向计算   0.90 ms</text>
+    <rect x="1080" y="224" width="180" height="86" rx="5" fill="#FFE2BE"/>
+    <text x="1170" y="259" font-size="27" font-weight="700" fill="#9E4209" text-anchor="middle">等通信</text>
+    <text x="1170" y="292" font-size="27" font-weight="700" fill="#9E4209" text-anchor="middle">0.20 ms</text>
+    <text x="675" y="350" font-size="26" font-weight="600" fill="#6748B6" text-anchor="middle">计算与通信并行  0.90 ms</text>
+    <text x="1170" y="350" font-size="25" font-weight="600" fill="#9E4209" text-anchor="middle">只剩通信</text>
+    <rect x="270" y="380" width="540" height="85" rx="5" fill="#1F5ABA"/>
+    <rect x="810" y="380" width="450" height="85" rx="5" fill="#00796D"/>
+    <text x="540" y="417" font-size="31" font-weight="700" fill="#FFFFFF" text-anchor="middle">ReduceScatter</text>
+    <text x="540" y="449" font-size="26" font-weight="500" fill="#FFFFFF" text-anchor="middle">分块求和  0.60 ms</text>
+    <text x="1035" y="417" font-size="31" font-weight="700" fill="#FFFFFF" text-anchor="middle">AllGather</text>
+    <text x="1035" y="449" font-size="26" font-weight="500" fill="#FFFFFF" text-anchor="middle">分发结果  0.50 ms</text>
+    <circle cx="810" cy="422" r="21" fill="#FFFFFF"/>
+    <path d="M798 422L813.0 422.0" stroke="#112B46" stroke-width="4" fill="none"/>
+    <path d="M824 422L813.0 428.82L813.0 415.18Z" fill="#112B46"/>
+    <rect x="271" y="469" width="178" height="49" rx="3" fill="#E6EEFD"/>
+    <text x="360" y="502" font-size="25" font-weight="600" fill="#1F5ABA" text-anchor="middle">第 1 轮</text>
+    <rect x="451" y="469" width="178" height="49" rx="3" fill="#E6EEFD"/>
+    <text x="540" y="502" font-size="25" font-weight="600" fill="#1F5ABA" text-anchor="middle">第 2 轮</text>
+    <rect x="631" y="469" width="178" height="49" rx="3" fill="#E6EEFD"/>
+    <text x="720" y="502" font-size="25" font-weight="600" fill="#1F5ABA" text-anchor="middle">第 3 轮</text>
+    <rect x="811" y="469" width="133" height="49" rx="3" fill="#DDF4EE"/>
+    <text x="877" y="502" font-size="25" font-weight="600" fill="#00796D" text-anchor="middle">第 4 轮</text>
+    <rect x="946" y="469" width="133" height="49" rx="3" fill="#DDF4EE"/>
+    <text x="1012" y="502" font-size="25" font-weight="600" fill="#00796D" text-anchor="middle">第 5 轮</text>
+    <rect x="1081" y="469" width="178" height="49" rx="3" fill="#DDF4EE"/>
+    <text x="1170" y="502" font-size="25" font-weight="600" fill="#00796D" text-anchor="middle">第 6 轮</text>
+    <path d="M270 534v10H556 M974 544H1260v-10" stroke="#112B46" stroke-width="2" fill="none"/>
+    <text x="765" y="555" font-size="32" font-weight="700" fill="#112B46" text-anchor="middle">两阶段串行  1.10 ms</text>
+    <path d="M258 267H240Q224 267 224 283V406Q224 422 240 422H258" stroke="#112B46" stroke-width="4" fill="none"/>
+    <circle cx="224" cy="345" r="8" fill="#112B46"/>
+    <path d="M1272 267H1290Q1306 267 1306 283V406Q1306 422 1290 422H1272" stroke="#112B46" stroke-width="4" fill="none"/>
+    <circle cx="1306" cy="345" r="8" fill="#112B46"/>
+    <path d="M244 267L254.0 267.0" stroke="#112B46" stroke-width="4" fill="none"/>
+    <path d="M266 267L254.0 274.44L254.0 259.56Z" fill="#112B46"/>
+    <path d="M1264 267L1275.0 267.0" stroke="#112B46" stroke-width="4" fill="none"/>
+    <path d="M1287 267L1275.0 274.44L1275.0 259.56Z" fill="#112B46"/>
+    <path d="M244 422L254.0 422.0" stroke="#112B46" stroke-width="4" fill="none"/>
+    <path d="M266 422L254.0 429.44L254.0 414.56Z" fill="#112B46"/>
+    <path d="M1264 422L1275.0 422.0" stroke="#112B46" stroke-width="4" fill="none"/>
+    <path d="M1287 422L1275.0 429.44L1275.0 414.56Z" fill="#112B46"/>
+    <path d="M195 345H224" stroke="#112B46" stroke-width="4" fill="none"/>
+    <path d="M1306 345L1336.0 345.0" stroke="#112B46" stroke-width="4" fill="none"/>
+    <path d="M1348 345L1336.0 352.44L1336.0 337.56Z" fill="#112B46"/>
+    <rect x="32" y="292" width="164" height="106" rx="10" fill="#EAF0F7"/>
+    <text x="114" y="335" font-size="28" font-weight="700" fill="#112B46" text-anchor="middle">这桶梯度</text>
+    <text x="114" y="373" font-size="26" font-weight="700" fill="#112B46" text-anchor="middle">四卡均就绪</text>
+    <rect x="1350" y="292" width="178" height="106" rx="10" fill="#112B46"/>
+    <text x="1439" y="335" font-size="30" font-weight="700" fill="#FFFFFF" text-anchor="middle">开始更新</text>
+    <text x="1439" y="373" font-size="24" font-weight="400" fill="#FFFFFF" text-anchor="middle">两路已完成</text>
+    <text x="207" y="276" font-size="26" font-weight="600" fill="#6748B6" text-anchor="end">计算流</text>
+    <text x="207" y="431" font-size="26" font-weight="600" fill="#1F5ABA" text-anchor="end">通信流</text>
+    <rect x="46" y="589" width="1468" height="79" rx="10" fill="#F0F4F9"/>
+    <text x="780" y="640" font-size="33" font-weight="700" fill="#112B46" text-anchor="middle">并行看较慢的一路，串行把耗时相加      max(0.90, 0.60 + 0.50) = 1.10 ms</text>
+  </g>
+  <g id="within-and-across-rounds">
+    <text x="56" y="735" font-size="32" font-weight="700" fill="#112B46" text-anchor="start">同一轮内，四张卡同时收发</text>
+    <path d="M600 703V940" stroke="#CBD8E5" stroke-width="2" fill="none"/>
+    <circle cx="171" cy="805" r="31" fill="#112B46"/>
+    <text x="171" y="815" font-size="29" font-weight="600" fill="#FFFFFF" text-anchor="middle">0</text>
+    <circle cx="439" cy="805" r="31" fill="#112B46"/>
+    <text x="439" y="815" font-size="29" font-weight="600" fill="#FFFFFF" text-anchor="middle">1</text>
+    <circle cx="439" cy="912" r="31" fill="#112B46"/>
+    <text x="439" y="922" font-size="29" font-weight="600" fill="#FFFFFF" text-anchor="middle">2</text>
+    <circle cx="171" cy="912" r="31" fill="#112B46"/>
+    <text x="171" y="922" font-size="29" font-weight="600" fill="#FFFFFF" text-anchor="middle">3</text>
+    <path d="M215 805L380.0 805.0" stroke="#1F5ABA" stroke-width="5" fill="none"/>
+    <path d="M395 805L380.0 814.3L380.0 795.7Z" fill="#1F5ABA"/>
+    <path d="M439 846L439.0 856.0" stroke="#1F5ABA" stroke-width="5" fill="none"/>
+    <path d="M439 871L429.7 856.0L448.3 856.0Z" fill="#1F5ABA"/>
+    <path d="M395 912L230.0 912.0" stroke="#1F5ABA" stroke-width="5" fill="none"/>
+    <path d="M215 912L230.0 902.7L230.0 921.3Z" fill="#1F5ABA"/>
+    <path d="M171 871L171.0 861.0" stroke="#1F5ABA" stroke-width="5" fill="none"/>
+    <path d="M171 846L180.3 861.0L161.7 861.0Z" fill="#1F5ABA"/>
+    <text x="305" y="794" font-size="23" font-weight="600" fill="#1F5ABA" text-anchor="middle">发 D</text>
+    <text x="305" y="943" font-size="23" font-weight="600" fill="#1F5ABA" text-anchor="middle">发 B</text>
+    <text x="151" y="866" font-size="23" font-weight="600" fill="#1F5ABA" text-anchor="end">发 C</text>
+    <text x="459" y="866" font-size="23" font-weight="600" fill="#1F5ABA" text-anchor="start">发 A</text>
+    <text x="305" y="851" font-size="25" font-weight="500" fill="#486079" text-anchor="middle">第 1 轮</text>
+    <text x="305" y="886" font-size="30" font-weight="700" fill="#112B46" text-anchor="middle">共 0.20 ms</text>
+    <text x="648" y="735" font-size="32" font-weight="700" fill="#112B46" text-anchor="start">同一块数据，必须先收到才能往下传</text>
+    <text x="1500" y="733" font-size="23" font-weight="400" fill="#486079" text-anchor="end">圆点内为卡号</text>
+    <circle cx="695" cy="839" r="31" fill="#112B46"/>
+    <text x="695" y="849" font-size="29" font-weight="600" fill="#FFFFFF" text-anchor="middle">1</text>
+    <path d="M733 839L771.0 839.0" stroke="#1F5ABA" stroke-width="4" fill="none"/>
+    <path d="M785 839L771.0 847.68L771.0 830.32Z" fill="#1F5ABA"/>
+    <text x="759" y="797" font-size="22" font-weight="600" fill="#1F5ABA" text-anchor="middle">第 1 轮</text>
+    <circle cx="823" cy="839" r="31" fill="#112B46"/>
+    <text x="823" y="849" font-size="29" font-weight="600" fill="#FFFFFF" text-anchor="middle">2</text>
+    <path d="M861 839L899.0 839.0" stroke="#1F5ABA" stroke-width="4" fill="none"/>
+    <path d="M913 839L899.0 847.68L899.0 830.32Z" fill="#1F5ABA"/>
+    <text x="887" y="797" font-size="22" font-weight="600" fill="#1F5ABA" text-anchor="middle">第 2 轮</text>
+    <circle cx="951" cy="839" r="31" fill="#112B46"/>
+    <text x="951" y="849" font-size="29" font-weight="600" fill="#FFFFFF" text-anchor="middle">3</text>
+    <path d="M989 839L1027.0 839.0" stroke="#1F5ABA" stroke-width="4" fill="none"/>
+    <path d="M1041 839L1027.0 847.68L1027.0 830.32Z" fill="#1F5ABA"/>
+    <text x="1015" y="797" font-size="22" font-weight="600" fill="#1F5ABA" text-anchor="middle">第 3 轮</text>
+    <circle cx="1079" cy="839" r="31" fill="#112B46"/>
+    <text x="1079" y="849" font-size="29" font-weight="600" fill="#FFFFFF" text-anchor="middle">0</text>
+    <path d="M1117 839L1155.0 839.0" stroke="#00796D" stroke-width="4" fill="none"/>
+    <path d="M1169 839L1155.0 847.68L1155.0 830.32Z" fill="#00796D"/>
+    <text x="1143" y="797" font-size="22" font-weight="600" fill="#00796D" text-anchor="middle">第 4 轮</text>
+    <circle cx="1207" cy="839" r="31" fill="#112B46"/>
+    <text x="1207" y="849" font-size="29" font-weight="600" fill="#FFFFFF" text-anchor="middle">1</text>
+    <path d="M1245 839L1283.0 839.0" stroke="#00796D" stroke-width="4" fill="none"/>
+    <path d="M1297 839L1283.0 847.68L1283.0 830.32Z" fill="#00796D"/>
+    <text x="1271" y="797" font-size="22" font-weight="600" fill="#00796D" text-anchor="middle">第 5 轮</text>
+    <circle cx="1335" cy="839" r="31" fill="#112B46"/>
+    <text x="1335" y="849" font-size="29" font-weight="600" fill="#FFFFFF" text-anchor="middle">2</text>
+    <path d="M1373 839L1411.0 839.0" stroke="#00796D" stroke-width="4" fill="none"/>
+    <path d="M1425 839L1411.0 847.68L1411.0 830.32Z" fill="#00796D"/>
+    <text x="1399" y="797" font-size="22" font-weight="600" fill="#00796D" text-anchor="middle">第 6 轮</text>
+    <circle cx="1463" cy="839" r="31" fill="#112B46"/>
+    <text x="1463" y="849" font-size="29" font-weight="600" fill="#FFFFFF" text-anchor="middle">3</text>
+    <text x="887" y="914" font-size="27" font-weight="600" fill="#1F5ABA" text-anchor="middle">前三跳，收到 A 后累加</text>
+    <text x="1271" y="914" font-size="27" font-weight="600" fill="#00796D" text-anchor="middle">后三跳，转发 A 的和</text>
+  </g>
+  </g>
+</svg>

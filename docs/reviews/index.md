@@ -4,7 +4,7 @@
 
 **专栏目标**：把课程里的概念、源码与真实需求对上——每篇复盘一个真实需求或 Issue/PR，讲清"问题怎么暴露、根因怎么定位、方案怎么演进、验证怎么做、检视怎么闭环"，沉淀可复用的工程方法。
 
-专栏分四个子栏目：**模板与方法论**（怎么写文档、怎么做实验）、**需求迭代**（立项需求的全链路交付物）、**问题修复**（Issue 驱动的修复实战）、**研讨笔记**（专题研讨的过程记录）。
+专栏分五个子栏目，分别是**模板与方法论**（怎么写文档、怎么做实验）、**需求迭代**（立项需求的全链路交付物）、**问题修复**（Issue 驱动的修复实战）、**研讨笔记**（专题研讨的过程记录）和[**个人探索**](04-personal-explorations/index.md)（学习和工作中遇到的问题与推演）。
 
 ## 先练一次性能排查
 
@@ -61,6 +61,12 @@ Issue 驱动的修复实战——从问题暴露、根因定位到合入的完�
 | [A5（950/960）AllGather 算子流程：归属与调用路径](03-research-notes/allgather-selector-strategy/a5-operator-flow-ownership-and-call-path.md) | A5 AllGather 在 hccl/hcomm 两仓的入口、分流与算法归属，结论均附 file:line 代码证据 |
 | [AllGather 分级通信：机型与算法适配](03-research-notes/allgather-selector-strategy/allgather-hierarchical-comm-machine-and-algorithm-adaptation.md) | 各代机型的分级拓扑、算法白名单与适配结论 |
 | [tuner 与 costmodel：为什么必须用代价模型选算法](03-research-notes/allgather-selector-strategy/tuner-and-costmodel.md) | 组合空间爆炸下的选路成本，以及 tuner / costmodel 的分工与边界 |
+
+## 个人探索
+
+| 篇 | 主题 | 核心问题 |
+| ---: | --- | --- |
+| 1 | [通信比计算短，就不再是瓶颈了吗？](04-personal-explorations/01-communication-computation-overlap.md) | 通信启动时刻、串行依赖和资源竞争怎样影响训练总耗时？ |
 
 ## 阅读提示
 
